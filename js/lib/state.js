@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=128';
-import { dayKey, daysAgoKey } from './format.js?v=128';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=128';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=129';
+import { dayKey, daysAgoKey } from './format.js?v=129';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=129';
 
 export const FS = [0.86, 0.94, 1, 1.1, 1.22];
 
@@ -181,6 +181,7 @@ export function markRead(book, ch, opts = {}) {
     if (!d.list.includes(key)) d.list.push(key);
   }
   persist();
+  try { window.dispatchEvent(new Event('siraj:read')); } catch (e) {}
   return { fresh, testament: t };
 }
 

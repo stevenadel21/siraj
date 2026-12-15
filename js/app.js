@@ -1,23 +1,24 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=128';
-import { icon } from './lib/ui.js?v=128';
-import { esc } from './lib/format.js?v=128';
-import { renderHome } from './screens/home.js?v=128';
-import { renderBible, renderChapters } from './screens/bible.js?v=128';
-import { renderReading } from './screens/reading.js?v=128';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=128';
-import { renderRecorder } from './screens/recorder.js?v=128';
-import { renderNotebook } from './screens/notebook.js?v=128';
-import { renderProgress } from './screens/progress.js?v=128';
-import { renderSettings } from './screens/settings.js?v=128';
-import { renderPlan } from './screens/plan.js?v=128';
-import { renderBackfill } from './screens/backfill.js?v=128';
-import { renderNotify } from './screens/notify.js?v=128';
-import { renderBackup } from './screens/backup.js?v=128';
-import { renderPlans } from './screens/plans.js?v=128';
-import { renderShared } from './screens/shared.js?v=128';
-import { bootNotify } from './lib/notify.js?v=128';
-import { bootPush } from './lib/push.js?v=128';
-import { cfg as notifyCfg } from './lib/notify.js?v=128';
+import { initStore, store, applyPrefs } from './lib/state.js?v=129';
+import { icon } from './lib/ui.js?v=129';
+import { esc } from './lib/format.js?v=129';
+import { renderHome } from './screens/home.js?v=129';
+import { renderBible, renderChapters } from './screens/bible.js?v=129';
+import { renderReading } from './screens/reading.js?v=129';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=129';
+import { renderRecorder } from './screens/recorder.js?v=129';
+import { renderNotebook } from './screens/notebook.js?v=129';
+import { renderProgress } from './screens/progress.js?v=129';
+import { renderSettings } from './screens/settings.js?v=129';
+import { renderPlan } from './screens/plan.js?v=129';
+import { renderBackfill } from './screens/backfill.js?v=129';
+import { renderNotify } from './screens/notify.js?v=129';
+import { renderBackup } from './screens/backup.js?v=129';
+import { renderPlans } from './screens/plans.js?v=129';
+import { renderShared } from './screens/shared.js?v=129';
+import { bootNotify } from './lib/notify.js?v=129';
+import { bootPush } from './lib/push.js?v=129';
+import { syncNative } from './lib/native.js?v=129';
+import { cfg as notifyCfg } from './lib/notify.js?v=129';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -129,6 +130,11 @@ async function boot() {
   if (!location.hash) location.replace('#/');
   await route();
   bootNotify().catch(e => console.warn('notify', e));
+  // جوه تطبيق أندرويد: التذكيرات بتتجدول على التليفون، فبنبعت المواعيد ونصّها للتطبيق
+  syncNative().catch(() => {});
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncNative().catch(() => {});
+  });
   // الاشتراك بيتحدّث كل ما التطبيق يفتح، لو الآية اليومية مفتوحة
   try { bootPush(cfgVerseAt(), cfgVerseOn()); } catch (e) {}
   if ('serviceWorker' in navigator) {

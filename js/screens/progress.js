@@ -1,6 +1,7 @@
-import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=128';
-import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=128';
-import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=128';
+import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=129';
+import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=129';
+import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=129';
+import { openBulk } from '../lib/bulk.js?v=129';
 
 export async function renderProgress(view) {
   const d = store.data;
@@ -24,6 +25,15 @@ export async function renderProgress(view) {
       <h1>تقدمي</h1>
       <p>${dateLine()} · ${st > 0 ? `${ar(st)} يوم ورا بعض` : 'ابدأ النهاردة'}</p>
     </div>
+
+    <section class="bulk-card" style="margin-bottom:16px">
+      <h3>علّم على السريع</h3>
+      <p>سفر كامل، أو كام سفر مرة واحدة، أو من إصحاح لإصحاح — من غير ما تفتح كل إصحاح لوحده.</p>
+      <div class="row">
+        <button class="gold" id="bulk-books">${icon('check')} سفر أو أكتر</button>
+        <button id="bulk-range">${icon('bookOpen')} من إصحاح لإصحاح</button>
+      </div>
+    </section>
 
     <section class="hero-figure">
       <div class="cap"><b>العهد الجديد — الصليب</b><span>${ar(Math.round(ntPct * 100))}٪</span></div>
@@ -66,4 +76,9 @@ export async function renderProgress(view) {
       </div>
     </div>
   `;
+
+  const bb = view.querySelector('#bulk-books');
+  if (bb) bb.onclick = () => openBulk({ mode: 'books', onDone: () => renderProgress(view) });
+  const br = view.querySelector('#bulk-range');
+  if (br) br.onclick = () => openBulk({ mode: 'range', onDone: () => renderProgress(view) });
 }

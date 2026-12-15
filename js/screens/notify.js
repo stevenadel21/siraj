@@ -1,8 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=128';
-import { store } from '../lib/state.js?v=128';
-import { ar } from '../lib/format.js?v=128';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=128';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=128';
+import { icon, toast } from '../lib/ui.js?v=129';
+import { store } from '../lib/state.js?v=129';
+import { ar } from '../lib/format.js?v=129';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=129';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=129';
+import { inShell, nativePermission, askNative, testNative, syncNative } from '../lib/native.js?v=129';
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
@@ -37,7 +38,17 @@ export async function renderNotify(view) {
     const perm = permission();
     const r = readClock();
 
-    const banner = !supported()
+    const inApp = inShell();
+    const nperm = inApp ? nativePermission() : null;
+    const banner = inApp
+      ? (nperm === 'granted'
+        ? `<div class="ncard ok"><b>${icon('check')} التذكيرات متسجلة على التليفون</b>
+             <p>هتوصل من التطبيق نفسه — مش من كروم.</p>
+             <button class="btn btn-ghost btn-sm" id="test" style="margin-top:10px">${icon('play')} جرّب إشعار</button></div>`
+        : `<div class="ncard"><b>لسه مسمحتش بالإشعارات</b>
+             <p>سماح واحد من التطبيق، وبعدها التذكيرات توصلك في وقتها.</p>
+             <button class="btn btn-gold btn-sm" id="allow" style="margin-top:10px">${icon('check')} اسمح بالإشعارات</button></div>`)
+      : !supported()
       ? `<div class="ncard"><b>المتصفح ده مابيدعمش الإشعارات</b>
            <p>التطبيق شغال عادي، بس الإشعارات محتاجة متصفح حديث على أندرويد أو الكمبيوتر.</p></div>`
       : perm === 'granted'
@@ -79,27 +90,35 @@ export async function renderNotify(view) {
       ${timeField('read', 'وقت التذكير', c.read.at, !c.read.on)}
 
       <p class="small muted" style="margin:20px 2px 0;line-height:1.75">
-        الإشعار بييجي في وقته بالظبط والتطبيق مفتوح أو في الخلفية. ولو التطبيق مقفول،
-        أندرويد بيصحّي التطبيق أقرب فرصة يسمح بيها، فممكن يتأخر شوية — ولو فات وقته
-        مش هيوصلك متأخر. سيب التطبيق مثبّت على الشاشة علشان يبقى أسرع.
+        ${inApp
+          ? 'التطبيق بيجدول التذكيرات على تليفونك نفسه، فبتوصلك في وقتها والتطبيق مقفول كمان — من غير سيرفر ومن غير إنترنت.'
+          : 'الإشعار بييجي في وقته بالظبط والتطبيق مفتوح أو في الخلفية. ولو التطبيق مقفول، أندرويد بيصحّي التطبيق أقرب فرصة يسمح بيها، فممكن يتأخر شوية — ولو فات وقته مش هيوصلك متأخر.'}
       </p>
 
-      <p class="tiny" style="margin:14px 2px 0;color:var(--dim)">مفيش حساب ومفيش بيانات شخصية. الآية اليومية بس هي اللي بتيجي من السيرفر في وقتها؛ تذكيرات الصلاة والقراية بتتحسب على تليفونك.</p>
+      <p class="tiny" style="margin:14px 2px 0;color:var(--dim)">مفيش حساب ومفيش بيانات شخصية.${inApp ? ' كل حاجة بتتحسب على تليفونك.' : ' الآية اليومية بس هي اللي بتيجي من السيرفر في وقتها؛ تذكيرات الصلاة والقراية بتتحسب على تليفونك.'}</p>
     `;
 
     const nback = view.querySelector('#nback');
     if (nback) nback.onclick = () => window.__back('#/');
 
-    if (perm === 'default') {
-      const allow = view.querySelector('#allow');
-      if (allow) allow.onclick = async () => {
-        const p = await ask();
-        if (p === 'granted') toast('تمام، الإشعارات شغالة');
-        draw();
-      };
-    }
+    const allow = view.querySelector('#allow');
+    if (allow) allow.onclick = async () => {
+      if (inApp) {
+        askNative();
+        setTimeout(draw, 900);
+        return;
+      }
+      const p = await ask();
+      if (p === 'granted') toast('تمام، الإشعارات شغالة');
+      draw();
+    };
     const test = view.querySelector('#test');
     if (test) test.onclick = async () => {
+      if (inApp) {
+        testNative('verse');
+        toast('بعتناه — شوف الإشعار');
+        return;
+      }
       const ok = await testNotify();
       toast(ok ? 'بعتناه — شوف الإشعار' : 'المتصفح رفض الإشعار');
     };
@@ -110,6 +129,11 @@ export async function renderNotify(view) {
         const next = cfg();
         next[k].on = !next[k].on;
         setCfg(next);
+        if (inApp) {
+          if (next[k].on && nativePermission() !== 'granted') askNative();
+          syncNative().then(draw);
+          return;
+        }
         if (k === 'verse' && pushConfigured() && pushSupported()) {
           const job = next.verse.on ? enablePush(next.verse.at) : disablePush();
           job.then(ok => {
@@ -136,7 +160,8 @@ export async function renderNotify(view) {
           const next = cfg();
           next[k].at = v;
           setCfg(next);
-          if (k === 'verse' && pushConfigured() && next.verse.on) syncPush(v, true).catch(() => {});
+          if (inApp) syncNative().catch(() => {});
+          else if (k === 'verse' && pushConfigured() && next.verse.on) syncPush(v, true).catch(() => {});
           toast(`هيوصل ${fmtHM(v)}`);
         };
       });

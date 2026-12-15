@@ -1,10 +1,11 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos } from '../lib/state.js?v=128';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=128';
-import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=128';
-import { verseOfDay } from '../lib/verse.js?v=128';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=128';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=128';
-import { shareVerseCard } from '../lib/card.js?v=128';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=129';
+import { openBulk } from '../lib/bulk.js?v=129';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=129';
+import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=129';
+import { verseOfDay } from '../lib/verse.js?v=129';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=129';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=129';
+import { shareVerseCard } from '../lib/card.js?v=129';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -117,6 +118,21 @@ export async function renderHome(view) {
       <button class="h2-round" id="go-settings" aria-label="الإعدادات">${icon('settings')}</button>
     </header>
 
+    ${(() => {
+      const r = chaptersRead();
+      const pct = r.nt / 260;
+      const pc = Math.round(pct * 100);
+      return `<a class="ntx" href="#/progress" aria-label="تقدمك في العهد الجديد">
+        <figure>${crossFigure(pct, 38)}</figure>
+        <div class="tx">
+          <b>العهد الجديد · ${ar(pc)}٪</b>
+          <span>${ar(r.nt)} من ${ar(260)} إصحاح — الصليب بيتعبأ مع كل إصحاح</span>
+          <div class="track"><i style="width:${(pct * 100).toFixed(1)}%"></i></div>
+        </div>
+        ${icon('chevronLeft')}
+      </a>`;
+    })()}
+
     <h2 class="td-h">صلاتك دلوقتي</h2>
     ${prayCard}
 
@@ -176,6 +192,9 @@ export async function renderHome(view) {
       renderHome(view);
     };
   });
+
+  const markPast = view.querySelector('#open-mark-past');
+  if (markPast) markPast.onclick = () => openBulk({ onDone: () => renderHome(view) });
 
   const openPicker = (mode) => {
     document.querySelectorAll('.tp-wrap').forEach(x => x.remove());

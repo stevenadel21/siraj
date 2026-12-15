@@ -1,8 +1,9 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=128';
-import { ar, esc } from '../lib/format.js?v=128';
-import { booksByTestament, bookInfo } from '../lib/bible.js?v=128';
-import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=128';
-import { lukaFor } from '../lib/luka.js?v=128';
+import { icon, toast, haptic } from '../lib/ui.js?v=129';
+import { ar, esc } from '../lib/format.js?v=129';
+import { booksByTestament, bookInfo } from '../lib/bible.js?v=129';
+import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=129';
+import { lukaFor } from '../lib/luka.js?v=129';
+import { openBulk } from '../lib/bulk.js?v=129';
 
 export async function renderBible(view) {
   const ot = booksByTestament(1), nt = booksByTestament(2);
@@ -72,7 +73,12 @@ export async function renderChapters(view, bookId) {
         <span class="sp">${esc(m.title)}<span class="tiny muted">${m.count ? `${ar(m.count)} فيديو` : esc(lk.channelName)}</span></span>
         ${icon('chevronLeft')}
       </a>`).join('')}</div>` : ''}
-      <button class="btn btn-ghost btn-sm" id="bookdone" style="margin-top:12px">${readCount === b.chapters ? 'شيل تعليم السفر كله' : `${icon('check')} خلّصت السفر كله`}</button>
+      <section class="bulk-card" style="margin-top:12px;padding:14px">
+        <div class="row">
+          <button class="gold" id="bookdone">${readCount === b.chapters ? 'شيل تعليم السفر' : `${icon('check')} علّم السفر كله`}</button>
+          <button id="rangemark">${icon('check')} لحد إصحاح…</button>
+        </div>
+      </section>
       ${marking ? `<p class="small center" style="color:var(--gold);margin:14px 0 0">دوس على الإصحاح اللي خلصته — بيتحفظ على طول</p>` : ''}
       <div class="chgrid" style="margin-top:${marking ? '12px' : '18px'}">
         ${Array.from({ length: b.chapters }, (_, i) => i + 1).map(c => {
@@ -109,6 +115,9 @@ export async function renderChapters(view, bookId) {
       };
     });
     view.querySelector('#markmode').onclick = () => { marking = !marking; draw(); };
+    view.querySelector('#rangemark').onclick = () => {
+      openBulk({ bookId, mode: 'range', onDone: draw });
+    };
     view.querySelector('#bookdone').onclick = () => {
       if (countRead(b) === b.chapters) {
         const { removed } = clearWholeBook(bookId);

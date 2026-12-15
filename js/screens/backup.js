@@ -1,7 +1,7 @@
-import { icon, toast } from '../lib/ui.js?v=128';
-import { ar, dateLong } from '../lib/format.js?v=128';
-import { store, persist, initStore } from '../lib/state.js?v=128';
-import { kvSet, put, clear } from '../lib/db.js?v=128';
+import { icon, toast } from '../lib/ui.js?v=129';
+import { ar, dateLong } from '../lib/format.js?v=129';
+import { store, persist, initStore } from '../lib/state.js?v=129';
+import { kvSet, put, clear } from '../lib/db.js?v=129';
 
 function stamp(d = new Date()) {
   const p = n => String(n).padStart(2, '0');
@@ -51,10 +51,19 @@ export async function renderBackup(view) {
     </div>
 
     <button class="btn btn-gold" id="exp">${icon('bookOpen')} صدّر نسخة</button>
+    <button class="btn btn-ghost" id="copy" style="margin-top:10px">${icon('share')} انسخ النسخة كنص</button>
+    <textarea id="exp-text" class="vh" readonly aria-label="النسخة كنص"></textarea>
+    <p class="tiny muted center" id="copy-hint" style="display:none;margin:8px 0 0">النسخة اتنسخت. الصقها في التطبيق الجديد من نفس الشاشة.</p>
     <p class="tiny muted center" style="margin:9px 0 0">${last ? `آخر نسخة: ${dateLong(last)}` : 'لسه ماعملتش نسخة'}</p>
 
     <button class="btn btn-ghost" id="imp" style="margin-top:22px">${icon('plus')} استورد نسخة من ملف</button>
     <input type="file" id="file" accept="application/json,.json" class="vh" aria-label="ملف النسخة الاحتياطية">
+
+    <div style="margin-top:14px">
+      <label class="small muted" for="imp-text" style="display:block;margin:0 2px 8px">أو الصق النسخة هنا</label>
+      <textarea id="imp-text" class="pastebox" placeholder="الصق نص النسخة…" aria-label="نص النسخة الاحتياطية"></textarea>
+      <button class="btn btn-ghost" id="imp-text-go" style="margin-top:8px">استورد النص</button>
+    </div>
 
     <p class="small muted" style="margin:22px 2px 0;line-height:1.8">
       الملف فيه تقدمك، خطتك، الآيات المحفوظة، وتأملاتك — مفيش فيه أي حاجة عن تليفونك.
@@ -94,6 +103,51 @@ export async function renderBackup(view) {
     } catch (e) {
       toast('ماعرفتش أجهّز الملف');
     }
+  };
+
+  const copyBtn = view.querySelector('#copy');
+  if (copyBtn) copyBtn.onclick = async () => {
+    try {
+      const payload = await collect();
+      const text = JSON.stringify(payload);
+      const area = view.querySelector('#exp-text');
+      const hint = view.querySelector('#copy-hint');
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch (e) {
+        ok = false;
+      }
+      if (!ok && area) {
+        area.classList.remove('vh');
+        area.value = text;
+        area.focus();
+        area.select();
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      }
+      if (hint) hint.style.display = 'block';
+      if (area && ok) { area.value = text; area.classList.add('vh'); }
+      store.data.lastExport = new Date().toISOString();
+      persist();
+      toast(ok ? 'النسخة اتنسخت' : 'حدّد النص وانسخه بإيدك');
+    } catch (e) {
+      toast('ماعرفتش أجهّز النسخة');
+    }
+  };
+
+  const pasteGo = view.querySelector('#imp-text-go');
+  if (pasteGo) pasteGo.onclick = () => {
+    const area = view.querySelector('#imp-text');
+    const raw = String((area && area.value) || '').trim();
+    if (!raw) { toast('الصق النسخة الأول'); return; }
+    let payload = null;
+    try { payload = JSON.parse(raw); } catch (e) { toast('النص مش نسخة صالحة'); return; }
+    if (!payload || payload.app !== 'SIRAJ' || !payload.data || typeof payload.data !== 'object') {
+      toast('النص ده مش نسخة SIRAJ');
+      return;
+    }
+    ask(view, counts(payload), payload, null);
   };
 
   const input = view.querySelector('#file');
