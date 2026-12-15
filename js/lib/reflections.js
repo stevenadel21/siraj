@@ -54,6 +54,7 @@ async function fathersLocal(book, ch) {
   const src = entry && typeof entry === 'object' ? entry : {};
   return {
     text: String(text).trim(),
+    kind: String(src.kind || 'patristic').trim(),
     father: String(src.father || src.author || src.by || '').trim(),
     source: String(src.source || src.title || src.work || src.ref || '').trim(),
   };
@@ -67,7 +68,7 @@ async function fathersRemote(book, ch) {
     const rows = await res.json();
     const r = Array.isArray(rows) ? rows[0] : null;
     if (!r || !r.body) return null;
-    return { text: String(r.body).trim(), father: String(r.author || '').trim(), source: String(r.title || '').trim() };
+    return { text: String(r.body).trim(), kind: 'patristic', father: String(r.author || '').trim(), source: String(r.title || '').trim() };
   } catch (e) {
     return null;
   }

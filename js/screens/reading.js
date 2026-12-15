@@ -1,10 +1,10 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=119';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=119';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=119';
-import { lukaFor } from '../lib/luka.js?v=119';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=119';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=119';
-import { shareVerseCard } from '../lib/card.js?v=119';
+import { icon, toast, haptic } from '../lib/ui.js?v=120';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=120';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=120';
+import { lukaFor } from '../lib/luka.js?v=120';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=120';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=120';
+import { shareVerseCard } from '../lib/card.js?v=120';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -372,11 +372,15 @@ export async function renderReading(view, bookId, ch) {
         document.querySelectorAll('.fr-sheet-wrap').forEach(x => x.remove());
         const wrap = document.createElement('div');
         wrap.className = 'fr-sheet-wrap';
+        const pat = (f.kind || 'patristic') !== 'original';
+        const sheetBy = pat
+          ? `${f.father ? `<b>${esc(f.father)}</b>` : ''}${f.father && f.source ? ' · ' : ''}${f.source ? esc(f.source) : ''}`
+          : `${f.source ? esc(f.source) : 'من إعداد التطبيق'}`;
         wrap.innerHTML = `<div class="fr-sheet" role="dialog" aria-modal="true">
-          <header class="fr-sheet-h"><b>تأمل من الآباء</b><button class="fr-sheet-x" aria-label="قفل">${icon('close')}</button></header>
+          <header class="fr-sheet-h"><b>${pat ? 'تأمل من الآباء' : 'تأمل'}</b><button class="fr-sheet-x" aria-label="قفل">${icon('close')}</button></header>
           <div class="fr-sheet-body">
             <p class="fr-sheet-text">${esc(f.text)}</p>
-            ${(f.father || f.source) ? `<p class="fr-sheet-by">${f.father ? `<b>${esc(f.father)}</b>` : ''}${f.father && f.source ? ' · ' : ''}${f.source ? esc(f.source) : ''}</p>` : ''}
+            <p class="fr-sheet-by">${sheetBy}</p>
           </div>
         </div>`;
         wrap.querySelector('.fr-sheet-x').onclick = () => wrap.remove();
@@ -387,11 +391,15 @@ export async function renderReading(view, bookId, ch) {
       if (fs) {
         fathersFor(bookId, ch).then(f => {
           if (!f || !fs.isConnected) return;
-          fs.innerHTML = `<div class="myrefs fathers">
-            <div class="myrefs-h">تأمل من الآباء</div>
+          const isPatristic = (f.kind || 'patristic') !== 'original';
+          const byLine = isPatristic
+            ? `${f.father ? `<b>${esc(f.father)}</b>` : ''}${f.father && f.source ? ' · ' : ''}${f.source ? esc(f.source) : ''}`
+            : `${f.source ? esc(f.source) : 'من إعداد التطبيق'}`;
+          fs.innerHTML = `<div class="myrefs fathers${isPatristic ? '' : ' appmade'}">
+            <div class="myrefs-h">${isPatristic ? 'تأمل من الآباء' : 'تأمل'}</div>
             <button class="fr-card" type="button">
               <span class="fr-text fr-clamp">${esc(f.text)}</span>
-              ${(f.father || f.source) ? `<span class="fr-by">${f.father ? `<b>${esc(f.father)}</b>` : ''}${f.father && f.source ? ' · ' : ''}${f.source ? esc(f.source) : ''}</span>` : ''}
+              <span class="fr-by">${byLine}</span>
             </button>
           </div>`;
           const card = fs.querySelector('.fr-card');

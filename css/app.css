@@ -1167,6 +1167,10 @@ html[data-theme="light"] .tp-tabs button.on{background:var(--gold-grad);color:#2
 .fr-like .fr-heart{font-size:13px;line-height:1}
 .fr-like.on{color:#C25B5B;border-color:rgba(194,91,91,.5);background:rgba(194,91,91,.1)}
 html[data-theme="light"] .fr-card{border-color:rgba(160,116,32,.35);background:rgba(192,139,44,.08)}
+/* تأمل من إعداد التطبيق: محايد، مش بإطار الآباء الدهبي */
+.fathers.appmade .myrefs-h{color:var(--ink-faint)}
+.fathers.appmade .fr-card{border-color:var(--paper-rule);background:rgba(127,127,127,.05)}
+.fathers.appmade .fr-by b{color:var(--ink)}
 
 /* شيت التأمل الكامل */
 .fr-sheet-wrap{position:fixed;inset:0;z-index:90;background:rgba(6,5,4,.55);display:flex;align-items:flex-end}
