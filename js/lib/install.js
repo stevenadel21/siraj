@@ -4,7 +4,9 @@ const KEY = 'siraj.install.dismissed';
 
 export function isStandalone() {
   try {
-    return window.matchMedia('(display-mode: standalone)').matches ||
+    // جوانا في تطبيق أندرويد أصلاً: الجسر الأصلي موجود، فمفيش حاجة نثبتها
+    return Boolean(window.SirajNative) ||
+      window.matchMedia('(display-mode: standalone)').matches ||
       window.navigator.standalone === true ||
       (document.referrer || '').startsWith('android-app://');
   } catch (e) {
