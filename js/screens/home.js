@@ -1,3 +1,4 @@
+import { bookMark } from '../lib/bookmarks.js';
 import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js';
 import { icon, markIcon, toast, haptic } from '../lib/ui.js';
 import { ar, esc, greeting, dateLine } from '../lib/format.js';
@@ -57,13 +58,13 @@ export async function renderHome(view) {
       <button class="h-lamp" id="go-settings" aria-label="الإعدادات">${markIcon(true)}</button>
       <div class="h-greet">
         <div class="h-hi">${greeting()} يا <span class="nm">${esc(d.name)}</span></div>
-        <div class="h-line">${dateLine()}${st > 0 ? ` · ${ar(st)} ${st === 1 ? 'يوم' : 'أيام'} ورا بعض` : ''}</div>
+        <div class="h-line">${dateLine()}${st > 0 ? ` · ${st === 1 ? 'قرأت يوم' : `قرأت ${ar(st)} أيام`} ورا بعض` : ''}</div>
       </div>
       <span class="h-spacer"></span>
     </header>
 
     <section class="hero">
-      <div class="hero-mark">${markIcon(false)}</div>
+      <div class="hero-mark">${bookMark(hero.book)}</div>
       <div class="hero-kicker">النهاردة معاك</div>
       <div class="hero-book">${esc(hero.info ? hero.info.name : '')}</div>
       <div class="hero-ch">الأصحاح ${ar(hero.ch)}</div>
@@ -76,13 +77,13 @@ export async function renderHome(view) {
 
     <div class="sec-head"><span>بعد كده</span><a href="#/plan">خطتك</a></div>
     ${other ? `<a class="next-row" href="#/read/${other.book}/${other.ch}">
-      <span class="nr-mark">${markIcon(true)}</span>
+      <span class="nr-mark">${bookMark(other.book)}</span>
       <span class="nr-sp"><b>${esc(other.info ? other.info.name : '')} ${ar(other.ch)}</b>
         <span>بعد ${esc(hero.info ? hero.info.name : '')} ${ar(hero.ch)}</span></span>
       ${icon('chevronLeft')}
     </a>` : ''}
     <a class="next-row" href="#/read/${tomorrowBook}/${tomorrowCh}">
-      <span class="nr-mark">${markIcon(true)}</span>
+      <span class="nr-mark">${bookMark(tomorrowBook)}</span>
       <span class="nr-sp"><b>${esc(tomorrowInfo ? tomorrowInfo.name : '')} ${ar(tomorrowCh)}</b><span>بكرة</span></span>
       ${icon('chevronLeft')}
     </a>
