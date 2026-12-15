@@ -1,10 +1,10 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=112';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=112';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=112';
-import { lukaFor } from '../lib/luka.js?v=112';
-import { fathersFor } from '../lib/fathers.js?v=112';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=112';
-import { shareVerseCard } from '../lib/card.js?v=112';
+import { icon, toast, haptic } from '../lib/ui.js?v=113';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=113';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=113';
+import { lukaFor } from '../lib/luka.js?v=113';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=113';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=113';
+import { shareVerseCard } from '../lib/card.js?v=113';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -193,6 +193,7 @@ export async function renderReading(view, bookId, ch) {
             <div id="quiz-slot"></div>
             <div id="luka-slot">${lukaHtml(lk, b, ch)}</div>
             <div id="fathers-slot"></div>
+            <div id="feed-slot"></div>
             ${chapterRefs.length ? `<div class="myrefs">
               <div class="myrefs-h">تأملاتك على الإصحاح · ${chapterRefs.length}</div>
               ${chapterRefs.map(r => `<a class="myref" href="#/rec/${bookId}/${ch}${r.verse ? '/' + r.verse : ''}">
@@ -363,21 +364,79 @@ export async function renderReading(view, bookId, ch) {
       if (lkEl) lkEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }; });
 
-    // تأمل الآباء: أول مدخل في قايمة التأملات. لو مفيش مدخل للإصحاح، الخانة بتفضل فاضية
+    // تأمل الآباء (مثبّت فوق) + تأملات الناس مرتبة باللايكات
     {
-      const slot = pscroll.querySelector('#fathers-slot');
-      if (slot) {
+      const fs = pscroll.querySelector('#fathers-slot');
+      const fd = pscroll.querySelector('#feed-slot');
+
+      const openFather = (f) => {
+        document.querySelectorAll('.fr-sheet-wrap').forEach(x => x.remove());
+        const wrap = document.createElement('div');
+        wrap.className = 'fr-sheet-wrap';
+        wrap.innerHTML = `<div class="fr-sheet" role="dialog" aria-modal="true">
+          <header class="fr-sheet-h"><b>تأمل من الآباء</b><button class="fr-sheet-x" aria-label="قفل">${icon('close')}</button></header>
+          <div class="fr-sheet-body">
+            <p class="fr-sheet-text">${esc(f.text)}</p>
+            ${(f.father || f.source) ? `<p class="fr-sheet-by">${f.father ? `<b>${esc(f.father)}</b>` : ''}${f.father && f.source ? ' · ' : ''}${f.source ? esc(f.source) : ''}</p>` : ''}
+          </div>
+        </div>`;
+        wrap.querySelector('.fr-sheet-x').onclick = () => wrap.remove();
+        wrap.onclick = (e) => { if (e.target === wrap) wrap.remove(); };
+        document.body.appendChild(wrap);
+      };
+
+      if (fs) {
         fathersFor(bookId, ch).then(f => {
-          if (!f || !slot.isConnected) return;
-          slot.innerHTML = `<div class="myrefs fathers">
+          if (!f || !fs.isConnected) return;
+          fs.innerHTML = `<div class="myrefs fathers">
             <div class="myrefs-h">تأمل من الآباء</div>
-            <div class="myref">
-              <span class="fr-text">${esc(f.text)}</span>
-              ${(f.father || f.source)
-                ? `<span class="fr-by">${f.father ? `<b>${esc(f.father)}</b>` : ''}${f.father && f.source ? ' · ' : ''}${f.source ? esc(f.source) : ''}</span>`
-                : ''}
-            </div>
+            <button class="fr-card" type="button">
+              <span class="fr-text fr-clamp">${esc(f.text)}</span>
+              ${(f.father || f.source) ? `<span class="fr-by">${f.father ? `<b>${esc(f.father)}</b>` : ''}${f.father && f.source ? ' · ' : ''}${f.source ? esc(f.source) : ''}</span>` : ''}
+            </button>
           </div>`;
+          const card = fs.querySelector('.fr-card');
+          if (card) card.onclick = () => openFather(f);
+        }).catch(() => {});
+      }
+
+      if (fd) {
+        feedFor(bookId, ch).then(async list => {
+          if (!fd.isConnected || !list.length) return;
+          const mine = await myLikes(list.map(r => r.id)).catch(() => new Set());
+          fd.innerHTML = `<div class="myrefs feed">
+            <div class="myrefs-h">تأملات على الإصحاح · ${ar(list.length)}</div>
+            ${list.map(r => {
+              const voice = !r.body && r.audio_url;
+              const body = voice ? 'تسجيل صوتي' : esc(String(r.body || '').slice(0, 220));
+              const liked = mine.has(r.id);
+              return `<div class="fr-item">
+                <span class="fr-item-t${voice ? ' voice' : ''}">${body}</span>
+                <div class="fr-item-f">
+                  <span class="fr-name">${esc(r.display_name || 'بدون اسم')}</span>
+                  <button class="fr-like${liked ? ' on' : ''}" type="button" data-id="${esc(r.id)}" aria-label="لايك">
+                    <span class="fr-heart">♥</span><span class="fr-n">${ar(Number(r.like_count) || 0)}</span>
+                  </button>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>`;
+          fd.querySelectorAll('.fr-like').forEach(btn => {
+            btn.onclick = async () => {
+              const on = !btn.classList.contains('on');
+              const n = btn.querySelector('.fr-n');
+              const cur = Number(String(n.textContent).replace(/[^0-9٠-٩]/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) || 0;
+              btn.classList.toggle('on', on);
+              n.textContent = ar(Math.max(0, cur + (on ? 1 : -1)));
+              haptic(8);
+              const ok = await setLike(btn.dataset.id, on).catch(() => false);
+              if (!ok) {
+                btn.classList.toggle('on', !on);
+                n.textContent = ar(cur);
+                toast('اللايك ماحصلش، جرّب تاني');
+              }
+            };
+          });
         }).catch(() => {});
       }
     }

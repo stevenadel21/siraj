@@ -1117,12 +1117,39 @@ html[data-theme="light"] .tp-tabs button.on{background:var(--gold-grad);color:#2
   border:1px dashed var(--paper-rule);color:var(--ink-2);text-decoration:none;font-size:12.5px;font-weight:600}
 .myref-add svg{width:14px;height:14px}
 
-/* تأمل الآباء: أول مدخل في القايمة، بإطار دهبي عشان يبان إنه مش تأمل شخصي */
-.fathers .myref{border-color:rgba(216,169,79,.42);background:rgba(216,169,79,.07)}
-.fr-text{display:block;font-family:var(--read-font);font-size:14.5px;line-height:1.75;color:var(--ink);text-align:right}
-.fr-by{display:block;margin-top:7px;font-size:11px;color:var(--ink-2);text-align:right}
+/* تأمل الآباء: مثبّت أول القايمة، بإطار دهبي عشان يبان إنه مش تأمل شخصي */
+.fathers .myrefs-h{color:#C08B2C}
+.fr-card{display:block;width:100%;text-align:right;padding:13px 14px;border-radius:14px;
+  border:1px solid rgba(216,169,79,.42);background:rgba(216,169,79,.07);cursor:pointer}
+.fr-card:active{transform:scale(.995)}
+.fr-text{display:block;font-family:var(--read-font);font-size:14.5px;line-height:1.8;color:var(--ink)}
+.fr-clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.fr-by{display:block;margin-top:8px;font-size:11px;color:var(--ink-2)}
 .fr-by b{font-weight:700;color:var(--ink)}
-html[data-theme="light"] .fathers .myref{border-color:rgba(160,116,32,.35);background:rgba(192,139,44,.08)}
+
+/* تأملات الناس: مرتبة باللايكات */
+.feed .myrefs-h{margin-top:2px}
+.fr-item{padding:12px 13px;border-radius:12px;margin-bottom:8px;border:1px solid var(--paper-rule);background:rgba(127,127,127,.05)}
+.fr-item-t{display:block;font-family:var(--read-font);font-size:14px;line-height:1.7;color:var(--ink);text-align:right}
+.fr-item-t.voice{font-family:inherit;font-size:12.5px;color:var(--ink-2)}
+.fr-item-f{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.fr-name{font-size:11px;color:var(--ink-faint)}
+.fr-like{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:10px;
+  border:1px solid var(--paper-rule);background:transparent;color:var(--ink-2);font-size:12px;font-weight:700}
+.fr-like .fr-heart{font-size:13px;line-height:1}
+.fr-like.on{color:#C25B5B;border-color:rgba(194,91,91,.5);background:rgba(194,91,91,.1)}
+html[data-theme="light"] .fr-card{border-color:rgba(160,116,32,.35);background:rgba(192,139,44,.08)}
+
+/* شيت التأمل الكامل */
+.fr-sheet-wrap{position:fixed;inset:0;z-index:90;background:rgba(6,5,4,.55);display:flex;align-items:flex-end}
+.fr-sheet{width:100%;max-height:82vh;overflow:auto;border-radius:20px 20px 0 0;
+  background:var(--card-2);border:1px solid var(--line);padding:16px 18px 26px}
+.fr-sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fr-sheet-h b{font-size:15px;color:var(--ink)}
+.fr-sheet-x{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:16px}
+.fr-sheet-text{margin:0;font-family:var(--read-font);font-size:16px;line-height:1.95;color:var(--ink);text-align:right}
+.fr-sheet-by{margin:14px 0 0;font-size:12px;color:var(--ink-2);text-align:right}
+.fr-sheet-by b{color:var(--ink)}
 
 /* آية اليوم: كارت المشاركة */
 .h2-vbody{display:block;text-decoration:none;color:inherit}
