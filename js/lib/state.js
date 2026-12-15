@@ -20,7 +20,7 @@ export const PLAN_TIMES = [
   { id: 'evening', label: 'بالليل', time: '٩:٠٠ م', hour: 21 },
 ];
 
-export const WEEK_NAMES = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+export const WEEK_NAMES = ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
 export const FONTS = [
   { id: 'sans', label: 'واضح', sub: 'زي خط التليفون' },

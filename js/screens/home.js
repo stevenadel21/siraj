@@ -60,7 +60,7 @@ export async function renderHome(view) {
       <div class="card-head">
         <span class="card-title">قراءة اليوم</span>
         <div class="row" style="gap:8px">
-          <a class="badge ghost" href="#/plan">${icon('settings')} خطتي</a>
+          <a class="badge ghost" href="#/plan">خطتي</a>
           <span class="badge">${rest ? 'يوم راحة' : `يوم ${ar(dayNumber())}`}</span>
         </div>
       </div>

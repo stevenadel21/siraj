@@ -88,7 +88,7 @@ export async function renderPlan(view, editT) {
 
       <section class="card">
         <div class="card-head"><span class="card-title">اللي بتقراه</span>
-          <span class="badge ghost">${ar(en.length)} إصحاح كل يوم قراية</span></div>
+          <span class="badge ghost">${ar(en.length)} إصحاح في اليوم</span></div>
         <div class="switch" style="margin-top:0">
           <span class="lab"><b>العهد القديم</b><span>${otOn ? `إصحاح كل يوم من ${esc(planFor('ot').info.name)}` : 'مش في خطتك'}</span></span>
           <button class="tgl ${otOn ? 'on' : ''}" data-tgl="ot" role="switch" aria-checked="${otOn}"></button>
