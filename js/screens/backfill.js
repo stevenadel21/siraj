@@ -12,13 +12,13 @@ export async function renderBackfill(view) {
     view.innerHTML = `
       <div class="rtop" style="background:none">
         <a class="iconbtn" href="#/plan" aria-label="رجوع">${icon('chevronRight')}</a>
-        <div class="ttl"><b>اللي قريته قبل كده</b><span>${ar(read.total)} إصحاح معلّم</span></div>
+        <div class="ttl"><b>اللي قريته قبل كده</b><span>${ar(read.total)} من ${ar(1189)} إصحاح معلّم</span></div>
         <span style="width:44px"></span>
       </div>
       <p class="small muted" style="margin:2px 0 14px">دوس على السفر اللي خلصته قبل كده. التقدم والصليب والهيكل هيبدأوا من الحقيقة، والحاجات دي مش بتتحسب على قراية النهاردة.</p>
       <div class="tabs">
-        <button data-t="ot" class="${tab === 'ot' ? 'on' : ''}">العهد القديم · ${ar(booksByTestament(1).length)}</button>
-        <button data-t="nt" class="${tab === 'nt' ? 'on' : ''}">العهد الجديد · ${ar(booksByTestament(2).length)}</button>
+        <button data-t="ot" class="${tab === 'ot' ? 'on' : ''}">العهد القديم · ${ar(booksByTestament(1).length)} سفر</button>
+        <button data-t="nt" class="${tab === 'nt' ? 'on' : ''}">العهد الجديد · ${ar(booksByTestament(2).length)} سفر</button>
       </div>
       <div>
         ${list.map(b => {
