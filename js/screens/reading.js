@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=81';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=81';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=81';
-import { lukaFor } from '../lib/luka.js?v=81';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=81';
+import { icon, toast, haptic } from '../lib/ui.js?v=82';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=82';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=82';
+import { lukaFor } from '../lib/luka.js?v=82';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=82';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -64,7 +64,9 @@ async function loadQuiz(bookId, ch) {
     let data = quizCache.get(bookId);
     if (data === undefined) {
       const r = await fetch(`data/quizzes/${bookId}.json`, { cache: 'no-cache' });
-      data = r.ok ? await r.json() : null;
+      // 404 مؤقت (النشر لسه بيوصل) مايتحفظش في الكاش — بنحاول تاني المرة الجاية
+      if (!r.ok) return null;
+      data = await r.json();
       quizCache.set(bookId, data);
     }
     if (!data) return null;
