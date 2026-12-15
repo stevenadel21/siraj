@@ -178,13 +178,16 @@ html[data-theme="light"] .stars{opacity:.28}
 /* ---- شريط القراية: شيب السفر وشيب الإصحاح ---- */
 .rhead{display:flex;align-items:center;gap:8px;padding:10px 14px 8px}
 .rdchip{display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 12px;border-radius:13px;
-  background:linear-gradient(180deg,#2247C8 0%,#16309B 100%);
-  border:1.5px solid #5B7DFF;color:#fff;font-family:Cairo,Plex,sans-serif;font-weight:700;
-  box-shadow:0 10px 20px -14px rgba(20,45,150,.85);min-width:0}
+  background:var(--card-2);border:1px solid rgba(216,169,79,.40);color:var(--text);
+  font-family:Cairo,Plex,sans-serif;font-weight:700;
+  box-shadow:0 10px 22px -18px rgba(0,0,0,.9);min-width:0}
+html[data-theme="light"] .rdchip{background:#FFFCF4;border-color:rgba(150,105,35,.28);color:#2E1F0C;
+  box-shadow:0 8px 18px -16px rgba(90,60,20,.55)}
 .rdchip .cv{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   font-size:14px;line-height:1.1}
 .rdchip .car{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
-  background:#9BDCF7;color:#122C86;font-size:11px;line-height:0}
+  background:rgba(216,169,79,.18);color:var(--gold);font-size:11px;line-height:0}
+html[data-theme="light"] .rdchip .car{background:rgba(216,169,79,.20);color:#8A6420}
 .rdchip .car svg{width:12px;height:12px;stroke-width:2.6}
 .rdchip:active{transform:scale(.985)}
 .rdchip-bk{flex:1.7}
@@ -987,6 +990,18 @@ html[data-theme="light"] .ce{background:#F3EADA;border-color:rgba(90,60,20,.14);
 .idx-x{flex:none;color:var(--dim)}
 .idx-x svg{width:16px;height:16px}
 .idx-bk{flex:none}
+.idx-tabs{display:flex;gap:8px;padding:11px 14px 0}
+.idx-tabs button{flex:1;height:38px;border-radius:11px;border:1px solid var(--line-2);background:var(--card-2);
+  color:var(--text-2);font-family:Cairo,Plex,sans-serif;font-weight:600;font-size:13px}
+.idx-tabs button.on{background:var(--gold-grad);border-color:transparent;color:#241703;font-weight:700}
+html[data-theme="light"] .idx-tabs button{background:#F1E7D5;border-color:rgba(90,60,20,.14);color:#3A2710}
+html[data-theme="light"] .idx-tabs button.on{background:var(--gold-grad);color:#241703}
+.idx-books{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:31vh;overflow:auto;
+  padding:2px 2px 4px;-webkit-overflow-scrolling:touch}
+.idx-sel{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:14px 2px 10px;padding-top:13px;border-top:1px solid var(--line)}
+.idx-sel b{font-size:14.5px;font-weight:700;color:var(--text)}
+.idx-sel .ct{font-size:11.5px;font-weight:600;color:var(--dim)}
 .idx-body{overflow:auto;padding:12px 14px 26px;-webkit-overflow-scrolling:touch}
 .idx-grp{font-size:12px;font-weight:700;color:var(--dim);margin:12px 2px 9px}
 .idx-grp:first-child{margin-top:2px}

@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=75';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=75';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=75';
-import { lukaFor } from '../lib/luka.js?v=75';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=75';
+import { icon, toast, haptic } from '../lib/ui.js?v=76';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=76';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=76';
+import { lukaFor } from '../lib/luka.js?v=76';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=76';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -249,41 +249,67 @@ export async function renderReading(view, bookId, ch) {
     idxWrap.hidden = true;
     idxWrap.innerHTML = `<div class="idx-card">
         <header class="idx-h">
-          <button class="idx-bk" id="idx-all">كل الأسفار</button>
-          <b id="idx-title"></b>
+          <b id="idx-title">اختر الإصحاح</b>
           <button class="idx-x" id="idx-close" aria-label="قفل">${icon('close')}</button>
         </header>
+        <div class="idx-tabs" id="idx-tabs">
+          <button type="button" data-t="1">العهد القديم</button>
+          <button type="button" data-t="2">العهد الجديد</button>
+        </div>
         <div class="idx-body" id="idx-body"></div>
       </div>`;
     document.body.appendChild(idxWrap);
     const idxBody = idxWrap.querySelector('#idx-body');
     const idxTitle = idxWrap.querySelector('#idx-title');
-    const showChapters = (bid) => {
-      const info = bookInfo(bid);
-      if (!info) return;
-      idxTitle.textContent = info.name;
-      const cells = Array.from({ length: info.chapters }, (_, i) => i + 1)
-        .map(n => `<a class="idx-ch${bid === bookId && n === ch ? ' on' : ''}" href="#/read/${bid}/${n}">${ar(n)}</a>`).join('');
-      idxBody.innerHTML = `<div class="idx-grid">${cells}</div>`;
+    const firstOf = t => (booksByTestament(t)[0] || {}).id;
+    const lastSel = {};
+    let selTest = (bookInfo(bookId) || {}).testament || 2;
+    let selBook = bookId;
+    const drawPick = () => {
+      idxWrap.querySelectorAll('#idx-tabs button').forEach(btn => {
+        const t = Number(btn.dataset.t);
+        btn.classList.toggle('on', t === selTest);
+        btn.onclick = () => {
+          selTest = t;
+          if (!booksByTestament(selTest).some(x => x.id === selBook)) {
+            const cur = bookInfo(bookId);
+            selBook = (cur && cur.testament === selTest) ? bookId : (lastSel[selTest] || firstOf(selTest));
+          }
+          drawPick();
+        };
+      });
+      const list = booksByTestament(selTest);
+      const info = bookInfo(selBook);
+      idxBody.innerHTML = `
+        <div class="idx-books">${list.map(b2 =>
+          `<button type="button" class="idx-book${b2.id === selBook ? ' on' : ''}" data-b="${b2.id}">${esc(b2.name)}</button>`).join('')}</div>
+        ${info ? `<div class="idx-sel"><b>${esc(info.name)}</b><span class="ct">${ar(info.chapters)} إصحاح</span></div>
+          <div class="idx-grid">${Array.from({ length: info.chapters }, (_, i) => i + 1)
+            .map(n => `<a class="idx-ch${info.id === bookId && n === ch ? ' on' : ''}" href="#/read/${info.id}/${n}">${ar(n)}</a>`).join('')}</div>` : ''}`;
       idxBody.scrollTop = 0;
-    };
-    const showBooks = () => {
-      idxTitle.textContent = 'الأسفار';
-      const group = (t, label) => `<div class="idx-grp">${label}</div>
-        <div class="idx-grid books">${booksByTestament(t).map(b2 =>
-          `<button class="idx-book${b2.id === bookId ? ' on' : ''}" data-b="${b2.id}">${esc(b2.name)}</button>`).join('')}</div>`;
-      idxBody.innerHTML = group(1, 'العهد القديم') + group(2, 'العهد الجديد');
       idxBody.querySelectorAll('.idx-book').forEach(bt => {
-        bt.onclick = () => showChapters(bt.dataset.b);
+        bt.onclick = () => { selBook = bt.dataset.b; lastSel[selTest] = selBook; drawPick(); };
+      });
+      idxBody.querySelectorAll('.idx-ch').forEach(a => {
+        a.onclick = () => { idxWrap.hidden = true; };
       });
     };
-    // شيب السفر بيفتح قايمة الأسفار، وشيب الإصحاح بيفتح شبكة إصحاحات السفر الحالي
+    const openPick = (focusCh) => {
+      const info = bookInfo(bookId) || {};
+      selTest = info.testament || 2;
+      selBook = bookId;
+      lastSel[selTest] = bookId;
+      drawPick();
+      idxWrap.hidden = false;
+      if (focusCh) setTimeout(() => {
+        const el = idxBody.querySelector('.idx-sel');
+        if (el) el.scrollIntoView({ block: 'start' });
+      }, 70);
+    };
     const chipBk = view.querySelector('#chip-bk');
-    if (chipBk) chipBk.onclick = () => { showBooks(); idxWrap.hidden = false; };
+    if (chipBk) chipBk.onclick = () => openPick(false);
     const chipCh = view.querySelector('#chip-ch');
-    if (chipCh) chipCh.onclick = () => { showChapters(bookId); idxWrap.hidden = false; };
-    const idxAll = idxWrap.querySelector('#idx-all');
-    if (idxAll) idxAll.onclick = () => showBooks();
+    if (chipCh) chipCh.onclick = () => openPick(true);
     const idxClose = idxWrap.querySelector('#idx-close');
     if (idxClose) idxClose.onclick = () => { idxWrap.hidden = true; };
     if (idxWrap) idxWrap.onclick = (e) => { if (e.target === idxWrap) idxWrap.hidden = true; };
