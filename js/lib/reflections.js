@@ -111,6 +111,19 @@ export async function myLikes(ids) {
   }
 }
 
+/* اللايك بيتأكد بعد الكتابة: السيرفر بيرجع 200 من غير ما يحفظ، فبنقرا الصف تاني */
+async function likedNow(id) {
+  try {
+    const url = `${SB}/rest/v1/reflection_likes?select=reflection_id&reflection_id=eq.${encodeURIComponent(id)}&device_id=eq.${encodeURIComponent(deviceId())}&limit=1`;
+    const res = await fetch(url, { headers: H });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return Array.isArray(rows) ? rows.length > 0 : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 export async function setLike(reflectionId, on) {
   const id = String(reflectionId || '');
   if (!id) return false;
@@ -121,11 +134,15 @@ export async function setLike(reflectionId, on) {
         headers: { ...jsonH, Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: JSON.stringify([{ reflection_id: id, device_id: deviceId() }]),
       });
-      return res.ok || res.status === 409;
+      if (!res.ok && res.status !== 409) return false;
+      const now = await likedNow(id);
+      return now === null ? true : now;   // لو القراءة مش مسموحة بنسيب التفاؤل
     }
     const url = `${SB}/rest/v1/reflection_likes?reflection_id=eq.${encodeURIComponent(id)}&device_id=eq.${encodeURIComponent(deviceId())}`;
     const res = await fetch(url, { method: 'DELETE', headers: { ...H, Prefer: 'return=minimal' } });
-    return res.ok;
+    if (!res.ok) return false;
+    const now = await likedNow(id);
+    return now === null ? true : !now;
   } catch (e) {
     return false;
   }
