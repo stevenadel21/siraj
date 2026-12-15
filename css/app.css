@@ -958,7 +958,7 @@ html[data-theme="light"] .td-ok,html[data-theme="light"] .td-finish{color:#3F6E4
 .mark-read.on{color:#4E7A57;border-color:#4E7A57}
 
 /* ===== اليوم: عناوين الأقسام وأزرار القراءة/تم ===== */
-.td-h{margin:18px 27px 9px;font-size:12.5px;font-weight:700;letter-spacing:normal;color:var(--cream);opacity:.95;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+.td-h{margin:18px 27px 9px;font-size:12.5px;font-weight:700;letter-spacing:normal;color:#FBF3E2;opacity:1;text-shadow:0 1px 2px rgba(0,0,0,.95),0 4px 16px rgba(0,0,0,.8)}
 html[data-theme="light"] .td-h{color:#33220E;opacity:1;text-shadow:0 1px 2px rgba(255,255,255,.8)}
 .td-acts{display:flex;align-items:center;gap:7px;flex:none}
 .td-read{padding:7px 15px;border-radius:11px;font-size:12.5px;font-weight:700;color:var(--gold-2);
