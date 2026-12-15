@@ -4,19 +4,34 @@ import { bookInfo, getChapter, refName } from '../lib/bible.js';
 import { lukaFor } from '../lib/luka.js';
 import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, removeSave, findSave, persist } from '../lib/state.js';
 
+function coversText(covers) {
+  const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
+  if (c.length < 2) return '';
+  const contiguous = c.every((n, i) => i === 0 || n === c[i - 1] + 1);
+  if (!contiguous) return c.map(n => ar(n)).join('، ');
+  if (c.length === 2) return `${ar(c[0])} و${ar(c[1])}`;
+  return `${ar(c[0])}–${ar(c[c.length - 1])}`;
+}
+
 function lukaHtml(lk, b, ch) {
   const head = `<div class="lk-head"><span class="lk-ic">${icon('play')}</span>
       <span class="lk-t"><b>تفسير الأصحاح</b><span>${esc(lk.channelName)}</span></span></div>`;
-  if (lk.video) {
+  const v = lk.video;
+  if (v) {
+    const span = v.whole ? '' : coversText(v.covers);
+    const note = v.whole
+      ? 'الفيديو ده بيشرح السفر كله مش الإصحاح لوحده'
+      : (span ? `الفيديو ده بيغطي الإصحاحات ${span} مع بعض` : '');
     return `<div class="luka">${head}
-      <a class="btn btn-gold btn-sm" href="${esc(lk.video.url)}" target="_blank" rel="noopener">${icon('play')} شاهد الفيديو</a>
-      ${lk.video.title ? `<p class="tiny muted" style="margin:9px 0 0">${esc(lk.video.title)}</p>` : ''}
+      ${note ? `<p class="lk-span">${esc(note)}</p>` : ''}
+      <a class="btn btn-gold btn-sm" href="${esc(v.url)}" target="_blank" rel="noopener">${icon('play')} شاهد الفيديو</a>
+      ${v.title ? `<p class="tiny muted lk-title">${esc(v.title)}</p>` : ''}
       ${lk.playlist ? `<a class="btn btn-ghost btn-sm" href="${esc(lk.playlist.url)}" target="_blank" rel="noopener" style="margin-top:9px">${icon('bookOpen')} سلسلة ${esc(b.name)} كاملة</a>` : ''}
     </div>`;
   }
   if (lk.playlist) {
     return `<div class="luka">${head}
-      <p class="tiny muted" style="margin:0 0 11px">مفيش فيديو مخصوص للأصحاح ده، بس السلسلة فيها السفر كله.</p>
+      <p class="tiny muted" style="margin:0 0 11px">${esc(lk.note || 'مفيش فيديو مخصوص للأصحاح ده، بس السلسلة فيها السفر كله.')}</p>
       <a class="btn btn-gold btn-sm" href="${esc(lk.playlist.url)}" target="_blank" rel="noopener">${icon('play')} سلسلة ${esc(b.name)}</a>
     </div>`;
   }

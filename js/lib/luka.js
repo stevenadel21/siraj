@@ -1,16 +1,22 @@
 /* خريطة فيديوهات التفسير — أبونا لوقا ماهر
    الملف: data/luka.json
-   الشكل المتعارف عليه:
+   الشكل:
    {
      "channel": { "name": "...", "url": "https://www.youtube.com/@..." },
      "books": {
        "GEN": {
-         "playlist": "https://www.youtube.com/playlist?list=...",
-         "chapters": { "1": "https://www.youtube.com/watch?v=..." }
+         "name": "التكوين",
+         "playlist": { "url": "...", "title": "...", "count": 50 },
+         "more": [ { "url": "...", "title": "...", "count": 14 } ],
+         "note": "ملاحظة اختيارية للسفر",
+         "chapters": {
+           "1": { "url": "https://www.youtube.com/watch?v=...", "title": "...", "covers": [1] },
+           "17": { "url": "...", "title": "...", "covers": [17, 18], "cov": "grouped" }
+         }
        }
      }
    }
-   وبيقبل كمان الخرايط المسطحة زي { "GEN.1": "url" } أو { "GEN": { "1": "url" } }.
+   "covers" = الإصحاحات اللي الفيديو بيغطيها فعلًا (ممكن يكون أكتر من واحد).
    أي إصحاح مش موجود بيرجع لبحث القناة — مفيش رابط مخترع. */
 
 const YT = /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com)\//i;
@@ -20,7 +26,7 @@ const PLAYLIST_ID = /^(PL|UU|OL|FL|RD)[\w-]{10,}$/;
 let cache = null;
 let loading = null;
 
-const empty = () => ({ videos: new Map(), playlists: new Map(), channel: null });
+const empty = () => ({ videos: new Map(), playlists: new Map(), channel: null, notes: new Map() });
 
 function str(v) {
   return typeof v === 'string' && v.trim() ? v.trim() : '';
@@ -61,6 +67,11 @@ function titleOf(v) {
 
 const SKIP = new Set(['channel', 'meta', 'version', 'note', 'notes', 'updated', 'source', 'generated']);
 
+function coversOf(v, fallback) {
+  const list = Array.isArray(v && v.covers) ? v.covers.map(Number).filter(n => n >= 1 && n <= 200) : [];
+  return list.length ? list : [fallback];
+}
+
 function normalize(raw) {
   const out = empty();
   if (!raw || typeof raw !== 'object') return out;
@@ -80,7 +91,7 @@ function normalize(raw) {
     const flat = /^([0-9A-Za-z]{2,3})[.:\s]+(\d{1,3})$/.exec(key);
     if (flat) {
       const url = asVideoUrl(val);
-      if (url) out.videos.set(`${flat[1].toUpperCase()}.${Number(flat[2])}`, { url, title: titleOf(val) });
+      if (url) out.videos.set(`${flat[1].toUpperCase()}.${Number(flat[2])}`, { url, title: titleOf(val), covers: [Number(flat[2])] });
       continue;
     }
 
@@ -90,13 +101,21 @@ function normalize(raw) {
     // "GEN": "playlist-url"
     if (typeof val === 'string') {
       const pl = asPlaylistUrl(val);
-      if (pl) out.playlists.set(book, { url: pl, title: '' });
+      if (pl) out.playlists.set(book, { url: pl, title: '', count: 0, more: [] });
       continue;
     }
     if (!val || typeof val !== 'object') continue;
 
-    const pl = asPlaylistUrl(val.playlist || val.playlistUrl || val.playlist_url || val.series);
-    if (pl) out.playlists.set(book, { url: pl, title: str(val.playlistTitle) || titleOf(val) });
+    const plUrl = asPlaylistUrl(val.playlist || val.playlistUrl || val.playlist_url || val.series);
+    if (plUrl) {
+      out.playlists.set(book, {
+        url: plUrl,
+        title: str(val.playlistTitle) || titleOf(val.playlist) || '',
+        count: Number(val.playlist && val.playlist.count) || 0,
+        more: (Array.isArray(val.more) ? val.more : []).map(m => ({ url: asPlaylistUrl(m), title: titleOf(m), count: Number(m && m.count) || 0 })).filter(m => m.url),
+      });
+    }
+    if (str(val.note)) out.notes.set(book, str(val.note));
 
     const chapters = val.chapters || val.videos || val.episodes || val.items || null;
     const source = chapters && typeof chapters === 'object' ? chapters : val;
@@ -105,7 +124,7 @@ function normalize(raw) {
       const n = parseInt(ck, 10);
       if (!n || n < 1 || n > 200) continue;
       const url = asVideoUrl(cv);
-      if (url) out.videos.set(`${book}.${n}`, { url, title: titleOf(cv) });
+      if (url) out.videos.set(`${book}.${n}`, { url, title: titleOf(cv), covers: coversOf(cv, n), whole: !!(cv && cv.cov === 'whole_book') });
     }
   }
   return out;
@@ -135,13 +154,16 @@ export function searchUrl(map, bookName, ch) {
   return `${channelUrl(map)}/search?query=${encodeURIComponent(q)}`;
 }
 
-/* بيرجع: { video, playlist, search, channelName } — video/playlist ممكن يكونوا null */
+/* بيرجع: { video, playlist, more, note, search, channelName } — video/playlist ممكن يكونوا null */
 export async function lukaFor(bookId, ch, bookName) {
   const map = await loadLuka();
-  const key = `${String(bookId).toUpperCase()}.${Number(ch)}`;
+  const book = String(bookId).toUpperCase();
+  const pl = map.playlists.get(book) || null;
   return {
-    video: map.videos.get(key) || null,
-    playlist: map.playlists.get(String(bookId).toUpperCase()) || null,
+    video: map.videos.get(`${book}.${Number(ch)}`) || null,
+    playlist: pl,
+    more: (pl && pl.more) || [],
+    note: map.notes.get(book) || '',
     search: searchUrl(map, bookName || bookId, ch),
     channelName: (map.channel && map.channel.name) || 'أبونا لوقا ماهر',
   };

@@ -407,6 +407,10 @@ a.badge{padding:7px 12px}
 .lk-t span{font-size:11px;color:var(--muted)}
 .luka .btn{width:100%}
 .luka p{text-align:right}
+.lk-span{margin:0 0 11px;padding:8px 10px;border-radius:8px;background:var(--gold-soft);
+  color:var(--gold);font-size:11.5px;font-weight:600;line-height:1.5}
+.lk-title{margin:9px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.luka-more{margin-top:8px}
 
 .luka-row{display:flex;align-items:center;gap:11px;margin-top:16px;padding:12px 14px;
   border-radius:var(--radius-sm);background:var(--card);border:1px solid var(--line);transition:transform .16s var(--ease)}

@@ -63,9 +63,15 @@ export async function renderChapters(view, bookId) {
       </header>
       ${lk.playlist ? `<a class="luka-row" href="${esc(lk.playlist.url)}" target="_blank" rel="noopener">
         <span class="lk-ic">${icon('play')}</span>
-        <span class="sp">سلسلة ${esc(b.name)} على يوتيوب<span class="tiny muted">${esc(lk.channelName)}</span></span>
+        <span class="sp">${esc(lk.playlist.title || `سلسلة ${b.name}`)}<span class="tiny muted">${lk.playlist.count ? `${ar(lk.playlist.count)} فيديو · ` : ''}${esc(lk.channelName)}</span></span>
         ${icon('chevronLeft')}
       </a>` : ''}
+      ${lk.note ? `<p class="small muted" style="margin:10px 2px 0">${esc(lk.note)}</p>` : ''}
+      ${lk.more.length ? `<div class="luka-more">${lk.more.map(m => `<a class="luka-row" href="${esc(m.url)}" target="_blank" rel="noopener">
+        <span class="lk-ic">${icon('play')}</span>
+        <span class="sp">${esc(m.title)}<span class="tiny muted">${m.count ? `${ar(m.count)} فيديو` : esc(lk.channelName)}</span></span>
+        ${icon('chevronLeft')}
+      </a>`).join('')}</div>` : ''}
       <button class="btn btn-ghost btn-sm" id="bookdone" style="margin-top:12px">${readCount === b.chapters ? 'شيل تعليم السفر كله' : `${icon('check')} خلّصت السفر كله`}</button>
       ${marking ? `<p class="small center" style="color:var(--gold);margin:14px 0 0">دوس على الإصحاح اللي خلصته — بيتحفظ على طول</p>` : ''}
       <div class="chgrid" style="margin-top:${marking ? '12px' : '18px'}">
