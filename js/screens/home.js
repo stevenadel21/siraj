@@ -1,5 +1,5 @@
 import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js';
-import { icon, toast, haptic } from '../lib/ui.js';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js';
 import { ar, esc, greeting, dateLine } from '../lib/format.js';
 import { verseOfDay } from '../lib/verse.js';
 import { refName, bookInfo, nextBookId } from '../lib/bible.js';
@@ -13,7 +13,7 @@ function installRow() {
   if (!shouldOffer()) return '';
   const ready = canPrompt();
   return `<section class="inst-row" id="instcard">
-    <span class="ir-ic">${icon('markSmall')}</span>
+    <span class="ir-ic">${markIcon(true)}</span>
     <span class="ir-t"><b>ثبّت SIRAJ على شاشتك</b>
       <span>${ready ? 'هيفتح لوحده، والإشعارات هتيجي باسمه مش باسم كروم' : 'من قائمة كروم: «تثبيت التطبيق»'}</span></span>
     ${ready ? `<button class="ir-btn" id="inst-go">ثبّت</button>` : `<button class="ir-x" id="inst-x" aria-label="إخفاء">${icon('close')}</button>`}
@@ -63,7 +63,7 @@ export async function renderHome(view) {
     </header>
 
     <section class="hero">
-      <div class="hero-mark">${icon('mark')}</div>
+      <div class="hero-mark">${markIcon(false)}</div>
       <div class="hero-kicker">النهاردة معاك</div>
       <div class="hero-book">${esc(hero.info ? hero.info.name : '')}</div>
       <div class="hero-ch">الأصحاح ${ar(hero.ch)}</div>
@@ -76,13 +76,13 @@ export async function renderHome(view) {
 
     <div class="sec-head"><span>بعد كده</span><a href="#/plan">خطتك</a></div>
     ${other ? `<a class="next-row" href="#/read/${other.book}/${other.ch}">
-      <span class="nr-mark">${icon('markSmall')}</span>
+      <span class="nr-mark">${markIcon(true)}</span>
       <span class="nr-sp"><b>${esc(other.info ? other.info.name : '')} ${ar(other.ch)}</b>
         <span>بعد ${esc(hero.info ? hero.info.name : '')} ${ar(hero.ch)}</span></span>
       ${icon('chevronLeft')}
     </a>` : ''}
     <a class="next-row" href="#/read/${tomorrowBook}/${tomorrowCh}">
-      <span class="nr-mark">${icon('markSmall')}</span>
+      <span class="nr-mark">${markIcon(true)}</span>
       <span class="nr-sp"><b>${esc(tomorrowInfo ? tomorrowInfo.name : '')} ${ar(tomorrowCh)}</b><span>بكرة</span></span>
       ${icon('chevronLeft')}
     </a>

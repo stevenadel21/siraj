@@ -2,8 +2,6 @@ import { esc, ar } from './format.js';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
-  mark: S('<path d="M48 10C54.6 23 63 31 63 40.5 63 48.6 56.6 54.5 48 54.5 39.4 54.5 33 48.6 33 40.5 33 31 41.4 23 48 10ZM19 61H77C77 75 65 84 48 84 31 84 19 75 19 61ZM35 88.5H61A2.5 2.5 0 0 1 61 93.5H35A2.5 2.5 0 0 1 35 88.5Z"/>'),
-  markSmall: S('<path d="M48 10C54.6 23 63 31 63 40.5 63 48.6 56.6 54.5 48 54.5 39.4 54.5 33 48.6 33 40.5 33 31 41.4 23 48 10ZM19 61H77C77 75 65 84 48 84 31 84 19 75 19 61Z"/>'),
   calendar: S('<rect x="3.6" y="5.4" width="16.8" height="15" rx="2.4"/><path d="M3.6 10h16.8M8.4 3.4v4M15.6 3.4v4"/>'),
   home: S('<path d="M4 10.6 12 3.6l8 7v9.4a1 1 0 0 1-1 1h-4.6v-6H9.6v6H5a1 1 0 0 1-1-1z"/>'),
   book: S('<path d="M12 6.2C10.4 4.9 8.2 4.4 4.5 4.6v13.2c3.7-.2 5.9.3 7.5 1.6 1.6-1.3 3.8-1.8 7.5-1.6V4.6c-3.7-.2-5.9.3-7.5 1.6z"/><path d="M12 6.2v13.2"/>'),
@@ -29,6 +27,15 @@ export const icons = {
   plus: S('<path d="M12 5.4v13.2M5.4 12h13.2"/>'),
   bookOpen: S('<path d="M3.6 5.4h5.2a3 3 0 0 1 3 3v10a2.6 2.6 0 0 0-2.6-2.6H3.6z"/><path d="M20.4 5.4h-5.2a3 3 0 0 0-3 3v10a2.6 2.6 0 0 1 2.6-2.6h5.6z"/>'),
 };
+/* العلامة (اللهب والجرن) — ليها viewBox بتاعها، مش ٢٤ */
+const MARK_FULL = 'M48 10C54.6 23 63 31 63 40.5 63 48.6 56.6 54.5 48 54.5 39.4 54.5 33 48.6 33 40.5 33 31 41.4 23 48 10ZM19 61H77C77 75 65 84 48 84 31 84 19 75 19 61ZM35 88.5H61A2.5 2.5 0 0 1 61 93.5H35A2.5 2.5 0 0 1 35 88.5Z';
+const MARK_SMALL = 'M48 10C54.6 23 63 31 63 40.5 63 48.6 56.6 54.5 48 54.5 39.4 54.5 33 48.6 33 40.5 33 31 41.4 23 48 10ZM19 61H77C77 75 65 84 48 84 31 84 19 75 19 61Z';
+
+export function markIcon(small = false, cls = '') {
+  const d = small ? MARK_SMALL : MARK_FULL;
+  return `<svg viewBox="0 0 96 96" fill="currentColor" aria-hidden="true"${cls ? ` class="${cls}"` : ''}><path d="${d}"/></svg>`;
+}
+
 export function icon(name, cls = '') {
   const svg = icons[name] || '';
   return cls ? svg.replace('<svg', `<svg class="${cls}"`) : svg;
