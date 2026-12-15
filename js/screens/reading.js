@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=83';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=83';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=83';
-import { lukaFor } from '../lib/luka.js?v=83';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=83';
+import { icon, toast, haptic } from '../lib/ui.js?v=84';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=84';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=84';
+import { lukaFor } from '../lib/luka.js?v=84';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=84';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -428,7 +428,8 @@ export async function renderReading(view, bookId, ch) {
   }, { passive: true });
 
   // ---- سحب بين الإصحاحات ----
-  {
+  if (!pscroll.dataset.swipe) {
+    pscroll.dataset.swipe = '1';
     const bk = bookInfo(bookId);
     const prevCh = ch > 1 ? ch - 1 : null;
     const nextCh = bk && ch < bk.chapters ? ch + 1 : null;
