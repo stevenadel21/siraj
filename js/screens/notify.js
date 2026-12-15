@@ -1,7 +1,7 @@
-import { icon, toast } from '../lib/ui.js?v=58';
-import { store } from '../lib/state.js?v=58';
-import { ar } from '../lib/format.js?v=58';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=58';
+import { icon, toast } from '../lib/ui.js?v=59';
+import { store } from '../lib/state.js?v=59';
+import { ar } from '../lib/format.js?v=59';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=59';
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));

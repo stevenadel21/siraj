@@ -1,4 +1,4 @@
-import { esc, ar } from './format.js?v=58';
+import { esc, ar } from './format.js?v=59';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
@@ -117,4 +117,25 @@ export function templeFigure(pct, size = 150) {
 
 export function emptyState(iconName, title, sub) {
   return `<div class="emptystate">${icon(iconName)}<b>${esc(title)}</b><span class="small">${esc(sub)}</span></div>`;
+}
+
+// تبديل الثيم: بلاك بيمشي على الشاشة حتت حتت، وبعدها الثيم بيتغيّر، وبعدها بيرجع.
+export function themeWipe(apply) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+  const COLS = 6, ROWS = 11;
+  const wrap = document.createElement('div');
+  wrap.className = 'wipe';
+  const cells = [];
+  for (let i = 0; i < COLS * ROWS; i++) {
+    const c = document.createElement('i');
+    c.style.transitionDelay = (Math.random() * 110).toFixed(0) + 'ms';
+    wrap.appendChild(c); cells.push(c);
+  }
+  document.body.appendChild(wrap);
+  requestAnimationFrame(() => cells.forEach(c => c.classList.add('on')));
+  setTimeout(() => {
+    apply();
+    cells.forEach(c => c.classList.remove('on'));
+  }, 300);
+  setTimeout(() => wrap.remove(), 640);
 }

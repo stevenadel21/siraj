@@ -1,10 +1,9 @@
-import { bookMark } from '../lib/bookmarks.js?v=58';
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js?v=58';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=58';
-import { ar, esc, greeting, dateLine } from '../lib/format.js?v=58';
-import { verseOfDay } from '../lib/verse.js?v=58';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=58';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=58';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js?v=59';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=59';
+import { ar, esc, greeting, dateLine } from '../lib/format.js?v=59';
+import { verseOfDay } from '../lib/verse.js?v=59';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=59';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=59';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -69,7 +68,6 @@ export async function renderHome(view) {
     const ok = t === 'ot' ? done.ot : done.nt;
     const n = pp.info.counts[pp.ch - 1] || 0;
     return `<a class="h2-card" href="#/read/${pp.book}/${pp.ch}">
-      <span class="h2-ic">${bookMark(pp.book)}</span>
       <b class="h2-bk">${esc(pp.info.name)}</b>
       <span class="h2-ref">الأصحاح: ${ar(pp.ch)}</span>
       ${ring(ok)}

@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=58';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=58';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=58';
-import { lukaFor } from '../lib/luka.js?v=58';
-import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, findSave, persist } from '../lib/state.js?v=58';
+import { icon, toast, haptic } from '../lib/ui.js?v=59';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=59';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=59';
+import { lukaFor } from '../lib/luka.js?v=59';
+import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, findSave, persist } from '../lib/state.js?v=59';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -56,6 +56,33 @@ function pageOfVerse(pages, v) {
   return idx;
 }
 
+
+// ---- أسئلة نهاية الإصحاح (اختيارية بالكامل) ----
+async function loadQuiz(bookId, ch) {
+  try {
+    const idx = await (await fetch('data/quizzes/index.json')).json();
+    const has = (idx.books || []).some(x => x.id === bookId);
+    if (!has) return null;
+    const data = await (await fetch(`data/quizzes/${bookId}.json`)).json();
+    const arr = (data.chapters || [])[ch - 1];
+    return Array.isArray(arr) && arr.length ? arr : null;
+  } catch (e) { return null; }
+}
+
+function quizHtml(qs) {
+  return `<details class="quiz">
+      <summary>أسئلة على الإصحاح</summary>
+      <div class="quiz-in">
+        ${qs.map((q, i) => `<div class="qz" data-i="${i}">
+          <p class="qz-q">${esc(q.q)}</p>
+          <div class="qz-opts">${q.choices.map((c, j) => `<button class="qz-o" data-j="${j}">${esc(c)}</button>`).join('')}</div>
+          <p class="qz-a"></p>
+        </div>`).join('')}
+        <p class="qz-note">الأسئلة اختيارية — لو مش عايز تجاوب، كمّل عادي.</p>
+      </div>
+    </details>`;
+}
+
 export async function renderReading(view, bookId, ch) {
   const b = bookInfo(bookId);
   const verses = await getChapter(bookId, ch);
@@ -82,9 +109,9 @@ export async function renderReading(view, bookId, ch) {
 
   const endnote = `<div class="endnote">
       ${done
-        ? `<div class="t" style="color:var(--gold);font-weight:600">محفوظ إنك خلصت الإصحاح ده ✓</div>
+        ? `<div class="t" style="color:var(--gold);font-weight:600">خلصت الإصحاح ده ✓</div>
            <div class="t small">${next ? `اللي بعده ${esc(b.name)} ${ar(next.ch)}` : 'ده آخر إصحاح في السفر'}</div>
-           <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الخلاص</button>`
+           <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الإكمال</button>`
         : `<div class="t">خلصت الإصحاح؟ علّمه علشان يتحفظ في تقدمك</div>
            <button class="btn btn-gold btn-sm" id="markdone">${icon('check')} أيوه، خلصت</button>`}
       <a class="btn btn-ghost btn-sm" href="#/rec/${bookId}/${ch}" style="margin-top:10px">${icon('pen')} ${chapterRefs.length ? `عندك ${ar(chapterRefs.length)} تأمل — أضف كمان` : 'أضف تأملك'}</a>
@@ -127,12 +154,13 @@ export async function renderReading(view, bookId, ch) {
           ${folio}
           <div class="endnote">
             ${done
-              ? `<div class="t done">محفوظ إنك خلصت الإصحاح ده ✓</div>
+              ? `<div class="t done">خلصت الإصحاح ده ✓</div>
                  <div class="t small">${next ? `اللي بعده ${esc(b.name)} ${ar(next.ch)}` : 'ده آخر إصحاح في السفر'}</div>
-                 <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الخلاص</button>`
+                 <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الإكمال</button>`
               : `<div class="t">خلصت الإصحاح؟ علّمه علشان يتحفظ في تقدمك</div>
                  <button class="btn btn-gold btn-sm" id="markdone">${icon('check')} أيوه، خلصت</button>`}
             <a class="btn btn-ghost btn-sm" href="#/rec/${bookId}/${ch}" style="margin-top:10px">${icon('pen')} ${chapterRefs.length ? `عندك ${ar(chapterRefs.length)} تأمل — أضف كمان` : 'أضف تأملك'}</a>
+            <div id="quiz-slot"></div>
             ${lukaHtml(lk, b, ch)}
           </div>
 
@@ -292,7 +320,33 @@ export async function renderReading(view, bookId, ch) {
     clearTimeout(scrollTimer);
   };
 
+  const mountQuiz = async () => {
+    const slot = pscroll.querySelector('#quiz-slot');
+    if (!slot) return;
+    const qs = await loadQuiz(bookId, ch);
+    if (!qs) return;
+    slot.innerHTML = quizHtml(qs);
+    slot.querySelectorAll('.qz').forEach(box => {
+      const q = qs[Number(box.dataset.i)];
+      box.querySelectorAll('.qz-o').forEach(btn => {
+        btn.onclick = () => {
+          const ok = Number(btn.dataset.j) === q.correct;
+          box.querySelectorAll('.qz-o').forEach(x => {
+            const j = Number(x.dataset.j);
+            x.classList.toggle('right', j === q.correct);
+            x.classList.toggle('wrong', x === btn && !ok);
+            x.disabled = true;
+          });
+          const a = box.querySelector('.qz-a');
+          a.textContent = ok ? 'صح ✓' : `لأ — الصح: ${q.choices[q.correct]}`;
+          a.className = 'qz-a ' + (ok ? 'ok' : 'no');
+        };
+      });
+    });
+  };
+
   decorate();
+  mountQuiz();
   await document.fonts.ready;
   restorePos();
 }

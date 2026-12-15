@@ -1,7 +1,7 @@
-import { icon, toast } from '../lib/ui.js?v=58';
-import { esc } from '../lib/format.js?v=58';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=58';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=58';
+import { icon, toast, themeWipe } from '../lib/ui.js?v=59';
+import { esc } from '../lib/format.js?v=59';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=59';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=59';
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -90,9 +90,12 @@ export async function renderSettings(view) {
 
   view.querySelectorAll('[data-theme]').forEach(btn => {
     btn.onclick = () => {
-      store.data.theme = btn.dataset.theme;
-      persist(); applyPrefs();
-      view.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('on', b === btn));
+      const next = btn.dataset.theme;
+      themeWipe(() => {
+        store.data.theme = next;
+        persist(); applyPrefs();
+        view.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('on', b === btn));
+      });
     };
   });
   view.querySelectorAll('[data-fs]').forEach(btn => {

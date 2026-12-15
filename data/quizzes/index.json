@@ -1,0 +1,39 @@
+{
+ "v": 1,
+ "perChapter": 3,
+ "choices": 3,
+ "books": [
+  {
+   "id": "MAT",
+   "name": "متى",
+   "testament": 2,
+   "chapters": 28,
+   "questions": 84,
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "MRK",
+   "name": "مرقس",
+   "testament": 2,
+   "chapters": 16,
+   "questions": 48,
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "LUK",
+   "name": "لوقا",
+   "testament": 2,
+   "chapters": 24,
+   "questions": 72,
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "JHN",
+   "name": "يوحنا",
+   "testament": 2,
+   "chapters": 21,
+   "questions": 63,
+   "updated": "2026-12-15"
+  }
+ ]
+}
