@@ -8,7 +8,6 @@ export async function renderProgress(view) {
   const read = chaptersRead();
   const prayed = prayedToday();
 
-  const ot = planFor('ot'), nt = planFor('nt');
   const otPct = read.ot / 929;
   const ntPct = read.nt / 260;
 
