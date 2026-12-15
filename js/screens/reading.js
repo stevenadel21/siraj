@@ -81,8 +81,8 @@ function quizHtml(qs) {
       <div class="quiz-in">
         ${qs.map((q, i) => `<div class="qz" data-i="${i}">
           <p class="qz-q">${esc(q.q)}</p>
-          <p class="qz-a"></p>
           <div class="qz-opts">${q.choices.map((c, j) => `<button class="qz-o" data-j="${j}"><span class="qz-m"></span><span class="qz-t">${esc(c)}</span></button>`).join('')}</div>
+          <p class="qz-a"></p>
         </div>`).join('')}
         <p class="qz-note">الأسئلة اختيارية — لو مش عايز تجاوب، كمّل عادي.</p>
       </div>

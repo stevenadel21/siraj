@@ -22,7 +22,8 @@ function installRow() {
   const ready = canPrompt();
   return `<section class="inst-row" id="instcard" title="${ready ? 'هيفتح لوحده، والإشعارات هتيجي باسمه مش باسم كروم' : 'من قائمة كروم: «تثبيت التطبيق»'}">
     <span class="ir-t"><b>ثبّت SIRAJ على شاشتك</b></span>
-    ${ready ? `<button class="ir-btn" id="inst-go">ثبّت</button>` : `<button class="ir-x" id="inst-x" aria-label="إخفاء">${icon('close')}</button>`}
+    <button class="ir-btn" id="inst-go">ثبّت</button>
+    <button class="ir-x" id="inst-x" aria-label="إخفاء">${icon('close')}</button>
   </section>`;
 }
 
@@ -116,7 +117,7 @@ export async function renderHome(view) {
     const res = await install();
     if (res === 'accepted') toast('اتثبت — افتحه من الشاشة');
     else if (res === 'installed') toast('التطبيق مثبّت خلاص');
-    else renderHome(view);
+    else if (res === 'unavailable') toast('من قائمة كروم: «تثبيت التطبيق»');
   };
   const instX = view.querySelector('#inst-x');
   if (instX) instX.onclick = () => { dismiss(); const c = view.querySelector('#instcard'); if (c) c.remove(); };

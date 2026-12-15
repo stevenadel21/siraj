@@ -886,7 +886,7 @@ html[data-theme="dark"]{--bg:#1E1913;--bg-2:#241E17}
 .view.paged .qz-o.wrong .qz-m{opacity:1;color:#B4544A}
 .view.paged .qz-o.wrong .qz-m::before{content:"\2715"}
 .view.paged .qz-t{flex:1 1 auto;min-width:0;white-space:normal}
-.view.paged .qz-a{font-size:12px;margin:0 0 9px;color:var(--ink-dim);min-height:1em;line-height:1.6}
+.view.paged .qz-a{font-size:12px;margin:9px 0 0;color:var(--ink-dim);min-height:1em;line-height:1.6}
 .view.paged .qz-a.ok{color:#4E7A57}
 .view.paged .qz-a.no{color:#B4544A}
 .view.paged .qz-note{font-size:11px;color:var(--ink-faint);margin:2px 0 0;text-align:center}

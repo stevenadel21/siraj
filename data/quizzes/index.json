@@ -8,11 +8,25 @@
    "questions": 48
   },
   {
+   "id": "1PE",
+   "name": "بطرس الأولى",
+   "testament": 2,
+   "chapters": 5,
+   "questions": 15
+  },
+  {
    "id": "1TH",
    "name": "تسالونيكي الأولى",
    "testament": 2,
    "chapters": 5,
    "questions": 15
+  },
+  {
+   "id": "1TI",
+   "name": "تيموثاوس الأولى",
+   "testament": 2,
+   "chapters": 6,
+   "questions": 18
   },
   {
    "id": "2CO",
@@ -27,6 +41,13 @@
    "testament": 2,
    "chapters": 3,
    "questions": 9
+  },
+  {
+   "id": "2TI",
+   "name": "تيموثاوس الثانية",
+   "testament": 2,
+   "chapters": 4,
+   "questions": 12
   },
   {
    "id": "ACT",
@@ -57,6 +78,20 @@
    "questions": 18
   },
   {
+   "id": "HEB",
+   "name": "العبرانيين",
+   "testament": 2,
+   "chapters": 13,
+   "questions": 39
+  },
+  {
+   "id": "JAS",
+   "name": "يعقوب",
+   "testament": 2,
+   "chapters": 5,
+   "questions": 15
+  },
+  {
    "id": "JHN",
    "name": "يوحنا",
    "testament": 2,
@@ -85,6 +120,13 @@
    "questions": 48
   },
   {
+   "id": "PHM",
+   "name": "فليمون",
+   "testament": 2,
+   "chapters": 1,
+   "questions": 3
+  },
+  {
    "id": "PHP",
    "name": "فيلبي",
    "testament": 2,
@@ -97,6 +139,13 @@
    "testament": 2,
    "chapters": 16,
    "questions": 48
+  },
+  {
+   "id": "TIT",
+   "name": "تيطس",
+   "testament": 2,
+   "chapters": 3,
+   "questions": 9
   }
  ],
  "updated": "2026-12-15"
