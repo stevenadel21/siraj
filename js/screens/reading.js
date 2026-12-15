@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=84';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=84';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=84';
-import { lukaFor } from '../lib/luka.js?v=84';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=84';
+import { icon, toast, haptic } from '../lib/ui.js?v=85';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=85';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=85';
+import { lukaFor } from '../lib/luka.js?v=85';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=85';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -428,18 +428,26 @@ export async function renderReading(view, bookId, ch) {
   }, { passive: true });
 
   // ---- سحب بين الإصحاحات ----
+  // الأهداف بتتحدث كل رندر على dataset، فالـ binding بيتم مرة واحدة للعنصر
+  {
+    const bk = bookInfo(bookId);
+    pscroll.dataset.nav = JSON.stringify({
+      b: bookId, c: ch,
+      n: bk && ch < bk.chapters ? ch + 1 : 0,
+      p: ch > 1 ? ch - 1 : 0,
+    });
+  }
   if (!pscroll.dataset.swipe) {
     pscroll.dataset.swipe = '1';
-    const bk = bookInfo(bookId);
-    const prevCh = ch > 1 ? ch - 1 : null;
-    const nextCh = bk && ch < bk.chapters ? ch + 1 : null;
     let sx = 0, sy = 0, st = 0, decided = '', active = false;
+    const nav = () => { try { return JSON.parse(pscroll.dataset.nav || '{}'); } catch (e) { return {}; } };
     const go = (dx) => {
+      const v = nav();
       if (dx < 0) {
-        if (nextCh) { haptic(10); location.hash = `#/read/${bookId}/${nextCh}`; }
+        if (v.n) { haptic(10); location.hash = `#/read/${v.b}/${v.n}`; }
         else toast('ده آخر إصحاح في السفر');
       } else {
-        if (prevCh) { haptic(10); location.hash = `#/read/${bookId}/${prevCh}`; }
+        if (v.p) { haptic(10); location.hash = `#/read/${v.b}/${v.p}`; }
         else toast('ده أول إصحاح في السفر');
       }
     };
