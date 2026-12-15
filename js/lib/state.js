@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=132';
-import { dayKey, daysAgoKey } from './format.js?v=132';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=132';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=133';
+import { dayKey, daysAgoKey } from './format.js?v=133';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=133';
 
 export const FS = [0.86, 0.94, 1, 1.1, 1.22];
 
@@ -60,7 +60,8 @@ export function persist() {
 }
 
 export async function initStore() {
-  await loadMeta();
+  // سقف زمني على التحميل كله: لو التخزين علّق، بنكمل بالافتراضيات والتطبيق بيفتح
+  await Promise.race([loadMeta().catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
   const saved = await kvGet('app');
   if (saved && typeof saved === 'object') {
     store.data = Object.assign(structuredClone(DEFAULTS), saved);
@@ -74,10 +75,11 @@ export async function initStore() {
       store.data.fontMoved = true;
     }
   }
-  store.saves = (await all('saves')).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
-  store.reflections = (await all('reflections')).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+  const sorted = (list) => (Array.isArray(list) ? list : []).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+  store.saves = sorted(await all('saves').catch(() => []));
+  store.reflections = sorted(await all('reflections').catch(() => []));
   store.ready = true;
-  applyPrefs();
+  try { applyPrefs(); } catch (e) {}
 }
 
 export function applyPrefs() {
