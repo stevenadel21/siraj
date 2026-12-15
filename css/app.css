@@ -1,3 +1,4 @@
+@font-face{font-family:Cairo;src:url(../fonts/cairo-400.woff2) format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:Amiri;src:url(../fonts/amiri-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Amiri;src:url(../fonts/amiri-700.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-400.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -12,9 +13,9 @@
   --nav-h:68px;
   --fs:1;
   --ease:cubic-bezier(.22,.61,.36,1);
-  --read-font:Plex,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --read-font:Cairo,Plex,system-ui,-apple-system,"Segoe UI",sans-serif;
   --read-lh:2;
-  --read-size:20px;
+  --read-size:22px;
 }
 html[data-font="naskh"]{--read-font:Amiri,serif;--read-lh:2.06;--read-size:20.5px}
 html[data-theme="dark"]{
