@@ -1,6 +1,9 @@
 @font-face{font-family:Cairo;src:url(../fonts/cairo-400.woff2) format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:Amiri;src:url(../fonts/amiri-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Amiri;src:url(../fonts/amiri-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Scheherazade New';src:url(../fonts/scheherazadenew-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Noto Naskh Arabic';src:url(../fonts/notonaskh-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Lateef;src:url(../fonts/lateef-700.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-500.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-600.woff2) format('woff2');font-weight:600;font-display:swap}
@@ -13,12 +16,12 @@
   --nav-h:68px;
   --fs:1;
   --ease:cubic-bezier(.22,.61,.36,1);
-  --read-font:Amiri,"Noto Naskh Arabic",serif;
-  --read-lh:1.95;
-  --read-size:25px;
+  --read-font:'Scheherazade New',Amiri,serif;
+  --read-lh:1.75;
+  --read-size:32px;
   --read-weight:700;
 }
-html[data-font="naskh"]{--read-font:Amiri,"Noto Naskh Arabic",serif;--read-lh:1.95;--read-size:25px;--read-weight:700}
+html[data-font="naskh"]{--read-font:'Scheherazade New',Amiri,serif;--read-lh:1.75;--read-size:32px;--read-weight:700}
 html[data-font="sans"]{--read-font:Cairo,Plex,system-ui,-apple-system,"Segoe UI",sans-serif;--read-lh:2;--read-size:22px;--read-weight:400}
 html[data-theme="dark"]{
   --bg:#1A1611; --bg-2:#201A14; --bg-3:#241E17;
@@ -119,7 +122,7 @@ html[data-theme="light"] .stars{opacity:.28}
 .btn-sm{height:44px;font-size:14px;font-weight:600;border-radius:12px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 
-.vod .quote{font-family:var(--read-font);font-size:calc(var(--read-size) * .98);line-height:var(--read-lh);color:var(--text);margin:2px 0 12px}
+.vod .quote{font-family:var(--read-font);font-size:calc(var(--read-size) * .78);line-height:1.85;color:var(--text);margin:2px 0 12px}
 .vod .ref{font-size:12px;color:var(--gold)}
 .vod .tools{display:flex;gap:8px;align-items:center;margin-top:14px}
 .vod .tools .iconbtn{width:38px;height:38px;border-radius:11px}
@@ -1031,3 +1034,7 @@ html[data-theme="light"] .idx-ch.on{background:var(--gold-grad);color:#241703}
 /* العربي بيتكسر لو اتحط عليه letter-spacing أو تمديد حروف — النص بيتحاذى يمين وخلاص */
 .scripture, .scripture *, .chapter-head, .chapter-head *, .folio, .folio *,
 .rdchip, .rdchip *, .rtop .ttl, .rtop .ttl *, .pagehead h1{letter-spacing:normal!important;word-spacing:normal!important}
+
+/* القراية عمرها ما تتوسط */
+.scripture,.scripture .v,.view.paged .scripture,.view.paged .scripture .v{
+  text-align:right!important;text-align-last:right!important;direction:rtl}
