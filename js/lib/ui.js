@@ -23,6 +23,7 @@ export const icons = {
   pen: S('<path d="M4.6 19.4h3.6L19 8.6a2 2 0 0 0-2.8-2.8L4.6 17z"/><path d="M15.4 7.4 18 10"/>'),
   sun: S('<circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/>'),
   moon: S('<path d="M19.4 14.6A7.6 7.6 0 0 1 9.4 4.6a7.6 7.6 0 1 0 10 10z"/>'),
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5H5s1.5-1.5 1.5-5.5z"/><path d="M10 18.5a2 2 0 0 0 4 0"/></svg>',
   cross: S('<path d="M12 3v18M6.4 8.4h11.2"/>'),
   plus: S('<path d="M12 5.4v13.2M5.4 12h13.2"/>'),
   bookOpen: S('<path d="M3.6 5.4h5.2a3 3 0 0 1 3 3v10a2.6 2.6 0 0 0-2.6-2.6H3.6z"/><path d="M20.4 5.4h-5.2a3 3 0 0 0-3 3v10a2.6 2.6 0 0 1 2.6-2.6h5.6z"/>'),

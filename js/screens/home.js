@@ -6,6 +6,14 @@ import { verseOfDay } from '../lib/verse.js';
 import { refName, bookInfo, nextBookId } from '../lib/bible.js';
 import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js';
 
+function agpMins(h) {
+  const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
+  const now = new Date();
+  let mins = hh * 60 + mm - (now.getHours() * 60 + now.getMinutes());
+  if (mins < 0) mins += 24 * 60;
+  return mins;
+}
+
 function minutesFor(verses) {
   return Math.max(2, Math.round((Number(verses) || 0) / 8));
 }
@@ -53,51 +61,55 @@ export async function renderHome(view) {
       ? `معادك كان ${ptime.time} · لسه مستنيك`
       : `معادك ${ptime.time} · لسه فاضل ${ar(Math.max(1, remain))} دقيقة`;
 
+  const hourNow = new Date().getHours();
+  const scene = hourNow >= 4 && hourNow < 12 ? 'morning' : 'night';
+  const ring = (ok) => ok ? `<span class="h2-ring on">${icon('check')}</span>` : `<span class="h2-ring"></span>`;
+  const card = (t) => {
+    const pp = planFor(t);
+    if (!pp || !pp.info) return '';
+    const ok = t === 'ot' ? done.ot : done.nt;
+    const n = pp.info.counts[pp.ch - 1] || 0;
+    return `<a class="h2-card" href="#/read/${pp.book}/${pp.ch}">
+      <span class="h2-ic">${bookMark(pp.book)}</span>
+      <b class="h2-bk">${esc(pp.info.name)}</b>
+      <span class="h2-ref">الأصحاح: ${ar(pp.ch)}</span>
+      ${ring(ok)}
+      <span class="h2-cnt">${ar(n)} آية</span>
+    </a>`;
+  };
+
   view.innerHTML = `
-    <header class="h-top">
-      <button class="h-lamp" id="go-settings" aria-label="الإعدادات">${markIcon(true)}</button>
-      <div class="h-greet">
-        <div class="h-hi">${greeting()} يا <span class="nm">${esc(d.name)}</span></div>
-        <div class="h-line">${dateLine()}${st > 0 ? ` · ${st === 1 ? 'قرأت يوم' : `قرأت ${ar(st)} أيام`} ورا بعض` : ''}</div>
+    <div class="h2-scene h2-${scene}" aria-hidden="true"></div>
+    <header class="h2-top">
+      <button class="h2-round" id="go-settings" aria-label="الإعدادات">${icon('settings')}</button>
+      <div class="h2-title">
+        <h1>الصلاة</h1>
+        <p>القوة في الإيمان</p>
       </div>
-      <span class="h-spacer"></span>
+      <a class="h2-round" href="#/notify" aria-label="الإشعارات">${icon('bell')}</a>
     </header>
 
-    <section class="hero">
-      <div class="hero-mark">${bookMark(hero.book)}</div>
-      <div class="hero-kicker">النهاردة معاك</div>
-      <div class="hero-book">${esc(hero.info ? hero.info.name : '')}</div>
-      <div class="hero-ch">الأصحاح ${ar(hero.ch)}</div>
-      <div class="hero-meta">${ar(heroVerses)} آية · حوالي ${ar(minutesFor(heroVerses))} دقايق</div>
-      <a class="hero-btn" href="#/read/${hero.book}/${hero.ch}">${icon('play')} ${done.both ? 'اقرا تاني' : 'اقرأ دلوقتي'}</a>
-      <div class="hero-when">${icon('clock')} ${whenLine}</div>
-    </section>
+    <div class="h2-cards">
+      ${card('ot')}
+      ${card('nt')}
+    </div>
+
+    <a class="h2-cta" href="#/read/${hero.book}/${hero.ch}">${icon('play')} ابدأ القراءة</a>
+    <div class="h2-when">${icon('clock')} ${whenLine}</div>
+
+    <a class="h2-verse" href="#/read/${v.b}/${v.c}">
+      <span class="h2-share">${icon('share')}</span>
+      <p>«${esc(v.t)}»</p>
+      <span class="h2-vref">${esc(refName(v.b, v.c, v.v))}</span>
+    </a>
 
     ${installRow()}
 
-    <div class="sec-head"><span>بعد كده</span><a href="#/plan">خطتك</a></div>
-    ${other ? `<a class="next-row" href="#/read/${other.book}/${other.ch}">
-      <span class="nr-mark">${bookMark(other.book)}</span>
-      <span class="nr-sp"><b>${esc(other.info ? other.info.name : '')} ${ar(other.ch)}</b>
-        <span>بعد ${esc(hero.info ? hero.info.name : '')} ${ar(hero.ch)}</span></span>
-      ${icon('chevronLeft')}
-    </a>` : ''}
-    <a class="next-row" href="#/read/${tomorrowBook}/${tomorrowCh}">
-      <span class="nr-mark">${bookMark(tomorrowBook)}</span>
-      <span class="nr-sp"><b>${esc(tomorrowInfo ? tomorrowInfo.name : '')} ${ar(tomorrowCh)}</b><span>بكرة</span></span>
-      ${icon('chevronLeft')}
+    <a class="h2-agp" href="#/agpeya${next ? `/${next.id}` : ''}">
+      <span class="h2-aring">${next ? ar(agpMins(next)) : ''}</span>
+      <span class="h2-at"><b>الأجبية${next ? ` · صلاة ${next.name}` : ''}</b></span>
+      <span class="h2-atime">${icon('clock')} ${next ? next.time : ''}</span>
     </a>
-
-    <a class="vquote" href="#/read/${v.b}/${v.c}">
-      <p>«${esc(v.t)}»</p>
-      <span class="vref">${esc(refName(v.b, v.c, v.v))}</span>
-    </a>
-
-    <div class="agp-row">
-      <span class="ar-ring">${icon('agpeya')}</span>
-      <span class="ar-sp"><b>الأجبية${next ? ` · صلاة ${next.name}` : ''}</b><span>${next ? next.time : ''}</span></span>
-      <a class="ar-btn" href="#/agpeya${next ? `/${next.id}` : ''}">صلّي</a>
-    </div>
   `;
 
   view.querySelector('#go-settings').onclick = () => { location.hash = '#/settings'; };
