@@ -2,8 +2,53 @@ import { icon, toast, emptyState } from '../lib/ui.js';
 import { ar, esc, dateLine, duration } from '../lib/format.js';
 import { store, removeSave, removeReflection } from '../lib/state.js';
 import { bookInfo, refName } from '../lib/bible.js';
+import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js';
 
 const COLORS = { g: '#C89A3E', gr: '#4E7A57', b: '#3E6486', w: '#8A7A63' };
+
+
+function openShare(refl) {
+  const payload = payloadOf(refl, store.data.name);
+  const link = linkFor(payload);
+  const sheet = document.createElement('div');
+  sheet.className = 'cfx';
+  sheet.innerHTML = `<div class="cfx-box">
+      <b>شارك التأمل</b>
+      <p>${link ? 'صورة جاهزة تبعتاها، أو لينك بيفتح التأمل من غير ما حد يعمل حساب.' : 'التأمل طويل على لينك، فالصورة هي الطريقة.'}</p>
+      <button class="btn btn-gold btn-sm" id="sh-img">${icon('share')} ابعت صورة</button>
+      ${link ? `<button class="btn btn-ghost btn-sm" id="sh-link" style="margin-top:8px">${icon('bookOpen')} انسخ اللينك</button>` : ''}
+      <button class="btn btn-ghost btn-sm" id="sh-no" style="margin-top:8px">إلغاء</button>
+    </div>`;
+  document.body.appendChild(sheet);
+  const close = () => sheet.remove();
+  sheet.querySelector('#sh-no').onclick = close;
+  sheet.onclick = e => { if (e.target === sheet) close(); };
+  sheet.querySelector('#sh-img').onclick = async () => {
+    close();
+    toast('بنجهّز الصورة…');
+    const r = await shareCard(payload, store.data.theme);
+    if (r === 'shared') toast('اتبعتت');
+    else if (r === 'downloaded') toast('الصورة اتحفظت');
+    else if (r === 'failed') toast('ماعرفتش أجهّز الصورة');
+  };
+  const lk = sheet.querySelector('#sh-link');
+  if (lk) lk.onclick = async () => {
+    try {
+      if (navigator.share && navigator.canShare && !navigator.canShare({ files: [] })) {
+        await navigator.share({ title: 'تأمل من SIRAJ', url: link });
+        close();
+        return;
+      }
+    } catch (e) {}
+    try {
+      await navigator.clipboard.writeText(link);
+      toast('اللينك اتنسخ');
+    } catch (e) {
+      window.prompt('انسخ اللينك:', link);
+    }
+    close();
+  };
+}
 
 export async function renderNotebook(view) {
   let tab = sessionStorage.getItem('siraj.nbtab') || 'verses';
@@ -33,6 +78,7 @@ export async function renderNotebook(view) {
           <span class="badge ghost" style="font-size:10px">${r.kind === 'voice' ? 'صوت' : 'كتابة'}</span>
           ${r.anon ? '<span class="badge ghost" style="font-size:10px">بدون اسم</span>' : ''}
           <span class="spacer"></span>
+          <button class="iconbtn shr" data-id="${esc(r.id)}" style="width:34px;height:34px;border-radius:10px" aria-label="شارك">${icon('share')}</button>
           <button class="iconbtn del" data-kind="ref" data-id="${esc(r.id)}" style="width:34px;height:34px;border-radius:10px" aria-label="امسح">${icon('trash')}</button>
         </div>
         ${r.text ? `<div class="txt" style="font-family:Plex,sans-serif;font-size:14px;line-height:1.8">${esc(r.text)}</div>` : ''}
@@ -56,7 +102,14 @@ export async function renderNotebook(view) {
       b.onclick = () => { tab = b.dataset.t; sessionStorage.setItem('siraj.nbtab', tab); draw(); };
     });
 
-    view.querySelectorAll('.audioslot').forEach(slot => {
+        view.querySelectorAll('.shr').forEach(b => {
+      b.onclick = () => {
+        const r = store.reflections.find(x => x.id === b.dataset.id);
+        if (r) openShare(r);
+      };
+    });
+
+view.querySelectorAll('.audioslot').forEach(slot => {
       const r = store.reflections.find(x => x.id === slot.dataset.id);
       if (!r || !r.audio) return;
       const url = URL.createObjectURL(r.audio);
