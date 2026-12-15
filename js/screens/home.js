@@ -1,11 +1,11 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=159';
-import { openBulk } from '../lib/bulk.js?v=159';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=159';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=159';
-import { verseOfDay } from '../lib/verse.js?v=159';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=159';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=159';
-import { shareVerseCard } from '../lib/card.js?v=159';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=160';
+import { openBulk } from '../lib/bulk.js?v=160';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=160';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=160';
+import { verseOfDay } from '../lib/verse.js?v=160';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=160';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=160';
+import { shareVerseCard } from '../lib/card.js?v=160';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -269,8 +269,15 @@ export async function renderHome(view) {
       document.querySelectorAll('.ob-wrap').forEach(x => x.remove());
       const wrap = document.createElement('div');
       wrap.className = 'ob-wrap';
-      let step = 1;
+      // الخطوة الأولى بتتحفظ على طول: أي إعادة رسم للرئيسية كانت بترجّعه لأول خطوة
+      // وتضيّع اختياره، فكان ممكن يفضل يدور في نفس الشاشة.
+      let step = store.data.onboardStep === 2 ? 2 : 1;
       const chosen = {};
+      if (step === 2) {
+        const otBook = planFor('ot').book;
+        chosen.otId = otBook;
+        chosen.ot = bookInfo(otBook) ? bookInfo(otBook).name : '';
+      }
       const draw = () => {
         const t = step === 1 ? 1 : 2;
         const list = booksByTestament(t);
@@ -283,7 +290,9 @@ export async function renderHome(view) {
           <div class="ob-grid">${list.map(b => `<button class="ob-book${chosen[t === 1 ? 'ot' : 'nt'] === b.name ? ' on' : ''}" data-b="${b.id}">${esc(b.name)}</button>`).join('')}</div>
         </div>`;
         wrap.querySelector('.ob-x').onclick = () => {
-          store.data.onboarded = true; persist();
+          store.data.onboarded = true;
+          delete store.data.onboardStep;
+          persist();
           wrap.remove();
         };
         wrap.querySelectorAll('.ob-book').forEach(btn => {
@@ -291,10 +300,17 @@ export async function renderHome(view) {
             const id = btn.dataset.b;
             const nm = bookInfo(id).name;
             haptic(8);
-            if (step === 1) { chosen.ot = nm; chosen.otId = id; step = 2; draw(); return; }
+            if (step === 1) {
+              chosen.ot = nm; chosen.otId = id; step = 2;
+              setPlanPos('ot', id, 1);
+              store.data.onboardStep = 2; persist();
+              draw(); return;
+            }
             setPlanPos('ot', chosen.otId, 1);
             setPlanPos('nt', id, 1);
-            store.data.onboarded = true; persist();
+            store.data.onboarded = true;
+            delete store.data.onboardStep;
+            persist();
             wrap.remove();
             toast('خطتك جاهزة: ' + chosen.ot + ' و' + nm);
             renderHome(view);
