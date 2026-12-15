@@ -1,8 +1,8 @@
-import { icon, toast, emptyState } from '../lib/ui.js?v=57';
-import { ar, esc, dateLine, duration } from '../lib/format.js?v=57';
-import { store, removeSave, removeReflection } from '../lib/state.js?v=57';
-import { bookInfo, refName } from '../lib/bible.js?v=57';
-import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=57';
+import { icon, toast, emptyState } from '../lib/ui.js?v=58';
+import { ar, esc, dateLine, duration } from '../lib/format.js?v=58';
+import { store, removeSave, removeReflection } from '../lib/state.js?v=58';
+import { bookInfo, refName } from '../lib/bible.js?v=58';
+import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=58';
 
 const COLORS = { g: '#C89A3E', gr: '#4E7A57', b: '#3E6486', w: '#8A7A63' };
 
