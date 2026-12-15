@@ -93,11 +93,9 @@ export async function renderCard(text, ref, kind) {
   g.fillStyle = '#EDCC8C';
   g.fillText(ref, W / 2, after + 72);
 
-  g.font = '700 26px Plex, Cairo, sans-serif';
-  g.fillStyle = 'rgba(251,243,226,.55)';
-  g.letterSpacing = '10px';
-  g.fillText('SIRAJ', W / 2, H - 74);
-  g.letterSpacing = '0px';
+  g.font = '700 30px "Noto Naskh Arabic", serif';
+  g.fillStyle = 'rgba(251,243,226,.66)';
+  g.fillText('تطبيق سيراج', W / 2, H - 66);
 
   return c;
 }
