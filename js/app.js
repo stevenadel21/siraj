@@ -1,23 +1,23 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=108';
-import { icon } from './lib/ui.js?v=108';
-import { esc } from './lib/format.js?v=108';
-import { renderHome } from './screens/home.js?v=108';
-import { renderBible, renderChapters } from './screens/bible.js?v=108';
-import { renderReading } from './screens/reading.js?v=108';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=108';
-import { renderRecorder } from './screens/recorder.js?v=108';
-import { renderNotebook } from './screens/notebook.js?v=108';
-import { renderProgress } from './screens/progress.js?v=108';
-import { renderSettings } from './screens/settings.js?v=108';
-import { renderPlan } from './screens/plan.js?v=108';
-import { renderBackfill } from './screens/backfill.js?v=108';
-import { renderNotify } from './screens/notify.js?v=108';
-import { renderBackup } from './screens/backup.js?v=108';
-import { renderPlans } from './screens/plans.js?v=108';
-import { renderShared } from './screens/shared.js?v=108';
-import { bootNotify } from './lib/notify.js?v=108';
-import { bootPush } from './lib/push.js?v=108';
-import { cfg as notifyCfg } from './lib/notify.js?v=108';
+import { initStore, store, applyPrefs } from './lib/state.js?v=107';
+import { icon } from './lib/ui.js?v=107';
+import { esc } from './lib/format.js?v=107';
+import { renderHome } from './screens/home.js?v=107';
+import { renderBible, renderChapters } from './screens/bible.js?v=107';
+import { renderReading } from './screens/reading.js?v=107';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=107';
+import { renderRecorder } from './screens/recorder.js?v=107';
+import { renderNotebook } from './screens/notebook.js?v=107';
+import { renderProgress } from './screens/progress.js?v=107';
+import { renderSettings } from './screens/settings.js?v=107';
+import { renderPlan } from './screens/plan.js?v=107';
+import { renderBackfill } from './screens/backfill.js?v=107';
+import { renderNotify } from './screens/notify.js?v=107';
+import { renderBackup } from './screens/backup.js?v=107';
+import { renderPlans } from './screens/plans.js?v=107';
+import { renderShared } from './screens/shared.js?v=107';
+import { bootNotify } from './lib/notify.js?v=107';
+import { bootPush } from './lib/push.js?v=107';
+import { cfg as notifyCfg } from './lib/notify.js?v=107';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -94,18 +94,6 @@ async function route() {
 }
 
 window.addEventListener('hashchange', route);
-
-// زرار الرجوع في أندرويد: التطبيق بيمسك مدخل واحد في التاريخ،
-// وأي رجوع بيرجّعه للرئيسية بدل ما يمشي في تاريخ القراية
-{
-  const atHome = () => parts().length === 0;
-  try { history.replaceState({ siraj: 1 }, '', location.href); } catch (e) {}
-  window.addEventListener('popstate', () => {
-    if (atHome()) return;                 // هو في الرئيسية خلاص: نسيب المتصفح يخرج
-    try { history.replaceState({ siraj: 1 }, '', '#/'); } catch (e) { location.hash = '#/'; }
-    route();
-  });
-}
 
 
 async function boot() {
