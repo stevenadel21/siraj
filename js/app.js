@@ -74,7 +74,19 @@ async function boot() {
   if (!location.hash) location.replace('#/');
   await route();
   if ('serviceWorker' in navigator) {
-    try { await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }); } catch (e) { console.warn('sw', e); }
+    // نسخة قديمة متثبتة؟ نطلب تحديث الـSW فورًا (بيتخطى كاش المتصفح)،
+    // وأول ما النسخة الجديدة تاخد السيطرة بنعمل reload مرة واحدة.
+    const hadController = !!navigator.serviceWorker.controller;
+    let swapped = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (swapped || !hadController) return;
+      swapped = true;
+      location.reload();
+    });
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' });
+      reg.update().catch(() => {});
+    } catch (e) { console.warn('sw', e); }
   }
   document.body.classList.add('ready');
 }
