@@ -1,7 +1,7 @@
-import { icon, toast } from '../lib/ui.js?v=129';
-import { ar, dateLong } from '../lib/format.js?v=129';
-import { store, persist, initStore } from '../lib/state.js?v=129';
-import { kvSet, put, clear } from '../lib/db.js?v=129';
+import { icon, toast } from '../lib/ui.js?v=130';
+import { ar, dateLong } from '../lib/format.js?v=130';
+import { store, persist, initStore } from '../lib/state.js?v=130';
+import { kvSet, put, clear } from '../lib/db.js?v=130';
 
 function stamp(d = new Date()) {
   const p = n => String(n).padStart(2, '0');
@@ -127,7 +127,7 @@ export async function renderBackup(view) {
         try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       }
       if (hint) hint.style.display = 'block';
-      if (area && ok) { area.value = text; area.classList.add('vh'); }
+      if (area) { area.value = text; area.classList.remove('vh'); }
       store.data.lastExport = new Date().toISOString();
       persist();
       toast(ok ? 'النسخة اتنسخت' : 'حدّد النص وانسخه بإيدك');
