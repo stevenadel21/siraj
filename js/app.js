@@ -1,24 +1,24 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=180';
-import { icon } from './lib/ui.js?v=180';
-import { esc } from './lib/format.js?v=180';
-import { renderHome } from './screens/home.js?v=180';
-import { renderBible, renderChapters } from './screens/bible.js?v=180';
-import { renderReading } from './screens/reading.js?v=180';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=180';
-import { renderRecorder } from './screens/recorder.js?v=180';
-import { renderNotebook } from './screens/notebook.js?v=180';
-import { renderProgress } from './screens/progress.js?v=180';
-import { renderSettings } from './screens/settings.js?v=180';
-import { renderPlan } from './screens/plan.js?v=180';
-import { renderBackfill } from './screens/backfill.js?v=180';
-import { renderNotify } from './screens/notify.js?v=180';
-import { renderBackup } from './screens/backup.js?v=180';
-import { renderPlans } from './screens/plans.js?v=180';
-import { renderShared } from './screens/shared.js?v=180';
-import { bootNotify } from './lib/notify.js?v=180';
-import { bootPush } from './lib/push.js?v=180';
-import { syncNative } from './lib/native.js?v=180';
-import { cfg as notifyCfg } from './lib/notify.js?v=180';
+import { initStore, store, applyPrefs } from './lib/state.js?v=181';
+import { icon } from './lib/ui.js?v=181';
+import { esc } from './lib/format.js?v=181';
+import { renderHome } from './screens/home.js?v=181';
+import { renderBible, renderChapters } from './screens/bible.js?v=181';
+import { renderReading } from './screens/reading.js?v=181';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=181';
+import { renderRecorder } from './screens/recorder.js?v=181';
+import { renderNotebook } from './screens/notebook.js?v=181';
+import { renderProgress } from './screens/progress.js?v=181';
+import { renderSettings } from './screens/settings.js?v=181';
+import { renderPlan } from './screens/plan.js?v=181';
+import { renderBackfill } from './screens/backfill.js?v=181';
+import { renderNotify } from './screens/notify.js?v=181';
+import { renderBackup } from './screens/backup.js?v=181';
+import { renderPlans } from './screens/plans.js?v=181';
+import { renderShared } from './screens/shared.js?v=181';
+import { bootNotify } from './lib/notify.js?v=181';
+import { bootPush } from './lib/push.js?v=181';
+import { syncNative } from './lib/native.js?v=181';
+import { cfg as notifyCfg } from './lib/notify.js?v=181';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -86,8 +86,9 @@ async function route() {
     saveScrollMap(map);
   }
   if (window.__screenCleanup) { try { window.__screenCleanup(); } catch (e) {} window.__screenCleanup = null; }
-  // أي شيت مفتوح (تأمل أب/مشاركة) يتقفل مع تغيير الصفحة، مش يفضل معلّق فوق الإصحاح الجديد
-  document.querySelectorAll('.fr-sheet-wrap').forEach(x => x.remove());
+  // أي شيت أو طبقة مفتوحة على مستوى الصفحة يتقفل مع تغيير الصفحة، مش يفضل معلّق فوق الشاشة الجديدة
+  // fr-sheet-wrap: تأمل أب/مشاركة · bk-wrap: التعليم الجماعي · cfx: تأكيد · idx-wrap: فهرس الإصحاحات · tp-wrap/ob-wrap: اختيار الثيم والأسفار
+  document.querySelectorAll('.fr-sheet-wrap, .bk-wrap, .cfx, .idx-wrap, .tp-wrap, .ob-wrap').forEach(x => x.remove());
   const p = parts();
   let active = 'home';
   let bare = false;
