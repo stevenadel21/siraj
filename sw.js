@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v61';
+const VERSION = 'siraj-v62';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
@@ -8,7 +8,8 @@ const SHELL = [
   'data/bible/books.json', 'data/agpeya.json', 'data/verses.json', 'data/luka.json',
   'fonts/cairo-400.woff2', 'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex-400.woff2',
   'fonts/plex-500.woff2', 'fonts/plex-600.woff2', 'fonts/plex-700.woff2',
-  'icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'
+  'icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+  'icons/favicon-32.png', 'assets/notify-card.png'
 ];
 
 self.addEventListener('install', e => {
@@ -119,15 +120,7 @@ async function deliverDue() {
   if (!(now >= at && now - at <= win)) return;
   const done = (await kvRead('reminderDone')) || {};
   if (done[rec.kind] === rec.at) return;
-  await self.registration.showNotification(rec.title, {
-    body: rec.body || '',
-    icon: 'icons/apple-touch-icon-180.png', 'icons/icon-192.png',
-    badge: 'icons/apple-touch-icon-180.png', 'icons/icon-192.png',
-    tag: rec.tag || 'siraj',
-    lang: 'ar',
-    dir: 'rtl',
-    data: { url: rec.url || './' },
-  });
+  await showSiraj(rec.title, rec.body || '', rec.url || './', rec.tag || 'siraj');
   done[rec.kind] = rec.at;
   await kvWrite('reminderDone', done);
 }
@@ -157,17 +150,26 @@ self.addEventListener('notificationclick', e => {
   })());
 });
 
-/* ---------- ويب بوش (بيشتغل لما السيرفر يبقى متظبط) ---------- */
+/* ---------- إشعار واحد بشكل واحد، من أي مصدر ---------- */
+// صورة التطبيق الكبيرة + الآية كنص في نفس الإشعار.
+async function showSiraj(title, body, url, tag) {
+  return self.registration.showNotification(title || 'SIRAJ', {
+    body: body || '',
+    icon: 'icons/icon-192.png',
+    badge: 'icons/favicon-32.png',
+    image: 'assets/notify-card.png',
+    tag: tag || 'siraj',
+    renotify: true,
+    lang: 'ar',
+    dir: 'rtl',
+    silent: false,
+    data: { url: url || './' },
+  });
+}
+
+/* ---------- ويب بوش: الآية اليومية من السيرفر ---------- */
 self.addEventListener('push', e => {
   let data = {};
   try { data = e.data ? e.data.json() : {}; } catch (err) { data = { body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(data.title || 'SIRAJ', {
-    body: data.body || '',
-    icon: 'icons/apple-touch-icon-180.png', 'icons/icon-192.png',
-    badge: 'icons/apple-touch-icon-180.png', 'icons/icon-192.png',
-    tag: data.tag || 'siraj',
-    lang: 'ar',
-    dir: 'rtl',
-    data: { url: data.url || './' },
-  }));
+  e.waitUntil(showSiraj(data.title, data.body, data.url, data.tag || 'siraj-verse'));
 });

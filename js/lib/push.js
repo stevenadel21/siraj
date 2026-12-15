@@ -1,11 +1,11 @@
-/* ويب بوش حقيقي — بيتفعّل لما يبقى فيه سيرفر.
-   الفلاج ده مقفول دلوقتي: مفيش سيرفر منشور، فالتطبيق بيكمل على التذكير المحلي. */
-import { upcoming } from './notify.js?v=61';
-
+/* ويب بوش حقيقي: الآية اليومية بتيجي من السيرفر في وقتها، وباقي التذكيرات
+   بتتحسب على التليفون. الاشتراك بيتخزن في جدول واحد، والمفتاح العام هنا مش سر. */
 export const PUSH = {
-  enabled: false,          // ← بيتحوّل true يوم ما السيرفر يبقى شغال
-  endpoint: '',            // مثال: 'https://siraj-push.example.workers.dev'
-  publicKey: '',           // المفتاح العام VAPID (base64url) — مش سر
+  enabled: true,
+  supabaseUrl: 'https://eszjrjtitrmkbjjkdntg.supabase.co',
+  anonKey: 'sb_publishable_Fliw91X0sveYlmGNvgVEzwzg_vUNqh_t9',
+  table: 'push_subscriptions',
+  publicKey: 'BOxf0fQqzDh0_8tKiZT9Qw_OFy04gk4BDqZ_8lpVxpjpQJW1ZBXiROz8d5HLtpJtoewqR0VHyxS84gj-QHuIXx0',
 };
 
 function urlB64ToBytes(base64) {
@@ -18,11 +18,21 @@ function urlB64ToBytes(base64) {
 }
 
 export function pushConfigured() {
-  return Boolean(PUSH.enabled && PUSH.endpoint && PUSH.publicKey);
+  return Boolean(PUSH.enabled && PUSH.supabaseUrl && PUSH.publicKey);
 }
 
 export function pushSupported() {
   return typeof navigator !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window;
+}
+
+function tz() {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo'; }
+  catch (e) { return 'Africa/Cairo'; }
+}
+
+function hm(at) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(at || ''));
+  return { hour: m ? Number(m[1]) : 7, minute: m ? Number(m[2]) : 0 };
 }
 
 async function ensureSubscription() {
@@ -37,19 +47,69 @@ async function ensureSubscription() {
   return sub;
 }
 
-/* بيبعت للسيرفر: اشتراك الجهاز + التذكيرات الجاهزة للأيام الجاية */
-export async function syncPush(days = 7) {
+async function saveRow(sub, at, enabled) {
+  const j = sub.toJSON();
+  const { hour, minute } = hm(at);
+  const body = {
+    endpoint: j.endpoint,
+    p256dh: (j.keys && j.keys.p256dh) || '',
+    auth: (j.keys && j.keys.auth) || '',
+    tz: tz(),
+    hour,
+    minute,
+    enabled: Boolean(enabled),
+    ua: String(navigator.userAgent || '').slice(0, 180),
+  };
+  const res = await fetch(`${PUSH.supabaseUrl}/rest/v1/${PUSH.table}`, {
+    method: 'POST',
+    headers: {
+      apikey: PUSH.anonKey,
+      'content-type': 'application/json',
+      prefer: 'resolution=merge-duplicates,return=minimal',
+    },
+    body: JSON.stringify(body),
+  });
+  return res.ok;
+}
+
+/* بيسمح بالإشعارات ويشترك، وبيحفظ الاشتراك في السيرفر */
+export async function enablePush(at) {
+  if (!pushConfigured() || !pushSupported()) return false;
+  if (typeof Notification === 'undefined') return false;
+  let perm = Notification.permission;
+  if (perm === 'default') perm = await Notification.requestPermission();
+  if (perm !== 'granted') return false;
+  try {
+    const sub = await ensureSubscription();
+    return await saveRow(sub, at, true);
+  } catch (e) {
+    return false;
+  }
+}
+
+/* بيعيد الحفظ كل ما وقت الآية يتغير، وبيصلّح الاشتراك لو المتصفح جدّده */
+export async function syncPush(at, enabled = true) {
   if (!pushConfigured() || !pushSupported()) return false;
   if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return false;
   try {
-    const sub = await ensureSubscription();
-    const items = await upcoming(days);
-    const res = await fetch(`${PUSH.endpoint.replace(/\/+$/, '')}/subscribe`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ sub: sub.toJSON(), items }),
-    });
-    return res.ok;
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub && enabled) sub = await ensureSubscription();
+    if (!sub) return false;
+    return await saveRow(sub, at, enabled);
+  } catch (e) {
+    return false;
+  }
+}
+
+/* بيقفل الآية اليومية من غير ما يلغي سماح المتصفح */
+export async function disablePush() {
+  if (!pushConfigured() || !pushSupported()) return false;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (!sub) return true;
+    return await saveRow(sub, '07:00', false);
   } catch (e) {
     return false;
   }
@@ -60,25 +120,17 @@ export async function unsubscribePush() {
   try {
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription();
-    if (!sub) return true;
-    if (pushConfigured()) {
-      await fetch(`${PUSH.endpoint.replace(/\/+$/, '')}/unsubscribe`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ endpoint: sub.endpoint }),
-      }).catch(() => {});
-    }
-    await sub.unsubscribe();
+    if (sub) await sub.unsubscribe();
     return true;
   } catch (e) {
     return false;
   }
 }
 
-export function bootPush() {
+export function bootPush(at, enabled) {
   if (!pushConfigured()) return;
-  syncPush().catch(() => {});
+  if (enabled) syncPush(at, true).catch(() => {});
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') syncPush().catch(() => {});
+    if (document.visibilityState === 'visible' && enabled) syncPush(at, true).catch(() => {});
   });
 }

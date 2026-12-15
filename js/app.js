@@ -1,22 +1,25 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=61';
-import { icon } from './lib/ui.js?v=61';
-import { esc } from './lib/format.js?v=61';
-import { renderHome } from './screens/home.js?v=61';
-import { renderBible, renderChapters } from './screens/bible.js?v=61';
-import { renderReading } from './screens/reading.js?v=61';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=61';
-import { renderRecorder } from './screens/recorder.js?v=61';
-import { renderNotebook } from './screens/notebook.js?v=61';
-import { renderProgress } from './screens/progress.js?v=61';
-import { renderSettings } from './screens/settings.js?v=61';
-import { renderPlan } from './screens/plan.js?v=61';
-import { renderBackfill } from './screens/backfill.js?v=61';
-import { renderNotify } from './screens/notify.js?v=61';
-import { renderBackup } from './screens/backup.js?v=61';
-import { renderPlans } from './screens/plans.js?v=61';
-import { renderShared } from './screens/shared.js?v=61';
-import { bootNotify } from './lib/notify.js?v=61';
-import { bootPush } from './lib/push.js?v=61';
+import { initStore, store, applyPrefs } from './lib/state.js?v=62';
+import { icon } from './lib/ui.js?v=62';
+import { esc } from './lib/format.js?v=62';
+import { renderHome } from './screens/home.js?v=62';
+import { renderBible, renderChapters } from './screens/bible.js?v=62';
+import { renderReading } from './screens/reading.js?v=62';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=62';
+import { renderRecorder } from './screens/recorder.js?v=62';
+import { renderNotebook } from './screens/notebook.js?v=62';
+import { renderProgress } from './screens/progress.js?v=62';
+import { renderSettings } from './screens/settings.js?v=62';
+import { renderPlan } from './screens/plan.js?v=62';
+import { renderBackfill } from './screens/backfill.js?v=62';
+import { renderNotify } from './screens/notify.js?v=62';
+import { renderBackup } from './screens/backup.js?v=62';
+import { renderPlans } from './screens/plans.js?v=62';
+import { renderShared } from './screens/shared.js?v=62';
+import { bootNotify } from './lib/notify.js?v=62';
+import { bootPush } from './lib/push.js?v=62';
+import { cfg as notifyCfg } from './lib/notify.js?v=62';
+const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
+const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
 const NAV = [
   { key: 'bible', href: '#/bible', label: 'الإنجيل', icon: 'book' },
@@ -91,7 +94,8 @@ async function boot() {
   if (!location.hash) location.replace('#/');
   await route();
   bootNotify().catch(e => console.warn('notify', e));
-  bootPush();
+  // الاشتراك بيتحدّث كل ما التطبيق يفتح، لو الآية اليومية مفتوحة
+  try { bootPush(cfgVerseAt(), cfgVerseOn()); } catch (e) {}
   if ('serviceWorker' in navigator) {
     // نسخة قديمة متثبتة؟ نطلب تحديث الـSW فورًا (بيتخطى كاش المتصفح)،
     // وأول ما النسخة الجديدة تاخد السيطرة بنعمل reload مرة واحدة.

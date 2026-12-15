@@ -1,7 +1,8 @@
-import { icon, toast } from '../lib/ui.js?v=61';
-import { store } from '../lib/state.js?v=61';
-import { ar } from '../lib/format.js?v=61';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=61';
+import { icon, toast } from '../lib/ui.js?v=62';
+import { store } from '../lib/state.js?v=62';
+import { ar } from '../lib/format.js?v=62';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=62';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=62';
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
@@ -86,7 +87,7 @@ export async function renderNotify(view) {
         مش هيوصلك متأخر. سيب التطبيق مثبّت على الشاشة علشان يبقى أسرع.
       </p>
 
-      <p class="tiny" style="margin:14px 2px 0;color:var(--dim)">مفيش سيرفر ومفيش حساب: كل التذكيرات بتتحسب على تليفونك.</p>
+      <p class="tiny" style="margin:14px 2px 0;color:var(--dim)">مفيش حساب ومفيش بيانات شخصية. الآية اليومية بس هي اللي بتيجي من السيرفر في وقتها؛ تذكيرات الصلاة والقراية بتتحسب على تليفونك.</p>
     `;
 
     if (perm === 'default') {
@@ -109,6 +110,14 @@ export async function renderNotify(view) {
         const next = cfg();
         next[k].on = !next[k].on;
         setCfg(next);
+        if (k === 'verse' && pushConfigured() && pushSupported()) {
+          const job = next.verse.on ? enablePush(next.verse.at) : disablePush();
+          job.then(ok => {
+            if (next.verse.on && !ok) toast('المتصفح مش سايب الإشعارات — اسمح بيها من إعداداته');
+            draw();
+          });
+          return;
+        }
         if (next[k].on && permission() === 'default') ask().then(() => draw());
         else draw();
       };
@@ -127,6 +136,7 @@ export async function renderNotify(view) {
           const next = cfg();
           next[k].at = v;
           setCfg(next);
+          if (k === 'verse' && pushConfigured() && next.verse.on) syncPush(v, true).catch(() => {});
           toast(`هيوصل ${fmtHM(v)}`);
         };
       });
