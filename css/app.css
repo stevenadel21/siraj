@@ -529,3 +529,12 @@ a.badge{padding:7px 12px}
 .fs-d{grid-row:1 / span 2;font-size:11px;color:var(--gold);min-width:74px}
 .fs-n{font-size:13.5px;font-weight:600}
 .fs-c{font-size:11px;color:var(--muted)}
+
+/* ---- كارت التثبيت ---- */
+.inst{position:relative;padding:16px}
+.inst-t b{font-size:14.5px;font-weight:700;display:block}
+.inst-t p{margin:6px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+.inst .btn{width:100%;margin-top:12px}
+.inst-x{position:absolute;top:10px;left:10px;width:26px;height:26px;border:0;background:none;
+  color:var(--dim);display:grid;place-items:center;border-radius:8px}
+.inst-x svg{width:13px;height:13px}

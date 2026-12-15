@@ -108,7 +108,4 @@ async function boot() {
 
 boot();
 
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  window.__installPrompt = e;
-});
+

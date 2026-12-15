@@ -1,18 +1,56 @@
 {
-  "name": "SIRAJ — قراءة وتأمل يومي",
+  "id": "/siraj/",
+  "name": "SIRAJ",
   "short_name": "SIRAJ",
   "description": "إصحاح من العهد القديم وإصحاح من العهد الجديد كل يوم، مع الأجبية والدفتر والتأمل.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#070A12",
   "theme_color": "#070A12",
+  "prefer_related_applications": false,
   "icons": [
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
-    {"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "قراية النهاردة",
+      "short_name": "القراية",
+      "url": "./#/"
+    },
+    {
+      "name": "خطط",
+      "short_name": "خطط",
+      "url": "./#/plans"
+    },
+    {
+      "name": "الأجبية",
+      "short_name": "الأجبية",
+      "url": "./#/agpeya"
+    }
   ]
 }

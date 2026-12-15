@@ -1,6 +1,7 @@
 import { icon, toast } from '../lib/ui.js';
 import { esc } from '../lib/format.js';
 import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js';
+import { install, canPrompt, isStandalone } from '../lib/install.js';
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -123,15 +124,14 @@ export async function renderSettings(view) {
     };
   });
 
-  const install = view.querySelector('#install');
-  if (window.__installPrompt) {
-    install.style.display = 'flex';
-    install.onclick = async () => {
-      window.__installPrompt.prompt();
-      const res = await window.__installPrompt.userChoice;
-      if (res && res.outcome === 'accepted') toast('اتثبت');
-      window.__installPrompt = null;
-      install.style.display = 'none';
+  const instBtn = view.querySelector('#install');
+  if (!isStandalone()) {
+    instBtn.style.display = 'flex';
+    instBtn.onclick = async () => {
+      const res = await install();
+      if (res === 'accepted') { toast('اتثبت — افتحه من الشاشة'); instBtn.style.display = 'none'; }
+      else if (res === 'installed') toast('التطبيق مثبّت خلاص');
+      else if (res === 'unavailable') toast('من قائمة المتصفح: «تثبيت التطبيق»');
     };
   }
 

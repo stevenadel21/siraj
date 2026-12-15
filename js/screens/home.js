@@ -3,6 +3,23 @@ import { icon, ringSvg, toast, haptic } from '../lib/ui.js';
 import { ar, esc, greeting, dateLine } from '../lib/format.js';
 import { verseOfDay } from '../lib/verse.js';
 import { refName } from '../lib/bible.js';
+import { shouldOffer, canPrompt, install, dismiss, isStandalone } from '../lib/install.js';
+
+
+function installCard() {
+  if (!shouldOffer()) return '';
+  const ready = canPrompt();
+  return `<section class="card inst" id="instcard">
+    <button class="inst-x" id="inst-x" aria-label="إخفاء">${icon('close')}</button>
+    <div class="inst-t">
+      <b>ثبّت SIRAJ على شاشتك</b>
+      <p>${ready
+        ? 'هيفتح لوحده من غير شريط المتصفح، والإشعارات هتيجي باسمه هو، مش باسم كروم.'
+        : 'لو الزرار مش ظاهر، افتح قائمة كروم (⋮) واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'}</p>
+    </div>
+    ${ready ? `<button class="btn btn-gold btn-sm" id="inst-go">${icon('plus')} ثبّت التطبيق</button>` : ''}
+  </section>`;
+}
 
 export async function renderHome(view) {
   const d = store.data;
@@ -55,6 +72,8 @@ export async function renderHome(view) {
       </div>
       <span style="width:44px"></span>
     </header>
+
+    ${installCard()}
 
     <section class="card">
       <div class="card-head">
@@ -115,6 +134,16 @@ export async function renderHome(view) {
   `;
 
   view.querySelector('#go-settings').onclick = () => { location.hash = '#/settings'; };
+
+  const instGo = view.querySelector('#inst-go');
+  if (instGo) instGo.onclick = async () => {
+    const res = await install();
+    if (res === 'accepted') toast('اتثبت — افتحه من الشاشة');
+    else if (res === 'installed') toast('التطبيق مثبّت خلاص');
+    else { renderHome(view); }
+  };
+  const instX = view.querySelector('#inst-x');
+  if (instX) instX.onclick = () => { dismiss(); const c = view.querySelector('#instcard'); if (c) c.remove(); };
 
   const saveBtn = view.querySelector('#vod-save');
   const id = `${v.b}.${v.c}.${v.v}`;

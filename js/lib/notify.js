@@ -64,10 +64,12 @@ export async function buildReminder(kind, when = new Date()) {
   if (kind === 'verse') {
     const v = await verseOfDay(when);
     const b = bookInfo(v.b);
+    const who = (store.data.name || '').trim();
+    const hello = when.getHours() < 12 ? 'صباح الخير' : 'مساء الخير';
     return {
       kind,
-      title: 'آية النهار',
-      body: `${clip(v.t, 150)} — ${b ? b.name : v.b} ${ar(v.c)}:${ar(v.v)}`,
+      title: who ? `${hello} يا ${who}` : hello,
+      body: `«${clip(v.t, 150)}» — ${b ? b.name : v.b} ${ar(v.c)}:${ar(v.v)}`,
       url: `./#/read/${v.b}/${v.c}`,
       tag: 'siraj-verse',
     };
@@ -76,8 +78,8 @@ export async function buildReminder(kind, when = new Date()) {
     const h = nextHour(when);
     return {
       kind,
-      title: 'وقت الصلاة',
-      body: `الأجبية — صلاة ${h.name}. خد خمس دقايق.`,
+      title: 'تعالى نصلي شوية',
+      body: `صلاة ${h.name} جاهزة — خمس دقايق وترجع.`,
       url: `./#/agpeya/${h.id}`,
       tag: 'siraj-prayer',
     };
@@ -86,8 +88,8 @@ export async function buildReminder(kind, when = new Date()) {
   const p = planFor(t);
   return {
     kind: 'read',
-    title: 'لسه مقريتش النهاردة',
-    body: p && p.info ? `فاضلك ${p.info.name} ${ar(p.ch)} — القراية دقيقتين.` : 'فاضلك إصحاح واحد على الخطة.',
+    title: 'لسه فاضل قراية النهاردة',
+    body: p && p.info ? `${p.info.name} ${ar(p.ch)} مستنياك. دقيقتين وتخلص.` : 'إصحاح واحد صغير وتخلص.',
     url: './#/',
     tag: 'siraj-read',
   };
@@ -261,6 +263,7 @@ export async function testNotify() {
     if (p !== 'granted') return false;
   }
   const rec = await buildReminder('verse');
-  rec.title = 'إشعار تجريبي';
+  rec.title = 'الإشعارات شغالة';
+  rec.body = 'كده التذكيرات هتوصلك في وقتها.';
   return show(rec);
 }

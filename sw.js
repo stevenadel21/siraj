@@ -1,8 +1,8 @@
-const VERSION = 'siraj-v23';
+const VERSION = 'siraj-v24';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
-  'js/lib/state.js', 'js/lib/verse.js', 'js/lib/luka.js', 'js/lib/notify.js', 'js/lib/church.js',
+  'js/lib/state.js', 'js/lib/verse.js', 'js/lib/luka.js', 'js/lib/notify.js', 'js/lib/church.js', 'js/lib/install.js',
   'js/screens/home.js', 'js/screens/bible.js', 'js/screens/reading.js', 'js/screens/agpeya.js',
   'js/screens/recorder.js', 'js/screens/notebook.js', 'js/screens/progress.js', 'js/screens/settings.js', 'js/screens/plan.js', 'js/screens/backfill.js', 'js/screens/notify.js', 'js/screens/backup.js', 'js/screens/plans.js',
   'data/bible/books.json', 'data/agpeya.json', 'data/verses.json', 'data/luka.json',
