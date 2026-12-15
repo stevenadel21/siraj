@@ -713,7 +713,7 @@ html[data-theme="light"] .h2-verse p{color:#2B1C0B;text-shadow:none}
 html[data-theme="light"] .h2-verse .h2-share{color:rgba(43,28,11,.5)}
 html[data-theme="light"] .h2-vref{color:#6E4710}
 
-.view:has(.h2-scene){padding:0 0 calc(var(--nav-h) + 8px)}
+.view:has(.h2-scene){padding:0 0 calc(var(--nav-h) + 62px + env(safe-area-inset-bottom))}
 .h2-top{display:grid;grid-template-columns:40px 1fr 40px;align-items:start;gap:8px;padding:2px 27px 0}
 .h2-round{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
   background:var(--glass);border:1px solid var(--glass-line);color:var(--cream)}
@@ -1277,7 +1277,7 @@ html[data-theme="light"] .h2-card-btn{background:rgba(255,255,255,.55);border-co
 /* ── تنفّس أوسع: المحتوى كان لازق في بعضه ───────────────────────── */
 :root{--read-lh:1.86}
 html[data-font="naskh"]{--read-lh:1.88}
-.reader{padding:0 22px calc(var(--nav-h) + 22px)}
+.reader{padding:0 22px calc(var(--nav-h) + 56px + env(safe-area-inset-bottom))}
 .card{padding:18px}
 .bookitem{padding:16px}
 .bf-item{padding:15px 15px;margin-bottom:10px}
