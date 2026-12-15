@@ -54,7 +54,7 @@ export async function renderBackup(view) {
     <p class="tiny muted center" style="margin:9px 0 0">${last ? `آخر نسخة: ${dateLong(last)}` : 'لسه ماعملتش نسخة'}</p>
 
     <button class="btn btn-ghost" id="imp" style="margin-top:22px">${icon('plus')} استورد نسخة من ملف</button>
-    <input type="file" id="file" accept="application/json,.json" style="display:none">
+    <input type="file" id="file" accept="application/json,.json" class="vh" aria-label="ملف النسخة الاحتياطية">
 
     <p class="small muted" style="margin:22px 2px 0;line-height:1.8">
       الملف فيه تقدمك، خطتك، الآيات المحفوظة، وتأملاتك — مفيش فيه أي حاجة عن تليفونك.
@@ -122,7 +122,10 @@ export async function renderBackup(view) {
       toast('اترجع كل حاجة', { label: 'تراجع', fn: async () => { await writeAll(prev); renderBackup(view); } });
       renderBackup(view);
     } catch (e) {
-      toast('الاستيراد ماحصلش');
+      // لو حصل نص استيراد، بنرجّع اللي كان على الجهاز بدل ما نسيب حالة ناقصة
+      try { await writeAll(prev); } catch (err) {}
+      toast('الاستيراد ماحصلش، وكل حاجة زي ما كانت');
+      renderBackup(view);
     }
   };
 }

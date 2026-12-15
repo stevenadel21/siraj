@@ -458,3 +458,6 @@ a.badge{padding:7px 12px}
   border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:13.5px;
   font-weight:600;text-align:center;min-width:52px}
 .tpick .tcolon{color:var(--dim);font-weight:700}
+
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
