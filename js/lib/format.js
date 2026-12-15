@@ -50,6 +50,22 @@ export function greeting(d = new Date()) {
   if (h >= 17 && h < 22) return 'مساء الخير';
   return 'مساء الخير';
 }
+/* اسم القارئ: بننادي عليه باسمه الأول في الجُمل اللي بتحتاج اسم،
+   ولو مفيش اسم الجملة بتفضل سليمة زي ما هي (من غير فراغات ولا «يا null»). */
+export function personName(raw) {
+  const n = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
+  if (!n || /^(null|undefined|nan)$/i.test(n)) return '';
+  return n.split(' ')[0];
+}
+export function ya(raw) {
+  const n = personName(raw);
+  return n ? `يا ${n}` : '';
+}
+export function withYa(sentence, raw) {
+  const y = ya(raw);
+  return y ? `${sentence} ${y}` : sentence;
+}
+
 export function noTashkeel(s) {
   return s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08E1\u08E3-\u08FF]/g, '');
 }

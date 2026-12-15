@@ -1,6 +1,6 @@
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=156';
-import { ar, esc } from '../lib/format.js?v=156';
-import { HOURS, prayedToday, markPrayed, nextHour, prayedPct, currentHour } from '../lib/state.js?v=156';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=157';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=157';
+import { store, HOURS, prayedToday, markPrayed, nextHour, prayedPct, currentHour } from '../lib/state.js?v=157';
 
 let data = null;
 async function agpeyaData() {
@@ -23,7 +23,7 @@ export async function renderAgpeya(view) {
   view.innerHTML = `
     <div class="pagehead">
       <h1>الأجبية</h1>
-      <p>${now ? `صلاة النهاردة: ${now.name} · ${now.time}` : 'اختار صلاة من السبع'}</p>
+      <p>${(() => { const y = ya(store.data.name); return y ? `${greeting()} ${y} · ` : ''; })()}${now ? `صلاة النهاردة: ${now.name} · ${now.time}` : 'اختار صلاة من السبع'}</p>
     </div>
 
     <section class="card center" style="padding:20px 18px">

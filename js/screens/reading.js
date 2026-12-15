@@ -1,10 +1,10 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=156';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=156';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=156';
-import { lukaFor } from '../lib/luka.js?v=156';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=156';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=156';
-import { shareVerseCard } from '../lib/card.js?v=156';
+import { icon, toast, haptic } from '../lib/ui.js?v=157';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=157';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=157';
+import { lukaFor } from '../lib/luka.js?v=157';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=157';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=157';
+import { shareVerseCard } from '../lib/card.js?v=157';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -409,7 +409,16 @@ export async function renderReading(view, bookId, ch) {
 
       if (fd) {
         feedFor(bookId, ch).then(async list => {
-          if (!fd.isConnected || !list.length) return;
+          if (!fd.isConnected) return;
+          if (!list.length) {
+            // مفيش تأملات لسه: بنسيب دعوة باسمه بدل قسم فاضي
+            const listEl0 = pscroll.querySelector('#feed-list');
+            if (listEl0) {
+              const y = ya(store.data.name);
+              listEl0.innerHTML = `<p class="small muted" style="margin:10px 2px 0">لسه مفيش تأملات على الأصحاح ده${y ? ` ${y}` : ''} — اكتب أول واحد.</p>`;
+            }
+            return;
+          }
           const mine = await myLikes(list.map(r => r.id)).catch(() => new Set());
           const listEl = pscroll.querySelector('#feed-list');
           if (!listEl) return;

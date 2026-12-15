@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=156';
-import { ar, esc, duration } from '../lib/format.js?v=156';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=156';
-import { store, saveReflection, persist } from '../lib/state.js?v=156';
-import { publishReflection } from '../lib/reflections.js?v=156';
+import { icon, toast, haptic } from '../lib/ui.js?v=157';
+import { ar, esc, duration, withYa } from '../lib/format.js?v=157';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=157';
+import { store, saveReflection, persist } from '../lib/state.js?v=157';
+import { publishReflection } from '../lib/reflections.js?v=157';
 
 export async function renderRecorder(view, bookId, ch, verse = null) {
   const b = bookInfo(bookId);
@@ -20,7 +20,7 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
     <div class="rec-hero">
       <div class="badge ghost" style="margin-bottom:12px">${esc(refName(bookId, ch, verse))}</div>
       <h1>ما الذي لمسك في هذا الأصحاح؟</h1>
-      <p class="q">سجّل صوتك أو اكتبه — يفضل معاك بعد ما تقفل التطبيق</p>
+      <p class="q">${withYa('سجّل صوتك أو اكتبه', store.data.name)} — يفضل معاك بعد ما تقفل التطبيق</p>
     </div>
 
     <div class="seg">

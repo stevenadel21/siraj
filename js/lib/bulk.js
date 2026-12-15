@@ -1,10 +1,10 @@
 /* تحديد بالجملة: سفر كامل، أو كذا سفر مرة واحدة، أو من إصحاح لإصحاح.
    الشيت بيتبني مرة واحدة، وأي دوسة بتغيّر الحالة بس — مفيش إعادة رسم،
    علشان السكرول ما ينطّش لفوق والكتابة في الخانات ما تضيعش. */
-import { icon, toast, haptic } from './ui.js?v=156';
-import { ar, esc } from './format.js?v=156';
-import { booksByTestament, bookInfo } from './bible.js?v=156';
-import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=156';
+import { icon, toast, haptic } from './ui.js?v=157';
+import { ar, esc } from './format.js?v=157';
+import { booksByTestament, bookInfo } from './bible.js?v=157';
+import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=157';
 
 // قائمة الأسفار بتتحسب وقت الضغط، مش وقت تحميل الموديول — كتب الكتاب المقدس
 // بتوصل بعد كده، فحسابها بدري كان بيرجّع قائمة فاضية.

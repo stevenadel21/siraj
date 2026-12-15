@@ -6,11 +6,11 @@
    - التطبيق مقفول: بنسيب للمتصفح موعد جاهز، وPeriodic Background Sync
      بيصحّي الـSW أقرب فرصة يسمح بيها (مرة أو مرتين في اليوم)، فبيوصل
      لو لسه في وقته. لو فات وقته، مابنبعتهوش متأخر. */
-import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=156';
-import { verseOfDay } from './verse.js?v=156';
-import { ar, dayKey } from './format.js?v=156';
-import { bookInfo } from './bible.js?v=156';
-import { kvGet, kvSet } from './db.js?v=156';
+import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=157';
+import { verseOfDay } from './verse.js?v=157';
+import { ar, dayKey, ya, withYa } from './format.js?v=157';
+import { bookInfo } from './bible.js?v=157';
+import { kvGet, kvSet } from './db.js?v=157';
 
 export const DEFAULTS = {
   verse: { on: true, at: '07:00' },
@@ -74,11 +74,12 @@ export async function buildReminder(kind, when = new Date()) {
       tag: 'siraj-verse',
     };
   }
+  const who = (store.data.name || '').trim();
   if (kind === 'prayer') {
     const h = nextHour(when);
     return {
       kind,
-      title: 'تعالى نصلي شوية',
+      title: withYa('تعالى نصلي شوية', who),
       body: `صلاة ${h.name} جاهزة — خمس دقايق وترجع.`,
       url: `./#/agpeya/${h.id}`,
       tag: 'siraj-prayer',
@@ -88,7 +89,7 @@ export async function buildReminder(kind, when = new Date()) {
   const p = planFor(t);
   return {
     kind: 'read',
-    title: 'لسه فاضل قراية النهاردة',
+    title: withYa('لسه فاضل قراية النهاردة', who),
     body: p && p.info ? `${p.info.name} ${ar(p.ch)} مستنياك. دقيقتين وتخلص.` : 'إصحاح واحد صغير وتخلص.',
     url: './#/',
     tag: 'siraj-read',

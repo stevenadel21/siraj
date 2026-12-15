@@ -1,8 +1,8 @@
-import { icon, toast, emptyState } from '../lib/ui.js?v=156';
-import { ar, esc, dateLine, duration } from '../lib/format.js?v=156';
-import { store, removeSave, removeReflection } from '../lib/state.js?v=156';
-import { bookInfo, refName } from '../lib/bible.js?v=156';
-import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=156';
+import { icon, toast, emptyState } from '../lib/ui.js?v=157';
+import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=157';
+import { store, removeSave, removeReflection } from '../lib/state.js?v=157';
+import { bookInfo, refName } from '../lib/bible.js?v=157';
+import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=157';
 
 const COLORS = { g: '#C89A3E', gr: '#4E7A57', b: '#3E6486', w: '#8A7A63' };
 
@@ -85,7 +85,7 @@ export async function renderNotebook(view) {
         ${r.text ? `<div class="txt" style="font-family:Plex,sans-serif;font-size:14px;line-height:1.8">${esc(r.text)}</div>` : ''}
         ${r.kind === 'voice' ? `<div class="audioslot" data-id="${esc(r.id)}"></div>` : ''}
         <div class="foot"><span>${esc(dateLine(new Date(r.at)))}</span>${r.dur ? `<span>· ${duration(r.dur)}</span>` : ''}</div>
-      </div>`).join('') : emptyState('pen', 'مفيش تأملات لسه', 'من أي إصحاح اضغط «أضف تأملك» وسجّل صوتك');
+      </div>`).join('') : emptyState('pen', withYa('مفيش تأملات لسه', store.data.name), 'من أي إصحاح اضغط «أضف تأملك» وسجّل صوتك');
 
     view.innerHTML = `
       <div class="pagehead">
