@@ -18,6 +18,12 @@ for p in root.glob('js/**/*.js'):
 idx = root / 'index.html'
 s = idx.read_text(encoding='utf-8'); o = s
 s = re.sub(r'(src="js/app\.js)(\?v=\d+)?(")', lambda m: f'{m.group(1)}?v={n}{m.group(3)}', s)
+s = re.sub(r'(href="css/app\.css)(\?v=\d+)?(")', lambda m: f'{m.group(1)}?v={n}{m.group(3)}', s)
 if s != o:
     idx.write_text(s, encoding='utf-8'); changed += 1
+sw = root / 'sw.js'
+w = sw.read_text(encoding='utf-8'); wo = w
+w = re.sub(r"const VERSION = 'siraj-v\d+';", f"const VERSION = 'siraj-v{n}';", w)
+if w != wo:
+    sw.write_text(w, encoding='utf-8'); changed += 1
 print(f"versioned {changed} files at v={n}")
