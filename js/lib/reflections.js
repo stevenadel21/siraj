@@ -181,7 +181,9 @@ export async function publishReflection({ book, chapter, body, displayName, audi
       book: b,
       chapter: c,
       body: txt || (audioUrl ? 'تسجيل صوتي' : txt),
-      display_name: displayName ? String(displayName).trim() : null,
+      // الجدول بيرفض display_name فاضي (not null)، والتأمل المجهول كان بيترفض
+      // بـ400 فما كانش بيتنشر خالص. بنبعت نفس اللي الشاشة بتكتبه للمجهول
+      display_name: (displayName && String(displayName).trim()) || 'بدون اسم',
       device_id: deviceId(),
       audio_url: audioUrl,
     };
