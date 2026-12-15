@@ -1,7 +1,7 @@
 /* مشاركة التأمل من غير حساب ومن غير سيرفر:
    - لينك شايل النص جواه في العنوان نفسه (base64url)
    - وكارت صورة بيترسم على الجهاز */
-import { bookInfo } from './bible.js?v=127';
+import { bookInfo } from './bible.js?v=128';
 
 const MAX_LINK_TEXT = 700;
 
