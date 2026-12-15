@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=188';
-import { ar, esc, duration, withYa } from '../lib/format.js?v=188';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=188';
-import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=188';
-import { publishReflection } from '../lib/reflections.js?v=188';
+import { icon, toast, haptic } from '../lib/ui.js?v=189';
+import { ar, esc, duration, withYa } from '../lib/format.js?v=189';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=189';
+import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=189';
+import { publishReflection } from '../lib/reflections.js?v=189';
 
 export async function renderRecorder(view, bookId, ch, verse = null) {
   const b = bookInfo(bookId);
@@ -109,8 +109,22 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
     if (asking) return;
     asking = true;
     timerEl.textContent = 'بنستأذن المايك…';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      asking = false;
+      timerEl.textContent = 'دوس على المايك واتكلم';
+      toast('مش قادر أوصل للمايك — لازم تسمح بالوصول');
+      return;
+    }
+    // طلب الإذن ممكن يفضل معلّق (حد قفل الطلب من غير ما يجاوب)،
+    // فبنحط سقف زمني بدل ما الشاشة تفضل على «بنستأذن» ومفيش أي حاجة بتحصل
+    let lateDeny = false;
+    const gum = navigator.mediaDevices.getUserMedia({ audio: true });
+    gum.then(st => { if (lateDeny) st.getTracks().forEach(t => t.stop()); }).catch(() => {});
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await Promise.race([
+        gum,
+        new Promise((_, rej) => setTimeout(() => { lateDeny = true; rej(new Error('mic-timeout')); }, 9000)),
+      ]);
     } catch (err) {
       asking = false;
       timerEl.textContent = 'دوس على المايك واتكلم';
