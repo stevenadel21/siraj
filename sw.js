@@ -1,10 +1,10 @@
-const VERSION = 'siraj-v10';
+const VERSION = 'siraj-v11';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
-  'js/lib/state.js', 'js/lib/verse.js', 'js/lib/luka.js',
+  'js/lib/state.js', 'js/lib/verse.js', 'js/lib/luka.js', 'js/lib/notify.js',
   'js/screens/home.js', 'js/screens/bible.js', 'js/screens/reading.js', 'js/screens/agpeya.js',
-  'js/screens/recorder.js', 'js/screens/notebook.js', 'js/screens/progress.js', 'js/screens/settings.js', 'js/screens/plan.js', 'js/screens/backfill.js',
+  'js/screens/recorder.js', 'js/screens/notebook.js', 'js/screens/progress.js', 'js/screens/settings.js', 'js/screens/plan.js', 'js/screens/backfill.js', 'js/screens/notify.js',
   'data/bible/books.json', 'data/agpeya.json', 'data/verses.json', 'data/luka.json',
   'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex-400.woff2',
   'fonts/plex-500.woff2', 'fonts/plex-600.woff2', 'fonts/plex-700.woff2',
@@ -71,5 +71,88 @@ self.addEventListener('fetch', e => {
       if (fallback) return fallback;
       throw err;
     }
+  })());
+});
+
+/* ---------- التذكيرات ----------
+   الصفحة بتكتب الموعد الجاهز في kv 'reminder'، والـSW بيبعته لو المتصفح
+   صحّاه في وقته. لو فات الوقت أكتر من النافذة، مابنبعتهوش متأخر. */
+function idb() {
+  return new Promise((resolve) => {
+    let req;
+    try { req = indexedDB.open('siraj', 1); } catch (e) { return resolve(null); }
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => resolve(null);
+  });
+}
+
+async function kvRead(key) {
+  const db = await idb();
+  if (!db) return null;
+  try {
+    return await new Promise((resolve) => {
+      const r = db.transaction('kv', 'readonly').objectStore('kv').get(key);
+      r.onsuccess = () => resolve(r.result === undefined ? null : r.result);
+      r.onerror = () => resolve(null);
+    });
+  } catch (e) { return null; }
+}
+
+async function kvWrite(key, value) {
+  const db = await idb();
+  if (!db) return;
+  try {
+    await new Promise((resolve) => {
+      const r = db.transaction('kv', 'readwrite').objectStore('kv').put(value, key);
+      r.onsuccess = () => resolve();
+      r.onerror = () => resolve();
+    });
+  } catch (e) {}
+}
+
+async function deliverDue() {
+  const rec = await kvRead('reminder');
+  if (!rec || !rec.at || !rec.title) return;
+  const at = Date.parse(rec.at);
+  const now = Date.now();
+  const win = (Number(rec.windowMin) || 240) * 60000;
+  if (!(now >= at && now - at <= win)) return;
+  const done = (await kvRead('reminderDone')) || {};
+  if (done[rec.kind] === rec.at) return;
+  await self.registration.showNotification(rec.title, {
+    body: rec.body || '',
+    icon: 'icons/icon-192.png',
+    badge: 'icons/icon-192.png',
+    tag: rec.tag || 'siraj',
+    lang: 'ar',
+    dir: 'rtl',
+    data: { url: rec.url || './' },
+  });
+  done[rec.kind] = rec.at;
+  await kvWrite('reminderDone', done);
+}
+
+self.addEventListener('periodicsync', e => {
+  if (e.tag !== 'siraj-reminders') return;
+  e.waitUntil(deliverDue());
+});
+
+self.addEventListener('sync', e => {
+  if (e.tag !== 'siraj-reminders') return;
+  e.waitUntil(deliverDue());
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || './';
+  e.waitUntil((async () => {
+    const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of list) {
+      if ('focus' in c) {
+        try { await c.navigate(url); } catch (err) {}
+        return c.focus();
+      }
+    }
+    return self.clients.openWindow(url);
   })());
 });

@@ -438,3 +438,18 @@ a.badge{padding:7px 12px}
 .toast{display:flex;align-items:center;gap:10px}
 .toast-act{font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid rgba(216,169,79,.4);
   border-radius:99px;padding:5px 12px;background:var(--gold-soft);white-space:nowrap;flex:none}
+
+/* ---- الإشعارات ---- */
+.ncard{margin:6px 0 16px;padding:15px;border-radius:var(--radius-sm);background:var(--card);
+  border:1px solid var(--line)}
+.ncard b{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.ncard b svg{width:15px;height:15px}
+.ncard p{margin:7px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+.ncard.ok b{color:var(--gold)}
+.ncard.warn{border-color:#7A4A3C}
+.ncard.warn b{color:#D2725B}
+.ntime{padding-top:0}
+.ntime label{font-size:12px;color:var(--muted);margin-bottom:7px}
+.ntime input[type="time"]{width:100%;padding:12px 14px;border-radius:var(--radius-sm);
+  background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-size:14px}
+.ntime input[type="time"]:disabled{opacity:.45}

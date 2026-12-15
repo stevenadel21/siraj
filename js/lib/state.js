@@ -40,6 +40,12 @@ const DEFAULTS = {
   plan: { week: [0, 1, 2, 3, 4, 5, 6], at: 'evening', otOn: true, ntOn: true },
   days: {},
   prayed: {},
+  notify: {
+    verse: { on: true, at: '07:00' },
+    prayer: { on: true, at: '09:00' },
+    read: { on: true },
+  },
+  notifyLog: {},
   read: {},
   completed: {},
   startedAt: new Date().toISOString(),

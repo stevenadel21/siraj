@@ -11,6 +11,8 @@ import { renderProgress } from './screens/progress.js';
 import { renderSettings } from './screens/settings.js';
 import { renderPlan } from './screens/plan.js';
 import { renderBackfill } from './screens/backfill.js';
+import { renderNotify } from './screens/notify.js';
+import { bootNotify } from './lib/notify.js';
 
 const NAV = [
   { key: 'home', href: '#/', label: 'اليوم', icon: 'home' },
@@ -55,6 +57,7 @@ async function route() {
     else if (p[0] === 'settings') { active = 'home'; bare = true; await renderSettings(view); }
     else if (p[0] === 'plan') { active = 'home'; await renderPlan(view, p[1]); }
     else if (p[0] === 'backfill') { active = 'home'; await renderBackfill(view); }
+    else if (p[0] === 'notify') { active = 'home'; bare = true; await renderNotify(view); }
     else { active = 'home'; await renderHome(view); }
   } catch (err) {
     console.error(err);
@@ -79,6 +82,7 @@ async function boot() {
   applyPrefs();
   if (!location.hash) location.replace('#/');
   await route();
+  bootNotify().catch(e => console.warn('notify', e));
   if ('serviceWorker' in navigator) {
     // نسخة قديمة متثبتة؟ نطلب تحديث الـSW فورًا (بيتخطى كاش المتصفح)،
     // وأول ما النسخة الجديدة تاخد السيطرة بنعمل reload مرة واحدة.
