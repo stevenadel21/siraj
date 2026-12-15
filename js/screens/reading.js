@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=74';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=74';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=74';
-import { lukaFor } from '../lib/luka.js?v=74';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=74';
+import { icon, toast, haptic } from '../lib/ui.js?v=75';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=75';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=75';
+import { lukaFor } from '../lib/luka.js?v=75';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=75';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -179,6 +179,10 @@ export async function renderReading(view, bookId, ch) {
               : ''}
             <div id="quiz-slot"></div>
             <div id="luka-slot">${lukaHtml(lk, b, ch)}</div>
+            <div class="chnav">
+              ${prev ? `<a class="btn btn-ghost btn-sm" href="#/read/${prev.book}/${prev.ch}">${icon('chevronRight')} السابق</a>` : ''}
+              ${next ? `<a class="btn btn-ghost btn-sm" href="#/read/${next.book}/${next.ch}">التالي ${icon('chevronLeft')}</a>` : ''}
+            </div>
           </div>
 
           <p class="tiny center colophon">النص: ترجمة فان دايك ١٨٦٥ — ملف eBible.org المعلن ملك عام</p>
