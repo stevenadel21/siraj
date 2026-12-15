@@ -61,7 +61,8 @@ function fastHtml(day, key) {
 export async function renderPlans(view, sub, arg) {
   if (sub === 'feasts') return renderFeasts(view);
   if (sub === 'syn') return renderSynaxarium(view, arg);
-  return renderDay(view, arg);
+  // #/plans/<التاريخ>: التاريخ بييجي في sub نفسه
+  return renderDay(view, sub || arg);
 }
 
 async function renderDay(view, key) {
