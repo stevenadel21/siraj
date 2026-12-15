@@ -657,8 +657,8 @@ body.paged #view.paged{padding:0;flex:1;min-height:0;display:flex;flex-direction
   border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow)}
 
 /* ===== الرئيسية: نسخة موك أب ستيفن ===== */
-html{--glass:rgba(20,14,9,.74);--glass-line:rgba(255,255,255,.12);--cream:#F6EAD2;--cream-dim:rgba(246,234,210,.74);--hdr:#F8EEDA}
-html[data-theme="light"]{--glass:rgba(255,251,243,.88);--glass-line:rgba(90,60,20,.16);--cream:#2E2113;--cream-dim:rgba(46,33,19,.7);--hdr:#2E2113}
+html{--glass:rgba(20,14,9,.87);--glass-line:rgba(255,255,255,.12);--cream:#F6EAD2;--cream-dim:rgba(246,234,210,.74);--hdr:#F8EEDA}
+html[data-theme="light"]{--glass:rgba(255,251,243,.94);--glass-line:rgba(90,60,20,.16);--cream:#2E2113;--cream-dim:rgba(46,33,19,.7);--hdr:#2E2113}
 .h2-scene{position:fixed;inset:0;z-index:-1;background:#120D09 center/cover no-repeat;overflow:hidden}
 .h2-scene.h2-morning{background-image:url("../assets/scenes/morning-1170.webp")}
 .h2-scene.h2-night{background-image:url("../assets/scenes/night-1170.webp")}
@@ -714,7 +714,8 @@ html[data-theme="light"] .h2-scene::after{background:linear-gradient(180deg,rgba
 .h2-atime{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--cream-dim)}
 .h2-atime svg{width:13px;height:13px}
 
-.inst-row{background:var(--glass);border:1px solid var(--glass-line);border-radius:18px;margin-top:12px}
+.inst-row{background:var(--glass);border:1px solid var(--glass-line);border-radius:18px;margin-top:12px;
+  display:flex;align-items:center;gap:12px;padding:13px 15px}
 .inst-row .ir-t b{color:var(--cream)}
 .inst-row .ir-t span{color:var(--cream-dim)}
 
