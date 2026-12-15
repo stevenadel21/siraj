@@ -1,9 +1,9 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=89';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=89';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=89';
-import { lukaFor } from '../lib/luka.js?v=89';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=89';
-import { shareVerseCard } from '../lib/card.js?v=89';
+import { icon, toast, haptic } from '../lib/ui.js?v=90';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=90';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=90';
+import { lukaFor } from '../lib/luka.js?v=90';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=90';
+import { shareVerseCard } from '../lib/card.js?v=90';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -139,6 +139,9 @@ export async function renderReading(view, bookId, ch) {
       ${next ? `<a class="btn btn-ghost btn-sm" href="#/read/${next.book}/${next.ch}">التالي ${icon('chevronLeft')}</a>` : ''}
     </div>
     <p class="tiny center" style="color:var(--dim);margin-top:18px">النص: ترجمة فان دايك ١٨٦٥ — ملف eBible.org المعلن ملك عام</p>`;
+
+  d.last = { book: bookId, ch };
+  persist();
 
   document.body.classList.add('paged');
   document.body.classList.add('bare');

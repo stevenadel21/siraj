@@ -1051,3 +1051,52 @@ html[data-theme="light"] .idx-book.on{border-color:var(--gold-deep);color:#7A521
 .sv-kinds button{flex:1;height:42px;border-radius:11px;border:1px solid var(--line-2);background:var(--card-2);
   color:var(--text);font-family:Cairo,Plex,sans-serif;font-weight:600;font-size:13px}
 .sv-kinds button:active{transform:scale(.98)}
+
+/* اليوم: كمّل من حيث وقفت + أدوات الخطة */
+.td-tools{margin:14px 0 4px}
+.td-cont{display:flex;align-items:center;gap:11px;padding:13px 15px;border-radius:16px;
+  background:var(--card);border:1px solid var(--line-2);text-decoration:none}
+.td-cont-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:var(--gold-soft);color:var(--gold)}
+.td-cont-ic svg{width:15px;height:15px}
+.td-cont-t{flex:1;min-width:0;text-align:right}
+.td-cont-t b{display:block;font-size:14.5px;color:var(--text);font-weight:700}
+.td-cont-t span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.td-mini{display:flex;gap:8px;margin-top:9px}
+.td-mbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;
+  border-radius:12px;border:1px solid var(--line-2);background:transparent;color:var(--text-2);
+  font-family:Cairo,Plex,sans-serif;font-size:12.5px;font-weight:600}
+.td-mbtn svg{width:14px;height:14px;opacity:.8}
+html[data-theme="light"] .td-cont{background:#FFFCF4;border-color:rgba(150,105,35,.22)}
+html[data-theme="light"] .td-mbtn{border-color:rgba(150,105,35,.22);color:#5C4526}
+
+/* نافذة تغيير الخطة / تعليم اللي فات */
+.tp-wrap{position:fixed;inset:0;z-index:85;background:rgba(6,5,4,.42);display:flex;align-items:flex-start;
+  justify-content:center;padding:64px 12px 0}
+.tp-card{width:100%;max-width:430px;max-height:min(76vh,640px);background:var(--bg-2);border-radius:16px;
+  border:1px solid var(--line-2);box-shadow:0 26px 52px -20px rgba(0,0,0,.65);display:flex;flex-direction:column;overflow:hidden}
+.tp-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tp-h b{font-size:15px;color:var(--text)}
+.tp-x{width:32px;height:32px;border:0;background:transparent;color:var(--muted)}
+.tp-x svg{width:16px;height:16px}
+.tp-tabs{display:flex;gap:8px;padding:10px 14px 0}
+.tp-tabs button{flex:1;height:36px;border-radius:10px;border:1px solid var(--line-2);background:var(--card-2);
+  color:var(--text-2);font-family:Cairo,Plex,sans-serif;font-size:12.5px;font-weight:600}
+.tp-tabs button.on{background:var(--gold-grad);border-color:transparent;color:#241703;font-weight:700}
+.tp-body{overflow:auto;padding:10px 14px 20px}
+.tp-books{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-height:28vh;overflow:auto}
+.tp-book{height:38px;border-radius:10px;border:1px solid var(--line-2);background:var(--card-2);color:var(--text-2);
+  font-family:Cairo,Plex,sans-serif;font-size:12px;font-weight:600}
+.tp-book.on{border-color:var(--gold);color:var(--gold-2)}
+.tp-sel{display:flex;align-items:center;justify-content:space-between;margin:12px 2px 8px;padding-top:10px;
+  border-top:1px solid var(--line)}
+.tp-sel b{font-size:13.5px;color:var(--text)}
+.tp-sel span{font-size:11px;color:var(--dim)}
+.tp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.tp-ch{height:38px;border-radius:10px;border:1px solid var(--line-2);background:var(--card-2);color:var(--text);
+  font-family:Plex,sans-serif;font-size:13px;font-weight:600}
+html[data-theme="light"] .tp-card{background:#FBF6EC}
+html[data-theme="light"] .tp-book,html[data-theme="light"] .tp-ch{background:#F1E7D5;border-color:rgba(90,60,20,.14);color:#3A2710}
+html[data-theme="light"] .tp-book.on{border-color:var(--gold-deep);color:#7A5215;background:#F8EDD6}
+html[data-theme="light"] .tp-tabs button{background:#F1E7D5;border-color:rgba(90,60,20,.14);color:#3A2710}
+html[data-theme="light"] .tp-tabs button.on{background:var(--gold-grad);color:#241703}

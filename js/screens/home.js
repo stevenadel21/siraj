@@ -1,9 +1,9 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist } from '../lib/state.js?v=89';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=89';
-import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=89';
-import { verseOfDay } from '../lib/verse.js?v=89';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=89';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=89';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist } from '../lib/state.js?v=90';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=90';
+import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=90';
+import { verseOfDay } from '../lib/verse.js?v=90';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=90';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=90';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -125,6 +125,19 @@ export async function renderHome(view) {
       ${rows}
     </section>
 
+    <div class="td-tools">
+      ${d.last && d.last.book && bookInfo(d.last.book)
+        ? `<a class="td-cont" href="#/read/${d.last.book}/${d.last.ch}">
+             <span class="td-cont-ic">${icon('play')}</span>
+             <span class="td-cont-t"><b>كمّل من حيث وقفت</b><span>${esc(bookInfo(d.last.book).name)} ${d.last.ch}</span></span>
+           </a>`
+        : ''}
+      <div class="td-mini">
+        <button class="td-mbtn" id="open-plan-change">${icon('calendar')} غيّر خطتك</button>
+        <button class="td-mbtn" id="open-mark-past">${icon('check')} علّم اللي قريته</button>
+      </div>
+    </div>
+
     <a class="h2-verse" href="#/read/${v.b}/${v.c}">
       <span class="h2-share">${icon('share')}</span>
       <p>«${esc(v.t)}»</p>
@@ -160,6 +173,68 @@ export async function renderHome(view) {
       renderHome(view);
     };
   });
+
+  const openPicker = (mode) => {
+    document.querySelectorAll('.tp-wrap').forEach(x => x.remove());
+    const wrap = document.createElement('div');
+    wrap.className = 'tp-wrap';
+    let test = (d.last && bookInfo(d.last.book) ? bookInfo(d.last.book).testament : 1);
+    let sel = (d.last && d.last.book) || (test === 1 ? 'GEN' : 'MAT');
+    const draw = () => {
+      const books = booksByTestament(test);
+      const info = bookInfo(sel);
+      wrap.innerHTML = `<div class="tp-card">
+        <header class="tp-h"><b>${mode === 'plan' ? 'غيّر خطتك' : 'علّم اللي قريته'}</b>
+          <button class="tp-x" aria-label="قفل">${icon('close')}</button></header>
+        <div class="tp-tabs">
+          <button data-t="1" class="${test === 1 ? 'on' : ''}">العهد القديم</button>
+          <button data-t="2" class="${test === 2 ? 'on' : ''}">العهد الجديد</button>
+        </div>
+        <div class="tp-body">
+          <div class="tp-books">${books.map(b2 => `<button class="tp-book${b2.id === sel ? ' on' : ''}" data-b="${b2.id}">${esc(b2.name)}</button>`).join('')}</div>
+          <div class="tp-sel"><b>${esc(info.name)}</b><span>${info.chapters} إصحاح</span></div>
+          <div class="tp-grid">${Array.from({ length: info.chapters }, (_, i) => i + 1).map(n => `<button class="tp-ch" data-c="${n}">${n}</button>`).join('')}</div>
+        </div>
+      </div>`;
+      wrap.querySelector('.tp-x').onclick = () => wrap.remove();
+      wrap.onclick = (e) => { if (e.target === wrap) wrap.remove(); };
+      wrap.querySelectorAll('.tp-tabs button').forEach(b => {
+        b.onclick = () => {
+          test = Number(b.dataset.t);
+          const list = booksByTestament(test);
+          if (!list.some(x => x.id === sel)) sel = list[0].id;
+          draw();
+        };
+      });
+      wrap.querySelectorAll('.tp-book').forEach(b => { b.onclick = () => { sel = b.dataset.b; draw(); }; });
+      wrap.querySelectorAll('.tp-ch').forEach(b => {
+        b.onclick = async () => {
+          const n = Number(b.dataset.c);
+          const t = test === 1 ? 'ot' : 'nt';
+          if (mode === 'plan') {
+            d.pos[t] = { book: sel, ch: n };
+            persist();
+            toast('خطتك بقت ' + bookInfo(sel).name + ' ' + n);
+          } else {
+            let count = 0;
+            for (let i = 1; i <= n; i++) { if (!isRead(sel, i)) { markRead(sel, i); count++; } }
+            d.pos[t] = { book: sel, ch: n < bookInfo(sel).chapters ? n + 1 : n };
+            persist();
+            toast('اتعلّم ' + count + ' إصحاح — والخطة بقت ' + bookInfo(sel).name + ' ' + d.pos[t].ch);
+          }
+          try { haptic(12); } catch (e) {}
+          wrap.remove();
+          renderHome(view);
+        };
+      });
+    };
+    draw();
+    document.body.appendChild(wrap);
+  };
+  const bPlan = view.querySelector('#open-plan-change');
+  if (bPlan) bPlan.onclick = () => openPicker('plan');
+  const bMark = view.querySelector('#open-mark-past');
+  if (bMark) bMark.onclick = () => openPicker('mark');
 
   const instGo = view.querySelector('#inst-go');
   if (instGo) instGo.onclick = async () => {
