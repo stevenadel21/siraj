@@ -1,4 +1,9 @@
 const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+/* بيحوّل أي أرقام لاتينية جوه نص لأرقام عربية — للمراجع والأرقام اللي جاية من البيانات */
+export function num(v) {
+  return String(v == null ? '' : v).replace(/[0-9]/g, d => AR_DIGITS[+d]);
+}
+
 export function ar(n) {
   return String(n).replace(/[0-9]/g, d => AR_DIGITS[+d]);
 }

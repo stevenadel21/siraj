@@ -482,6 +482,14 @@ a.badge{padding:7px 12px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
   font-size:11.5px;font-weight:600;background:var(--card-2);border:1px solid var(--line)}
 .chip.gold{color:var(--gold);background:var(--gold-soft);border-color:transparent}
+.faststatus{display:flex;align-items:center;gap:11px;margin-top:14px;padding:12px 14px;
+  border-radius:var(--radius-sm);background:var(--gold-soft);text-align:right}
+.fst-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:var(--gold);color:#1A1206}
+.fst-ic svg{width:16px;height:16px}
+.fst-txt{display:flex;flex-direction:column;gap:2px}
+.fst-txt b{font-size:14.5px;font-weight:700;color:var(--gold)}
+.fst-txt span{font-size:12px;font-weight:600;color:var(--text)}
 .chip svg{width:12px;height:12px}
 .dnav{display:flex;align-items:center;gap:10px;margin:14px 0 6px}
 .dbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;

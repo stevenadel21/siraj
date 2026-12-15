@@ -1,11 +1,16 @@
 import { icon } from '../lib/ui.js';
-import { esc, ar, dateLine } from '../lib/format.js';
+import { esc, ar, num, dateLine } from '../lib/format.js';
 import { bookInfo } from '../lib/bible.js';
 import { dateKey, shift, inRange, loadDay, loadMeta, loadSynaxarium, daysBetween, RANGE } from '../lib/church.js';
 
 function longDate(key) {
   const d = new Date(key + 'T12:00:00');
   return `${dateLine(d)} ${ar(d.getFullYear())}`;
+}
+
+/* بيحوّل الأرقام العربية جوه نص السنكسار من غير ما يلمس أي HTML */
+function synText(html) {
+  return String(html).split(/(<[^>]*>)/).map(part => (part.startsWith('<') ? part : num(part))).join('');
 }
 
 const GROUPS = {
@@ -21,11 +26,11 @@ function passageRow(p) {
   const name = b ? b.name : book;
   if (!ok) {
     return `<div class="cr-row off"><span class="cr-n">${esc(name)} ${ar(ch)}</span>
-      <span class="cr-t">${esc(ref)} · النص غير متاح</span></div>`;
+      <span class="cr-t">${esc(num(ref))} · النص غير متاح</span></div>`;
   }
   return `<a class="cr-row" href="#/read/${book}/${ch}">
     <span class="cr-n">${esc(name)} ${ar(ch)}</span>
-    <span class="cr-t">${esc(ref)}</span>
+    <span class="cr-t">${esc(num(ref))}</span>
     ${icon('chevronLeft')}
   </a>`;
 }
@@ -55,7 +60,10 @@ function fastHtml(day, key) {
   if (!day.fa) return '';
   const left = day.fa.e ? daysBetween(key, day.fa.e) : null;
   const tail = left === null ? '' : left <= 0 ? 'آخر يوم' : `فاضل ${ar(left)} يوم`;
-  return `<div class="badge-row"><span class="chip gold">${icon('lamp')} ${esc(day.fa.n)}${tail ? ` · ${tail}` : ''}</span></div>`;
+  return `<div class="faststatus">
+    <span class="fst-ic">${icon('lamp')}</span>
+    <span class="fst-txt"><b>${esc(day.fa.n)}</b><span>صايمين دلوقتي${tail ? ` — ${tail}` : ''}</span></span>
+  </div>`;
 }
 
 export async function renderPlans(view, sub, arg) {
@@ -143,7 +151,7 @@ async function renderSynaxarium(view, date) {
     </div>
     ${items.length ? items.map(it => `<article class="syn">
       <h2>${esc(it.t)}</h2>
-      <div class="syn-body">${it.h || ''}</div>
+      <div class="syn-body">${synText(it.h || '')}</div>
     </article>`).join('') : `<div class="ncard"><b>مفيش مدخل سنكسار لليوم ده</b><p>الملف مافيهوش سيرة مسجّلة للتاريخ ده.</p></div>`}
     <p class="tiny center" style="color:var(--dim);margin-top:18px">السنكسار القبطي</p>
   `;
@@ -162,7 +170,7 @@ async function renderFeasts(view) {
       const live = o.start <= today && today <= o.end;
       const left = live ? daysBetween(today, o.end) : null;
       return `<div class="occ ${live ? 'live' : ''}">
-        <span class="oc-y">${esc(o.start_coptic && o.start_coptic.year ? ar(o.start_coptic.year) : '')}</span>
+        <span class="oc-y">${esc(o.start_coptic && o.start_coptic.year ? `سنة ${ar(o.start_coptic.year)}` : '')}</span>
         <span class="oc-d">${esc(dateLine(new Date(o.start + 'T12:00:00')))} → ${esc(dateLine(new Date(o.end + 'T12:00:00')))}</span>
         <span class="oc-n">${ar(o.days || 0)} يوم${live ? ` · فاضل ${ar(left)}` : ''}</span>
       </div>`;
