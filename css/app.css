@@ -657,22 +657,23 @@ body.paged #view.paged{padding:0;flex:1;min-height:0;display:flex;flex-direction
   border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow)}
 
 /* ===== الرئيسية: نسخة موك أب ستيفن ===== */
-body{--glass:rgba(28,20,13,.52);--glass-line:rgba(255,255,255,.10);--cream:#F2E3C6;--cream-dim:rgba(242,227,198,.72)}
-html[data-theme="light"] body{--glass:rgba(255,252,245,.62);--glass-line:rgba(90,60,20,.14);--cream:#3A2A16;--cream-dim:rgba(58,42,22,.66)}
+html{--glass:rgba(20,14,9,.74);--glass-line:rgba(255,255,255,.12);--cream:#F6EAD2;--cream-dim:rgba(246,234,210,.74);--hdr:#F8EEDA}
+html[data-theme="light"]{--glass:rgba(255,251,243,.88);--glass-line:rgba(90,60,20,.16);--cream:#2E2113;--cream-dim:rgba(46,33,19,.7);--hdr:#2E2113}
 .h2-scene{position:fixed;inset:0;z-index:-1;background:#120D09 center/cover no-repeat;overflow:hidden}
 .h2-scene.h2-morning{background-image:url("../assets/scenes/morning-1170.webp")}
 .h2-scene.h2-night{background-image:url("../assets/scenes/night-1170.webp")}
 .h2-scene::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(0,0,0,.58) 0,rgba(0,0,0,0) 34%,rgba(0,0,0,.72) 82%,rgba(0,0,0,.88) 100%)}
-html[data-theme="light"] .h2-scene::after{background:linear-gradient(180deg,rgba(0,0,0,.34) 0,rgba(0,0,0,0) 32%,rgba(20,12,6,.55) 84%,rgba(20,12,6,.72) 100%)}
+  background:linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.10) 26%,rgba(10,6,3,.68) 62%,rgba(10,6,3,.86) 88%,rgba(10,6,3,.94) 100%)}
+html[data-theme="light"] .h2-scene::after{background:linear-gradient(180deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.05) 24%,rgba(24,15,8,.45) 62%,rgba(24,15,8,.66) 88%,rgba(24,15,8,.78) 100%)}
+.h2-scene{filter:saturate(1.05)}
 
 .h2-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:start;gap:8px;padding:10px 0 0}
 .h2-round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
   background:var(--glass);border:1px solid var(--glass-line);color:var(--cream)}
 .h2-round svg{width:19px;height:19px}
 .h2-title{text-align:center;padding-top:2px}
-.h2-title h1{font-size:34px;font-weight:700;line-height:1.2;margin:0;color:var(--cream);letter-spacing:-.4px}
-.h2-title p{font-size:14px;margin:6px 0 0;color:var(--cream-dim)}
+.h2-title h1{font-size:34px;font-weight:700;line-height:1.2;margin:0;color:var(--hdr);letter-spacing:-.4px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.h2-title p{font-size:14px;margin:6px 0 0;color:var(--cream-dim);text-shadow:0 1px 10px rgba(0,0,0,.4)}
 
 .h2-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 .h2-card{display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 10px 14px;
