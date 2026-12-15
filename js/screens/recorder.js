@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=174';
-import { ar, esc, duration, withYa } from '../lib/format.js?v=174';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=174';
-import { store, saveReflection, persist } from '../lib/state.js?v=174';
-import { publishReflection } from '../lib/reflections.js?v=174';
+import { icon, toast, haptic } from '../lib/ui.js?v=175';
+import { ar, esc, duration, withYa } from '../lib/format.js?v=175';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=175';
+import { store, saveReflection, persist } from '../lib/state.js?v=175';
+import { publishReflection } from '../lib/reflections.js?v=175';
 
 export async function renderRecorder(view, bookId, ch, verse = null) {
   const b = bookInfo(bookId);
@@ -13,12 +13,11 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
   view.innerHTML = `
     <div class="rtop" style="background:none">
       <button class="fschip" id="save-top" style="border:0;background:none;color:var(--gold);font-weight:700">حفظ</button>
-      <div class="ttl"><b>تأمل جديد</b><span>${esc(b.name)} ${ar(ch)}</span></div>
+      <div class="ttl"><b>تأمل جديد</b><span>${esc(refName(bookId, ch, verse))}</span></div>
       <a class="iconbtn" href="#/read/${bookId}/${ch}" aria-label="رجوع">${icon('close')}</a>
     </div>
 
     <div class="rec-hero">
-      <div class="badge ghost" style="margin-bottom:12px">${esc(refName(bookId, ch, verse))}</div>
       <h1>ما الذي لمسك في هذا الأصحاح؟</h1>
       <p class="q">${withYa('سجّل صوتك أو اكتبه', store.data.name)} — يفضل معاك بعد ما تقفل التطبيق</p>
     </div>
@@ -105,13 +104,20 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
     store.data.anon = anonState; persist(); haptic(6);
   };
 
+  let asking = false;
   async function startRec() {
+    if (asking) return;
+    asking = true;
+    timerEl.textContent = 'بنستأذن المايك…';
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (err) {
+      asking = false;
+      timerEl.textContent = 'دوس على المايك واتكلم';
       toast('مش قادر أوصل للمايك — لازم تسمح بالوصول');
       return;
     }
+    asking = false;
     const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
     mediaRecorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
     chunks = [];

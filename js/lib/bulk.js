@@ -1,10 +1,10 @@
 /* تحديد بالجملة: سفر كامل، أو كذا سفر مرة واحدة، أو من إصحاح لإصحاح.
    الشيت بيتبني مرة واحدة، وأي دوسة بتغيّر الحالة بس — مفيش إعادة رسم،
    علشان السكرول ما ينطّش لفوق والكتابة في الخانات ما تضيعش. */
-import { icon, toast, haptic } from './ui.js?v=174';
-import { ar, esc } from './format.js?v=174';
-import { booksByTestament, bookInfo } from './bible.js?v=174';
-import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=174';
+import { icon, toast, haptic } from './ui.js?v=175';
+import { ar, esc } from './format.js?v=175';
+import { booksByTestament, bookInfo } from './bible.js?v=175';
+import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=175';
 
 // قائمة الأسفار بتتحسب وقت الضغط، مش وقت تحميل الموديول — كتب الكتاب المقدس
 // بتوصل بعد كده، فحسابها بدري كان بيرجّع قائمة فاضية.
@@ -160,7 +160,7 @@ export function openBulk(opts = {}) {
       : bn <= 10 ? `${ar(bn)} أسفار`
       : `${ar(bn)} سفر`;
     const sum = q('.bk-sum');
-    sum.querySelector('b').textContent = n ? `${ar(n)} إصحاح · ${booksTxt}` : 'اختار حاجة الأول';
+    sum.querySelector('b').textContent = n ? `${ar(n)} ${chWord(n)} · ${booksTxt}` : 'اختار حاجة الأول';
     sum.querySelector('span').textContent = n ? (fresh === n ? 'كلهم جداد عليك' : `${ar(fresh)} جديد و${ar(n - fresh)} متعلّم قبل كده`) : 'مفيش حاجة متحددة';
     q('#bk-go').disabled = !n;
     q('#bk-un').style.display = n ? '' : 'none';
@@ -186,7 +186,7 @@ export function openBulk(opts = {}) {
     close();
     const n = changed.reduce((s, c) => s + c.list.length, 0);
     if (!n) toast(mark ? 'كله متعلّم خلاص' : 'مفيش حاجة متعلّمة في اللي اخترته');
-    else toast(mark ? `اتعلّم ${ar(n)} إصحاح` : `اتشال تعليم ${ar(n)} إصحاح`, {
+    else toast(mark ? `اتعلّم ${ar(n)} ${chWord(n)}` : `اتشال تعليم ${ar(n)} ${chWord(n)}`, {
       label: 'تراجع',
       fn: () => {
         for (const c of changed) {
