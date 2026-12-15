@@ -1,17 +1,26 @@
 /* تحديد بالجملة: سفر كامل، أو كذا سفر مرة واحدة، أو من إصحاح لإصحاح.
-   بيتفتح من الرئيسية، ومن تقدمي، ومن فهرس أي سفر — نفس الشيت في كل مكان. */
-import { icon, toast, haptic } from './ui.js?v=150';
-import { ar, esc } from './format.js?v=150';
-import { booksByTestament, bookInfo } from './bible.js?v=150';
-import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=150';
+   الشيت بيتبني مرة واحدة، وأي دوسة بتغيّر الحالة بس — مفيش إعادة رسم،
+   علشان السكرول ما ينطّش لفوق والكتابة في الخانات ما تضيعش. */
+import { icon, toast, haptic } from './ui.js?v=151';
+import { ar, esc } from './format.js?v=151';
+import { booksByTestament, bookInfo } from './bible.js?v=151';
+import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=151';
 
 // قائمة الأسفار بتتحسب وقت الضغط، مش وقت تحميل الموديول — كتب الكتاب المقدس
-// بتوصل بعد كده، فحسابها بدري كان بيرجّع قائمة فاضية و«العهد الجديد كله» مكنش بيعمل حاجة.
+// بتوصل بعد كده، فحسابها بدري كان بيرجّع قائمة فاضية.
 const PRESETS = [
   { id: 'gospels', label: 'الأناجيل الأربعة', books: () => ['MAT', 'MRK', 'LUK', 'JHN'] },
   { id: 'paul', label: 'أسفار بولس', books: () => ['ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL', '1TH', '2TH', '1TI', '2TI', 'TIT', 'PHM'] },
   { id: 'nt', label: 'العهد الجديد كله', books: () => booksByTestament(2).map(b => b.id) },
 ];
+
+function chaptersOf(bookId) {
+  const b = bookInfo(bookId);
+  if (!b) return [];
+  const out = [];
+  for (let c = 1; c <= b.chapters; c++) out.push(c);
+  return out;
+}
 
 function rangeOf(bookId, from, to) {
   const b = bookInfo(bookId);
@@ -27,148 +36,118 @@ function rangeOf(bookId, from, to) {
 export function openBulk(opts = {}) {
   document.querySelectorAll('.bk-wrap').forEach(x => x.remove());
 
-  let mode = opts.mode === 'range' || opts.bookId ? 'range' : 'books';
-  let test = 1;
-  const picked = new Set(opts.bookId ? [opts.bookId] : []);
-  let rangeBook = opts.bookId || 'MAT';
-  let from = 1;
-  let to = 1;
+  const state = {
+    mode: opts.mode === 'range' || opts.bookId ? 'range' : 'books',
+    test: 1,
+    picked: new Set(opts.bookId ? [opts.bookId] : []),
+    rangeBook: opts.bookId || 'MAT',
+    from: 1,
+    to: 1,
+  };
 
   const wrap = document.createElement('div');
   wrap.className = 'bk-wrap';
-  document.body.appendChild(wrap);
-
-  const close = () => wrap.remove();
-
-  const plan = () => {
-    if (mode === 'range') {
-      const list = rangeOf(rangeBook, from, to);
-      return [{ book: rangeBook, list }];
-    }
-    return [...picked].map(id => ({ book: id, list: rangeOf(id, 1, bookInfo(id) ? bookInfo(id).chapters : 0) }));
-  };
-
-  const total = () => plan().reduce((n, g) => n + g.list.length, 0);
-  const newCount = () => plan().reduce((n, g) => n + g.list.filter(c => !isRead(g.book, c)).length, 0);
-
-  const draw = () => {
-    const p = plan();
-    const n = total();
-    const fresh = newCount();
-    const booksTxt = p.length === 1
-      ? esc(bookInfo(p[0].book).name)
-      : `${ar(p.length)} أسفار`;
-
-    const bookGrid = (t) => {
-      const list = booksByTestament(t);
-      return `<div class="bk-grid">
-        ${list.map(b => {
-          const on = picked.has(b.id);
-          const done = rangeOf(b.id, 1, b.chapters).every(c => isRead(b.id, c));
-          return `<button class="bk-book${on ? ' on' : ''}${done ? ' done' : ''}" data-b="${b.id}">
-            <span>${esc(b.name)}</span>
-            <i>${ar(b.chapters)}</i>
-          </button>`;
-        }).join('')}
-      </div>`;
-    };
-
-    const bookSel = (() => {
-      const grp = (t, label) => `<optgroup label="${label}">${booksByTestament(t).map(b => `<option value="${b.id}" ${b.id === rangeBook ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</optgroup>`;
-      return `<select class="bk-sel" id="bk-book">${grp(1, 'العهد القديم')}${grp(2, 'العهد الجديد')}</select>`;
-    })();
-
-    const rb = bookInfo(rangeBook);
-    const maxCh = rb ? rb.chapters : 1;
-
-    wrap.innerHTML = `<div class="bk-sheet" role="dialog" aria-modal="true" aria-label="علّم اللي قريته">
+  wrap.innerHTML = `<div class="bk-sheet" role="dialog" aria-modal="true" aria-label="علّم اللي قريته">
       <header class="bk-head">
         <b>علّم اللي قريته</b>
         <button class="bk-x" id="bk-x" aria-label="قفل">${icon('close')}</button>
       </header>
-
       <div class="bk-tabs">
-        <button data-m="books" class="${mode === 'books' ? 'on' : ''}">سفر أو أكتر</button>
-        <button data-m="range" class="${mode === 'range' ? 'on' : ''}">من إصحاح لإصحاح</button>
+        <button data-m="books">سفر أو أكتر</button>
+        <button data-m="range">من إصحاح لإصحاح</button>
       </div>
-
       <div class="bk-body">
-        ${mode === 'books' ? `
+        <div class="bk-pane" data-pane="books">
           <div class="bk-presets">
             ${PRESETS.map(x => `<button class="bk-preset" data-p="${x.id}">${x.label}</button>`).join('')}
           </div>
           <div class="bk-ttabs">
-            <button data-t="1" class="${test === 1 ? 'on' : ''}">العهد القديم</button>
-            <button data-t="2" class="${test === 2 ? 'on' : ''}">العهد الجديد</button>
+            <button data-t="1">العهد القديم</button>
+            <button data-t="2">العهد الجديد</button>
           </div>
-          ${bookGrid(test)}
+          <div class="bk-grid" data-grid="1">
+            ${booksByTestament(1).map(b => `<button class="bk-book" data-b="${b.id}"><span>${esc(b.name)}</span><i>${ar(b.chapters)}</i></button>`).join('')}
+          </div>
+          <div class="bk-grid" data-grid="2">
+            ${booksByTestament(2).map(b => `<button class="bk-book" data-b="${b.id}"><span>${esc(b.name)}</span><i>${ar(b.chapters)}</i></button>`).join('')}
+          </div>
           <p class="bk-hint">دوس على السفر علشان تختاره. تقدر تختار كام سفر مع بعض.</p>
-        ` : `
-          <label class="bk-lab">السفر</label>
-          ${bookSel}
-          <div class="bk-range">
-            <label class="bk-lab">من إصحاح</label>
-            <input class="bk-num" id="bk-from" type="number" inputmode="numeric" min="1" max="${maxCh}" value="${from}">
-            <label class="bk-lab">لإصحاح</label>
-            <input class="bk-num" id="bk-to" type="number" inputmode="numeric" min="1" max="${maxCh}" value="${to}">
-          </div>
-          <p class="bk-hint">${rb ? `${esc(rb.name)} فيه ${ar(maxCh)} إصحاح.` : ''} مثال: أعمال لحد ٢٠ — سيب «من» على ١.</p>
-        `}
-      </div>
-
-      <footer class="bk-foot">
-        <div class="bk-sum">
-          <b>${n ? `${ar(n)} إصحاح · ${booksTxt}` : 'اختار حاجة الأول'}</b>
-          <span>${n ? (fresh === n ? 'كلهم جداد عليك' : `${ar(fresh)} جديد و${ar(n - fresh)} متعلّم قبل كده`) : 'مفيش حاجة متحددة'}</span>
         </div>
-        <button class="bk-go" id="bk-go" ${n ? '' : 'disabled'}>${icon('check')} علّم</button>
-        ${n ? `<button class="bk-un" id="bk-un">${icon('undo')} شيل العلَم</button>` : ''}
+        <div class="bk-pane" data-pane="range">
+          <label class="bk-lab">السفر</label>
+          <select class="bk-sel" id="bk-book">
+            ${[1, 2].map(t => `<optgroup label="${t === 1 ? 'العهد القديم' : 'العهد الجديد'}">${booksByTestament(t).map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('')}</optgroup>`).join('')}
+          </select>
+          <div class="bk-range">
+            <div>
+              <label class="bk-lab" for="bk-from">من إصحاح</label>
+              <input class="bk-num" id="bk-from" type="number" inputmode="numeric" min="1" step="1" value="1">
+            </div>
+            <div>
+              <label class="bk-lab" for="bk-to">لإصحاح</label>
+              <input class="bk-num" id="bk-to" type="number" inputmode="numeric" min="1" step="1" value="1">
+            </div>
+          </div>
+          <p class="bk-hint" id="bk-range-hint"></p>
+        </div>
+      </div>
+      <footer class="bk-foot">
+        <div class="bk-sum"><b></b><span></span></div>
+        <button class="bk-go" id="bk-go">${icon('check')} علّم</button>
+        <button class="bk-un" id="bk-un">${icon('undo')} شيل العلَم</button>
       </footer>
     </div>`;
+  document.body.appendChild(wrap);
 
-    wrap.querySelector('#bk-x').onclick = close;
-    wrap.onclick = (e) => { if (e.target === wrap) close(); };
-    wrap.querySelectorAll('.bk-tabs button').forEach(b => {
-      b.onclick = () => { mode = b.dataset.m; if (mode === 'range' && picked.size) rangeBook = [...picked][0]; draw(); };
-    });
-    wrap.querySelectorAll('.bk-ttabs button').forEach(b => {
-      b.onclick = () => { test = Number(b.dataset.t); draw(); };
-    });
+  const q = (s) => wrap.querySelector(s);
+  const close = () => wrap.remove();
+
+  const plan = () => {
+    if (state.mode === 'range') return [{ book: state.rangeBook, list: rangeOf(state.rangeBook, state.from, state.to) }];
+    return [...state.picked].map(id => ({ book: id, list: chaptersOf(id) }));
+  };
+
+  const sync = () => {
+    // التابات والبانوهات
+    wrap.querySelectorAll('.bk-tabs button').forEach(b => b.classList.toggle('on', b.dataset.m === state.mode));
+    wrap.querySelectorAll('.bk-pane').forEach(p => { p.style.display = p.dataset.pane === state.mode ? '' : 'none'; });
+
+    // العهدين
+    wrap.querySelectorAll('.bk-ttabs button').forEach(b => b.classList.toggle('on', Number(b.dataset.t) === state.test));
+    wrap.querySelectorAll('.bk-grid').forEach(g => { g.style.display = Number(g.dataset.grid) === state.test ? '' : 'none'; });
+
+    // الأسفار المختارة
     wrap.querySelectorAll('.bk-book').forEach(b => {
-      b.onclick = () => {
-        const id = b.dataset.b;
-        if (picked.has(id)) picked.delete(id); else picked.add(id);
-        draw();
-      };
+      const id = b.dataset.b;
+      const on = state.picked.has(id);
+      b.classList.toggle('on', on);
+      const all = chaptersOf(id);
+      const done = all.length > 0 && all.every(c => isRead(id, c));
+      b.classList.toggle('done', done);
     });
-    wrap.querySelectorAll('.bk-preset').forEach(b => {
-      b.onclick = () => {
-        const x = PRESETS.find(y => y.id === b.dataset.p);
-        if (!x) return;
-        const ids = x.books();
-        if (!ids.length) return;
-        const allIn = ids.every(id => picked.has(id));
-        if (allIn) ids.forEach(id => picked.delete(id));
-        else ids.forEach(id => picked.add(id));
-        draw();
-      };
-    });
-    const sel = wrap.querySelector('#bk-book');
-    if (sel) sel.onchange = () => {
-      rangeBook = sel.value;
-      const b = bookInfo(rangeBook);
-      from = 1; to = Math.min(b ? b.chapters : 1, Math.max(to, 1));
-      draw();
-    };
-    const f = wrap.querySelector('#bk-from');
-    const t = wrap.querySelector('#bk-to');
-    if (f) f.oninput = () => { from = Number(f.value) || 1; const pos = f.selectionStart; draw(); const nf = wrap.querySelector('#bk-from'); if (nf) { nf.focus(); try { nf.setSelectionRange(pos, pos); } catch (e) {} } };
-    if (t) t.oninput = () => { to = Number(t.value) || 1; const pos = t.selectionStart; draw(); const nt = wrap.querySelector('#bk-to'); if (nt) { nt.focus(); try { nt.setSelectionRange(pos, pos); } catch (e) {} } };
 
-    const go = wrap.querySelector('#bk-go');
-    if (go) go.onclick = () => apply(true);
-    const un = wrap.querySelector('#bk-un');
-    if (un) un.onclick = () => apply(false);
+    // المدى
+    const rb = bookInfo(state.rangeBook);
+    const maxCh = rb ? rb.chapters : 1;
+    const sel = q('#bk-book');
+    if (sel && sel.value !== state.rangeBook) sel.value = state.rangeBook;
+    const f = q('#bk-from');
+    const t = q('#bk-to');
+    if (f) { f.max = String(maxCh); if (document.activeElement !== f) f.value = String(state.from); }
+    if (t) { t.max = String(maxCh); if (document.activeElement !== t) t.value = String(state.to); }
+    const hint = q('#bk-range-hint');
+    if (hint) hint.textContent = rb ? `${esc(rb.name)} فيه ${ar(maxCh)} إصحاح. مثال: أعمال لحد ٢٠ — سيب «من» على ١.` : '';
+
+    // الملخص
+    const p = plan();
+    const n = p.reduce((s, g) => s + g.list.length, 0);
+    const fresh = p.reduce((s, g) => s + g.list.filter(c => !isRead(g.book, c)).length, 0);
+    const booksTxt = p.length === 1 ? (bookInfo(p[0].book)?.name || '') : `${ar(p.length)} أسفار`;
+    const sum = q('.bk-sum');
+    sum.querySelector('b').textContent = n ? `${ar(n)} إصحاح · ${booksTxt}` : 'اختار حاجة الأول';
+    sum.querySelector('span').textContent = n ? (fresh === n ? 'كلهم جداد عليك' : `${ar(fresh)} جديد و${ar(n - fresh)} متعلّم قبل كده`) : 'مفيش حاجة متحددة';
+    q('#bk-go').disabled = !n;
+    q('#bk-un').style.display = n ? '' : 'none';
   };
 
   const apply = (mark) => {
@@ -190,22 +169,63 @@ export function openBulk(opts = {}) {
     haptic(14);
     close();
     const n = changed.reduce((s, c) => s + c.list.length, 0);
-    if (!n) {
-      toast(mark ? 'كله متعلّم خلاص' : 'مفيش حاجة متعلّمة في اللي اخترته');
-    } else {
-      toast(mark ? `اتعلّم ${ar(n)} إصحاح` : `اتشال تعليم ${ar(n)} إصحاح`, {
-        label: 'تراجع',
-        fn: () => {
-          for (const c of changed) {
-            if (mark) unmarkChapters(c.book, c.list);
-            else markChapters(c.book, c.list, { backfill: true });
-          }
-          if (typeof opts.onDone === 'function') opts.onDone();
-        },
-      });
-    }
+    if (!n) toast(mark ? 'كله متعلّم خلاص' : 'مفيش حاجة متعلّمة في اللي اخترته');
+    else toast(mark ? `اتعلّم ${ar(n)} إصحاح` : `اتشال تعليم ${ar(n)} إصحاح`, {
+      label: 'تراجع',
+      fn: () => {
+        for (const c of changed) {
+          if (mark) unmarkChapters(c.book, c.list);
+          else markChapters(c.book, c.list, { backfill: true });
+        }
+        if (typeof opts.onDone === 'function') opts.onDone();
+      },
+    });
     if (typeof opts.onDone === 'function') opts.onDone();
   };
 
-  draw();
+  q('#bk-x').onclick = close;
+  wrap.onclick = (e) => { if (e.target === wrap) close(); };
+  wrap.querySelectorAll('.bk-tabs button').forEach(b => {
+    b.onclick = () => {
+      state.mode = b.dataset.m;
+      if (state.mode === 'range' && state.picked.size) state.rangeBook = [...state.picked][0];
+      sync();
+    };
+  });
+  wrap.querySelectorAll('.bk-ttabs button').forEach(b => {
+    b.onclick = () => { state.test = Number(b.dataset.t); sync(); };
+  });
+  wrap.querySelectorAll('.bk-book').forEach(b => {
+    b.onclick = () => {
+      const id = b.dataset.b;
+      if (state.picked.has(id)) state.picked.delete(id); else state.picked.add(id);
+      sync();
+    };
+  });
+  wrap.querySelectorAll('.bk-preset').forEach(b => {
+    b.onclick = () => {
+      const x = PRESETS.find(y => y.id === b.dataset.p);
+      if (!x) return;
+      const ids = x.books();
+      if (!ids.length) return;
+      const allIn = ids.every(id => state.picked.has(id));
+      if (allIn) ids.forEach(id => state.picked.delete(id));
+      else ids.forEach(id => state.picked.add(id));
+      sync();
+    };
+  });
+  q('#bk-book').onchange = (e) => {
+    state.rangeBook = e.target.value;
+    const b = bookInfo(state.rangeBook);
+    const max = b ? b.chapters : 1;
+    state.from = 1;
+    state.to = Math.min(Math.max(1, state.to), max);
+    sync();
+  };
+  q('#bk-from').oninput = (e) => { state.from = Math.max(1, Number(e.target.value) || 1); sync(); };
+  q('#bk-to').oninput = (e) => { state.to = Math.max(1, Number(e.target.value) || 1); sync(); };
+  q('#bk-go').onclick = () => apply(true);
+  q('#bk-un').onclick = () => apply(false);
+
+  sync();
 }

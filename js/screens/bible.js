@@ -1,9 +1,9 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=150';
-import { ar, esc } from '../lib/format.js?v=150';
-import { booksByTestament, bookInfo } from '../lib/bible.js?v=150';
-import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=150';
-import { lukaFor } from '../lib/luka.js?v=150';
-import { openBulk } from '../lib/bulk.js?v=150';
+import { icon, toast, haptic } from '../lib/ui.js?v=151';
+import { ar, esc } from '../lib/format.js?v=151';
+import { booksByTestament, bookInfo } from '../lib/bible.js?v=151';
+import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=151';
+import { lukaFor } from '../lib/luka.js?v=151';
+import { openBulk } from '../lib/bulk.js?v=151';
 
 export async function renderBible(view) {
   const ot = booksByTestament(1), nt = booksByTestament(2);
@@ -91,6 +91,20 @@ export async function renderChapters(view, bookId) {
     wire();
   };
 
+  // بنحدّث الخلية نفسها وبس — إعادة رسم الصفحة كلها كانت بترجّع السكرول لفوق
+  // كل ما يدوس على إصحاح، فكان مستحيل يعلّم أسفار طويلة.
+  const paintCell = (c) => {
+    const el = view.querySelector(`.chcell[data-c="${c}"]`);
+    if (!el) return;
+    const r = isRead(bookId, c);
+    el.classList.toggle('read', r);
+    const tick = el.querySelector('.tick');
+    if (r && !tick) el.insertAdjacentHTML('beforeend', `<i class="tick">${icon('check')}</i>`);
+    if (!r && tick) tick.remove();
+    const sub = view.querySelector('.appbar .sub');
+    if (sub) sub.textContent = `${ar(countRead(b))} من ${ar(b.chapters)} إصحاح معلّم`;
+  };
+
   const toggle = c => {
     if (isRead(bookId, c)) {
       unmarkRead(bookId, c);
@@ -103,7 +117,7 @@ export async function renderChapters(view, bookId) {
       haptic(12);
       toast('اتحفظ إنك خلصته');
     }
-    draw();
+    paintCell(c);
   };
 
   const wire = () => {

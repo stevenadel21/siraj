@@ -428,8 +428,9 @@ a.badge{padding:7px 12px}
 .fschip.on{background:var(--gold-soft);border-color:rgba(216,169,79,.4);color:var(--gold)}
 .chcell.marking{border-style:dashed}
 .chcell.marking.read{border-style:solid}
-.chcell .tick{position:absolute;top:4px;left:5px;color:var(--gold);line-height:0}
-.chcell .tick svg{width:11px;height:11px;stroke-width:2.6}
+/* العلامة كانت فوق شمال وبتلمس رقم الإصحاح في الأسفار الطويلة (١١٩، ١٥٠) — نزّلناها تحت */
+.chcell .tick{position:absolute;bottom:3px;left:4px;color:var(--gold);line-height:0;opacity:.95}
+.chcell .tick svg{width:10px;height:10px;stroke-width:2.8}
 .switch .lab span{line-height:1.5}
 
 /* ---- فيديو التفسير ---- */
