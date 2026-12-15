@@ -1,7 +1,7 @@
-import { icon, toast, themeWipe } from '../lib/ui.js?v=72';
-import { esc } from '../lib/format.js?v=72';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=72';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=72';
+import { icon, toast, themeWipe } from '../lib/ui.js?v=73';
+import { esc } from '../lib/format.js?v=73';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=73';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=73';
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -39,7 +39,7 @@ export async function renderSettings(view) {
         ${FONTS.map(f => `<button data-font="${f.id}" class="${(d.font || 'sans') === f.id ? 'on' : ''}">
           <b>${f.label}</b><i>${f.sub}</i></button>`).join('')}
       </div>
-      <p class="tiny muted" style="margin:9px 0 0">«واضح» هو الافتراضي. «نسخ» هو الخط التقليدي لو بتحبه.</p>
+      <p class="tiny muted" style="margin:9px 0 0">«نسخ» هو الافتراضي — خط المصاحف، تقيل وواضح. «واضح» أبسط وأخف لو بتحبه.</p>
     </div>
 
     <div class="switch">
