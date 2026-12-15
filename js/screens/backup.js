@@ -1,7 +1,7 @@
-import { icon, toast } from '../lib/ui.js?v=187';
-import { ar, dateLong } from '../lib/format.js?v=187';
-import { store, persist, initStore } from '../lib/state.js?v=187';
-import { kvSet, put, clear } from '../lib/db.js?v=187';
+import { icon, toast } from '../lib/ui.js?v=188';
+import { ar, dateLong } from '../lib/format.js?v=188';
+import { store, persist, initStore } from '../lib/state.js?v=188';
+import { kvSet, put, clear } from '../lib/db.js?v=188';
 
 function stamp(d = new Date()) {
   const p = n => String(n).padStart(2, '0');
@@ -78,6 +78,20 @@ export async function renderBackup(view) {
       const payload = await collect();
       const text = JSON.stringify(payload);
       const name = `siraj-${stamp()}.json`;
+      // جوه التطبيق: WebView مبيعملش تنزيل من blob، فبنكتب الملف من الجسر
+      const N = window.SirajNative;
+      if (N && typeof N.saveText === 'function') {
+        let ok = false;
+        try { ok = N.saveText(name, text) === true; } catch (e) { ok = false; }
+        if (!ok) { toast('ماعرفتش أحفظ الملف'); return; }
+        store.data.lastExport = new Date().toISOString();
+        persist();
+        toast('النسخة اتحفظت في التنزيلات');
+        renderBackup(view);
+        return;
+      }
+      // WebView من غير جسر (نسخة قديمة): التنزيل مش هينفع، فمنقولش إنها جاهزة
+      if (/; wv\)/.test(navigator.userAgent)) { toast('ماعرفتش أحفظ الملف'); return; }
       const file = new File([text], name, { type: 'application/json' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {

@@ -1,6 +1,6 @@
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=187';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=187';
-import { store, HOURS, prayedToday, markPrayed, nextHour, prayedPct, currentHour } from '../lib/state.js?v=187';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=188';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=188';
+import { store, HOURS, prayedToday, markPrayed, nextHour, prayedPct, currentHour } from '../lib/state.js?v=188';
 
 let data = null;
 async function agpeyaData() {
