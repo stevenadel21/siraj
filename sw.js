@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v116';
+const VERSION = 'siraj-v117';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
@@ -6,7 +6,7 @@ const SHELL = [
   'js/screens/home.js', 'js/screens/bible.js', 'js/screens/reading.js', 'js/screens/agpeya.js',
   'js/screens/recorder.js', 'js/screens/notebook.js', 'js/screens/progress.js', 'js/screens/settings.js', 'js/screens/plan.js', 'js/screens/backfill.js', 'js/screens/notify.js', 'js/screens/backup.js', 'js/screens/plans.js', 'js/screens/shared.js',
   'data/bible/books.json', 'data/agpeya.json', 'data/verses.json', 'data/luka.json',
-  'data/fathers/MAT.json', 'data/fathers/MRK.json', 'data/fathers/LUK.json', 'data/fathers/JHN.json',
+  'data/fathers/MAT.json', 'data/fathers/MRK.json', 'data/fathers/LUK.json', 'data/fathers/JHN.json', 'data/fathers/PSA.json',
   'fonts/cairo-400.woff2', 'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex-400.woff2',
   'fonts/plex-500.woff2', 'fonts/plex-600.woff2', 'fonts/plex-700.woff2',
   'icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
