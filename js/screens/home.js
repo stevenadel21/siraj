@@ -19,7 +19,7 @@ export async function renderHome(view) {
       <span class="ic">${icon(t === 'ot' ? 'agpeya' : 'cross')}</span>
       <span class="spacer" style="text-align:right">
         <span class="ttl" style="display:block">${esc(p.info.name)} ${ar(p.ch)}</span>
-        <span class="meta" style="display:block">${t === 'ot' ? 'العهد القديم' : 'العهد الجديد'} · ${ar(p.info.counts[p.ch - 1])} آية</span>
+        <span class="meta" style="display:block">${t === 'ot' ? 'العهد القديم' : 'العهد الجديد'} (${ar(p.info.counts[p.ch - 1])} آية)</span>
       </span>
       <span class="done">${icon('check')}</span>
     </a>`;

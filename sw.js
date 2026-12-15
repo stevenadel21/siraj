@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v2';
+const VERSION = 'siraj-v3';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
@@ -34,18 +34,19 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
 
   const isDoc = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html');
+  const isCode = /\.(js|css|webmanifest)$/.test(url.pathname);
   const isData = url.pathname.includes('/data/');
 
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
     // الصفحة: الشبكة الأول (علشان التحديثات توصل)، والكاش لو مفيش نت
-    if (isDoc) {
+    if (isDoc || isCode) {
       try {
         const res = await fetch(req);
-        if (res && res.ok) cache.put('index.html', res.clone());
+        if (res && res.ok) cache.put(isDoc ? 'index.html' : req, res.clone());
         return res;
       } catch (err) {
-        const hit = await cache.match('index.html');
+        const hit = await cache.match(isDoc ? 'index.html' : req, { ignoreSearch: true });
         if (hit) return hit;
         throw err;
       }
