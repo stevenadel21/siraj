@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=71';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=71';
-import { bookInfo, booksByTestament, getChapter, refName } from '../lib/bible.js?v=71';
-import { lukaFor } from '../lib/luka.js?v=71';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=71';
+import { icon, toast, haptic } from '../lib/ui.js?v=72';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=72';
+import { bookInfo, booksByTestament, getChapter, refName } from '../lib/bible.js?v=72';
+import { lukaFor } from '../lib/luka.js?v=72';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=72';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);

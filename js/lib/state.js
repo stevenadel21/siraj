@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=71';
-import { dayKey, daysAgoKey } from './format.js?v=71';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=71';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=72';
+import { dayKey, daysAgoKey } from './format.js?v=72';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=72';
 
 export const FS = [0.86, 0.94, 1, 1.1, 1.22];
 
@@ -256,6 +256,20 @@ export function unmarkRead(book, ch) {
   persist();
   return { wasRead: true, testament: t };
 }
+// الرجوع عن «تم»: بيرجّع مؤشر الخطة على الإصحاح اللي اتشال، لو كان عدّاه
+export function restorePlanPos(t, book, ch) {
+  const p = store.data.pos[t];
+  if (!p) return false;
+  const order = booksByTestament(t === 'nt' ? 2 : 1).map(b => b.id);
+  const want = order.indexOf(book);
+  const have = order.indexOf(p.book);
+  if (want < 0) return false;
+  if (have > want || (have === want && p.ch > ch)) {
+    p.book = book; p.ch = ch; persist(); return true;
+  }
+  return false;
+}
+
 export function advancePlan(t) {
   const p = store.data.pos[t];
   const b = bookInfo(p.book);

@@ -1,9 +1,9 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, persist } from '../lib/state.js?v=71';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=71';
-import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=71';
-import { verseOfDay } from '../lib/verse.js?v=71';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=71';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=71';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist } from '../lib/state.js?v=72';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=72';
+import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=72';
+import { verseOfDay } from '../lib/verse.js?v=72';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=72';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=72';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -90,7 +90,7 @@ export async function renderHome(view) {
       <span class="td-acts">
         <a class="td-read" href="#/read/${pt.book}/${pt.ch}">اقرأ</a>
         ${ok
-          ? `<button class="td-undo" data-u="${t}" aria-label="تراجع">↩ تم</button>`
+          ? `<button class="td-undo" data-u="${t}" aria-label="تراجع عن تم">${icon('undo')} تراجع</button>`
           : `<button class="td-mark" data-t="${t}">تم</button>`}
       </span>
     </div>`;
@@ -155,7 +155,9 @@ export async function renderHome(view) {
       const pt = day.portion[btn.dataset.u];
       if (!pt) return;
       unmarkRead(pt.book, pt.ch);
+      restorePlanPos(btn.dataset.u, pt.book, pt.ch);
       try { haptic(); } catch (e) {}
+      toast('رجعناها — مش متعلمة خلاص');
       renderHome(view);
     };
   });
