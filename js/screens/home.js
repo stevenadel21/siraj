@@ -62,7 +62,7 @@ export async function renderHome(view) {
       : `معادك ${ptime.time} · لسه فاضل ${ar(Math.max(1, remain))} دقيقة`;
 
   const hourNow = new Date().getHours();
-  const themed = document.documentElement.dataset.theme;
+  const themed = (store.data && store.data.theme) || document.documentElement.dataset.theme;
   const scene = themed ? (themed === 'light' ? 'morning' : 'night') : (hourNow >= 4 && hourNow < 12 ? 'morning' : 'night');
   const ring = (ok) => ok ? `<span class="h2-ring on">${icon('check')}</span>` : `<span class="h2-ring"></span>`;
   const card = (t) => {
