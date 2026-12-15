@@ -96,7 +96,7 @@ async function renderDay(view, key) {
       <div class="dc-coptic">${esc(day.c || '')}</div>
       <div class="dc-date">${esc(dateLine(new Date(date + 'T12:00:00')))}</div>
       ${feast ? `<div class="dc-oc">${esc(feast)}</div>` : ''}
-      ${day.oc ? `<div class="dc-oc small">${esc(day.oc)}</div>` : ''}
+      ${day.oc && !feast.includes(day.oc) ? `<div class="dc-oc small">${esc(day.oc)}</div>` : ''}
       ${fastHtml(day, date)}
     </div>
 
