@@ -32,7 +32,7 @@ export function refName(id, ch, verse) {
   if (!b) return '';
   const name = id === 'PSA' ? 'مزمور' : b.name;
   const digits = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
-  let out = `${name} ${digits(ch)}`;
-  if (verse) out += `:${digits(verse)}`;
-  return out;
+  // الإصحاح قبل الآية، ومعزولين LTR عشان الترتيب ما يتقلبش في السياق العربي
+  const num = verse ? `${digits(ch)}:${digits(verse)}` : digits(ch);
+  return `${name} \u2066${num}\u2069`;
 }
