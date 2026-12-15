@@ -1,8 +1,8 @@
-import { icon, toast } from '../lib/ui.js?v=97';
-import { store } from '../lib/state.js?v=97';
-import { ar } from '../lib/format.js?v=97';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=97';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=97';
+import { icon, toast } from '../lib/ui.js?v=98';
+import { store } from '../lib/state.js?v=98';
+import { ar } from '../lib/format.js?v=98';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=98';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=98';
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
@@ -73,13 +73,10 @@ export async function renderNotify(view) {
       ${timeField('prayer', 'وقت التذكير', c.prayer.at, !c.prayer.on)}
 
       <div class="switch">
-        <span class="lab"><b>تذكير القراية</b><span>بيوصل بس لو لسه مخلصتش قراية اليوم</span></span>
+        <span class="lab"><b>تذكير القراية</b><span>قبل ما اليوم يخلص — بيوصل بس لو لسه مخلصتش قراية اليوم</span></span>
         <button class="tgl ${c.read.on ? 'on' : ''}" data-t="read" role="switch" aria-checked="${c.read.on}"></button>
       </div>
-      <a class="switch" href="#/plan" style="margin-top:2px">
-        <span class="lab"><b>وقته من خطتك</b><span>${r.label} — ${r.time}، بيتغير من «خطتي»</span></span>
-        <span style="color:var(--dim)">${icon('chevronLeft')}</span>
-      </a>
+      ${timeField('read', 'وقت التذكير', c.read.at, !c.read.on)}
 
       <p class="small muted" style="margin:20px 2px 0;line-height:1.75">
         الإشعار بييجي في وقته بالظبط والتطبيق مفتوح أو في الخلفية. ولو التطبيق مقفول،

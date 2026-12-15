@@ -1,9 +1,10 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist } from '../lib/state.js?v=97';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=97';
-import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=97';
-import { verseOfDay } from '../lib/verse.js?v=97';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=97';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=97';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist } from '../lib/state.js?v=98';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=98';
+import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=98';
+import { verseOfDay } from '../lib/verse.js?v=98';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=98';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=98';
+import { shareVerseCard } from '../lib/card.js?v=98';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -138,11 +139,13 @@ export async function renderHome(view) {
       </div>
     </div>
 
-    <a class="h2-verse" href="#/read/${v.b}/${v.c}">
-      <span class="h2-share">${icon('share')}</span>
-      <p>«${esc(v.t)}»</p>
-      <span class="h2-vref">${esc(refName(v.b, v.c, v.v))}</span>
-    </a>
+    <div class="h2-verse">
+      <a class="h2-vbody" href="#/read/${v.b}/${v.c}">
+        <p>«${esc(v.t)}»</p>
+        <span class="h2-vref">${esc(refName(v.b, v.c, v.v))}</span>
+      </a>
+      <button class="h2-card-btn" id="verse-card" type="button">${icon('share')} اعملها كارت</button>
+    </div>
 
     ${installRow()}
   `;
@@ -231,6 +234,17 @@ export async function renderHome(view) {
     draw();
     document.body.appendChild(wrap);
   };
+  const vc = view.querySelector('#verse-card');
+  if (vc) vc.onclick = async () => {
+    const ref = refName(v.b, v.c, v.v);
+    toast('بنجهّز الكارت…');
+    try {
+      const res = await shareVerseCard(v.t, ref, 'square');
+      if (res === 'shared') toast('تمام');
+      else if (res === 'downloaded') toast('اتنزّل في الصور');
+    } catch (e) { toast('مش قادر أعمل الكارت'); }
+  };
+
   const bPlan = view.querySelector('#open-plan-change');
   if (bPlan) bPlan.onclick = () => openPicker('plan');
   const bMark = view.querySelector('#open-mark-past');
