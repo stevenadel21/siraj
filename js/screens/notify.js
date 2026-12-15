@@ -1,6 +1,34 @@
 import { icon, toast } from '../lib/ui.js';
 import { store } from '../lib/state.js';
+import { ar } from '../lib/format.js';
 import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js';
+
+function parts(v) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
+  const h = m ? Number(m[1]) : 7;
+  const mi = m ? Number(m[2]) : 0;
+  return { h, mi, h12: h % 12 === 0 ? 12 : h % 12, ap: h < 12 ? 'ص' : 'م' };
+}
+
+function compose(h12, mi, ap) {
+  const h = ap === 'ص' ? (h12 === 12 ? 0 : h12) : (h12 === 12 ? 12 : h12 + 12);
+  return `${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}`;
+}
+
+function timeField(kind, label, value, disabled) {
+  const t = parts(value);
+  const hours = Array.from({ length: 12 }, (_, i) => i + 1);
+  const mins = Array.from({ length: 12 }, (_, i) => i * 5);
+  return `<div class="tfield ${disabled ? 'off' : ''}">
+    <span class="tlab">${label}</span>
+    <div class="tpick" data-k="${kind}" ${disabled ? 'data-off="1"' : ''}>
+      <select data-part="h">${hours.map(h => `<option value="${h}" ${h === t.h12 ? 'selected' : ''}>${ar(h)}</option>`).join('')}</select>
+      <span class="tcolon">:</span>
+      <select data-part="m">${mins.map(m => `<option value="${m}" ${m === t.mi ? 'selected' : ''}>${ar(String(m).padStart(2, '0'))}</option>`).join('')}</select>
+      <select data-part="ap"><option value="ص" ${t.ap === 'ص' ? 'selected' : ''}>ص</option><option value="م" ${t.ap === 'م' ? 'selected' : ''}>م</option></select>
+    </div>
+  </div>`;
+}
 
 export async function renderNotify(view) {
   const draw = () => {
@@ -35,19 +63,13 @@ export async function renderNotify(view) {
         <span class="lab"><b>آية الصبح</b><span>آية النهار مع مرجعها</span></span>
         <button class="tgl ${c.verse.on ? 'on' : ''}" data-t="verse" role="switch" aria-checked="${c.verse.on}"></button>
       </div>
-      <div class="field ntime" data-for="verse">
-        <label>وقت الآية</label>
-        <input type="time" id="at-verse" value="${c.verse.at}" ${c.verse.on ? '' : 'disabled'}>
-      </div>
+      ${timeField('verse', 'وقت الآية', c.verse.at, !c.verse.on)}
 
       <div class="switch">
         <span class="lab"><b>تذكير الصلاة</b><span>الأجبية — صلاة الساعة اللي جاية</span></span>
         <button class="tgl ${c.prayer.on ? 'on' : ''}" data-t="prayer" role="switch" aria-checked="${c.prayer.on}"></button>
       </div>
-      <div class="field ntime" data-for="prayer">
-        <label>وقت التذكير</label>
-        <input type="time" id="at-prayer" value="${c.prayer.at}" ${c.prayer.on ? '' : 'disabled'}>
-      </div>
+      ${timeField('prayer', 'وقت التذكير', c.prayer.at, !c.prayer.on)}
 
       <div class="switch">
         <span class="lab"><b>تذكير القراية</b><span>بيوصل بس لو لسه مخلصتش قراية اليوم</span></span>
@@ -91,15 +113,23 @@ export async function renderNotify(view) {
         else draw();
       };
     });
-    view.querySelectorAll('input[type="time"]').forEach(inp => {
-      inp.onchange = () => {
-        const k = inp.id.replace('at-', '');
-        const next = cfg();
-        if (!/^\d{1,2}:\d{2}$/.test(inp.value)) { toast('الوقت مش مفهوم'); return; }
-        next[k].at = inp.value;
-        setCfg(next);
-        toast(`هيوصل ${fmtHM(inp.value)}`);
-      };
+    view.querySelectorAll('.tpick').forEach(box => {
+      if (box.dataset.off) return;
+      const k = box.dataset.k;
+      const read = () => compose(
+        Number(box.querySelector('[data-part="h"]').value),
+        Number(box.querySelector('[data-part="m"]').value),
+        box.querySelector('[data-part="ap"]').value
+      );
+      box.querySelectorAll('select').forEach(sel => {
+        sel.onchange = () => {
+          const v = read();
+          const next = cfg();
+          next[k].at = v;
+          setCfg(next);
+          toast(`هيوصل ${fmtHM(v)}`);
+        };
+      });
     });
   };
 

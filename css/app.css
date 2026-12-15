@@ -448,8 +448,13 @@ a.badge{padding:7px 12px}
 .ncard.ok b{color:var(--gold)}
 .ncard.warn{border-color:#7A4A3C}
 .ncard.warn b{color:#D2725B}
-.ntime{padding-top:0}
-.ntime label{font-size:12px;color:var(--muted);margin-bottom:7px}
-.ntime input[type="time"]{width:100%;padding:12px 14px;border-radius:var(--radius-sm);
-  background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-size:14px}
-.ntime input[type="time"]:disabled{opacity:.45}
+.tfield{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 0 14px;padding:12px 14px;border-radius:var(--radius-sm);
+  background:var(--card);border:1px solid var(--line)}
+.tfield.off{opacity:.45}
+.tlab{font-size:12.5px;color:var(--muted)}
+.tpick{display:flex;align-items:center;gap:6px;direction:ltr}
+.tpick select{appearance:none;-webkit-appearance:none;background:var(--card-2);color:var(--text);
+  border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:13.5px;
+  font-weight:600;text-align:center;min-width:52px}
+.tpick .tcolon{color:var(--dim);font-weight:700}
