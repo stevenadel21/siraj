@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v31';
+const VERSION = 'siraj-v32';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
@@ -8,7 +8,7 @@ const SHELL = [
   'data/bible/books.json', 'data/agpeya.json', 'data/verses.json', 'data/luka.json',
   'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex-400.woff2',
   'fonts/plex-500.woff2', 'fonts/plex-600.woff2', 'fonts/plex-700.woff2',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'
+  'icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', e => {
@@ -121,8 +121,8 @@ async function deliverDue() {
   if (done[rec.kind] === rec.at) return;
   await self.registration.showNotification(rec.title, {
     body: rec.body || '',
-    icon: 'icons/icon-192.png',
-    badge: 'icons/icon-192.png',
+    icon: 'icons/apple-touch-icon-180.png', 'icons/icon-192.png',
+    badge: 'icons/apple-touch-icon-180.png', 'icons/icon-192.png',
     tag: rec.tag || 'siraj',
     lang: 'ar',
     dir: 'rtl',
@@ -163,8 +163,8 @@ self.addEventListener('push', e => {
   try { data = e.data ? e.data.json() : {}; } catch (err) { data = { body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(data.title || 'SIRAJ', {
     body: data.body || '',
-    icon: 'icons/icon-192.png',
-    badge: 'icons/icon-192.png',
+    icon: 'icons/apple-touch-icon-180.png', 'icons/icon-192.png',
+    badge: 'icons/apple-touch-icon-180.png', 'icons/icon-192.png',
     tag: data.tag || 'siraj',
     lang: 'ar',
     dir: 'rtl',

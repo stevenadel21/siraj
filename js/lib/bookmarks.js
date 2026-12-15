@@ -17,7 +17,7 @@ const FAMILY = {
 
 const COLOR = {
   law: '#C89A3E', hist: '#A9762F', wisdom: '#4E7A57', major: '#3E6486',
-  minor: '#6E5A8C', gospel: '#B4543E', acts: '#4E7A7A', paul: '#5F7A3E',
+  minor: '#6E5A8C', gospel: '#B4543E', acts: '#4E7A7A', paul: '#7B4A66',
   cath: '#8A6A4A', rev: '#8C6A2F',
 };
 
