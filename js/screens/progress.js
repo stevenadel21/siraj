@@ -1,6 +1,6 @@
-import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=90';
-import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=90';
-import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=90';
+import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=91';
+import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=91';
+import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=91';
 
 export async function renderProgress(view) {
   const d = store.data;

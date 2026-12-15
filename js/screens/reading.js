@@ -1,9 +1,9 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=90';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=90';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=90';
-import { lukaFor } from '../lib/luka.js?v=90';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=90';
-import { shareVerseCard } from '../lib/card.js?v=90';
+import { icon, toast, haptic } from '../lib/ui.js?v=91';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=91';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=91';
+import { lukaFor } from '../lib/luka.js?v=91';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=91';
+import { shareVerseCard } from '../lib/card.js?v=91';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -36,8 +36,11 @@ function lukaHtml(lk, b, ch) {
       <a class="btn btn-gold btn-sm" href="${esc(lk.playlist.url)}" target="_blank" rel="noopener">${icon('play')} سلسلة ${esc(b.name)}</a>
     </div>`;
   }
-  // مفيش مصدر متأكد للسفر ده — منخترعش رابط، والبلوك مبيظهرش خالص
-  return '';
+  // مفيش بيانات للسفر (أو الملف ماوصلش) — بنعرض القناة بدل ما البلوك يختفي
+  return `<div class="luka">${head}
+    <p class="tiny muted" style="margin:0 0 11px">التفسير على قناة ${esc(lk.channelName)} — دوّر على الإصحاح ده هناك.</p>
+    <a class="btn btn-ghost btn-sm" href="${esc(lk.search)}" target="_blank" rel="noopener">${icon('play')} افتح القناة</a>
+  </div>`;
 }
 
 const COLORS = [
@@ -183,6 +186,16 @@ export async function renderReading(view, bookId, ch) {
               : ''}
             <div id="quiz-slot"></div>
             <div id="luka-slot">${lukaHtml(lk, b, ch)}</div>
+            ${chapterRefs.length ? `<div class="myrefs">
+              <div class="myrefs-h">تأملاتك على الإصحاح · ${chapterRefs.length}</div>
+              ${chapterRefs.map(r => `<a class="myref" href="#/rec/${bookId}/${ch}${r.verse ? '/' + r.verse : ''}">
+                <span class="myref-t">${r.kind === 'voice' ? 'تسجيل صوتي' + (r.dur ? ` · ${Math.round(r.dur)} ث` : '') : esc((r.text || '').slice(0, 160))}</span>
+                <span class="myref-r">${r.verse ? esc(refName(bookId, ch, r.verse)) : esc(b.name) + ' ' + ch}</span>
+              </a>`).join('')}
+            </div>` : `<div class="myrefs myrefs-empty">
+              <div class="myrefs-h">تأملاتك على الإصحاح</div>
+              <a class="myref-add" href="#/rec/${bookId}/${ch}">${icon('pen')} اكتب أو سجّل تأملك على الإصحاح ده</a>
+            </div>`}
             <div class="chnav">
               ${prev ? `<a class="btn btn-ghost btn-sm" href="#/read/${prev.book}/${prev.ch}">${icon('chevronRight')} السابق</a>` : ''}
               ${next ? `<a class="btn btn-ghost btn-sm" href="#/read/${next.book}/${next.ch}">التالي ${icon('chevronLeft')}</a>` : ''}
