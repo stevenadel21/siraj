@@ -806,7 +806,7 @@ html[data-theme="light"] .paper{filter:drop-shadow(0 11px 13px rgba(74,50,20,.34
   box-shadow:4px 4px 0 -1px rgba(255,255,255,.05), 8px 8px 0 -2px rgba(255,255,255,.028)}
 html[data-theme="light"] .paper-under{box-shadow:4px 4px 0 -1px rgba(90,64,26,.10), 8px 8px 0 -2px rgba(90,64,26,.05)}
 .paper-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
-  padding:18px 18px 30px;scrollbar-width:none;overscroll-behavior:contain}
+  padding:18px 15px 30px;scrollbar-width:none;overscroll-behavior:contain}
 .paper-scroll::-webkit-scrollbar{display:none}
 .paper-grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E");background-size:140px 140px}
@@ -828,7 +828,7 @@ html[data-theme="light"] .paper-gutter{
 
 .view.paged .scripture{font-family:var(--read-font);font-size:calc(var(--read-size) * var(--fs));
   line-height:var(--read-lh);font-weight:var(--read-weight,400);color:var(--ink);text-align:right;text-align-last:right;
-  padding-right:32px;hyphens:none;-webkit-hyphens:none}
+  padding:0;hyphens:none;-webkit-hyphens:none}
 .view.paged .scripture .v{display:inline;position:relative;border-radius:6px;
   transition:background .2s;padding:.1em 0}
 .view.paged .scripture .v .n{position:static;display:inline-block;width:1.75em;margin-inline-end:.12em;
