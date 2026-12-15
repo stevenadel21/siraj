@@ -1,10 +1,10 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=162';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=162';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=162';
-import { lukaFor } from '../lib/luka.js?v=162';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=162';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=162';
-import { shareVerseCard } from '../lib/card.js?v=162';
+import { icon, toast, haptic } from '../lib/ui.js?v=163';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=163';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=163';
+import { lukaFor } from '../lib/luka.js?v=163';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=163';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=163';
+import { shareVerseCard } from '../lib/card.js?v=163';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -167,7 +167,7 @@ export async function renderReading(view, bookId, ch) {
     <div class="rhead">
       <button class="rdchip rdchip-bk" type="button" id="chip-bk" aria-label="اختيار السفر"><span class="cv">${esc(b.name)}</span><span class="car">${icon('chevronDown')}</span></button>
       <button class="rdchip rdchip-ch" type="button" id="chip-ch" aria-label="اختيار الإصحاح"><span class="cv">${ch}</span><span class="car">${icon('chevronDown')}</span></button>
-      <button class="fschip" id="fsbtn" aria-label="حجم الخط"><span style="font-size:15px;line-height:1">أ</span><span style="font-size:10px;opacity:.8">+</span></button>
+      <button class="fschip" id="fsbtn" aria-label="حجم الخط"><span style="font-size:15px;line-height:1;white-space:nowrap">أ<span style="font-size:10px;opacity:.8;margin-inline-start:1px">+</span></span></button>
     </div>
     <div id="sizebar" class="sizes" style="display:none">
       ${[0, 1, 2, 3, 4].map(i => `<button data-s="${i}" class="${d.fs === i ? 'on' : ''}">${['ص', 'ص+', 'م', 'م+', 'ك'][i]}</button>`).join('')}
