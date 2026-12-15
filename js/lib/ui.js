@@ -1,4 +1,4 @@
-import { esc, ar } from './format.js?v=157';
+import { esc, ar } from './format.js?v=158';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
@@ -90,7 +90,7 @@ export function crossFigure(pct, size = 150) {
       <linearGradient id="${id}g" x1="0" y1="1" x2="0" y2="0">
         <stop offset="0" stop-color="#C4933C"/><stop offset="1" stop-color="#EDCC8C"/>
       </linearGradient>
-      <clipPath id="${id}c"><rect x="0" y="${h - fillH}" width="120" height="${fillH}"/></clipPath>
+      <clipPath id="${id}c"><rect x="0" y="0" width="120" height="${h}" style="transform:translateY(${(1 - Math.max(0, Math.min(1, pct))) * h}px);transition:transform .9s cubic-bezier(.22,.61,.36,1)"/></clipPath>
     </defs>
     <path d="M50 8h20v34h42v18H70v92H50V60H8V42h42z" fill="url(#${id}g)" clip-path="url(#${id}c)" opacity=".92"/>
     <path d="M50 8h20v34h42v18H70v92H50V60H8V42h42z" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity=".55"/>
@@ -107,7 +107,7 @@ export function templeFigure(pct, size = 150) {
       <linearGradient id="${id}g" x1="0" y1="1" x2="0" y2="0">
         <stop offset="0" stop-color="#C4933C"/><stop offset="1" stop-color="#EDCC8C"/>
       </linearGradient>
-      <clipPath id="${id}c"><rect x="0" y="${h - fillH}" width="160" height="${fillH}"/></clipPath>
+      <clipPath id="${id}c"><rect x="0" y="0" width="160" height="${h}" style="transform:translateY(${(1 - Math.max(0, Math.min(1, pct))) * h}px);transition:transform .9s cubic-bezier(.22,.61,.36,1)"/></clipPath>
     </defs>
     <path d="${body}" fill="url(#${id}g)" clip-path="url(#${id}c)" opacity=".92"/>
     <path d="${body}" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity=".55"/>

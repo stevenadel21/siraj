@@ -1269,3 +1269,20 @@ html[data-theme="light"] .h2-card-btn{background:rgba(255,255,255,.55);border-co
 
 /* تاب المدى قصير وبسطر واحد — النص الطويل كان بيتقسم سطرين ويتقص */
 .bk-tabs button{white-space:nowrap;height:42px;padding:0 8px;font-size:14px}
+
+/* ── تنفّس أوسع: المحتوى كان لازق في بعضه ───────────────────────── */
+:root{--read-lh:1.86}
+html[data-font="naskh"]{--read-lh:1.88}
+.reader{padding:0 22px calc(var(--nav-h) + 22px)}
+.card{padding:18px}
+.bookitem{padding:16px}
+.bf-item{padding:15px 15px;margin-bottom:10px}
+.chgrid{gap:10px}
+.pagehead{padding:6px 2px 16px}
+.td-h{margin:22px 2px 10px}
+.myrefs{padding:16px}
+.fr-card{padding:14px}
+.scripture .v{padding-bottom:.42em}
+.hero-figure{padding:18px 16px 14px}
+.kpis{gap:12px}
+.bulk-card{padding:18px}
