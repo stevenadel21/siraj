@@ -1263,3 +1263,6 @@ html[data-theme="light"] .h2-card-btn{background:rgba(255,255,255,.55);border-co
 
 /* نص تاب المدى كان بيتقص من الجناب في الشاشة الضيقة */
 .bk-tabs button{font-size:13.5px;padding:0 6px;white-space:nowrap}
+
+/* تاب المدى بيتقسم سطرين بدل ما يتقص */
+.bk-tabs button{white-space:normal;line-height:1.2;height:44px;padding:4px 8px;text-align:center}
