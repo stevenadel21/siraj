@@ -16,12 +16,12 @@
   --nav-h:68px;
   --fs:1;
   --ease:cubic-bezier(.22,.61,.36,1);
-  --read-font:'Scheherazade New',Amiri,serif;
-  --read-lh:1.75;
+  --read-font:'Noto Naskh Arabic',Amiri,serif;
+  --read-lh:1.7;
   --read-size:32px;
   --read-weight:700;
 }
-html[data-font="naskh"]{--read-font:'Scheherazade New',Amiri,serif;--read-lh:1.75;--read-size:32px;--read-weight:700}
+html[data-font="naskh"]{--read-font:'Noto Naskh Arabic',Amiri,serif;--read-lh:1.7;--read-size:32px;--read-weight:700}
 html[data-font="sans"]{--read-font:Cairo,Plex,system-ui,-apple-system,"Segoe UI",sans-serif;--read-lh:2;--read-size:22px;--read-weight:400}
 html[data-theme="dark"]{
   --bg:#1A1611; --bg-2:#201A14; --bg-3:#241E17;

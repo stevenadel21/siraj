@@ -1,11 +1,11 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=78';
-import { ar, esc, dateLong } from '../lib/format.js?v=78';
-import { bookInfo, booksByTestament } from '../lib/bible.js?v=78';
+import { icon, toast, haptic } from '../lib/ui.js?v=79';
+import { ar, esc, dateLong } from '../lib/format.js?v=79';
+import { bookInfo, booksByTestament } from '../lib/bible.js?v=79';
 import {
   store, PLAN_TIMES, WEEK_NAMES, planFor, planTime, planWeek, isPlanDay,
   enabledTestaments, setTestamentOn, toggleWeekDay, setAllWeek, setPlanTime,
   setPlanPos, planEstimate, isRead, bookProgress,
-} from '../lib/state.js?v=78';
+} from '../lib/state.js?v=79';
 
 const tLabel = t => (t === 'ot' ? 'العهد القديم' : 'العهد الجديد');
 
