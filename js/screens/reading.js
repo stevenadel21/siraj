@@ -1,10 +1,10 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=185';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=185';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=185';
-import { lukaFor } from '../lib/luka.js?v=185';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=185';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=185';
-import { shareVerseCard } from '../lib/card.js?v=185';
+import { icon, toast, haptic } from '../lib/ui.js?v=186';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=186';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=186';
+import { lukaFor } from '../lib/luka.js?v=186';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=186';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=186';
+import { shareVerseCard } from '../lib/card.js?v=186';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -603,7 +603,9 @@ export async function renderReading(view, bookId, ch) {
       try {
         const r = await shareVerseCard(cur.text, refName(bookId, ch, cur.v), kind);
         if (r === 'shared') toast('تمام');
+        else if (r === 'saved') toast('اتحفظ في الصور');
         else if (r === 'downloaded') toast('اتنزّل في الصور');
+        else if (r === 'failed') toast('مش قادر أحفظ الكارت هنا');
       } catch (e) { toast('مش قادر أعمل الكارت'); }
     };
   });

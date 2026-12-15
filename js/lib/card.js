@@ -146,6 +146,18 @@ export function cardFile(canvas, name) {
 export async function shareVerseCard(text, ref, kind) {
   const canvas = await renderCard(text, ref, kind);
   const file = await cardFile(canvas, `siraj-${kind}.png`);
+  const name = `siraj-${kind}.png`;
+  // جوه التطبيق: WebView مبيعرفش لا Web Share ولا تنزيل blob، فبنمر على الجسر
+  const N = window.SirajNative;
+  if (N && typeof N.shareImage === 'function') {
+    let dataUrl = '';
+    try { dataUrl = canvas.toDataURL('image/png'); } catch (e) { dataUrl = ''; }
+    if (dataUrl) {
+      try { if (N.shareImage(dataUrl, name) === true) return 'shared'; } catch (e) {}
+      try { if (N.saveImage(dataUrl, name)) return 'saved'; } catch (e) {}
+    }
+    return 'failed';
+  }
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title: 'SIRAJ' });
@@ -154,10 +166,12 @@ export async function shareVerseCard(text, ref, kind) {
   } catch (e) {
     if (e && e.name === 'AbortError') return 'cancelled';
   }
+  // WebView من غير جسر (نسخة قديمة من التطبيق): التنزيل مش هينفع، فمنقولش إنه اتنزّل
+  if (/; wv\)/.test(navigator.userAgent)) return 'failed';
   const url = URL.createObjectURL(file);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `siraj-${kind}.png`;
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
   return 'downloaded';
