@@ -1,14 +1,16 @@
 /* تحديد بالجملة: سفر كامل، أو كذا سفر مرة واحدة، أو من إصحاح لإصحاح.
    بيتفتح من الرئيسية، ومن تقدمي، ومن فهرس أي سفر — نفس الشيت في كل مكان. */
-import { icon, toast, haptic } from './ui.js?v=149';
-import { ar, esc } from './format.js?v=149';
-import { booksByTestament, bookInfo } from './bible.js?v=149';
-import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=149';
+import { icon, toast, haptic } from './ui.js?v=150';
+import { ar, esc } from './format.js?v=150';
+import { booksByTestament, bookInfo } from './bible.js?v=150';
+import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=150';
 
+// قائمة الأسفار بتتحسب وقت الضغط، مش وقت تحميل الموديول — كتب الكتاب المقدس
+// بتوصل بعد كده، فحسابها بدري كان بيرجّع قائمة فاضية و«العهد الجديد كله» مكنش بيعمل حاجة.
 const PRESETS = [
-  { id: 'gospels', label: 'الأناجيل الأربعة', books: ['MAT', 'MRK', 'LUK', 'JHN'] },
-  { id: 'paul', label: 'أسفار بولس', books: ['ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL', '1TH', '2TH', '1TI', '2TI', 'TIT', 'PHM'] },
-  { id: 'nt', label: 'العهد الجديد كله', books: booksByTestament(2).map(b => b.id) },
+  { id: 'gospels', label: 'الأناجيل الأربعة', books: () => ['MAT', 'MRK', 'LUK', 'JHN'] },
+  { id: 'paul', label: 'أسفار بولس', books: () => ['ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL', '1TH', '2TH', '1TI', '2TI', 'TIT', 'PHM'] },
+  { id: 'nt', label: 'العهد الجديد كله', books: () => booksByTestament(2).map(b => b.id) },
 ];
 
 function rangeOf(bookId, from, to) {
@@ -143,9 +145,11 @@ export function openBulk(opts = {}) {
       b.onclick = () => {
         const x = PRESETS.find(y => y.id === b.dataset.p);
         if (!x) return;
-        const allIn = x.books.every(id => picked.has(id));
-        if (allIn) x.books.forEach(id => picked.delete(id));
-        else x.books.forEach(id => picked.add(id));
+        const ids = x.books();
+        if (!ids.length) return;
+        const allIn = ids.every(id => picked.has(id));
+        if (allIn) ids.forEach(id => picked.delete(id));
+        else ids.forEach(id => picked.add(id));
         draw();
       };
     });
