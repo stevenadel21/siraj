@@ -1260,3 +1260,6 @@ html[data-theme="light"] .h2-card-btn{background:rgba(255,255,255,.55);border-co
 .bulk-card button svg, .ntx > svg{width:18px;height:18px;flex:0 0 18px}
 .bk-x svg{width:16px;height:16px}
 .bk-go{overflow:hidden}
+
+/* نص تاب المدى كان بيتقص من الجناب في الشاشة الضيقة */
+.bk-tabs button{font-size:13.5px;padding:0 6px;white-space:nowrap}
