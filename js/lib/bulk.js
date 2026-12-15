@@ -1,10 +1,10 @@
 /* تحديد بالجملة: سفر كامل، أو كذا سفر مرة واحدة، أو من إصحاح لإصحاح.
    الشيت بيتبني مرة واحدة، وأي دوسة بتغيّر الحالة بس — مفيش إعادة رسم،
    علشان السكرول ما ينطّش لفوق والكتابة في الخانات ما تضيعش. */
-import { icon, toast, haptic } from './ui.js?v=173';
-import { ar, esc } from './format.js?v=173';
-import { booksByTestament, bookInfo } from './bible.js?v=173';
-import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=173';
+import { icon, toast, haptic } from './ui.js?v=174';
+import { ar, esc } from './format.js?v=174';
+import { booksByTestament, bookInfo } from './bible.js?v=174';
+import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=174';
 
 // قائمة الأسفار بتتحسب وقت الضغط، مش وقت تحميل الموديول — كتب الكتاب المقدس
 // بتوصل بعد كده، فحسابها بدري كان بيرجّع قائمة فاضية.
@@ -17,6 +17,13 @@ const PRESETS = [
 /* الوحدة لازم تفضل مع الرقم: «التكوين ٥٠» لوحدها بتتقرا كأنها إشارة لسفر التكوين إصحاح ٥٠ */
 function chWord(n) {
   return n === 1 ? 'إصحاح' : n === 2 ? 'إصحاحين' : n <= 10 ? 'إصحاحات' : 'إصحاح';
+}
+
+/* الخانات بتعرض أرقام عربية زي باقي التطبيق، فبنقرا الاتنين */
+const AR_D = '٠١٢٣٤٥٦٧٨٩';
+function numOf(s) {
+  const t = String(s).replace(/[٠-٩]/g, d => String(AR_D.indexOf(d))).replace(/[^0-9]/g, '');
+  return t ? Number(t) : 0;
 }
 
 function chaptersOf(bookId) {
@@ -86,11 +93,11 @@ export function openBulk(opts = {}) {
           <div class="bk-range">
             <div>
               <label class="bk-lab" for="bk-from">من إصحاح</label>
-              <input class="bk-num" id="bk-from" type="number" inputmode="numeric" min="1" step="1" value="1">
+              <input class="bk-num" id="bk-from" type="text" inputmode="numeric" pattern="[0-9٠-٩]*" maxlength="3" autocomplete="off" value="١">
             </div>
             <div>
               <label class="bk-lab" for="bk-to">لإصحاح</label>
-              <input class="bk-num" id="bk-to" type="number" inputmode="numeric" min="1" step="1" value="1">
+              <input class="bk-num" id="bk-to" type="text" inputmode="numeric" pattern="[0-9٠-٩]*" maxlength="3" autocomplete="off" value="١">
             </div>
           </div>
           <p class="bk-hint" id="bk-range-hint"></p>
@@ -138,8 +145,8 @@ export function openBulk(opts = {}) {
     if (sel && sel.value !== state.rangeBook) sel.value = state.rangeBook;
     const f = q('#bk-from');
     const t = q('#bk-to');
-    if (f) { f.max = String(maxCh); if (document.activeElement !== f) f.value = String(state.from); }
-    if (t) { t.max = String(maxCh); if (document.activeElement !== t) t.value = String(state.to); }
+    if (f && document.activeElement !== f) f.value = ar(state.from);
+    if (t && document.activeElement !== t) t.value = ar(state.to);
     const hint = q('#bk-range-hint');
     if (hint) hint.textContent = rb ? `${esc(rb.name)} فيه ${ar(maxCh)} ${chWord(maxCh)}. مثال: أعمال لحد ٢٠ — سيب «من» على ١.` : '';
 
@@ -231,8 +238,22 @@ export function openBulk(opts = {}) {
     state.to = Math.min(Math.max(1, state.to), max);
     sync();
   };
-  q('#bk-from').oninput = (e) => { state.from = Math.max(1, Number(e.target.value) || 1); sync(); };
-  q('#bk-to').oninput = (e) => { state.to = Math.max(1, Number(e.target.value) || 1); sync(); };
+  const clampFrom = (el) => {
+    const b = bookInfo(state.rangeBook);
+    const max = b ? b.chapters : 1;
+    state.from = Math.min(max, Math.max(1, numOf(el.value) || 1));
+    sync();
+  };
+  const clampTo = (el) => {
+    const b = bookInfo(state.rangeBook);
+    const max = b ? b.chapters : 1;
+    state.to = Math.min(max, Math.max(1, numOf(el.value) || 1));
+    sync();
+  };
+  q('#bk-from').oninput = (e) => clampFrom(e.target);
+  q('#bk-to').oninput = (e) => clampTo(e.target);
+  q('#bk-from').onblur = (e) => { clampFrom(e.target); e.target.value = ar(state.from); };
+  q('#bk-to').onblur = (e) => { clampTo(e.target); e.target.value = ar(state.to); };
   q('#bk-go').onclick = () => apply(true);
   q('#bk-un').onclick = () => apply(false);
 
