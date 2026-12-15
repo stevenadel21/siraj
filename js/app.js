@@ -1,23 +1,23 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=73';
-import { icon } from './lib/ui.js?v=73';
-import { esc } from './lib/format.js?v=73';
-import { renderHome } from './screens/home.js?v=73';
-import { renderBible, renderChapters } from './screens/bible.js?v=73';
-import { renderReading } from './screens/reading.js?v=73';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=73';
-import { renderRecorder } from './screens/recorder.js?v=73';
-import { renderNotebook } from './screens/notebook.js?v=73';
-import { renderProgress } from './screens/progress.js?v=73';
-import { renderSettings } from './screens/settings.js?v=73';
-import { renderPlan } from './screens/plan.js?v=73';
-import { renderBackfill } from './screens/backfill.js?v=73';
-import { renderNotify } from './screens/notify.js?v=73';
-import { renderBackup } from './screens/backup.js?v=73';
-import { renderPlans } from './screens/plans.js?v=73';
-import { renderShared } from './screens/shared.js?v=73';
-import { bootNotify } from './lib/notify.js?v=73';
-import { bootPush } from './lib/push.js?v=73';
-import { cfg as notifyCfg } from './lib/notify.js?v=73';
+import { initStore, store, applyPrefs } from './lib/state.js?v=74';
+import { icon } from './lib/ui.js?v=74';
+import { esc } from './lib/format.js?v=74';
+import { renderHome } from './screens/home.js?v=74';
+import { renderBible, renderChapters } from './screens/bible.js?v=74';
+import { renderReading } from './screens/reading.js?v=74';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=74';
+import { renderRecorder } from './screens/recorder.js?v=74';
+import { renderNotebook } from './screens/notebook.js?v=74';
+import { renderProgress } from './screens/progress.js?v=74';
+import { renderSettings } from './screens/settings.js?v=74';
+import { renderPlan } from './screens/plan.js?v=74';
+import { renderBackfill } from './screens/backfill.js?v=74';
+import { renderNotify } from './screens/notify.js?v=74';
+import { renderBackup } from './screens/backup.js?v=74';
+import { renderPlans } from './screens/plans.js?v=74';
+import { renderShared } from './screens/shared.js?v=74';
+import { bootNotify } from './lib/notify.js?v=74';
+import { bootPush } from './lib/push.js?v=74';
+import { cfg as notifyCfg } from './lib/notify.js?v=74';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -97,7 +97,13 @@ async function route() {
 window.addEventListener('hashchange', route);
 
 async function boot() {
-  try { await initStore(); } catch (e) { console.error('store init', e); }
+  try { await initStore(); }
+  catch (e) {
+    console.error('store init', e);
+    // محاولة تانية بعد لحظة — أول فتحة على شبكة متقطعة بترجع فاضية
+    await new Promise(r => setTimeout(r, 600));
+    try { await initStore(); } catch (e2) { console.error('store init retry', e2); }
+  }
   // نطلب من المتصفح إنه مايمسحش التخزين لو الذاكرة اتملت
   if (navigator.storage && navigator.storage.persist) {
     navigator.storage.persist().then(ok => { window.__persistent = ok; }).catch(() => {});

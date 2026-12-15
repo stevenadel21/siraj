@@ -1,9 +1,9 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist } from '../lib/state.js?v=73';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=73';
-import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=73';
-import { verseOfDay } from '../lib/verse.js?v=73';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=73';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=73';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist } from '../lib/state.js?v=74';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=74';
+import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=74';
+import { verseOfDay } from '../lib/verse.js?v=74';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=74';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=74';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -121,9 +121,8 @@ export async function renderHome(view) {
 
     <h2 class="td-h">قرايتك النهاردة</h2>
     <section class="td-ward">
-      ${allDone
-        ? `<div class="td-finish">خلصت قرايتك النهاردة ✓</div>`
-        : rows}
+      ${allDone ? `<div class="td-finish">خلصت قرايتك النهاردة ✓</div>` : ''}
+      ${rows}
     </section>
 
     <a class="h2-verse" href="#/read/${v.b}/${v.c}">

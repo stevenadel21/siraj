@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=73';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=73';
-import { bookInfo, booksByTestament, getChapter, refName } from '../lib/bible.js?v=73';
-import { lukaFor } from '../lib/luka.js?v=73';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=73';
+import { icon, toast, haptic } from '../lib/ui.js?v=74';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=74';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=74';
+import { lukaFor } from '../lib/luka.js?v=74';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=74';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -89,9 +89,18 @@ function quizHtml(qs) {
 }
 
 export async function renderReading(view, bookId, ch) {
-  const b = bookInfo(bookId);
+  let b = bookInfo(bookId);
+  // لو فهرس الأسفار لسه ماوصلش (أول فتحة أو الشبكة قطعت) بنحاول تاني قبل ما نقول مش موجود
+  if (!b) { try { await loadMeta(); } catch (e) {} b = bookInfo(bookId); }
   const verses = await getChapter(bookId, ch);
-  if (!b || !verses.length) { view.innerHTML = `<div class="pagehead"><h1>الإصحاح مش موجود</h1></div>`; return; }
+  if (!b || !verses.length) {
+    view.innerHTML = `<div class="pagehead"><h1>الإصحاح مش جاهز</h1>
+        <p class="small muted">محتاج نت وصل مرة واحدة عشان نحمّل النص.</p></div>
+      <div style="padding:0 20px"><button class="btn btn-gold" id="retry-read">${icon('undo')} جرّب تاني</button></div>`;
+    const rb = view.querySelector('#retry-read');
+    if (rb) rb.onclick = () => renderReading(view, bookId, ch);
+    return;
+  }
   const d = store.data;
   const key = `${bookId}.${ch}`;
   const showTashkeel = d.tashkeel !== false;
