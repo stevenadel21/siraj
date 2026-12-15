@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v67';
+const VERSION = 'siraj-v68';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
@@ -9,7 +9,8 @@ const SHELL = [
   'fonts/cairo-400.woff2', 'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex-400.woff2',
   'fonts/plex-500.woff2', 'fonts/plex-600.woff2', 'fonts/plex-700.woff2',
   'icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
-  'icons/favicon-32.png', 'icons/badge-96.png', 'assets/notify-card.png'
+  'icons/favicon-32.png', 'icons/badge-96.png', 'assets/notify-card.png',
+  'assets/scenes/steven-night-art.jpg', 'assets/scenes/steven-morning-art.jpg'
 ];
 
 self.addEventListener('install', e => {

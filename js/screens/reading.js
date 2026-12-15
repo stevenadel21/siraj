@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=67';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=67';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=67';
-import { lukaFor } from '../lib/luka.js?v=67';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=67';
+import { icon, toast, haptic } from '../lib/ui.js?v=68';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=68';
+import { bookInfo, booksByTestament, getChapter, refName } from '../lib/bible.js?v=68';
+import { lukaFor } from '../lib/luka.js?v=68';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=68';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -76,8 +76,7 @@ async function loadQuiz(bookId, ch) {
 }
 
 function quizHtml(qs) {
-  return `<details class="quiz">
-      <summary>أسئلة على الإصحاح</summary>
+  return `<div class="quiz" id="quiz-box" hidden>
       <div class="quiz-in">
         ${qs.map((q, i) => `<div class="qz" data-i="${i}">
           <p class="qz-q">${esc(q.q)}</p>
@@ -86,7 +85,7 @@ function quizHtml(qs) {
         </div>`).join('')}
         <p class="qz-note">الأسئلة اختيارية — لو مش عايز تجاوب، كمّل عادي.</p>
       </div>
-    </details>`;
+    </div>`;
 }
 
 export async function renderReading(view, bookId, ch) {
@@ -145,6 +144,7 @@ export async function renderReading(view, bookId, ch) {
   view.innerHTML = `
     <div class="rtop">
       <div class="rnav">
+        <button class="iconbtn" id="idx-btn" aria-label="الفهرس">${icon('bookOpen')}</button>
         <a class="iconbtn" href="#/bible/${bookId}" aria-label="رجوع">${icon('chevronRight')}</a>
         ${prev ? `<a class="chbtn" href="#/read/${prev.book}/${prev.ch}" aria-label="الإصحاح السابق">›</a>` : `<span class="chbtn off">›</span>`}
         ${next ? `<a class="chbtn" href="#/read/${next.book}/${next.ch}" aria-label="الإصحاح التالي">‹</a>` : `<span class="chbtn off">‹</span>`}
@@ -172,16 +172,11 @@ export async function renderReading(view, bookId, ch) {
             ${done
               ? `<div class="t done">خلصت الإصحاح ده ✓</div>
                  <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الإكمال</button>`
-              : `<div class="t">خلصت الإصحاح؟ علّمه علشان يتحفظ في تقدمك</div>
-                 <button class="btn btn-gold btn-sm" id="markdone">${icon('check')} أيوه، خلصت</button>`}
+              : ''}
             <div id="quiz-slot"></div>
             <div id="luka-slot">${lukaHtml(lk, b, ch)}</div>
           </div>
 
-          <div class="chnav">
-            ${prev ? `<a class="btn btn-ghost btn-sm" href="#/read/${prev.book}/${prev.ch}">${icon('chevronRight')} السابق</a>` : ''}
-            ${next ? `<a class="btn btn-ghost btn-sm" href="#/read/${next.book}/${next.ch}">التالي ${icon('chevronLeft')}</a>` : ''}
-          </div>
           <p class="tiny center colophon">النص: ترجمة فان دايك ١٨٦٥ — ملف eBible.org المعلن ملك عام</p>
         </div>
         <div class="paper-grain" aria-hidden="true"></div>
@@ -204,6 +199,17 @@ export async function renderReading(view, bookId, ch) {
         </div>
         <a class="btn btn-ghost btn-sm" id="sv-reflect" style="margin-top:10px">${icon('pen')} أضف تأمل على الآية</a>
       </div>
+
+    <div class="idx-wrap" id="idx" hidden>
+      <div class="idx-card">
+        <header class="idx-h">
+          <button class="idx-bk" id="idx-all">كل الأسفار</button>
+          <b id="idx-title">${esc(b.name)}</b>
+          <button class="idx-x" id="idx-close" aria-label="قفل">${icon('close')}</button>
+        </header>
+        <div class="idx-body" id="idx-body"></div>
+      </div>
+    </div>
     </div>
   `;
 
@@ -234,12 +240,50 @@ export async function renderReading(view, bookId, ch) {
       });
     });
 
+    // ---- الفهرس: أسفار ← إصحاحات ----
+    const idxWrap = view.querySelector('#idx');
+    const idxBody = view.querySelector('#idx-body');
+    const idxTitle = view.querySelector('#idx-title');
+    const showChapters = (bid) => {
+      const info = bookInfo(bid);
+      if (!info) return;
+      idxTitle.textContent = info.name;
+      const cells = Array.from({ length: info.chapters }, (_, i) => i + 1)
+        .map(n => `<a class="idx-ch${bid === bookId && n === ch ? ' on' : ''}" href="#/read/${bid}/${n}">${ar(n)}</a>`).join('');
+      idxBody.innerHTML = `<div class="idx-grid">${cells}</div>`;
+      idxBody.scrollTop = 0;
+    };
+    const showBooks = () => {
+      idxTitle.textContent = 'الأسفار';
+      const group = (t, label) => `<div class="idx-grp">${label}</div>
+        <div class="idx-grid books">${booksByTestament(t).map(b2 =>
+          `<button class="idx-book${b2.id === bookId ? ' on' : ''}" data-b="${b2.id}">${esc(b2.name)}</button>`).join('')}</div>`;
+      idxBody.innerHTML = group(1, 'العهد القديم') + group(2, 'العهد الجديد');
+      idxBody.querySelectorAll('.idx-book').forEach(bt => {
+        bt.onclick = () => showChapters(bt.dataset.b);
+      });
+    };
+    const idxBtn = view.querySelector('#idx-btn');
+    if (idxBtn) idxBtn.onclick = () => {
+      showChapters(bookId);        // بيفتح على السفر اللي هو فيه
+      idxWrap.hidden = false;
+    };
+    const idxAll = view.querySelector('#idx-all');
+    if (idxAll) idxAll.onclick = () => showBooks();
+    const idxClose = view.querySelector('#idx-close');
+    if (idxClose) idxClose.onclick = () => { idxWrap.hidden = true; };
+    if (idxWrap) idxWrap.onclick = (e) => { if (e.target === idxWrap) idxWrap.hidden = true; };
+    if (idxBody) idxBody.onclick = (e) => {
+      const a = e.target.closest('.idx-ch');
+      if (a) idxWrap.hidden = true;
+    };
+
     // الأسئلة: بيفتح بلوك الأسئلة اللي تحت الإصحاح ويروح له
     const ceQ = pscroll.querySelector('#ce-q');
     if (ceQ) ceQ.onclick = () => {
       const dq = pscroll.querySelector('.quiz');
-      if (!dq) { toast('الأسئلة لسه مش جاهزة للإصحاح ده'); return; }
-      dq.open = true;
+      if (!dq || dq.hidden) { toast('الأسئلة لسه مش جاهزة للإصحاح ده'); return; }
+      dq.hidden = false;
       dq.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     const ceT = pscroll.querySelector('#ce-t');

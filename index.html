@@ -15,7 +15,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-startup-image" href="icons/splash-1080x1920.png">
-<link rel="stylesheet" href="css/app.css?v=67">
+<link rel="preload" as="image" href="assets/scenes/steven-night-art.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/scenes/steven-morning-art.jpg" fetchpriority="high">
+<link rel="stylesheet" href="css/app.css?v=68">
 <script>
   // بنمسك دعوة التثبيت بدري قبل ما أي حاجة تتنفّذ
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installPrompt = e; });
@@ -33,12 +35,18 @@
     <path d="M330 34 300 66 352 92"/><path d="M64 42 96 24"/><path d="M40 86 64 42"/>
   </g>
 </svg>
+<div id="splash" aria-hidden="true">
+  <svg viewBox="0 0 100 124" width="104" height="129" fill="none" aria-hidden="true">
+    <path d="M50 10 V114" stroke="#E2B76D" stroke-width="6" stroke-linecap="round"/>
+    <path d="M14 42 H86" stroke="#E2B76D" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+</div>
 <div id="app">
   <main id="view" class="view"></main>
   <nav class="nav" id="nav"></nav>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>window.addEventListener("error",e=>console.error("app error",e.message,e.filename,e.lineno));window.addEventListener("unhandledrejection",e=>console.error("app rejection",e.reason));</script>
-<script type="module" src="js/app.js?v=67"></script>
+<script type="module" src="js/app.js?v=68"></script>
 </body>
 </html>

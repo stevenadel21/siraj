@@ -1,23 +1,23 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=67';
-import { icon } from './lib/ui.js?v=67';
-import { esc } from './lib/format.js?v=67';
-import { renderHome } from './screens/home.js?v=67';
-import { renderBible, renderChapters } from './screens/bible.js?v=67';
-import { renderReading } from './screens/reading.js?v=67';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=67';
-import { renderRecorder } from './screens/recorder.js?v=67';
-import { renderNotebook } from './screens/notebook.js?v=67';
-import { renderProgress } from './screens/progress.js?v=67';
-import { renderSettings } from './screens/settings.js?v=67';
-import { renderPlan } from './screens/plan.js?v=67';
-import { renderBackfill } from './screens/backfill.js?v=67';
-import { renderNotify } from './screens/notify.js?v=67';
-import { renderBackup } from './screens/backup.js?v=67';
-import { renderPlans } from './screens/plans.js?v=67';
-import { renderShared } from './screens/shared.js?v=67';
-import { bootNotify } from './lib/notify.js?v=67';
-import { bootPush } from './lib/push.js?v=67';
-import { cfg as notifyCfg } from './lib/notify.js?v=67';
+import { initStore, store, applyPrefs } from './lib/state.js?v=68';
+import { icon } from './lib/ui.js?v=68';
+import { esc } from './lib/format.js?v=68';
+import { renderHome } from './screens/home.js?v=68';
+import { renderBible, renderChapters } from './screens/bible.js?v=68';
+import { renderReading } from './screens/reading.js?v=68';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=68';
+import { renderRecorder } from './screens/recorder.js?v=68';
+import { renderNotebook } from './screens/notebook.js?v=68';
+import { renderProgress } from './screens/progress.js?v=68';
+import { renderSettings } from './screens/settings.js?v=68';
+import { renderPlan } from './screens/plan.js?v=68';
+import { renderBackfill } from './screens/backfill.js?v=68';
+import { renderNotify } from './screens/notify.js?v=68';
+import { renderBackup } from './screens/backup.js?v=68';
+import { renderPlans } from './screens/plans.js?v=68';
+import { renderShared } from './screens/shared.js?v=68';
+import { bootNotify } from './lib/notify.js?v=68';
+import { bootPush } from './lib/push.js?v=68';
+import { cfg as notifyCfg } from './lib/notify.js?v=68';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -112,6 +112,12 @@ async function boot() {
     } catch (e) { console.warn('sw', e); }
   }
   document.body.classList.add('ready');
+  // الشاشة الافتتاحية بتقفل أول ما التطبيق يبقى جاهز، مش بعد وقت ثابت
+  const sp = document.getElementById('splash');
+  if (sp) {
+    sp.classList.add('gone');
+    setTimeout(() => sp.remove(), 300);
+  }
 }
 
 boot();
