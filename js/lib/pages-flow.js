@@ -34,9 +34,10 @@ export function paginateFlow({ verses, headHtml = '', width, availH, cls = '' })
     `overflow:hidden;visibility:hidden;pointer-events:none`;
   document.body.appendChild(probe);
 
+  let budget = availH;
   const fits = (inner) => {
     probe.innerHTML = inner;
-    return probe.scrollHeight <= availH + 1;
+    return probe.scrollHeight <= budget + 1;
   };
 
   const headH = headHtml ? (() => {
@@ -47,19 +48,19 @@ export function paginateFlow({ verses, headHtml = '', width, availH, cls = '' })
   const pages = [];
   let cur = [];
   let firstVerse = 0;
-  let budgetH = availH - headH;
+  budget = availH - headH;
 
   const flush = () => {
     if (!cur.length) return;
     pages.push({ items: cur, firstVerse });
     cur = [];
     firstVerse = 0;
-    budgetH = availH;
+    budget = availH;
   };
 
   // بنقيس بصندوق بارتفاع الميزانية الحالية
-  const setBudget = (h) => { probe.style.height = `${h}px`; };
-  setBudget(budgetH);
+  const setBudget = () => { probe.style.height = `${budget}px`; };
+  setBudget();
 
   for (let i = 0; i < verses.length; i++) {
     const n = verses[i].n;
@@ -88,13 +89,13 @@ export function paginateFlow({ verses, headHtml = '', width, availH, cls = '' })
       }
 
       if (best < 1) {
-        if (cur.length) { flush(); setBudget(budgetH); continue; } // جرّب على صفحة فاضية
+        if (cur.length) { flush(); setBudget(); continue; } // جرّب على صفحة فاضية
         // كلمة واحدة أطول من الصفحة: تاخدها زي ما هي والصفحة تتسكرول
         cur.push(spanHtml(n, html(toks.join('')), cont));
         if (!firstVerse) firstVerse = n;
         toks = [];
         flush();
-        setBudget(budgetH);
+        setBudget();
         break;
       }
 
@@ -103,7 +104,7 @@ export function paginateFlow({ verses, headHtml = '', width, availH, cls = '' })
       toks = words(rest(toks, best));
       cont = true; // التكملة من غير رقم
       flush();
-      setBudget(budgetH);
+      setBudget();
     }
   }
   flush();
