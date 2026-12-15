@@ -113,9 +113,32 @@ export async function renderBackup(view) {
       return;
     }
     const c = counts(payload);
-    const ok = window.confirm(`النسخة فيها ${c.read} إصحاح معلّم، ${c.saves} آية، ${c.refs} تأمل.\nهتستبدل اللي على الجهاز. نكمّل؟`);
-    if (!ok) return;
+    ask(view, c, payload, input);
+  };
+}
 
+function ask(view, c, payload, input) {
+  const sheet = document.createElement('div');
+  sheet.className = 'cfx';
+  sheet.innerHTML = `<div class="cfx-box">
+      <b>النسخة دي فيها</b>
+      <p>${ar(c.read)} إصحاح معلّم · ${ar(c.saves)} آية في الدفتر · ${ar(c.refs)} تأمل</p>
+      <p class="tiny muted">هتستبدل اللي على الجهاز دلوقتي. بعدها فيه «تراجع».</p>
+      <button class="btn btn-gold btn-sm" id="cfx-go">استورد واستبدل</button>
+      <button class="btn btn-ghost btn-sm" id="cfx-no" style="margin-top:8px">إلغاء</button>
+    </div>`;
+  document.body.appendChild(sheet);
+  const close = () => { sheet.remove(); if (input) input.value = ''; };
+  sheet.querySelector('#cfx-no').onclick = close;
+  sheet.onclick = e => { if (e.target === sheet) close(); };
+  sheet.querySelector('#cfx-go').onclick = async () => {
+    close();
+    await restore(view, payload);
+  };
+}
+
+async function restore(view, payload) {
+  {
     const prev = { data: structuredClone(store.data), saves: store.saves.slice(), reflections: store.reflections.slice() };
     try {
       await writeAll(payload);
@@ -127,5 +150,5 @@ export async function renderBackup(view) {
       toast('الاستيراد ماحصلش، وكل حاجة زي ما كانت');
       renderBackup(view);
     }
-  };
+  }
 }
