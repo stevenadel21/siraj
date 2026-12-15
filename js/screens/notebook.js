@@ -29,7 +29,7 @@ export async function renderNotebook(view) {
 
     const refsHtml = refs.length ? refs.map(r => `<div class="note-item" data-id="${esc(r.id)}">
         <div class="top">
-          <span class="ref">${esc(refName(r.book, r.ch))}</span>
+          <span class="ref">${esc(refName(r.book, r.ch, r.verse))}</span>
           <span class="badge ghost" style="font-size:10px">${r.kind === 'voice' ? 'صوت' : 'كتابة'}</span>
           ${r.anon ? '<span class="badge ghost" style="font-size:10px">بدون اسم</span>' : ''}
           <span class="spacer"></span>

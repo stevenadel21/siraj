@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v1';
+const VERSION = 'siraj-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
@@ -33,18 +33,32 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
+  const isDoc = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html');
+  const isData = url.pathname.includes('/data/');
+
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
+    // الصفحة: الشبكة الأول (علشان التحديثات توصل)، والكاش لو مفيش نت
+    if (isDoc) {
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) cache.put('index.html', res.clone());
+        return res;
+      } catch (err) {
+        const hit = await cache.match('index.html');
+        if (hit) return hit;
+        throw err;
+      }
+    }
+    // الملفات الثابتة والنصوص: كاش فورًا + تحديث في الخلفية
     const hit = await cache.match(req, { ignoreSearch: true });
     if (hit) {
-      if (url.pathname.includes('/data/')) {
-        fetch(req).then(res => { if (res && res.ok) cache.put(req, res.clone()); }).catch(() => {});
-      }
+      fetch(req).then(res => { if (res && res.ok) cache.put(req, res.clone()); }).catch(() => {});
       return hit;
     }
     try {
       const res = await fetch(req);
-      if (res && res.ok && (url.pathname.includes('/data/') || url.pathname.endsWith('.woff2'))) {
+      if (res && res.ok && (isData || url.pathname.endsWith('.woff2') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css'))) {
         cache.put(req, res.clone());
       }
       return res;

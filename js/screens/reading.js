@@ -17,7 +17,10 @@ export async function renderReading(view, bookId, ch) {
   const d = store.data;
   const showTashkeel = d.tashkeel !== false;
   const savedMap = new Map(store.saves.filter(s => s.book === bookId && s.ch === ch).map(s => [s.v, s]));
+  const chapterRefs = store.reflections.filter(r => r.book === bookId && r.ch === ch);
+  const refVerses = new Set(chapterRefs.filter(r => r.verse).map(r => r.verse));
   const done = isRead(bookId, ch);
+  const lukaUrl = 'https://www.youtube.com/@frlukamaher/search?query=' + encodeURIComponent(`${b.name} ${ch}`);
   const prev = ch > 1 ? { book: bookId, ch: ch - 1 } : null;
   const next = ch < b.chapters ? { book: bookId, ch: ch + 1 } : null;
 
@@ -25,7 +28,7 @@ export async function renderReading(view, bookId, ch) {
     const n = i + 1;
     const txt = showTashkeel ? t : noTashkeel(t);
     const sv = savedMap.get(n);
-    return `<span class="v" data-v="${n}" ${sv ? `data-color="${sv.color || 'g'}"` : ''}><span class="n">${ar(n)}</span>${esc(txt).replace(/\n/g, '<br>')}</span>`;
+    return `<span class="v ${refVerses.has(n) ? 'has-ref' : ''}" data-v="${n}" ${sv ? `data-color="${sv.color || 'g'}"` : ''}><span class="n">${ar(n)}</span>${esc(txt).replace(/\n/g, '<br>')}</span>`;
   }).join('');
 
   view.innerHTML = `
@@ -53,7 +56,9 @@ export async function renderReading(view, bookId, ch) {
            <div class="t small">${next ? `اللي بعده ${esc(b.name)} ${ar(next.ch)}` : 'ده آخر إصحاح في السفر'}</div>`
         : `<div class="t">خلصت الإصحاح؟</div>
            <button class="btn btn-gold btn-sm" id="markdone">${icon('check')} أيوه، خلصت</button>`}
-      <a class="btn btn-ghost btn-sm" href="#/rec/${bookId}/${ch}" style="margin-top:10px">${icon('pen')} أضف تأملك</a>
+      <a class="btn btn-ghost btn-sm" href="#/rec/${bookId}/${ch}" style="margin-top:10px">${icon('pen')} ${chapterRefs.length ? `عندك ${ar(chapterRefs.length)} تأمل — أضف كمان` : 'أضف تأملك'}</a>
+      <a class="btn btn-ghost btn-sm" href="${lukaUrl}" target="_blank" rel="noopener" style="margin-top:10px">${icon('play')} تبسيط الإصحاح — أبونا لوقا</a>
+      <p class="tiny muted" style="margin:10px 0 0">بيفتح نتايج البحث على قناته في يوتيوب</p>
     </div>
 
     <div class="chnav">
@@ -75,6 +80,7 @@ export async function renderReading(view, bookId, ch) {
           <button class="btn btn-gold btn-sm" id="sv-save">${icon('bookmark')} احفظ في الدفتر</button>
           <button class="btn btn-ghost btn-sm" id="sv-copy">${icon('share')} انسخ</button>
         </div>
+        <a class="btn btn-ghost btn-sm" id="sv-reflect" style="margin-top:10px">${icon('pen')} أضف تأمل على الآية</a>
       </div>
     </div>
   `;
@@ -98,6 +104,7 @@ export async function renderReading(view, bookId, ch) {
       svText.textContent = cur.text;
       svNote.value = sv ? (sv.note || '') : '';
       paintDots(sv ? (sv.color || 'g') : '');
+      view.querySelector('#sv-reflect').setAttribute('href', `#/rec/${bookId}/${ch}/${n}`);
       sheet.classList.add('open');
     });
   });

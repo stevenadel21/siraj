@@ -321,3 +321,5 @@ body.bare .view{padding-bottom:30px}
 a.badge{padding:7px 12px}
 .btn-gold svg{stroke-width:2}
 .prayer + .section-title{margin-top:26px}
+.scripture .v.has-ref .n::after{content:"●";font-size:5px;vertical-align:super;margin-right:2px;color:var(--gold);opacity:.9}
+.endnote .btn + .btn{margin-top:10px}

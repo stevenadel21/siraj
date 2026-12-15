@@ -3,7 +3,7 @@ import { ar, esc, duration } from '../lib/format.js';
 import { bookInfo, getChapter, refName } from '../lib/bible.js';
 import { store, saveReflection, persist } from '../lib/state.js';
 
-export async function renderRecorder(view, bookId, ch) {
+export async function renderRecorder(view, bookId, ch, verse = null) {
   const b = bookInfo(bookId);
   const verses = await getChapter(bookId, ch);
   const verseText = verses[0] || '';
@@ -17,7 +17,7 @@ export async function renderRecorder(view, bookId, ch) {
     </div>
 
     <div class="rec-hero">
-      <div class="badge ghost" style="margin-bottom:12px">${esc(refName(bookId, ch))}</div>
+      <div class="badge ghost" style="margin-bottom:12px">${esc(refName(bookId, ch, verse))}</div>
       <h1>ما الذي لمسك في هذا الأصحاح؟</h1>
       <p class="q">سجّل صوتك أو اكتبه — يفضل معاك بعد ما تقفل التطبيق</p>
     </div>
@@ -191,7 +191,7 @@ export async function renderRecorder(view, bookId, ch) {
     if (kind === 'voice' && !recBlob) { toast('لسه مسجلتش حاجة'); return; }
     if (kind === 'text' && !text) { toast('اكتب حاجة الأول'); return; }
     const entry = {
-      book: bookId, ch, kind, anon: anonState,
+      book: bookId, ch, verse: verse || null, kind, anon: anonState,
       text: text || '', dur: recDur || 0,
     };
     if (kind === 'voice' && recBlob) entry.audio = recBlob;

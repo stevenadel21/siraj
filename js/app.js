@@ -47,7 +47,7 @@ async function route() {
     else if (p[0] === 'read') { active = 'bible'; await renderReading(view, p[1], Number(p[2])); }
     else if (p[0] === 'agpeya' && p.length === 1) { active = 'agpeya'; await renderAgpeya(view); }
     else if (p[0] === 'agpeya') { active = 'agpeya'; await renderHour(view, p[1]); }
-    else if (p[0] === 'rec') { active = 'bible'; bare = true; await renderRecorder(view, p[1], Number(p[2])); }
+    else if (p[0] === 'rec') { active = 'bible'; bare = true; await renderRecorder(view, p[1], Number(p[2]), p[3] ? Number(p[3]) : null); }
     else if (p[0] === 'notebook') { active = 'notebook'; await renderNotebook(view); }
     else if (p[0] === 'progress') { active = 'progress'; await renderProgress(view); }
     else if (p[0] === 'settings') { active = 'home'; bare = true; await renderSettings(view); }

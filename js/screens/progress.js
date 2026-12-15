@@ -1,6 +1,6 @@
 import { icon, crossFigure, templeFigure } from '../lib/ui.js';
 import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js';
-import { store, streak, chaptersRead, prayedToday, prayedPct, bookProgress, planFor } from '../lib/state.js';
+import { store, streak, chaptersRead, prayedToday } from '../lib/state.js';
 
 export async function renderProgress(view) {
   const d = store.data;
@@ -9,9 +9,8 @@ export async function renderProgress(view) {
   const prayed = prayedToday();
 
   const ot = planFor('ot'), nt = planFor('nt');
-  const pairTotal = (ot.info?.chapters || 0) + (nt.info?.chapters || 0);
-  const pairRead = Math.round((bookProgress(ot.book) * (ot.info?.chapters || 0)) + (bookProgress(nt.book) * (nt.info?.chapters || 0)));
-  const pairPct = pairTotal ? pairRead / pairTotal : 0;
+  const otPct = read.ot / 929;
+  const ntPct = read.nt / 260;
 
   const cells = [];
   for (let i = 29; i >= 0; i--) {
@@ -28,21 +27,21 @@ export async function renderProgress(view) {
     </div>
 
     <section class="hero-figure">
-      <div class="cap"><b>خطة الكتابين</b><span>${ar(Math.round(pairPct * 100))}٪</span></div>
+      <div class="cap"><b>العهد الجديد — الصليب</b><span>${ar(Math.round(ntPct * 100))}٪</span></div>
       <div style="display:grid;place-items:center;padding:6px 0 2px">
-        ${crossFigure(pairPct, 132)}
+        ${crossFigure(ntPct, 132)}
       </div>
-      <div class="big">${esc(ot.info?.name || '')} + ${esc(nt.info?.name || '')}</div>
-      <div class="sub">${ar(pairRead)} من ${ar(pairTotal)} إصحاح في الكتابين</div>
+      <div class="big">${ar(read.nt)} من ${ar(260)} إصحاح</div>
+      <div class="sub">${ntPct > 0 ? 'الصليب بيتعبأ مع كل إصحاح تخلصه' : 'لسه مفيش إصحاح من العهد الجديد'}</div>
     </section>
 
     <section class="hero-figure" style="margin-top:16px">
-      <div class="cap"><b>صلوات النهاردة</b><span>${ar(prayed.length)} / ${ar(7)}</span></div>
+      <div class="cap"><b>العهد القديم — الهيكل</b><span>${ar(Math.round(otPct * 100))}٪</span></div>
       <div style="display:grid;place-items:center;padding:6px 0 2px">
-        ${templeFigure(prayedPct(), 132)}
+        ${templeFigure(otPct, 132)}
       </div>
-      <div class="big">${prayed.length ? 'الهيكل بيتعبأ' : 'الهيكل مستنيك'}</div>
-      <div class="sub">${prayed.length ? `${ar(prayed.length)} ساعة صلّيتها النهاردة` : 'ابدأ بأي ساعة من الأجبية'}</div>
+      <div class="big">${ar(read.ot)} من ${ar(929)} إصحاح</div>
+      <div class="sub">${otPct > 0 ? 'الهيكل بيتعبأ مع كل إصحاح تخلصه' : 'لسه مفيش إصحاح من العهد القديم'}</div>
     </section>
 
     <div class="kpis">
