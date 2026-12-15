@@ -759,11 +759,11 @@ html[data-theme="light"] .view.paged{--ink:#241D13;--ink-2:#3A2E1E;--ink-dim:#6B
 .view.paged .rtop .iconbtn,.view.paged .rtop .fschip{color:var(--ink);background:transparent;
   border:1px solid var(--paper-rule)}
 
-.desk{flex:1;min-height:0;padding:4px 11px 12px;display:flex}
+.desk{flex:1;min-height:0;padding:4px 14px 14px;display:flex}
 .paper{position:relative;flex:1;min-width:0;border-radius:5px;overflow:hidden;
-  background:linear-gradient(180deg,#2E2419 0%,#261D15 58%,#211910 100%);
+  background:linear-gradient(180deg,#3A2F22 0%,#31261B 56%,#2B2118 100%);
   box-shadow:0 26px 54px -14px rgba(0,0,0,.92), 0 5px 12px rgba(0,0,0,.55),
-             inset 0 1px 0 rgba(255,255,255,.09), inset 0 0 0 1px rgba(255,255,255,.07)}
+             inset 0 1px 0 rgba(255,255,255,.13), inset 0 0 0 1px rgba(255,255,255,.10)}
 html[data-theme="light"] .paper{background:linear-gradient(180deg,#FFFBF3 0%,#FBF4E6 60%,#F7EEDC 100%);
   box-shadow:0 20px 38px -16px rgba(74,50,20,.45), 0 3px 7px rgba(74,50,20,.2),
              inset 0 0 0 1px rgba(120,90,50,.18)}
@@ -773,7 +773,7 @@ html[data-theme="light"] .paper-under{box-shadow:4px 4px 0 -1px rgba(90,64,26,.1
 .paper-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
   padding:18px 18px 30px;scrollbar-width:none;overscroll-behavior:contain}
 .paper-scroll::-webkit-scrollbar{display:none}
-.paper-grain{position:absolute;inset:0;pointer-events:none;opacity:.17;mix-blend-mode:overlay;
+.paper-grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E");background-size:140px 140px}
 html[data-theme="light"] .paper-grain{opacity:.06;mix-blend-mode:multiply}
 .paper-gutter{position:absolute;inset:0;pointer-events:none;

@@ -1,10 +1,10 @@
-import { bookMark } from '../lib/bookmarks.js?v=56';
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js?v=56';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=56';
-import { ar, esc, greeting, dateLine } from '../lib/format.js?v=56';
-import { verseOfDay } from '../lib/verse.js?v=56';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=56';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=56';
+import { bookMark } from '../lib/bookmarks.js?v=57';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js?v=57';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=57';
+import { ar, esc, greeting, dateLine } from '../lib/format.js?v=57';
+import { verseOfDay } from '../lib/verse.js?v=57';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=57';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=57';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
