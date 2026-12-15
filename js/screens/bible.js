@@ -2,6 +2,7 @@ import { icon, toast, haptic } from '../lib/ui.js';
 import { ar, esc } from '../lib/format.js';
 import { booksByTestament, bookInfo } from '../lib/bible.js';
 import { store, isRead, markRead, unmarkRead, advancePlan } from '../lib/state.js';
+import { lukaFor } from '../lib/luka.js';
 
 export async function renderBible(view) {
   const ot = booksByTestament(1), nt = booksByTestament(2);
@@ -48,6 +49,7 @@ function countRead(b) {
 export async function renderChapters(view, bookId) {
   const b = bookInfo(bookId);
   if (!b) { view.innerHTML = `<div class="pagehead"><h1>السفر مش موجود</h1></div>`; return; }
+  const lk = await lukaFor(bookId, 1, b.name);
   let marking = false;
 
   const draw = () => {
@@ -59,6 +61,11 @@ export async function renderChapters(view, bookId) {
           <div class="sub">${ar(readCount)} من ${ar(b.chapters)} إصحاح معلّم</div></div>
         <button class="fschip ${marking ? 'on' : ''}" id="markmode">${marking ? 'تم' : 'علّم'}</button>
       </header>
+      ${lk.playlist ? `<a class="luka-row" href="${esc(lk.playlist.url)}" target="_blank" rel="noopener">
+        <span class="lk-ic">${icon('play')}</span>
+        <span class="sp">سلسلة ${esc(b.name)} على يوتيوب<span class="tiny muted">${esc(lk.channelName)}</span></span>
+        ${icon('chevronLeft')}
+      </a>` : ''}
       ${marking ? `<p class="small center" style="color:var(--gold);margin:14px 0 0">دوس على الإصحاح اللي خلصته — بيتحفظ على طول</p>` : ''}
       <div class="chgrid" style="margin-top:${marking ? '12px' : '18px'}">
         ${Array.from({ length: b.chapters }, (_, i) => i + 1).map(c => {

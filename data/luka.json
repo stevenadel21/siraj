@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "channel": {
+    "name": "أبونا لوقا ماهر",
+    "handle": "@frlukamaher",
+    "url": "https://www.youtube.com/@frlukamaher"
+  },
+  "note": "خريطة فيديوهات التفسير. books[BOOK] = { playlist, chapters: { \"1\": \"رابط الفيديو\" } }. أي إصحاح ناقص بيرجع لبحث القناة.",
+  "books": {}
+}

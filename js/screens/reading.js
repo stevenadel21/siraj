@@ -1,7 +1,30 @@
 import { icon, toast, haptic } from '../lib/ui.js';
 import { ar, esc, ordinal, noTashkeel } from '../lib/format.js';
 import { bookInfo, getChapter, refName } from '../lib/bible.js';
+import { lukaFor } from '../lib/luka.js';
 import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, removeSave, findSave, persist } from '../lib/state.js';
+
+function lukaHtml(lk, b, ch) {
+  const head = `<div class="lk-head"><span class="lk-ic">${icon('play')}</span>
+      <span class="lk-t"><b>تفسير الأصحاح</b><span>${esc(lk.channelName)}</span></span></div>`;
+  if (lk.video) {
+    return `<div class="luka">${head}
+      <a class="btn btn-gold btn-sm" href="${esc(lk.video.url)}" target="_blank" rel="noopener">${icon('play')} شاهد الفيديو</a>
+      ${lk.video.title ? `<p class="tiny muted" style="margin:9px 0 0">${esc(lk.video.title)}</p>` : ''}
+      ${lk.playlist ? `<a class="btn btn-ghost btn-sm" href="${esc(lk.playlist.url)}" target="_blank" rel="noopener" style="margin-top:9px">${icon('bookOpen')} سلسلة ${esc(b.name)} كاملة</a>` : ''}
+    </div>`;
+  }
+  if (lk.playlist) {
+    return `<div class="luka">${head}
+      <p class="tiny muted" style="margin:0 0 11px">مفيش فيديو مخصوص للأصحاح ده، بس السلسلة فيها السفر كله.</p>
+      <a class="btn btn-gold btn-sm" href="${esc(lk.playlist.url)}" target="_blank" rel="noopener">${icon('play')} سلسلة ${esc(b.name)}</a>
+    </div>`;
+  }
+  return `<div class="luka">${head}
+    <a class="btn btn-ghost btn-sm" href="${esc(lk.search)}" target="_blank" rel="noopener">${icon('play')} دوّر على ${esc(b.name)} ${ar(ch)} في قناته</a>
+    <p class="tiny muted" style="margin:10px 0 0">بيفتح نتايج البحث على قناته في يوتيوب</p>
+  </div>`;
+}
 
 const COLORS = [
   { k: 'g', hex: '#C89A3E', label: 'ذهبي' },
@@ -20,7 +43,7 @@ export async function renderReading(view, bookId, ch) {
   const chapterRefs = store.reflections.filter(r => r.book === bookId && r.ch === ch);
   const refVerses = new Set(chapterRefs.filter(r => r.verse).map(r => r.verse));
   const done = isRead(bookId, ch);
-  const lukaUrl = 'https://www.youtube.com/@frlukamaher/search?query=' + encodeURIComponent(`${b.name} ${ch}`);
+  const lk = await lukaFor(bookId, ch, b.name);
   const prev = ch > 1 ? { book: bookId, ch: ch - 1 } : null;
   const next = ch < b.chapters ? { book: bookId, ch: ch + 1 } : null;
 
@@ -58,8 +81,7 @@ export async function renderReading(view, bookId, ch) {
         : `<div class="t">خلصت الإصحاح؟ علّمه علشان يتحفظ في تقدمك</div>
            <button class="btn btn-gold btn-sm" id="markdone">${icon('check')} أيوه، خلصت</button>`}
       <a class="btn btn-ghost btn-sm" href="#/rec/${bookId}/${ch}" style="margin-top:10px">${icon('pen')} ${chapterRefs.length ? `عندك ${ar(chapterRefs.length)} تأمل — أضف كمان` : 'أضف تأملك'}</a>
-      <a class="btn btn-ghost btn-sm" href="${lukaUrl}" target="_blank" rel="noopener" style="margin-top:10px">${icon('play')} تبسيط الإصحاح — أبونا لوقا</a>
-      <p class="tiny muted" style="margin:10px 0 0">بيفتح نتايج البحث على قناته في يوتيوب</p>
+      ${lukaHtml(lk, b, ch)}
     </div>
 
     <div class="chnav">

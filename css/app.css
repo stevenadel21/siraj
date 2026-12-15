@@ -395,3 +395,22 @@ a.badge{padding:7px 12px}
 .chcell .tick{position:absolute;top:4px;left:5px;color:var(--gold);line-height:0}
 .chcell .tick svg{width:11px;height:11px;stroke-width:2.6}
 .switch .lab span{line-height:1.5}
+
+/* ---- فيديو التفسير ---- */
+.luka{margin-top:14px;padding:14px;border-radius:var(--radius-sm);background:var(--card-2);
+  border:1px solid var(--line);text-align:right}
+.lk-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.lk-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:var(--gold-soft);color:var(--gold);flex:none}
+.lk-ic svg{width:14px;height:14px}
+.lk-t b{display:block;font-size:13.5px;font-weight:600;line-height:1.4}
+.lk-t span{font-size:11px;color:var(--muted)}
+.luka .btn{width:100%}
+.luka p{text-align:right}
+
+.luka-row{display:flex;align-items:center;gap:11px;margin-top:16px;padding:12px 14px;
+  border-radius:var(--radius-sm);background:var(--card);border:1px solid var(--line);transition:transform .16s var(--ease)}
+.luka-row:active{transform:scale(.985)}
+.luka-row .sp{flex:1;font-size:13px;font-weight:600;line-height:1.4}
+.luka-row .sp .tiny{display:block;font-weight:400;margin-top:1px}
+.luka-row > svg{width:17px;height:17px;color:var(--dim)}
