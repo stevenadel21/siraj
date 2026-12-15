@@ -1,23 +1,23 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=104';
-import { icon } from './lib/ui.js?v=104';
-import { esc } from './lib/format.js?v=104';
-import { renderHome } from './screens/home.js?v=104';
-import { renderBible, renderChapters } from './screens/bible.js?v=104';
-import { renderReading } from './screens/reading.js?v=104';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=104';
-import { renderRecorder } from './screens/recorder.js?v=104';
-import { renderNotebook } from './screens/notebook.js?v=104';
-import { renderProgress } from './screens/progress.js?v=104';
-import { renderSettings } from './screens/settings.js?v=104';
-import { renderPlan } from './screens/plan.js?v=104';
-import { renderBackfill } from './screens/backfill.js?v=104';
-import { renderNotify } from './screens/notify.js?v=104';
-import { renderBackup } from './screens/backup.js?v=104';
-import { renderPlans } from './screens/plans.js?v=104';
-import { renderShared } from './screens/shared.js?v=104';
-import { bootNotify } from './lib/notify.js?v=104';
-import { bootPush } from './lib/push.js?v=104';
-import { cfg as notifyCfg } from './lib/notify.js?v=104';
+import { initStore, store, applyPrefs } from './lib/state.js?v=105';
+import { icon } from './lib/ui.js?v=105';
+import { esc } from './lib/format.js?v=105';
+import { renderHome } from './screens/home.js?v=105';
+import { renderBible, renderChapters } from './screens/bible.js?v=105';
+import { renderReading } from './screens/reading.js?v=105';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=105';
+import { renderRecorder } from './screens/recorder.js?v=105';
+import { renderNotebook } from './screens/notebook.js?v=105';
+import { renderProgress } from './screens/progress.js?v=105';
+import { renderSettings } from './screens/settings.js?v=105';
+import { renderPlan } from './screens/plan.js?v=105';
+import { renderBackfill } from './screens/backfill.js?v=105';
+import { renderNotify } from './screens/notify.js?v=105';
+import { renderBackup } from './screens/backup.js?v=105';
+import { renderPlans } from './screens/plans.js?v=105';
+import { renderShared } from './screens/shared.js?v=105';
+import { bootNotify } from './lib/notify.js?v=105';
+import { bootPush } from './lib/push.js?v=105';
+import { cfg as notifyCfg } from './lib/notify.js?v=105';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -51,7 +51,7 @@ let screens = 0;
 // الرجوع بيرجع للشاشة اللي كان فيها، ومش بيفتح الإعدادات من نفسه.
 // لو الشاشة دي أول حاجة اتفتحت (زي ما بيحصل لما يدوس على إشعار)، بيروح للرئيسية.
 window.__back = (fallback = '#/') => {
-  if (screens > 1 && history.length > 1) { window.__inAppBack = true; history.back(); }
+  if (screens > 1 && history.length > 1) history.back();
   else location.hash = fallback;
 };
 
@@ -95,14 +95,6 @@ async function route() {
 
 window.addEventListener('hashchange', route);
 
-// زرار الرجوع في أندرويد بيرجع للرئيسية على طول، مش بيمشي في تاريخ القراية
-{
-  const atHome = () => parts().length === 0;
-  window.addEventListener('popstate', () => {
-    if (window.__inAppBack) { window.__inAppBack = false; return; }
-    if (!atHome()) location.hash = '#/';
-  });
-}
 
 async function boot() {
   try { await initStore(); }
