@@ -663,8 +663,8 @@ html[data-theme="light"]{--glass:rgba(255,251,243,.88);--glass-line:rgba(90,60,2
 .h2-scene.h2-morning{background-image:url("../assets/scenes/morning-1170.webp")}
 .h2-scene.h2-night{background-image:url("../assets/scenes/night-1170.webp")}
 .h2-scene::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.10) 26%,rgba(10,6,3,.68) 62%,rgba(10,6,3,.86) 88%,rgba(10,6,3,.94) 100%)}
-html[data-theme="light"] .h2-scene::after{background:linear-gradient(180deg,rgba(255,250,242,.62) 0,rgba(255,250,242,.3) 26%,rgba(255,250,242,.8) 60%,rgba(252,246,236,.93) 88%,rgba(252,246,236,.97) 100%)}
+  background:linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.10) 26%,rgba(10,6,3,.76) 62%,rgba(10,6,3,.86) 88%,rgba(10,6,3,.94) 100%)}
+html[data-theme="light"] .h2-scene::after{background:linear-gradient(180deg,rgba(255,250,242,.4) 0,rgba(255,250,242,.14) 24%,rgba(255,250,242,.5) 58%,rgba(252,246,236,.78) 88%,rgba(252,246,236,.9) 100%)}
 .h2-scene{filter:saturate(1.05)}
 
 .h2-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:start;gap:8px;padding:10px 0 0}
