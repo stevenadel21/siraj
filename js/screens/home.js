@@ -1,11 +1,11 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=158';
-import { openBulk } from '../lib/bulk.js?v=158';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=158';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=158';
-import { verseOfDay } from '../lib/verse.js?v=158';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=158';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=158';
-import { shareVerseCard } from '../lib/card.js?v=158';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=159';
+import { openBulk } from '../lib/bulk.js?v=159';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=159';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=159';
+import { verseOfDay } from '../lib/verse.js?v=159';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=159';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=159';
+import { shareVerseCard } from '../lib/card.js?v=159';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -123,9 +123,9 @@ export async function renderHome(view) {
       const pct = r.nt / 260;
       const pc = Math.round(pct * 100);
       return `<a class="ntx" href="#/progress" aria-label="تقدمك في العهد الجديد">
-        <figure>${crossFigure(pct, 38)}</figure>
+        <figure>${crossFigure(pct, 46)}</figure>
         <div class="tx">
-          <b>العهد الجديد · ${ar(pc)}٪</b>
+          <b>العهد الجديد · ${ar(pc)}‏٪</b>
           <span>${ar(r.nt)} من ${ar(260)} إصحاح — الصليب بيتعبأ مع كل إصحاح</span>
           <div class="track"><i style="width:${(pct * 100).toFixed(1)}%"></i></div>
         </div>

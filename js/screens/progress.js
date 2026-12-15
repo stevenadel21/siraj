@@ -1,7 +1,7 @@
-import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=158';
-import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=158';
-import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=158';
-import { openBulk } from '../lib/bulk.js?v=158';
+import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=159';
+import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=159';
+import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=159';
+import { openBulk } from '../lib/bulk.js?v=159';
 
 export async function renderProgress(view) {
   const d = store.data;
@@ -36,7 +36,7 @@ export async function renderProgress(view) {
     </section>
 
     <section class="hero-figure">
-      <div class="cap"><b>العهد الجديد — الصليب</b><span>${ar(Math.round(ntPct * 100))}٪</span></div>
+      <div class="cap"><b>العهد الجديد — الصليب</b><span>${ar(Math.round(ntPct * 100))}‏٪</span></div>
       <div style="display:grid;place-items:center;padding:6px 0 2px">
         ${crossFigure(ntPct, 132)}
       </div>
@@ -45,7 +45,7 @@ export async function renderProgress(view) {
     </section>
 
     <section class="hero-figure" style="margin-top:16px">
-      <div class="cap"><b>العهد القديم — الهيكل</b><span>${ar(Math.round(otPct * 100))}٪</span></div>
+      <div class="cap"><b>العهد القديم — الهيكل</b><span>${ar(Math.round(otPct * 100))}‏٪</span></div>
       <div style="display:grid;place-items:center;padding:6px 0 2px">
         ${templeFigure(otPct, 132)}
       </div>
