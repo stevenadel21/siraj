@@ -1,7 +1,7 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=151';
-import { ar, esc } from '../lib/format.js?v=151';
-import { booksByTestament, bookInfo } from '../lib/bible.js?v=151';
-import { bookReadCount, chaptersRead, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=151';
+import { icon, toast, haptic } from '../lib/ui.js?v=152';
+import { ar, esc } from '../lib/format.js?v=152';
+import { booksByTestament, bookInfo } from '../lib/bible.js?v=152';
+import { bookReadCount, chaptersRead, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=152';
 
 export async function renderBackfill(view) {
   let tab = sessionStorage.getItem('siraj.bf') || 'nt';
@@ -37,6 +37,23 @@ export async function renderBackfill(view) {
     wire();
   };
 
+  // بنحدّث السطر اللي اتلمس وبس. إعادة رسم القايمة كلها كانت بترجّع السكرول
+  // لأول الصفحة مع كل دوسة، فكان مستحيل يوصل لسفر في آخر القايمة.
+  const paintRow = (id) => {
+    const el = view.querySelector(`.bf-item[data-b="${id}"]`);
+    const b = bookInfo(id);
+    if (!el || !b) return;
+    const n = bookReadCount(id);
+    const full = n === b.chapters;
+    el.classList.toggle('on', full);
+    const st = el.querySelector('.st');
+    if (st) st.textContent = full ? 'خلصته' : n ? 'كمّل' : 'علّمه';
+    const sub = el.querySelector('.nm span');
+    if (sub) sub.textContent = `${ar(b.chapters)} إصحاح${n && !full ? ` · قريت ${ar(n)}` : ''}`;
+    const head = view.querySelector('.rtop .ttl span');
+    if (head) head.textContent = `${ar(chaptersRead().total)} من ${ar(1189)} إصحاح معلّم`;
+  };
+
   const toggle = id => {
     const b = bookInfo(id);
     if (!b) return;
@@ -50,7 +67,7 @@ export async function renderBackfill(view) {
       haptic(12);
       toast(`اتعلّم ${ar(added.length)} إصحاح من ${b.name}`, { label: 'تراجع', fn: () => { unmarkChapters(id, added); draw(); } });
     }
-    draw();
+    paintRow(id);
   };
 
   const wire = () => {
