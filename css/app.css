@@ -690,6 +690,17 @@ html[data-theme="light"]{--glass:rgba(255,251,243,.94);--glass-line:rgba(90,60,2
 .h2-scene{position:fixed;inset:0;z-index:-1;background:#100A06 center top/cover no-repeat;overflow:hidden}
 .h2-scene.h2-night{background-image:url("../assets/scenes/steven-night-art.jpg")}
 .h2-scene.h2-morning{background-image:url("../assets/scenes/steven-morning-art.jpg")}
+/* نبض خفيف على منطقة الهيكل والصليب بس — مش على الصورة كلها */
+.h2-scene .sc-top{position:absolute;left:50%;top:16%;width:190px;height:190px;margin-left:-95px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,214,140,.30) 0%,rgba(255,196,110,.12) 42%,rgba(255,196,110,0) 70%);
+  animation:scBreathe 13s ease-in-out infinite alternate}
+@keyframes scBreathe{
+  0%{opacity:.35;transform:scale(.96) translateY(0)}
+  100%{opacity:.75;transform:scale(1.07) translateY(-6px)}
+}
+html[data-theme="light"] .h2-scene .sc-top{background:radial-gradient(circle,rgba(255,236,196,.55) 0%,rgba(255,226,170,.22) 44%,rgba(255,226,170,0) 72%)}
+@media (prefers-reduced-motion: reduce){.h2-scene .sc-top{animation:none;opacity:.5}}
 .h2-scene::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(10,6,3,.10) 0,rgba(10,6,3,.26) 46%,rgba(10,6,3,.42) 100%)}
 html[data-theme="light"] .h2-scene::after{background:linear-gradient(180deg,rgba(255,253,247,.12) 0%,rgba(255,252,245,.04) 18%,rgba(255,250,240,.16) 50%,rgba(253,247,236,.26) 100%)}
@@ -1120,6 +1131,19 @@ html[data-theme="light"] .tp-tabs button.on{background:var(--gold-grad);color:#2
 .myref.own{display:block;padding:12px 13px;border-radius:12px;margin-bottom:8px;text-decoration:none;
   border:1px solid rgba(216,169,79,.28);background:rgba(216,169,79,.05)}
 .myref.own .fr-name{color:#C08B2C;font-weight:700}
+
+/* أول مرة: اختيار السفرين */
+.ob-wrap{position:fixed;inset:0;z-index:95;background:rgba(6,5,4,.6);display:flex;align-items:flex-end}
+.ob-card{width:100%;max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;
+  background:var(--card-2);border:1px solid var(--line);padding:18px 18px 26px}
+.ob-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ob-h b{font-size:17px;color:var(--ink)}
+.ob-x{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:15px}
+.ob-sub{margin:0 0 14px;font-size:12.5px;color:var(--ink-2)}
+.ob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ob-book{padding:11px 6px;border-radius:12px;border:1px solid var(--line);background:rgba(127,127,127,.05);
+  color:var(--ink);font-size:12.5px;font-weight:600}
+.ob-book.on{border-color:rgba(216,169,79,.6);background:rgba(216,169,79,.12);color:#C08B2C}
 
 /* تأمل الآباء: مثبّت أول القايمة، بإطار دهبي عشان يبان إنه مش تأمل شخصي */
 .fathers .myrefs-h{color:#C08B2C}

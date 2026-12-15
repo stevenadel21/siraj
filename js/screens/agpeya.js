@@ -1,6 +1,6 @@
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=117';
-import { ar, esc } from '../lib/format.js?v=117';
-import { HOURS, prayedToday, markPrayed, nextHour, prayedPct } from '../lib/state.js?v=117';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=118';
+import { ar, esc } from '../lib/format.js?v=118';
+import { HOURS, prayedToday, markPrayed, nextHour, prayedPct, currentHour } from '../lib/state.js?v=118';
 
 let data = null;
 async function agpeyaData() {
@@ -18,20 +18,21 @@ export async function renderAgpeya(view) {
   const prayed = prayedToday();
   const next = nextHour();
   const pct = prayedPct();
+  const now = currentHour();
 
   view.innerHTML = `
     <div class="pagehead">
       <h1>الأجبية</h1>
-      <p>سبع صلوات في اليوم — ${ar(prayed.length)} من ${ar(HOURS.length)} صلّيتهم النهاردة</p>
+      <p>${now ? `صلاة النهاردة: ${now.name} · ${now.time}` : 'اختار صلاة من السبع'}</p>
     </div>
 
     <section class="card center" style="padding:20px 18px">
       <div class="row" style="justify-content:center;gap:16px">
-        ${ringSvg(pct, 62)}
+        ${ringSvg(now && prayed.includes(now.id) ? 1 : 0, 62)}
         <div style="text-align:right">
-          <div class="small muted">${next ? 'الصلاة الجاية' : ''}</div>
-          <div style="font-size:17px;font-weight:700">${next ? next.name : ''}</div>
-          <div class="tiny muted">${next ? next.time : ''}</div>
+          <div class="small muted">${now && prayed.includes(now.id) ? 'صلّيتها النهاردة ✓' : 'صلاة واحدة تكفي نهارك'}</div>
+          <div style="font-size:17px;font-weight:700">${now ? now.name : ''}</div>
+          <div class="tiny muted">${now ? now.time : ''}${prayed.length ? ` · صلّيت ${ar(prayed.length)} من ${ar(HOURS.length)} النهاردة` : ''}</div>
         </div>
       </div>
       <div class="hourchips" style="justify-content:center;margin-top:16px">

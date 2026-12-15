@@ -1,10 +1,10 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos } from '../lib/state.js?v=117';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=117';
-import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=117';
-import { verseOfDay } from '../lib/verse.js?v=117';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=117';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=117';
-import { shareVerseCard } from '../lib/card.js?v=117';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos } from '../lib/state.js?v=118';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=118';
+import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=118';
+import { verseOfDay } from '../lib/verse.js?v=118';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=118';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=118';
+import { shareVerseCard } from '../lib/card.js?v=118';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -243,6 +243,50 @@ export async function renderHome(view) {
       else if (res === 'downloaded') toast('اتنزّل في الصور');
     } catch (e) { toast('مش قادر أعمل الكارت'); }
   };
+
+  // أول مرة: نسأله يختار سفرين — واحد من العهد القديم وواحد من الجديد
+  if (!store.data.onboarded) {
+    const ask = () => {
+      document.querySelectorAll('.ob-wrap').forEach(x => x.remove());
+      const wrap = document.createElement('div');
+      wrap.className = 'ob-wrap';
+      let step = 1;
+      const chosen = {};
+      const draw = () => {
+        const t = step === 1 ? 1 : 2;
+        const list = booksByTestament(t);
+        wrap.innerHTML = `<div class="ob-card">
+          <header class="ob-h">
+            <b>${step === 1 ? 'تعال نختار سفرين نقراهم سوا' : 'وواحد من العهد الجديد'}</b>
+            <button class="ob-x" aria-label="بعدين">${icon('close')}</button>
+          </header>
+          <p class="ob-sub">${step === 1 ? 'اختار سفر من العهد القديم نبدأ بيه' : `اختار سفر من العهد الجديد${chosen.ot ? ` — بدأنا بـ${esc(chosen.ot)}` : ''}`}</p>
+          <div class="ob-grid">${list.map(b => `<button class="ob-book${chosen[t === 1 ? 'ot' : 'nt'] === b.name ? ' on' : ''}" data-b="${b.id}">${esc(b.name)}</button>`).join('')}</div>
+        </div>`;
+        wrap.querySelector('.ob-x').onclick = () => {
+          store.data.onboarded = true; persist();
+          wrap.remove();
+        };
+        wrap.querySelectorAll('.ob-book').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.b;
+            const nm = bookInfo(id).name;
+            haptic(8);
+            if (step === 1) { chosen.ot = nm; chosen.otId = id; step = 2; draw(); return; }
+            setPlanPos('ot', chosen.otId, 1);
+            setPlanPos('nt', id, 1);
+            store.data.onboarded = true; persist();
+            wrap.remove();
+            toast('خطتك جاهزة: ' + chosen.ot + ' و' + nm);
+            renderHome(view);
+          };
+        });
+      };
+      draw();
+      document.body.appendChild(wrap);
+    };
+    ask();
+  }
 
   const bPlan = view.querySelector('#open-plan-change');
   if (bPlan) bPlan.onclick = () => openPicker('plan');
