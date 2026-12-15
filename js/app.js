@@ -1,22 +1,22 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=54';
-import { icon } from './lib/ui.js?v=54';
-import { esc } from './lib/format.js?v=54';
-import { renderHome } from './screens/home.js?v=54';
-import { renderBible, renderChapters } from './screens/bible.js?v=54';
-import { renderReading } from './screens/reading.js?v=54';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=54';
-import { renderRecorder } from './screens/recorder.js?v=54';
-import { renderNotebook } from './screens/notebook.js?v=54';
-import { renderProgress } from './screens/progress.js?v=54';
-import { renderSettings } from './screens/settings.js?v=54';
-import { renderPlan } from './screens/plan.js?v=54';
-import { renderBackfill } from './screens/backfill.js?v=54';
-import { renderNotify } from './screens/notify.js?v=54';
-import { renderBackup } from './screens/backup.js?v=54';
-import { renderPlans } from './screens/plans.js?v=54';
-import { renderShared } from './screens/shared.js?v=54';
-import { bootNotify } from './lib/notify.js?v=54';
-import { bootPush } from './lib/push.js?v=54';
+import { initStore, store, applyPrefs } from './lib/state.js?v=55';
+import { icon } from './lib/ui.js?v=55';
+import { esc } from './lib/format.js?v=55';
+import { renderHome } from './screens/home.js?v=55';
+import { renderBible, renderChapters } from './screens/bible.js?v=55';
+import { renderReading } from './screens/reading.js?v=55';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=55';
+import { renderRecorder } from './screens/recorder.js?v=55';
+import { renderNotebook } from './screens/notebook.js?v=55';
+import { renderProgress } from './screens/progress.js?v=55';
+import { renderSettings } from './screens/settings.js?v=55';
+import { renderPlan } from './screens/plan.js?v=55';
+import { renderBackfill } from './screens/backfill.js?v=55';
+import { renderNotify } from './screens/notify.js?v=55';
+import { renderBackup } from './screens/backup.js?v=55';
+import { renderPlans } from './screens/plans.js?v=55';
+import { renderShared } from './screens/shared.js?v=55';
+import { bootNotify } from './lib/notify.js?v=55';
+import { bootPush } from './lib/push.js?v=55';
 
 const NAV = [
   { key: 'home', href: '#/', label: 'اليوم', icon: 'home' },
@@ -53,7 +53,7 @@ async function route() {
     if (p.length === 0) { active = 'home'; await renderHome(view); }
     else if (p[0] === 'bible' && p.length === 1) { active = 'bible'; await renderBible(view); }
     else if (p[0] === 'bible') { active = 'bible'; await renderChapters(view, p[1]); }
-    else if (p[0] === 'read') { active = 'bible'; await renderReading(view, p[1], Number(p[2])); }
+    else if (p[0] === 'read') { active = 'bible'; bare = true; await renderReading(view, p[1], Number(p[2])); }
     else if (p[0] === 'agpeya' && p.length === 1) { active = 'agpeya'; await renderAgpeya(view); }
     else if (p[0] === 'agpeya') { active = 'agpeya'; await renderHour(view, p[1]); }
     else if (p[0] === 'rec') { active = 'bible'; bare = true; await renderRecorder(view, p[1], Number(p[2]), p[3] ? Number(p[3]) : null); }

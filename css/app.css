@@ -749,7 +749,7 @@ body.paged{overflow:hidden}
 body.paged #app{height:100dvh;min-height:0}
 body.paged #view.paged{padding:0;flex:1;min-height:0;display:flex;flex-direction:column;animation:none;
   background:radial-gradient(130% 90% at 50% -20%, #2C2318 0%, #191410 55%, #100D0A 100%)}
-html[data-theme="light"] body.paged #view.paged{background:radial-gradient(130% 90% at 50% -20%, #F1E6D1 0%, #E4D4B7 55%, #D6C3A2 100%)}
+html[data-theme="light"] body.paged #view.paged{background:radial-gradient(130% 90% at 50% -20%, #E3D0AC 0%, #D3BE97 55%, #C4AC83 100%)}
 .view.paged{--ink:#E9DCC2;--ink-2:#CDBE9F;--ink-dim:#A99A80;--ink-faint:#8B7D66;--paper-rule:rgba(233,220,194,.14)}
 html[data-theme="light"] .view.paged{--ink:#241D13;--ink-2:#3A2E1E;--ink-dim:#6B5B45;--ink-faint:#93836A;--paper-rule:rgba(60,42,18,.14)}
 
@@ -764,7 +764,7 @@ html[data-theme="light"] .view.paged{--ink:#241D13;--ink-2:#3A2E1E;--ink-dim:#6B
   background:linear-gradient(180deg,#251D15 0%,#1C1610 62%,#191309 100%);
   box-shadow:0 22px 44px -16px rgba(0,0,0,.8), 0 3px 8px rgba(0,0,0,.45),
              inset 0 0 0 1px rgba(255,255,255,.055)}
-html[data-theme="light"] .paper{background:linear-gradient(180deg,#FCF7EC 0%,#F8F0DF 60%,#F4EAD6 100%);
+html[data-theme="light"] .paper{background:linear-gradient(180deg,#FFFBF3 0%,#FBF4E6 60%,#F7EEDC 100%);
   box-shadow:0 20px 38px -16px rgba(74,50,20,.45), 0 3px 7px rgba(74,50,20,.2),
              inset 0 0 0 1px rgba(120,90,50,.18)}
 .paper-under{position:absolute;inset:0;border-radius:5px;pointer-events:none;
