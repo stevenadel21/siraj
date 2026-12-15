@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=62';
-import { dayKey, daysAgoKey } from './format.js?v=62';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=62';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=63';
+import { dayKey, daysAgoKey } from './format.js?v=63';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=63';
 
 export const FS = [0.86, 0.94, 1, 1.1, 1.22];
 
@@ -334,6 +334,14 @@ export function planEstimate() {
 }
 
 /* ---------- الأجبية ---------- */
+// صلاة الساعة اللي إحنا فيها دلوقتي (٩ بالليل = صلاة النوم)
+export function currentHour(now = new Date()) {
+  const h = now.getHours() + now.getMinutes() / 60;
+  const order = HOURS.filter(x => x.at !== 0).sort((a, b) => a.at - b.at);
+  let cur = HOURS.find(x => x.id === 'midnight');
+  for (const x of order) if (h >= x.at) cur = x;
+  return cur;
+}
 export function nextHour(now = new Date()) {
   const h = now.getHours() + now.getMinutes() / 60;
   const order = HOURS.filter(x => x.at !== 0).sort((a, b) => a.at - b.at);

@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=62';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=62';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=62';
-import { lukaFor } from '../lib/luka.js?v=62';
-import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, findSave, persist } from '../lib/state.js?v=62';
+import { icon, toast, haptic } from '../lib/ui.js?v=63';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=63';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=63';
+import { lukaFor } from '../lib/luka.js?v=63';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=63';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -111,6 +111,7 @@ export async function renderReading(view, bookId, ch) {
       <div class="bk">${esc(b.full || b.name)}</div>
       <div class="nm">الأصحاح ${ordinal(ch)}</div>
       <div class="rule"></div>
+      <button class="mark-read${done ? ' on' : ''}" id="mark-read">${done ? `${icon('check')} مقروء` : 'علّم كمقروء'}</button>
     </div>`;
 
   const endnote = `<div class="endnote">
@@ -225,6 +226,21 @@ export async function renderReading(view, bookId, ch) {
         sheet.classList.add('open');
       });
     });
+
+    const pill = pscroll.querySelector('#mark-read');
+    if (pill) pill.onclick = () => {
+      if (isRead(bookId, ch)) {
+        unmarkRead(bookId, ch);
+        haptic(10);
+        toast('اتشالت العلامة');
+      } else {
+        const res = markRead(bookId, ch);
+        advancePlanPastRead(res.testament);
+        haptic(14);
+        toast('اتعلّم مقروء ✓');
+      }
+      renderReading(view, bookId, ch);
+    };
 
     const markBtn = pscroll.querySelector('#markdone');
     if (markBtn) markBtn.onclick = () => {

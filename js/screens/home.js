@@ -1,9 +1,9 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js?v=62';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=62';
-import { ar, esc, greeting, dateLine } from '../lib/format.js?v=62';
-import { verseOfDay } from '../lib/verse.js?v=62';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=62';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=62';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, advancePlanPastRead, persist } from '../lib/state.js?v=63';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=63';
+import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=63';
+import { verseOfDay } from '../lib/verse.js?v=63';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=63';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=63';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -62,19 +62,45 @@ export async function renderHome(view) {
   const hourNow = new Date().getHours();
   const themed = (store.data && store.data.theme) || document.documentElement.dataset.theme;
   const scene = themed ? (themed === 'light' ? 'morning' : 'night') : (hourNow >= 4 && hourNow < 12 ? 'morning' : 'night');
-  const ring = (ok) => ok ? `<span class="h2-ring on">${icon('check')}</span>` : `<span class="h2-ring"></span>`;
-  const card = (t) => {
-    const pp = planFor(t);
-    if (!pp || !pp.info) return '';
-    const ok = t === 'ot' ? done.ot : done.nt;
-    const n = pp.info.counts[pp.ch - 1] || 0;
-    return `<a class="h2-card" href="#/read/${pp.book}/${pp.ch}">
-      <b class="h2-bk">${esc(pp.info.name)}</b>
-      <span class="h2-ref">الأصحاح: ${ar(pp.ch)}</span>
-      ${ring(ok)}
-      <span class="h2-cnt">${ar(n)} آية</span>
+  // ورد النهاردة: إصحاح من العهد القديم وإصحاح من الجديد، بيتثبت أول ما اليوم يبدأ
+  // فمش بيتغير لو المؤشر اتحرك بعد ما اتعلّم.
+  const dk = dayKey();
+  const day = store.data.days[dk] || (store.data.days[dk] = { ot: false, nt: false });
+  if (!day.portion) {
+    const por = {};
+    for (const t of en) { const pp = planFor(t); if (pp && pp.info) por[t] = { book: pp.book, ch: pp.ch }; }
+    day.portion = por;
+    persist();
+  }
+  const order = ['ot', 'nt'].filter(t => en.includes(t) && day.portion[t]);
+  const marked = order.filter(t => isRead(day.portion[t].book, day.portion[t].ch));
+  const allDone = order.length > 0 && marked.length === order.length;
+
+  const rows = order.map(t => {
+    const pt = day.portion[t];
+    const info = bookInfo(pt.book);
+    if (!info) return '';
+    const ok = isRead(pt.book, pt.ch);
+    const n = (info.counts && info.counts[pt.ch - 1]) || 0;
+    return `<div class="td-row${ok ? ' done' : ''}">
+      <a class="td-open" href="#/read/${pt.book}/${pt.ch}">
+        <b>${esc(info.name)} ${ar(pt.ch)}</b>
+        <span>${t === 'ot' ? 'العهد القديم' : 'العهد الجديد'}${n ? ` · ${ar(n)} آية` : ''}</span>
+      </a>
+      ${ok
+        ? `<span class="td-ok">${icon('check')} تم</span>`
+        : `<button class="td-mark" data-t="${t}">تم</button>`}
+    </div>`;
+  }).join('');
+
+  const pray = currentHour();
+  const prayCard = `<a class="td-pray" href="#/agpeya/${pray.id}">
+      <span class="td-pbody">
+        <b>صلاة ${pray.name}</b>
+        <span class="td-pk">صلاة الساعة · ${pray.time}</span>
+      </span>
+      <span class="td-pgo">اقرأ</span>
     </a>`;
-  };
 
   view.innerHTML = `
     <div class="h2-scene h2-${scene}" aria-hidden="true"><i class="sc-top"></i><i class="sc-bot"></i></div>
@@ -87,13 +113,17 @@ export async function renderHome(view) {
       <button class="h2-round" id="go-settings" aria-label="الإعدادات">${icon('settings')}</button>
     </header>
 
-    <div class="h2-cards">
-      ${card('ot')}
-      ${card('nt')}
-    </div>
+    ${prayCard}
 
-    <a class="h2-cta" href="#/read/${hero.book}/${hero.ch}">${icon('play')} ابدأ القراءة</a>
-    <div class="h2-when">${icon('clock')} ${whenLine}</div>
+    <section class="td-ward">
+      <header class="td-wh">
+        <b>ورد النهاردة</b>
+        <span class="td-count">${ar(marked.length)} من ${ar(order.length)}</span>
+      </header>
+      ${allDone
+        ? `<div class="td-finish">${icon('check')} خلصت ورد النهاردة</div>`
+        : rows}
+    </section>
 
     <a class="h2-verse" href="#/read/${v.b}/${v.c}">
       <span class="h2-share">${icon('share')}</span>
@@ -101,16 +131,22 @@ export async function renderHome(view) {
       <span class="h2-vref">${esc(refName(v.b, v.c, v.v))}</span>
     </a>
 
-    <a class="h2-agp" href="#/agpeya${next ? `/${next.id}` : ''}">
-      <span class="h2-aring">${next ? ar(agpMins(next)) : ''}</span>
-      <span class="h2-at"><b>الأجبية${next ? ` · صلاة ${next.name}` : ''}</b></span>
-      <span class="h2-atime">${icon('clock')} ${next ? next.time : ''}</span>
-    </a>
-
     ${installRow()}
   `;
 
   view.querySelector('#go-settings').onclick = () => { location.hash = '#/settings'; };
+
+  view.querySelectorAll('.td-mark').forEach(btn => {
+    btn.onclick = () => {
+      const t = btn.dataset.t;
+      const pt = day.portion[t];
+      if (!pt) return;
+      markRead(pt.book, pt.ch);
+      advancePlanPastRead(t);
+      try { haptic(); } catch (e) {}
+      renderHome(view);
+    };
+  });
 
   const instGo = view.querySelector('#inst-go');
   if (instGo) instGo.onclick = async () => {
