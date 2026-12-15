@@ -139,9 +139,13 @@ export function setPlanPos(t, bookId, ch) {
   persist();
 }
 
+// يوم قراية = أي يوم اتقرا فيه إصحاح، مشروط بالخطة الحالية —
+// كده تغيير الخطة مش بيغيّر تاريخه
+function dayHasReading(d) {
+  return !!(d && (d.ot || d.nt));
+}
 export function dayNumber() {
-  const en = enabledTestaments();
-  const full = Object.values(store.data.days).filter(d => d && en.every(t => d[t])).length;
+  const full = Object.values(store.data.days).filter(dayHasReading).length;
   return full + 1;
 }
 export function isRead(book, ch) {
@@ -200,15 +204,12 @@ export function todayDone() {
 
 export function streak() {
   let n = 0;
-  const en = enabledTestaments();
-  const today = store.data.days[dayKey()];
-  const started = today && en.some(t => today[t]);
+  const started = dayHasReading(store.data.days[dayKey()]);
   for (let i = started ? 0 : 1; i < 400; i++) {
     const dt = new Date();
     dt.setDate(dt.getDate() - i);
     if (!isPlanDay(dt)) continue;
-    const d = store.data.days[daysAgoKey(i)];
-    if (d && en.some(t => d[t])) n++;
+    if (dayHasReading(store.data.days[daysAgoKey(i)])) n++;
     else if (i > 0) break;
   }
   return n;
