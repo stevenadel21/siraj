@@ -2,6 +2,7 @@ import { esc, ar } from './format.js';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
+  calendar: S('<rect x="3.6" y="5.4" width="16.8" height="15" rx="2.4"/><path d="M3.6 10h16.8M8.4 3.4v4M15.6 3.4v4"/>'),
   home: S('<path d="M4 10.6 12 3.6l8 7v9.4a1 1 0 0 1-1 1h-4.6v-6H9.6v6H5a1 1 0 0 1-1-1z"/>'),
   book: S('<path d="M12 6.2C10.4 4.9 8.2 4.4 4.5 4.6v13.2c3.7-.2 5.9.3 7.5 1.6 1.6-1.3 3.8-1.8 7.5-1.6V4.6c-3.7-.2-5.9.3-7.5 1.6z"/><path d="M12 6.2v13.2"/>'),
   agpeya: S('<path d="M12 2.6v3.2M10.4 4.2h3.2"/><path d="M8 20.4V12a4 4 0 0 1 8 0v8.4"/><path d="M4.6 20.4V14a2.6 2.6 0 0 1 3.4-2.5M19.4 20.4V14a2.6 2.6 0 0 0-3.4-2.5"/><path d="M2.6 20.4h18.8"/>'),

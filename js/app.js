@@ -13,12 +13,14 @@ import { renderPlan } from './screens/plan.js';
 import { renderBackfill } from './screens/backfill.js';
 import { renderNotify } from './screens/notify.js';
 import { renderBackup } from './screens/backup.js';
+import { renderPlans } from './screens/plans.js';
 import { bootNotify } from './lib/notify.js';
 
 const NAV = [
   { key: 'home', href: '#/', label: 'اليوم', icon: 'home' },
   { key: 'bible', href: '#/bible', label: 'الإنجيل', icon: 'book' },
   { key: 'agpeya', href: '#/agpeya', label: 'الأجبية', icon: 'agpeya' },
+  { key: 'plans', href: '#/plans', label: 'خطط', icon: 'calendar' },
   { key: 'notebook', href: '#/notebook', label: 'مدكراتي', icon: 'notebook' },
   { key: 'progress', href: '#/progress', label: 'تقدمي', icon: 'progress' },
 ];
@@ -60,6 +62,7 @@ async function route() {
     else if (p[0] === 'backfill') { active = 'home'; await renderBackfill(view); }
     else if (p[0] === 'notify') { active = 'home'; bare = true; await renderNotify(view); }
     else if (p[0] === 'backup') { active = 'home'; bare = true; await renderBackup(view); }
+    else if (p[0] === 'plans') { active = 'plans'; await renderPlans(view, p[1] || null, p[2] || null); }
     else { active = 'home'; await renderHome(view); }
   } catch (err) {
     console.error(err);
