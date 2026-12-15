@@ -1,9 +1,9 @@
 /* تحديد بالجملة: سفر كامل، أو كذا سفر مرة واحدة، أو من إصحاح لإصحاح.
    بيتفتح من الرئيسية، ومن تقدمي، ومن فهرس أي سفر — نفس الشيت في كل مكان. */
-import { icon, toast, haptic } from './ui.js?v=134';
-import { ar, esc } from './format.js?v=134';
-import { booksByTestament, bookInfo } from './bible.js?v=134';
-import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=134';
+import { icon, toast, haptic } from './ui.js?v=135';
+import { ar, esc } from './format.js?v=135';
+import { booksByTestament, bookInfo } from './bible.js?v=135';
+import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=135';
 
 const PRESETS = [
   { id: 'gospels', label: 'الأناجيل الأربعة', books: ['MAT', 'MRK', 'LUK', 'JHN'] },

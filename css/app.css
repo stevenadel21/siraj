@@ -1247,3 +1247,8 @@ html[data-theme="light"] .h2-card-btn{background:rgba(255,255,255,.55);border-co
 
 .pastebox{width:100%;min-height:92px;border-radius:14px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font-family:inherit;font-size:13px;padding:12px;line-height:1.6;resize:vertical}
 .pastebox::placeholder{color:var(--dim)}
+
+/* الأيقونة في كارت العهد الجديد لازم تفضل صغيرة، وإلا بتزق النص في عمود ضيق */
+.ntx > svg{width:18px;height:18px;flex:0 0 18px;opacity:.55}
+.ntx figure svg{display:block;width:38px;height:auto}
+.ntx .tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
