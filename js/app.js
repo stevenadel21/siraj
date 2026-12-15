@@ -1,0 +1,85 @@
+import { initStore, store, applyPrefs } from './lib/state.js';
+import { icon } from './lib/ui.js';
+import { esc } from './lib/format.js';
+import { renderHome } from './screens/home.js';
+import { renderBible, renderChapters } from './screens/bible.js';
+import { renderReading } from './screens/reading.js';
+import { renderAgpeya, renderHour } from './screens/agpeya.js';
+import { renderRecorder } from './screens/recorder.js';
+import { renderNotebook } from './screens/notebook.js';
+import { renderProgress } from './screens/progress.js';
+import { renderSettings } from './screens/settings.js';
+
+const NAV = [
+  { key: 'home', href: '#/', label: 'اليوم', icon: 'home' },
+  { key: 'bible', href: '#/bible', label: 'الإنجيل', icon: 'book' },
+  { key: 'agpeya', href: '#/agpeya', label: 'الأجبية', icon: 'agpeya' },
+  { key: 'notebook', href: '#/notebook', label: 'مدكراتي', icon: 'notebook' },
+  { key: 'progress', href: '#/progress', label: 'تقدمي', icon: 'progress' },
+];
+
+const view = document.getElementById('view');
+const nav = document.getElementById('nav');
+
+function renderNav(active) {
+  nav.innerHTML = NAV.map(n =>
+    `<a href="${n.href}" class="${n.key === active ? 'on' : ''}">${icon(n.icon)}<span>${n.label}</span></a>`
+  ).join('');
+}
+
+function parts() {
+  const raw = location.hash.replace(/^#/, '') || '/';
+  return raw.split('/').filter(Boolean).map(decodeURIComponent);
+}
+
+let routing = false;
+async function route() {
+  if (routing) return;
+  routing = true;
+  if (window.__screenCleanup) { try { window.__screenCleanup(); } catch (e) {} window.__screenCleanup = null; }
+  const p = parts();
+  let active = 'home';
+  let bare = false;
+  try {
+    if (p.length === 0) { active = 'home'; await renderHome(view); }
+    else if (p[0] === 'bible' && p.length === 1) { active = 'bible'; await renderBible(view); }
+    else if (p[0] === 'bible') { active = 'bible'; await renderChapters(view, p[1]); }
+    else if (p[0] === 'read') { active = 'bible'; await renderReading(view, p[1], Number(p[2])); }
+    else if (p[0] === 'agpeya' && p.length === 1) { active = 'agpeya'; await renderAgpeya(view); }
+    else if (p[0] === 'agpeya') { active = 'agpeya'; await renderHour(view, p[1]); }
+    else if (p[0] === 'rec') { active = 'bible'; bare = true; await renderRecorder(view, p[1], Number(p[2])); }
+    else if (p[0] === 'notebook') { active = 'notebook'; await renderNotebook(view); }
+    else if (p[0] === 'progress') { active = 'progress'; await renderProgress(view); }
+    else if (p[0] === 'settings') { active = 'home'; bare = true; await renderSettings(view); }
+    else { active = 'home'; await renderHome(view); }
+  } catch (err) {
+    console.error(err);
+    view.innerHTML = `<div class="pagehead"><h1>حصلت مشكلة</h1><p>${esc(String(err && err.message || err))}</p></div>
+      <a class="btn btn-ghost" href="#/">رجوع للرئيسية</a>`;
+  }
+  document.body.classList.toggle('bare', bare);
+  view.classList.toggle('reader', p[0] === 'read' || p[0] === 'agpeya' && p.length > 1 || p[0] === 'rec' || p[0] === 'settings');
+  renderNav(active);
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  routing = false;
+}
+
+window.addEventListener('hashchange', route);
+
+async function boot() {
+  try { await initStore(); } catch (e) { console.error('store init', e); }
+  applyPrefs();
+  if (!location.hash) location.replace('#/');
+  await route();
+  if ('serviceWorker' in navigator) {
+    try { await navigator.serviceWorker.register('sw.js', { scope: './' }); } catch (e) { console.warn('sw', e); }
+  }
+  document.body.classList.add('ready');
+}
+
+boot();
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  window.__installPrompt = e;
+});

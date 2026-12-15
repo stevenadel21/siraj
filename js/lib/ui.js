@@ -1,0 +1,95 @@
+import { esc, ar } from './format.js';
+
+const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+export const icons = {
+  home: S('<path d="M4 10.6 12 3.6l8 7v9.4a1 1 0 0 1-1 1h-4.6v-6H9.6v6H5a1 1 0 0 1-1-1z"/>'),
+  book: S('<path d="M12 6.2C10.4 4.9 8.2 4.4 4.5 4.6v13.2c3.7-.2 5.9.3 7.5 1.6 1.6-1.3 3.8-1.8 7.5-1.6V4.6c-3.7-.2-5.9.3-7.5 1.6z"/><path d="M12 6.2v13.2"/>'),
+  agpeya: S('<path d="M12 2.6v3.2M10.4 4.2h3.2"/><path d="M8 20.4V12a4 4 0 0 1 8 0v8.4"/><path d="M4.6 20.4V14a2.6 2.6 0 0 1 3.4-2.5M19.4 20.4V14a2.6 2.6 0 0 0-3.4-2.5"/><path d="M2.6 20.4h18.8"/>'),
+  notebook: S('<path d="M6.4 3.6h9.2l3.2 3.2v13.6a1 1 0 0 1-1 1H6.4a1 1 0 0 1-1-1V4.6a1 1 0 0 1 1-1z"/><path d="M15.4 3.8v3.4h3.2"/><path d="M8.6 11h6.8M8.6 14.6h6.8M8.6 18h4"/>'),
+  progress: S('<path d="M4.6 19.4V13M9.6 19.4V8.6M14.6 19.4v-7.8M19.4 19.4V4.6"/>'),
+  mic: S('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0M12 17.8v2.8M9 20.6h6"/>'),
+  share: S('<path d="M12 3.6v11"/><path d="M8.2 7.2 12 3.6l3.8 3.6"/><path d="M5.4 12.4v6.6a1 1 0 0 0 1 1h11.2a1 1 0 0 0 1-1v-6.6"/>'),
+  bookmark: S('<path d="M6.6 3.8h10.8a1 1 0 0 1 1 1v15.4l-6.4-4.2-6.4 4.2V4.8a1 1 0 0 1 1-1z"/>'),
+  check: S('<path d="M4.8 12.6 9.4 17l9.8-10"/>'),
+  chevronRight: S('<path d="M9.6 5.4 16.2 12l-6.6 6.6"/>'),
+  chevronLeft: S('<path d="M14.4 5.4 7.8 12l6.6 6.6"/>'),
+  close: S('<path d="M6 6l12 12M18 6 6 18"/>'),
+  play: S('<path d="M8 5.4 18.4 12 8 18.6z"/>'),
+  pause: S('<path d="M9 5.6v12.8M15 5.6v12.8"/>'),
+  trash: S('<path d="M4.6 6.6h14.8M9.4 6.6V4.8a1 1 0 0 1 1-1h3.2a1 1 0 0 1 1 1v1.8"/><path d="M6.4 6.6 7.2 19a1 1 0 0 0 1 1h7.6a1 1 0 0 0 1-1l.8-12.4"/>'),
+  lamp: S('<path d="M8 3.4h8l-1.2 4.2H9.2z"/><path d="M12 7.6v3.2"/><path d="M8.6 14.6a3.4 3.4 0 0 1 6.8 0v2.2H8.6z"/><path d="M10.4 20.6h3.2"/>'),
+  settings: S('<circle cx="12" cy="12" r="2.8"/><path d="M12 3.6v2.2M12 18.2v2.2M4.8 12H7M17 12h2.2M6.9 6.9l1.6 1.6M15.5 15.5l1.6 1.6M17.1 6.9l-1.6 1.6M8.5 15.5l-1.6 1.6"/>'),
+  pen: S('<path d="M4.6 19.4h3.6L19 8.6a2 2 0 0 0-2.8-2.8L4.6 17z"/><path d="M15.4 7.4 18 10"/>'),
+  sun: S('<circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/>'),
+  moon: S('<path d="M19.4 14.6A7.6 7.6 0 0 1 9.4 4.6a7.6 7.6 0 1 0 10 10z"/>'),
+  cross: S('<path d="M12 3v18M6.4 8.4h11.2"/>'),
+  plus: S('<path d="M12 5.4v13.2M5.4 12h13.2"/>'),
+  bookOpen: S('<path d="M3.6 5.4h5.2a3 3 0 0 1 3 3v10a2.6 2.6 0 0 0-2.6-2.6H3.6z"/><path d="M20.4 5.4h-5.2a3 3 0 0 0-3 3v10a2.6 2.6 0 0 1 2.6-2.6h5.6z"/>'),
+};
+export function icon(name, cls = '') {
+  const svg = icons[name] || '';
+  return cls ? svg.replace('<svg', `<svg class="${cls}"`) : svg;
+}
+
+let toastTimer = null;
+export function toast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2000);
+}
+export function haptic(ms = 8) { if (navigator.vibrate) navigator.vibrate(ms); }
+
+export function ringSvg(pct, size = 44) {
+  const r = (size - 6) / 2, c = 2 * Math.PI * r;
+  const off = c * (1 - Math.max(0, Math.min(1, pct)));
+  return `<div class="ring" style="width:${size}px;height:${size}px">
+    <svg width="${size}" height="${size}">
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="var(--card-3)" stroke-width="3" fill="none"/>
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="var(--gold)" stroke-width="3" fill="none"
+        stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"
+        style="transition:stroke-dashoffset .7s cubic-bezier(.22,.61,.36,1)"/>
+    </svg><span class="pct">${ar(Math.round(pct * 100))}٪</span></div>`;
+}
+
+/* الصليب الممتد — بيتعبأ من تحت لفوق */
+export function crossFigure(pct, size = 150) {
+  const h = 160, fillH = Math.max(0, Math.min(1, pct)) * h;
+  const id = 'cx' + Math.random().toString(36).slice(2, 7);
+  return `<svg viewBox="0 0 120 160" width="${size}" height="${size * 160 / 120}" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}g" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#C4933C"/><stop offset="1" stop-color="#EDCC8C"/>
+      </linearGradient>
+      <clipPath id="${id}c"><rect x="0" y="${h - fillH}" width="120" height="${fillH}"/></clipPath>
+    </defs>
+    <path d="M50 8h20v34h42v18H70v92H50V60H8V42h42z" fill="url(#${id}g)" clip-path="url(#${id}c)" opacity=".92"/>
+    <path d="M50 8h20v34h42v18H70v92H50V60H8V42h42z" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity=".55"/>
+  </svg>`;
+}
+
+/* الهيكل — بيتعبأ من تحت لفوق */
+export function templeFigure(pct, size = 150) {
+  const h = 150, fillH = Math.max(0, Math.min(1, pct)) * h;
+  const id = 'tp' + Math.random().toString(36).slice(2, 7);
+  const body = 'M80 6v12M74 10h12M56 52a24 24 0 0 1 48 0zM56 52h48v10H56zM24 62a16 16 0 0 1 32 0zM104 62a16 16 0 0 1 32 0zM24 62h112v76H24z';
+  return `<svg viewBox="0 0 160 150" width="${size}" height="${size * 150 / 160}" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}g" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#C4933C"/><stop offset="1" stop-color="#EDCC8C"/>
+      </linearGradient>
+      <clipPath id="${id}c"><rect x="0" y="${h - fillH}" width="160" height="${fillH}"/></clipPath>
+    </defs>
+    <path d="${body}" fill="url(#${id}g)" clip-path="url(#${id}c)" opacity=".92"/>
+    <path d="${body}" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity=".55"/>
+    <path d="M70 138v-22a10 10 0 0 1 20 0v22" fill="none" stroke="var(--bg)" stroke-width="2.4" opacity=".85"/>
+    <circle cx="46" cy="100" r="4.6" fill="none" stroke="var(--bg)" stroke-width="1.6" opacity=".7"/>
+    <circle cx="114" cy="100" r="4.6" fill="none" stroke="var(--bg)" stroke-width="1.6" opacity=".7"/>
+  </svg>`;
+}
+
+export function emptyState(iconName, title, sub) {
+  return `<div class="emptystate">${icon(iconName)}<b>${esc(title)}</b><span class="small">${esc(sub)}</span></div>`;
+}

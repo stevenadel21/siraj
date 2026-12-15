@@ -1,0 +1,89 @@
+import { icon, toast, emptyState } from '../lib/ui.js';
+import { ar, esc, dateLine, duration } from '../lib/format.js';
+import { store, removeSave, removeReflection } from '../lib/state.js';
+import { bookInfo, refName } from '../lib/bible.js';
+
+const COLORS = { g: '#C89A3E', gr: '#4E7A57', b: '#3E6486', w: '#8A7A63' };
+
+export async function renderNotebook(view) {
+  let tab = sessionStorage.getItem('siraj.nbtab') || 'verses';
+
+  const draw = () => {
+    const saves = store.saves;
+    const refs = store.reflections;
+
+    const versesHtml = saves.length ? saves.map(s => {
+      const info = bookInfo(s.book);
+      return `<div class="note-item" data-id="${esc(s.id)}">
+        <div class="top">
+          <span style="width:10px;height:10px;border-radius:99px;background:${COLORS[s.color] || COLORS.g};flex:none"></span>
+          <span class="ref">${esc(refName(s.book, s.ch, s.v))}</span>
+          <span class="spacer"></span>
+          <button class="iconbtn del" data-kind="save" data-id="${esc(s.id)}" style="width:34px;height:34px;border-radius:10px" aria-label="امسح">${icon('trash')}</button>
+        </div>
+        <div class="txt">«${esc(s.text)}»</div>
+        ${s.note ? `<div class="mynote">${esc(s.note)}</div>` : ''}
+        <div class="foot"><span>${esc(info ? info.name : '')}</span></div>
+      </div>`;
+    }).join('') : emptyState('bookmark', 'الدفتر لسه فاضي', 'دوس على أي آية في القراية واحفظها هنا');
+
+    const refsHtml = refs.length ? refs.map(r => `<div class="note-item" data-id="${esc(r.id)}">
+        <div class="top">
+          <span class="ref">${esc(refName(r.book, r.ch))}</span>
+          <span class="badge ghost" style="font-size:10px">${r.kind === 'voice' ? 'صوت' : 'كتابة'}</span>
+          ${r.anon ? '<span class="badge ghost" style="font-size:10px">بدون اسم</span>' : ''}
+          <span class="spacer"></span>
+          <button class="iconbtn del" data-kind="ref" data-id="${esc(r.id)}" style="width:34px;height:34px;border-radius:10px" aria-label="امسح">${icon('trash')}</button>
+        </div>
+        ${r.text ? `<div class="txt" style="font-family:Plex,sans-serif;font-size:14px;line-height:1.8">${esc(r.text)}</div>` : ''}
+        ${r.kind === 'voice' ? `<div class="audioslot" data-id="${esc(r.id)}"></div>` : ''}
+        <div class="foot"><span>${esc(dateLine(new Date(r.at)))}</span>${r.dur ? `<span>· ${duration(r.dur)}</span>` : ''}</div>
+      </div>`).join('') : emptyState('pen', 'مفيش تأملات لسه', 'من أي إصحاح اضغط «أضف تأملك» وسجّل صوتك');
+
+    view.innerHTML = `
+      <div class="pagehead">
+        <h1>مدكراتي</h1>
+        <p>${ar(saves.length)} آية محفوظة · ${ar(refs.length)} تأمل</p>
+      </div>
+      <div class="tabs">
+        <button data-t="verses" class="${tab === 'verses' ? 'on' : ''}">الآيات</button>
+        <button data-t="refs" class="${tab === 'refs' ? 'on' : ''}">التأملات</button>
+      </div>
+      <div>${tab === 'verses' ? versesHtml : refsHtml}</div>
+    `;
+
+    view.querySelectorAll('.tabs button').forEach(b => {
+      b.onclick = () => { tab = b.dataset.t; sessionStorage.setItem('siraj.nbtab', tab); draw(); };
+    });
+
+    view.querySelectorAll('.audioslot').forEach(slot => {
+      const r = store.reflections.find(x => x.id === slot.dataset.id);
+      if (!r || !r.audio) return;
+      const url = URL.createObjectURL(r.audio);
+      slot.innerHTML = `<div class="row" style="margin-top:10px">
+        <button class="iconbtn" style="width:38px;height:38px;border-radius:11px">${icon('play')}</button>
+        <div class="track" style="flex:1"><i style="width:0%"></i></div>
+      </div>`;
+      const btn = slot.querySelector('button'), bar = slot.querySelector('.track i');
+      const audio = new Audio(url);
+      audio.ontimeupdate = () => { if (audio.duration) bar.style.width = (audio.currentTime / audio.duration * 100) + '%'; };
+      audio.onended = () => { btn.innerHTML = icon('play'); bar.style.width = '0%'; };
+      btn.onclick = () => {
+        if (audio.paused) { audio.play(); btn.innerHTML = icon('pause'); }
+        else { audio.pause(); btn.innerHTML = icon('play'); }
+      };
+    });
+
+    view.querySelectorAll('.del').forEach(btn => {
+      btn.onclick = async () => {
+        const { kind, id } = btn.dataset;
+        const ok = window.confirm(kind === 'save' ? 'تمسح الآية من الدفتر؟' : 'تمسح التأمل ده؟');
+        if (!ok) return;
+        if (kind === 'save') await removeSave(id); else await removeReflection(id);
+        toast('اتمسح');
+        draw();
+      };
+    });
+  };
+  draw();
+}

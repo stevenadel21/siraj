@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#070A12">
+<meta name="description" content="SIRAJ — قراءة وتأمل يومي من الكتاب المقدس: إصحاح من العهد القديم وإصحاح من العهد الجديد كل يوم، مع الأجبية والدفتر.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SIRAJ">
+<title>SIRAJ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg class="stars" viewBox="0 0 390 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <g fill="#D8A94F" opacity=".55">
+    <circle cx="330" cy="34" r="1.4"/><circle cx="300" cy="66" r="1"/><circle cx="352" cy="92" r="1.2"/>
+    <circle cx="64" cy="42" r="1.1"/><circle cx="40" cy="86" r="1.4"/><circle cx="96" cy="24" r=".9"/>
+    <circle cx="210" cy="18" r="1"/><circle cx="150" cy="54" r=".8"/>
+  </g>
+  <g stroke="#D8A94F" stroke-width=".4" opacity=".18" fill="none">
+    <path d="M330 34 300 66 352 92"/><path d="M64 42 96 24"/><path d="M40 86 64 42"/>
+  </g>
+</svg>
+<div id="app">
+  <main id="view" class="view"></main>
+  <nav class="nav" id="nav"></nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>window.addEventListener("error",e=>console.error("app error",e.message,e.filename,e.lineno));window.addEventListener("unhandledrejection",e=>console.error("app rejection",e.reason));</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
