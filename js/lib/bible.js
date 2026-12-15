@@ -5,6 +5,12 @@ const cache = new Map();
 export async function loadMeta() {
   if (meta) return meta;
   const res = await fetch('data/bible/books.json', { cache: 'force-cache' });
+  const mt = (res.headers.get('content-type') || '').toLowerCase();
+  if (!res.ok || !mt.includes('json')) {
+    const e = new Error(`books.json: HTTP ${res.status} ${mt}`);
+    e.code = 'NO_BOOK';
+    throw e;
+  }
   meta = await res.json();
   return meta;
 }
@@ -14,13 +20,21 @@ export function booksByTestament(t) { return (meta || []).filter(b => b.testamen
 export async function getBook(id) {
   if (cache.has(id)) return cache.get(id);
   const res = await fetch(`data/bible/books/${id}.json`, { cache: 'force-cache' });
+  // صفحة 404 من الاستضافة بترجع HTML — من غير الفحص ده الـ json() بيرمي خطأ إنجليزي للواجهة
+  const ct = (res.headers.get('content-type') || '').toLowerCase();
+  if (!res.ok || !ct.includes('json')) {
+    const e = new Error(`books/${id}.json: HTTP ${res.status} ${ct}`);
+    e.code = 'NO_BOOK';
+    throw e;
+  }
   const json = await res.json();
   cache.set(id, json);
   return json;
 }
 export async function getChapter(id, ch) {
   const book = await getBook(id);
-  return book[ch - 1] || [];
+  const c = book && book[ch - 1];
+  return Array.isArray(c) ? c : [];
 }
 export function nextBookId(id, testament) {
   const list = booksByTestament(testament);

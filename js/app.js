@@ -1,24 +1,24 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=179';
-import { icon } from './lib/ui.js?v=179';
-import { esc } from './lib/format.js?v=179';
-import { renderHome } from './screens/home.js?v=179';
-import { renderBible, renderChapters } from './screens/bible.js?v=179';
-import { renderReading } from './screens/reading.js?v=179';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=179';
-import { renderRecorder } from './screens/recorder.js?v=179';
-import { renderNotebook } from './screens/notebook.js?v=179';
-import { renderProgress } from './screens/progress.js?v=179';
-import { renderSettings } from './screens/settings.js?v=179';
-import { renderPlan } from './screens/plan.js?v=179';
-import { renderBackfill } from './screens/backfill.js?v=179';
-import { renderNotify } from './screens/notify.js?v=179';
-import { renderBackup } from './screens/backup.js?v=179';
-import { renderPlans } from './screens/plans.js?v=179';
-import { renderShared } from './screens/shared.js?v=179';
-import { bootNotify } from './lib/notify.js?v=179';
-import { bootPush } from './lib/push.js?v=179';
-import { syncNative } from './lib/native.js?v=179';
-import { cfg as notifyCfg } from './lib/notify.js?v=179';
+import { initStore, store, applyPrefs } from './lib/state.js?v=180';
+import { icon } from './lib/ui.js?v=180';
+import { esc } from './lib/format.js?v=180';
+import { renderHome } from './screens/home.js?v=180';
+import { renderBible, renderChapters } from './screens/bible.js?v=180';
+import { renderReading } from './screens/reading.js?v=180';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=180';
+import { renderRecorder } from './screens/recorder.js?v=180';
+import { renderNotebook } from './screens/notebook.js?v=180';
+import { renderProgress } from './screens/progress.js?v=180';
+import { renderSettings } from './screens/settings.js?v=180';
+import { renderPlan } from './screens/plan.js?v=180';
+import { renderBackfill } from './screens/backfill.js?v=180';
+import { renderNotify } from './screens/notify.js?v=180';
+import { renderBackup } from './screens/backup.js?v=180';
+import { renderPlans } from './screens/plans.js?v=180';
+import { renderShared } from './screens/shared.js?v=180';
+import { bootNotify } from './lib/notify.js?v=180';
+import { bootPush } from './lib/push.js?v=180';
+import { syncNative } from './lib/native.js?v=180';
+import { cfg as notifyCfg } from './lib/notify.js?v=180';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -111,7 +111,7 @@ async function route() {
     else { active = 'home'; await renderHome(view); }
   } catch (err) {
     console.error(err);
-    view.innerHTML = `<div class="pagehead"><h1>حصلت مشكلة</h1><p>${esc(String(err && err.message || err))}</p></div>
+    view.innerHTML = `<div class="pagehead"><h1>حصلت مشكلة</h1><p class="small muted">حاجة ما حملتش. جرّب تفتح الصفحة تاني، ولو فضلت، ارجع للرئيسية.</p></div>
       <a class="btn btn-ghost" href="#/">رجوع للرئيسية</a>`;
   }
   document.body.classList.toggle('bare', bare);

@@ -1,10 +1,10 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=179';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=179';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=179';
-import { lukaFor } from '../lib/luka.js?v=179';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=179';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=179';
-import { shareVerseCard } from '../lib/card.js?v=179';
+import { icon, toast, haptic } from '../lib/ui.js?v=180';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=180';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=180';
+import { lukaFor } from '../lib/luka.js?v=180';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=180';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=180';
+import { shareVerseCard } from '../lib/card.js?v=180';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -97,11 +97,22 @@ export async function renderReading(view, bookId, ch) {
   let b = bookInfo(bookId);
   // لو فهرس الأسفار لسه ماوصلش (أول فتحة أو الشبكة قطعت) بنحاول تاني قبل ما نقول مش موجود
   if (!b) { try { await loadMeta(); } catch (e) {} b = bookInfo(bookId); }
-  const verses = await getChapter(bookId, ch);
+  let verses = [];
+  try { verses = await getChapter(bookId, ch); } catch (e) { console.error(e); }
   if (!b || !verses.length) {
-    view.innerHTML = `<div class="pagehead"><h1>الإصحاح مش جاهز</h1>
-        <p class="small muted">محتاج نت وصل مرة واحدة عشان نحمّل النص.</p></div>
-      <div style="padding:0 20px"><button class="btn btn-gold" id="retry-read">${icon('undo')} جرّب تاني</button></div>`;
+    const n = Number(ch);
+    const outOfRange = b && n >= 1 && n > (b.chapters || 0);
+    const title = !b ? 'مش لاقيين السفر ده' : outOfRange ? 'الإصحاح ده مش موجود' : 'الإصحاح مش جاهز';
+    const body = !b
+      ? 'يمكن اللينك قديم أو فيه غلطة. افتح السفر من الرئيسية واختار الإصحاح.'
+      : outOfRange
+        ? `كتاب ${esc(b.name)} فيه ${ar(b.chapters)} إصحاح بس.`
+        : 'محتاج نت وصل مرة واحدة عشان نحمّل النص.';
+    view.innerHTML = `<div class="pagehead"><h1>${title}</h1>
+        <p class="small muted">${body}</p></div>
+      <div style="padding:0 20px;display:grid;gap:9px">
+        ${!b || outOfRange ? '' : `<button class="btn btn-gold" id="retry-read">${icon('undo')} جرّب تاني</button>`}
+        <a class="btn btn-ghost" href="#/">رجوع للرئيسية</a></div>`;
     const rb = view.querySelector('#retry-read');
     if (rb) rb.onclick = () => renderReading(view, bookId, ch);
     return;
