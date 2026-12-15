@@ -1,9 +1,9 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=110';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=110';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=110';
-import { lukaFor } from '../lib/luka.js?v=110';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=110';
-import { shareVerseCard } from '../lib/card.js?v=110';
+import { icon, toast, haptic } from '../lib/ui.js?v=111';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=111';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=111';
+import { lukaFor } from '../lib/luka.js?v=111';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=111';
+import { shareVerseCard } from '../lib/card.js?v=111';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -124,6 +124,11 @@ export async function renderReading(view, bookId, ch) {
       <div class="nm">الأصحاح ${ordinal(ch)}</div>
       <div class="rule"></div>
       <button class="mark-read${done ? ' on' : ''}" id="mark-read">${done ? `${icon('check')} مقروء` : 'علّم كمقروء'}</button>
+      <div class="chapend chapend-top">
+        <button class="ce ce-q" type="button">الأسئلة</button>
+        <a class="ce" href="#/rec/${bookId}/${ch}">قل تأملك</a>
+        <button class="ce ce-t" type="button">التفسير</button>
+      </div>
     </div>`;
 
   const endnote = `<div class="endnote">
@@ -176,9 +181,9 @@ export async function renderReading(view, bookId, ch) {
           ${folio}
           <div class="endnote">
             <div class="chapend">
-              <button class="ce" id="ce-q">الأسئلة</button>
+              <button class="ce ce-q" type="button">الأسئلة</button>
               <a class="ce" href="#/rec/${bookId}/${ch}">قل تأملك</a>
-              <button class="ce" id="ce-t">التفسير</button>
+              <button class="ce ce-t" type="button">التفسير</button>
             </div>
             ${done
               ? `<div class="t done">خلصت الإصحاح ده ✓</div>
@@ -344,19 +349,17 @@ export async function renderReading(view, bookId, ch) {
     };
 
     // الأسئلة: بيفتح بلوك الأسئلة اللي تحت الإصحاح ويروح له
-    const ceQ = pscroll.querySelector('#ce-q');
-    if (ceQ) ceQ.onclick = () => {
+    pscroll.querySelectorAll('.ce-q').forEach(ceQ => { ceQ.onclick = () => {
       const dq = pscroll.querySelector('.quiz');
       // البلوك موجود مخفي لحد ما يتطلب — لو مش موجود خالص يبقى الإصحاح ده مفيش له أسئلة
       if (!dq) { toast('الأسئلة لسه مش جاهزة للإصحاح ده'); return; }
       dq.hidden = false;
       dq.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    const ceT = pscroll.querySelector('#ce-t');
-    if (ceT) ceT.onclick = () => {
+    }; });
+    pscroll.querySelectorAll('.ce-t').forEach(ceT => { ceT.onclick = () => {
       const lkEl = pscroll.querySelector('#luka-slot');
       if (lkEl) lkEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
+    }; });
 
     const pill = pscroll.querySelector('#mark-read');
     if (pill) pill.onclick = () => {

@@ -983,6 +983,8 @@ html[data-theme="light"] .td-undo{color:#8A6117;border-color:rgba(138,97,23,.45)
   font-size:13px;font-weight:700;color:var(--text-2);background:var(--card-2);border:1px solid var(--line)}
 .ce:active{transform:scale(.98)}
 html[data-theme="light"] .ce{background:#F3EADA;border-color:rgba(90,60,20,.14);color:#3A2710}
+/* نفس التلات أزرار تحت عنوان الإصحاح، عشان التفسير يبقى على بعد لمسة من أول الإصحاح */
+.chapend-top{margin:14px 0 0}
 
 /* ===== الفهرس: أسفار ← إصحاحات ===== */
 /* القوايم بتنزل من تحت الشرايط زي dropdown مش شيت من تحت */
