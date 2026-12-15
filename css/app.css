@@ -69,7 +69,7 @@ input,textarea,select{font-family:inherit;color:inherit}
 ::-webkit-scrollbar{width:0;height:0}
 
 #app{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column}
-.view{flex:1;padding:0 20px calc(var(--nav-h) + 26px);animation:viewIn .28s var(--ease) both}
+.view{flex:1;padding:0 20px calc(var(--nav-h) + 62px + env(safe-area-inset-bottom));animation:viewIn .28s var(--ease) both}
 @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5}
 html[data-theme="light"] .stars{opacity:.28}
@@ -170,7 +170,7 @@ html[data-theme="light"] .stars{opacity:.28}
 .chcell:active{transform:scale(.94)}
 .chcell.read{border-color:rgba(216,169,79,.35);color:var(--gold);background:var(--gold-soft)}
 
-.reader{padding:0 20px calc(var(--nav-h) + 20px)}
+.reader{padding:0 20px calc(var(--nav-h) + 56px + env(safe-area-inset-bottom))}
 .rtop{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 0 10px;
   background:linear-gradient(180deg,var(--bg) 72%,transparent)}
 .rtop .ttl{flex:1;text-align:center}
