@@ -1,4 +1,4 @@
-import { store, planFor, todayDone, streak, prayedPct, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js';
 import { icon, toast, haptic } from '../lib/ui.js';
 import { ar, esc, greeting, dateLine } from '../lib/format.js';
 import { verseOfDay } from '../lib/verse.js';
