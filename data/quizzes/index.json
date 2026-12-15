@@ -106,6 +106,13 @@
    "questions": 18
   },
   {
+   "id": "GEN",
+   "name": "التكوين",
+   "testament": 1,
+   "chapters": 50,
+   "questions": 150
+  },
+  {
    "id": "HEB",
    "name": "العبرانيين",
    "testament": 2,
