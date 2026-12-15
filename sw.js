@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v9';
+const VERSION = 'siraj-v10';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
@@ -56,7 +56,8 @@ self.addEventListener('fetch', e => {
     // الملفات الثابتة والنصوص: كاش فورًا + تحديث في الخلفية
     const hit = await cache.match(req, { ignoreSearch: true });
     if (hit) {
-      fetch(req).then(res => { if (res && res.ok) cache.put(req, res.clone()); }).catch(() => {});
+      // cache:'reload' هنا كمان — من غيرها التحديث بيستنى كاش المتصفح (١٠ دقايق على Pages)
+      fetch(new Request(req, { cache: 'reload' })).then(res => { if (res && res.ok) cache.put(req, res.clone()); }).catch(() => {});
       return hit;
     }
     try {
