@@ -1,6 +1,6 @@
 import { kvGet, kvSet, put, del, all, clearAll } from './db.js';
 import { dayKey, daysAgoKey } from './format.js';
-import { loadMeta, bookInfo, nextBookId } from './bible.js';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js';
 
 export const FS = [0.86, 0.94, 1, 1.1, 1.22];
 
@@ -14,15 +14,30 @@ export const HOURS = [
   { id: 'midnight', name: 'نصف الليل', time: '١٢:٠٠ ص', at: 0 },
 ];
 
+export const PLAN_TIMES = [
+  { id: 'morning', label: 'الصبح', time: '٦:٠٠ ص', hour: 6 },
+  { id: 'noon', label: 'الضهر', time: '١٢:٠٠ م', hour: 12 },
+  { id: 'evening', label: 'بالليل', time: '٩:٠٠ م', hour: 21 },
+];
+
+export const WEEK_NAMES = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+
+export const FONTS = [
+  { id: 'sans', label: 'واضح', sub: 'زي خط التليفون' },
+  { id: 'naskh', label: 'نسخ', sub: 'خط تقليدي' },
+];
+
 const DEFAULTS = {
   name: 'ستيفن',
   theme: 'dark',
   fs: 2,
+  font: 'sans',
   tashkeel: true,
   anon: false,
   otBook: 'GEN',
   ntBook: 'MAT',
   pos: { ot: { book: 'GEN', ch: 1 }, nt: { book: 'MAT', ch: 1 } },
+  plan: { week: [0, 1, 2, 3, 4, 5, 6], at: 'evening', otOn: true, ntOn: true },
   days: {},
   prayed: {},
   read: {},
@@ -44,6 +59,8 @@ export async function initStore() {
   if (saved && typeof saved === 'object') {
     store.data = Object.assign(structuredClone(DEFAULTS), saved);
     store.data.pos = Object.assign(structuredClone(DEFAULTS.pos), saved.pos || {});
+    store.data.plan = Object.assign(structuredClone(DEFAULTS.plan), saved.plan || {});
+    if (!Array.isArray(store.data.plan.week)) store.data.plan.week = [0, 1, 2, 3, 4, 5, 6];
   }
   store.saves = (await all('saves')).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
   store.reflections = (await all('reflections')).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
@@ -53,8 +70,10 @@ export async function initStore() {
 
 export function applyPrefs() {
   const d = store.data;
-  document.documentElement.dataset.theme = d.theme === 'light' ? 'light' : 'dark';
-  document.documentElement.style.setProperty('--fs', String(FS[d.fs] ?? 1));
+  const root = document.documentElement;
+  root.dataset.theme = d.theme === 'light' ? 'light' : 'dark';
+  root.dataset.font = d.font === 'naskh' ? 'naskh' : 'sans';
+  root.style.setProperty('--fs', String(FS[d.fs] ?? 1));
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', d.theme === 'light' ? '#F6F2E9' : '#070A12');
 }
@@ -69,8 +88,60 @@ export function planFor(t) {
   const b = bookInfo(p.book);
   return { book: p.book, ch: p.ch, info: b, testament: t };
 }
+export function planTime() {
+  return PLAN_TIMES.find(x => x.id === store.data.plan.at) || PLAN_TIMES[2];
+}
+export function planWeek() {
+  const w = store.data.plan.week;
+  return Array.isArray(w) ? w.slice().sort() : [0, 1, 2, 3, 4, 5, 6];
+}
+export function isPlanDay(d = new Date()) {
+  return planWeek().includes(d.getDay());
+}
+export function enabledTestaments() {
+  const p = store.data.plan;
+  const out = [];
+  if (p.otOn !== false) out.push('ot');
+  if (p.ntOn !== false) out.push('nt');
+  return out.length ? out : ['ot', 'nt'];
+}
+export function setTestamentOn(t, on) {
+  const p = store.data.plan;
+  if (!on && enabledTestaments().length === 1 && enabledTestaments()[0] === t) return false;
+  if (t === 'ot') p.otOn = !!on; else p.ntOn = !!on;
+  persist();
+  return true;
+}
+export function toggleWeekDay(dow) {
+  const p = store.data.plan;
+  const set = new Set(planWeek());
+  if (set.has(dow)) { if (set.size === 1) return false; set.delete(dow); }
+  else set.add(dow);
+  p.week = [...set].sort();
+  persist();
+  return true;
+}
+export function setAllWeek() {
+  store.data.plan.week = [0, 1, 2, 3, 4, 5, 6];
+  persist();
+}
+export function setPlanTime(id) {
+  if (!PLAN_TIMES.some(x => x.id === id)) return;
+  store.data.plan.at = id;
+  persist();
+}
+export function setPlanPos(t, bookId, ch) {
+  const b = bookInfo(bookId);
+  if (!b) return;
+  const c = Math.min(Math.max(1, Number(ch) || 1), b.chapters);
+  store.data.pos[t] = { book: bookId, ch: c };
+  if (t === 'nt') store.data.ntBook = bookId; else store.data.otBook = bookId;
+  persist();
+}
+
 export function dayNumber() {
-  const full = Object.values(store.data.days).filter(d => d && d.ot && d.nt).length;
+  const en = enabledTestaments();
+  const full = Object.values(store.data.days).filter(d => d && en.every(t => d[t])).length;
   return full + 1;
 }
 export function isRead(book, ch) {
@@ -82,10 +153,28 @@ export function markRead(book, ch) {
   store.data.read[key] = new Date().toISOString();
   const t = testamentOf(book) === 2 ? 'nt' : 'ot';
   const dk = dayKey();
-  store.data.days[dk] = Object.assign({ ot: false, nt: false }, store.data.days[dk] || {});
-  store.data.days[dk][t] = true;
+  const d = store.data.days[dk] = Object.assign({ ot: false, nt: false }, store.data.days[dk] || {});
+  d[t] = true;
+  if (!Array.isArray(d.list)) d.list = [];
+  if (!d.list.includes(key)) d.list.push(key);
   persist();
   return { fresh, testament: t };
+}
+export function unmarkRead(book, ch) {
+  const key = `${book}.${ch}`;
+  if (!store.data.read[key]) return { wasRead: false };
+  delete store.data.read[key];
+  const t = testamentOf(book) === 2 ? 'nt' : 'ot';
+  const d = store.data.days[dayKey()];
+  if (d) {
+    if (Array.isArray(d.list)) d.list = d.list.filter(k => k !== key);
+    const still = (d.list || []).some(k => testamentOf(k.split('.')[0]) === (t === 'nt' ? 2 : 1));
+    if (!still) d[t] = false;
+  }
+  const p = store.data.pos[t];
+  if (p && p.book === book && p.ch === ch + 1) p.ch = ch;
+  persist();
+  return { wasRead: true, testament: t };
 }
 export function advancePlan(t) {
   const p = store.data.pos[t];
@@ -99,23 +188,28 @@ export function advancePlan(t) {
   return { finishedBook: p.book, finishedTestament: true };
 }
 export function setPlanBook(t, bookId) {
-  store.data.pos[t] = { book: bookId, ch: 1 };
-  if (t === 2) store.data.ntBook = bookId; else store.data.otBook = bookId;
-  persist();
+  setPlanPos(t, bookId, 1);
 }
 export function todayDone() {
   const d = store.data.days[dayKey()] || {};
-  return { ot: !!d.ot, nt: !!d.nt, both: !!(d.ot && d.nt) };
+  const en = enabledTestaments();
+  const flags = { ot: !!d.ot, nt: !!d.nt };
+  const doneCount = en.filter(t => flags[t]).length;
+  return { ot: flags.ot, nt: flags.nt, done: doneCount, total: en.length, both: doneCount === en.length };
 }
 
 export function streak() {
   let n = 0;
+  const en = enabledTestaments();
   const today = store.data.days[dayKey()];
-  let i = today && (today.ot || today.nt) ? 0 : 1;
-  for (; i < 400; i++) {
+  const started = today && en.some(t => today[t]);
+  for (let i = started ? 0 : 1; i < 400; i++) {
+    const dt = new Date();
+    dt.setDate(dt.getDate() - i);
+    if (!isPlanDay(dt)) continue;
     const d = store.data.days[daysAgoKey(i)];
-    if (d && (d.ot || d.nt)) n++;
-    else break;
+    if (d && en.some(t => d[t])) n++;
+    else if (i > 0) break;
   }
   return n;
 }
@@ -135,6 +229,37 @@ export function bookProgress(bookId) {
   let n = 0;
   for (let c = 1; c <= b.chapters; c++) if (isRead(bookId, c)) n++;
   return n / b.chapters;
+}
+
+/* الباقي من مكانك لآخر العهد */
+export function remainingChapters() {
+  const out = { ot: 0, nt: 0 };
+  for (const t of ['ot', 'nt']) {
+    const list = booksByTestament(t === 'nt' ? 2 : 1);
+    const p = store.data.pos[t];
+    let idx = list.findIndex(b => b.id === p.book);
+    if (idx < 0) idx = 0;
+    for (let i = idx; i < list.length; i++) {
+      const b = list[i];
+      const from = i === idx ? p.ch : 1;
+      for (let c = from; c <= b.chapters; c++) if (!isRead(b.id, c)) out[t]++;
+    }
+  }
+  return out;
+}
+
+/* تقدير الخلاص على الخطة الحالية */
+export function planEstimate() {
+  const rem = remainingChapters();
+  const en = enabledTestaments();
+  const total = en.reduce((n, t) => n + rem[t], 0);
+  const perDay = Math.max(1, en.length);
+  const week = planWeek().length || 7;
+  const readingDays = Math.ceil(total / perDay);
+  const calendarDays = Math.ceil(readingDays * 7 / week);
+  const finish = new Date();
+  finish.setDate(finish.getDate() + calendarDays);
+  return { total, readingDays, calendarDays, finish };
 }
 
 /* ---------- الأجبية ---------- */

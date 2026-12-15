@@ -1,12 +1,9 @@
 import { icon, toast } from '../lib/ui.js';
-import { ar, esc } from '../lib/format.js';
-import { store, persist, applyPrefs, resetAll, setPlanBook, planFor } from '../lib/state.js';
-import { booksByTestament } from '../lib/bible.js';
+import { esc } from '../lib/format.js';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js';
 
 export async function renderSettings(view) {
   const d = store.data;
-  const ot = booksByTestament(1), nt = booksByTestament(2);
-  const otCur = planFor('ot'), ntCur = planFor('nt');
 
   view.innerHTML = `
     <div class="rtop" style="background:none">
@@ -35,6 +32,15 @@ export async function renderSettings(view) {
       </div>
     </div>
 
+    <div class="field">
+      <label>شكل خط القراية</label>
+      <div class="fonts">
+        ${FONTS.map(f => `<button data-font="${f.id}" class="${(d.font || 'sans') === f.id ? 'on' : ''}">
+          <b>${f.label}</b><i>${f.sub}</i></button>`).join('')}
+      </div>
+      <p class="tiny muted" style="margin:9px 0 0">«واضح» هو الافتراضي. «نسخ» هو الخط التقليدي لو بتحبه.</p>
+    </div>
+
     <div class="switch">
       <span class="lab"><b>التشكيل في النص</b><span>شيله لو عايز تقرا أسرع</span></span>
       <button class="tgl ${d.tashkeel !== false ? 'on' : ''}" id="tash" role="switch" aria-checked="${d.tashkeel !== false}"></button>
@@ -45,18 +51,10 @@ export async function renderSettings(view) {
       <button class="tgl ${d.anon ? 'on' : ''}" id="anon" role="switch" aria-checked="${d.anon}"></button>
     </div>
 
-    <div class="field" style="margin-top:10px">
-      <label>كتاب العهد القديم</label>
-      <select id="otbook">
-        ${ot.map(b => `<option value="${b.id}" ${otCur.book === b.id ? 'selected' : ''}>${esc(b.name)} — ${ar(b.chapters)} إصحاح</option>`).join('')}
-      </select>
-    </div>
-    <div class="field">
-      <label>كتاب العهد الجديد</label>
-      <select id="ntbook">
-        ${nt.map(b => `<option value="${b.id}" ${ntCur.book === b.id ? 'selected' : ''}>${esc(b.name)} — ${ar(b.chapters)} إصحاح</option>`).join('')}
-      </select>
-    </div>
+    <a class="switch" href="#/plan" style="margin-top:4px">
+      <span class="lab"><b>خطة القراية</b><span>السفرين، الأيام، ووقت القراية</span></span>
+      <span style="color:var(--dim)">${icon('chevronLeft')}</span>
+    </a>
 
     <button class="btn btn-ghost" id="install" style="margin-top:14px;display:none">${icon('plus')} ثبّت SIRAJ على الشاشة</button>
 
@@ -105,8 +103,13 @@ export async function renderSettings(view) {
     anon.classList.toggle('on', store.data.anon);
     anon.setAttribute('aria-checked', String(store.data.anon));
   };
-  view.querySelector('#otbook').onchange = e => { setPlanBook('ot', e.target.value); toast('اتغير الكتاب'); };
-  view.querySelector('#ntbook').onchange = e => { setPlanBook('nt', e.target.value); toast('اتغير الكتاب'); };
+  view.querySelectorAll('[data-font]').forEach(btn => {
+    btn.onclick = () => {
+      store.data.font = btn.dataset.font;
+      persist(); applyPrefs();
+      view.querySelectorAll('[data-font]').forEach(b => b.classList.toggle('on', b === btn));
+    };
+  });
 
   const install = view.querySelector('#install');
   if (window.__installPrompt) {

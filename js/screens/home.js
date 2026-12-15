@@ -1,4 +1,4 @@
-import { store, planFor, dayNumber, todayDone, streak, chaptersRead, prayedToday, prayedPct, nextHour, HOURS, saveVerse, findSave } from '../lib/state.js';
+import { store, planFor, dayNumber, todayDone, streak, chaptersRead, prayedToday, prayedPct, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js';
 import { icon, ringSvg, toast, haptic } from '../lib/ui.js';
 import { ar, esc, greeting, dateLine } from '../lib/format.js';
 import { verseOfDay } from '../lib/verse.js';
@@ -13,16 +13,38 @@ export async function renderHome(view) {
   const prayed = prayedToday();
   const read = chaptersRead();
   const st = streak();
+  const en = enabledTestaments();
+  const rest = !isPlanDay();
+  const ptime = planTime();
+  const passed = new Date().getHours() >= ptime.hour;
 
   const row = (t, p, isDone) => `
-    <a class="plan-row ${isDone ? 'is-done' : ''}" href="#/read/${p.book}/${p.ch}">
-      <span class="ic">${icon(t === 'ot' ? 'agpeya' : 'cross')}</span>
-      <span class="spacer" style="text-align:right">
-        <span class="ttl" style="display:block">${esc(p.info.name)} ${ar(p.ch)}</span>
-        <span class="meta" style="display:block">${t === 'ot' ? 'العهد القديم' : 'العهد الجديد'} (${ar(p.info.counts[p.ch - 1])} آية)</span>
-      </span>
-      <span class="done">${icon('check')}</span>
-    </a>`;
+    <div class="plan-row ${isDone ? 'is-done' : ''}">
+      <a class="pr-main" href="#/read/${p.book}/${p.ch}">
+        <span class="ic">${icon(t === 'ot' ? 'agpeya' : 'cross')}</span>
+        <span class="spacer" style="text-align:right">
+          <span class="ttl" style="display:block">${esc(p.info.name)} ${ar(p.ch)}</span>
+          <span class="meta" style="display:block">${t === 'ot' ? 'العهد القديم' : 'العهد الجديد'} (${ar(p.info.counts[p.ch - 1])} آية)</span>
+        </span>
+        <span class="done">${icon('check')}</span>
+      </a>
+      <a class="pr-swap" href="#/plan/${t}">بدّل</a>
+    </div>`;
+
+  const rows = en.map(t => row(t, t === 'ot' ? ot : nt, t === 'ot' ? done.ot : done.nt)).join('');
+
+  let target = null;
+  for (const t of en) {
+    const isD = t === 'ot' ? done.ot : done.nt;
+    if (!isD) { target = t === 'ot' ? ot : nt; break; }
+  }
+  if (!target) target = en.includes('ot') ? ot : nt;
+
+  let hint = '';
+  if (rest) hint = `<p class="hint">النهاردة مش من أيام القراية في خطتك — بس لو حابب، الاتنين مستنيينك.</p>`;
+  else if (!done.both) hint = passed
+    ? `<p class="hint gold">فات معادك النهاردة (${ptime.time}) — لسه مستنيك</p>`
+    : `<p class="hint">معادك النهاردة ${ptime.time}</p>`;
 
   view.innerHTML = `
     <header class="appbar">
@@ -37,11 +59,14 @@ export async function renderHome(view) {
     <section class="card">
       <div class="card-head">
         <span class="card-title">قراءة اليوم</span>
-        <span class="badge">يوم ${ar(dayNumber())}</span>
+        <div class="row" style="gap:8px">
+          <a class="badge ghost" href="#/plan">${icon('settings')} خطتي</a>
+          <span class="badge">${rest ? 'يوم راحة' : `يوم ${ar(dayNumber())}`}</span>
+        </div>
       </div>
-      ${row('ot', ot, done.ot)}
-      ${row('nt', nt, done.nt)}
-      <a class="btn btn-gold" href="#/read/${done.ot ? nt.book : ot.book}/${done.ot ? nt.ch : ot.ch}" style="margin-top:14px">
+      ${rows}
+      ${hint}
+      <a class="btn btn-gold" href="#/read/${target.book}/${target.ch}" style="margin-top:14px">
         ${done.both ? 'اقرا تاني' : 'ابدأ القراءة'} ${icon('chevronLeft')}
       </a>
     </section>

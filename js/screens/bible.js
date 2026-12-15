@@ -1,7 +1,7 @@
-import { icon } from '../lib/ui.js';
-import { ar, esc, ordinal } from '../lib/format.js';
-import { allBooks, booksByTestament, bookInfo } from '../lib/bible.js';
-import { store, isRead } from '../lib/state.js';
+import { icon, toast, haptic } from '../lib/ui.js';
+import { ar, esc } from '../lib/format.js';
+import { booksByTestament, bookInfo } from '../lib/bible.js';
+import { store, isRead, markRead, unmarkRead, advancePlan } from '../lib/state.js';
 
 export async function renderBible(view) {
   const ot = booksByTestament(1), nt = booksByTestament(2);
@@ -48,17 +48,54 @@ function countRead(b) {
 export async function renderChapters(view, bookId) {
   const b = bookInfo(bookId);
   if (!b) { view.innerHTML = `<div class="pagehead"><h1>السفر مش موجود</h1></div>`; return; }
-  view.innerHTML = `
-    <header class="appbar" style="padding-bottom:0">
-      <a class="iconbtn" href="#/bible" aria-label="رجوع">${icon('chevronRight')}</a>
-      <div class="greet"><div class="hi" style="font-size:20px">${esc(b.name)}</div>
-        <div class="sub">${ar(b.chapters)} إصحاح · ${b.testament === 1 ? 'العهد القديم' : 'العهد الجديد'}</div></div>
-      <span style="width:44px"></span>
-    </header>
-    <div class="chgrid" style="margin-top:18px">
-      ${Array.from({ length: b.chapters }, (_, i) => i + 1).map(c =>
-        `<a class="chcell ${isRead(bookId, c) ? 'read' : ''}" href="#/read/${bookId}/${c}">${ar(c)}</a>`).join('')}
-    </div>
-    <p class="small muted center" style="margin-top:18px">اللي قريته قبل كده معلّم بالذهبي</p>
-  `;
+  let marking = false;
+
+  const draw = () => {
+    const readCount = countRead(b);
+    view.innerHTML = `
+      <header class="appbar" style="padding-bottom:0">
+        <a class="iconbtn" href="#/bible" aria-label="رجوع">${icon('chevronRight')}</a>
+        <div class="greet"><div class="hi" style="font-size:20px">${esc(b.name)}</div>
+          <div class="sub">${ar(readCount)} من ${ar(b.chapters)} إصحاح معلّم</div></div>
+        <button class="fschip ${marking ? 'on' : ''}" id="markmode">${marking ? 'تم' : 'علّم'}</button>
+      </header>
+      ${marking ? `<p class="small center" style="color:var(--gold);margin:14px 0 0">دوس على الإصحاح اللي خلصته — بيتحفظ على طول</p>` : ''}
+      <div class="chgrid" style="margin-top:${marking ? '12px' : '18px'}">
+        ${Array.from({ length: b.chapters }, (_, i) => i + 1).map(c => {
+          const r = isRead(bookId, c);
+          return `<button class="chcell ${r ? 'read' : ''} ${marking ? 'marking' : ''}" data-c="${c}">${ar(c)}${r ? `<i class="tick">${icon('check')}</i>` : ''}</button>`;
+        }).join('')}
+      </div>
+      <p class="small muted center" style="margin-top:18px">${marking ? 'اضغط «تم» لما تخلص' : 'اللي قريته قبل كده معلّم بالذهبي'}</p>
+    `;
+    wire();
+  };
+
+  const toggle = c => {
+    if (isRead(bookId, c)) {
+      unmarkRead(bookId, c);
+      haptic(8);
+      toast('اتشالت العلامة');
+    } else {
+      const res = markRead(bookId, c);
+      const p = store.data.pos[res.testament];
+      if (p && p.book === bookId && p.ch === c) advancePlan(res.testament);
+      haptic(12);
+      toast('اتحفظ إنك خلصته');
+    }
+    draw();
+  };
+
+  const wire = () => {
+    view.querySelectorAll('.chcell').forEach(el => {
+      el.onclick = () => {
+        const c = Number(el.dataset.c);
+        if (marking) toggle(c);
+        else location.hash = `#/read/${bookId}/${c}`;
+      };
+    });
+    view.querySelector('#markmode').onclick = () => { marking = !marking; draw(); };
+  };
+
+  draw();
 }

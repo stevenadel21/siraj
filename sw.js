@@ -1,10 +1,10 @@
-const VERSION = 'siraj-v3';
+const VERSION = 'siraj-v4';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
   'js/lib/state.js', 'js/lib/verse.js',
   'js/screens/home.js', 'js/screens/bible.js', 'js/screens/reading.js', 'js/screens/agpeya.js',
-  'js/screens/recorder.js', 'js/screens/notebook.js', 'js/screens/progress.js', 'js/screens/settings.js',
+  'js/screens/recorder.js', 'js/screens/notebook.js', 'js/screens/progress.js', 'js/screens/settings.js', 'js/screens/plan.js',
   'data/bible/books.json', 'data/agpeya.json', 'data/verses.json',
   'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex-400.woff2',
   'fonts/plex-500.woff2', 'fonts/plex-600.woff2', 'fonts/plex-700.woff2',

@@ -1,7 +1,7 @@
 import { icon, toast, haptic } from '../lib/ui.js';
 import { ar, esc, ordinal, noTashkeel } from '../lib/format.js';
 import { bookInfo, getChapter, refName } from '../lib/bible.js';
-import { store, isRead, markRead, advancePlan, saveVerse, removeSave, findSave, persist } from '../lib/state.js';
+import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, removeSave, findSave, persist } from '../lib/state.js';
 
 const COLORS = [
   { k: 'g', hex: '#C89A3E', label: 'ذهبي' },
@@ -52,9 +52,10 @@ export async function renderReading(view, bookId, ch) {
 
     <div class="endnote">
       ${done
-        ? `<div class="t" style="color:var(--gold);font-weight:600">الأصحاح ده خلص ✓</div>
-           <div class="t small">${next ? `اللي بعده ${esc(b.name)} ${ar(next.ch)}` : 'ده آخر إصحاح في السفر'}</div>`
-        : `<div class="t">خلصت الإصحاح؟</div>
+        ? `<div class="t" style="color:var(--gold);font-weight:600">محفوظ إنك خلصت الإصحاح ده ✓</div>
+           <div class="t small">${next ? `اللي بعده ${esc(b.name)} ${ar(next.ch)}` : 'ده آخر إصحاح في السفر'}</div>
+           <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الخلاص</button>`
+        : `<div class="t">خلصت الإصحاح؟ علّمه علشان يتحفظ في تقدمك</div>
            <button class="btn btn-gold btn-sm" id="markdone">${icon('check')} أيوه، خلصت</button>`}
       <a class="btn btn-ghost btn-sm" href="#/rec/${bookId}/${ch}" style="margin-top:10px">${icon('pen')} ${chapterRefs.length ? `عندك ${ar(chapterRefs.length)} تأمل — أضف كمان` : 'أضف تأملك'}</a>
       <a class="btn btn-ghost btn-sm" href="${lukaUrl}" target="_blank" rel="noopener" style="margin-top:10px">${icon('play')} تبسيط الإصحاح — أبونا لوقا</a>
@@ -136,10 +137,19 @@ export async function renderReading(view, bookId, ch) {
   const markBtn = view.querySelector('#markdone');
   if (markBtn) markBtn.onclick = () => {
     const res = markRead(bookId, ch);
-    const adv = advancePlan(res.testament);
+    const p = store.data.pos[res.testament];
+    const adv = p && p.book === bookId && p.ch === ch ? advancePlan(res.testament) : null;
     haptic(14);
-    if (adv && adv.finishedBook) toast(`خلصت ${bookInfo(adv.finishedBook).name} — كمّلنا بـ${bookInfo(adv.book).name}`);
-    else toast('تمام — الشجرة كبرت ورقة');
+    if (adv && adv.finishedBook && adv.book) toast(`خلصت ${bookInfo(adv.finishedBook).name} — كمّلنا بـ${bookInfo(adv.book).name}`);
+    else toast('تمام — اتسجل في تقدمك');
+    renderReading(view, bookId, ch);
+  };
+
+  const undoBtn = view.querySelector('#markundo');
+  if (undoBtn) undoBtn.onclick = () => {
+    unmarkRead(bookId, ch);
+    haptic(10);
+    toast('اتشالت العلامة');
     renderReading(view, bookId, ch);
   };
 
