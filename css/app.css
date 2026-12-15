@@ -593,7 +593,7 @@ a.badge{padding:7px 12px}
   background:var(--gold-soft);color:var(--gold);flex:none}
 .ir-ic svg{width:18px;height:18px}
 .ir-t{flex:1;display:flex;flex-direction:column;gap:1px}
-.ir-t b{font-size:12.5px;font-weight:700}
+.ir-t b{font-size:12.5px;font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis}
 .ir-t span{font-size:11px;color:var(--muted);line-height:1.5}
 .ir-btn{padding:8px 14px;border-radius:12px;font-size:12.5px;font-weight:700;
   background:var(--gold-grad);color:var(--on-gold);flex:none}
@@ -674,12 +674,12 @@ html[data-theme="light"] .h2-verse .h2-share{color:rgba(43,28,11,.5)}
 html[data-theme="light"] .h2-vref{color:#8A5A16}
 
 .view:has(.h2-scene){padding:0 0 calc(var(--nav-h) + 8px)}
-.h2-top{display:grid;grid-template-columns:40px 1fr 40px;align-items:start;gap:8px;padding:6px 27px 0}
+.h2-top{display:grid;grid-template-columns:40px 1fr 40px;align-items:start;gap:8px;padding:2px 27px 0}
 .h2-round{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
   background:var(--glass);border:1px solid var(--glass-line);color:var(--cream)}
 .h2-round svg{width:19px;height:19px}
 .h2-title{text-align:center;padding-top:2px}
-.h2-title h1{font-size:34px;font-weight:700;line-height:1.2;margin:0;color:var(--hdr);letter-spacing:-.4px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.h2-title h1{font-size:34px;font-weight:700;line-height:1.14;margin:0;color:var(--hdr);letter-spacing:-.4px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .h2-title p{font-size:14px;margin:6px 0 0;color:var(--cream-dim);text-shadow:0 1px 10px rgba(0,0,0,.4)}
 
 .h2-cards{display:grid;grid-template-columns:1fr 1fr;gap:21px;margin:88px 27px 0;height:182px}
@@ -705,7 +705,7 @@ html[data-theme="light"] .h2-vref{color:#8A5A16}
   font-size:12px;color:var(--cream-dim)}
 .h2-when svg{width:13px;height:13px}
 
-.h2-verse{position:relative;display:block;margin:28px 27px 0;height:85px;padding:12px 14px 10px 14px;border-radius:16px;
+.h2-verse{position:relative;display:block;margin:28px 27px 0;min-height:85px;padding:12px 14px 10px 14px;border-radius:16px;
   background:var(--glass);border:1px solid var(--glass-line);border-inline-end:3px solid #D2A04A}
 .h2-verse p{margin:0;font-family:var(--read-font);font-size:16px;line-height:1.95;color:var(--cream);text-align:right}
 .h2-share{position:absolute;top:12px;inset-inline-start:12px;color:var(--cream-dim)}
@@ -722,8 +722,8 @@ html[data-theme="light"] .h2-vref{color:#8A5A16}
 .h2-atime svg{width:13px;height:13px}
 .h2-atime{text-shadow:0 1px 8px rgba(0,0,0,.85)}
 
-.inst-row{background:var(--glass);border:1px solid var(--glass-line);border-radius:16px;margin:12px 27px 0;
-  display:flex;align-items:center;gap:12px;padding:13px 15px}
+.inst-row{background:var(--glass);border:1px solid var(--glass-line);border-radius:14px;margin:12px 27px 0;
+  display:flex;align-items:center;gap:10px;padding:0 12px;height:44px;white-space:nowrap;overflow:hidden}
 .inst-row .ir-t b{color:var(--cream)}
 .inst-row .ir-t span{color:var(--cream-dim)}
 

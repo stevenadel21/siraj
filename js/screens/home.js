@@ -21,10 +21,8 @@ function minutesFor(verses) {
 function installRow() {
   if (!shouldOffer()) return '';
   const ready = canPrompt();
-  return `<section class="inst-row" id="instcard">
-    <span class="ir-ic">${markIcon(true)}</span>
-    <span class="ir-t"><b>ثبّت SIRAJ على شاشتك</b>
-      <span>${ready ? 'هيفتح لوحده، والإشعارات هتيجي باسمه مش باسم كروم' : 'من قائمة كروم: «تثبيت التطبيق»'}</span></span>
+  return `<section class="inst-row" id="instcard" title="${ready ? 'هيفتح لوحده، والإشعارات هتيجي باسمه مش باسم كروم' : 'من قائمة كروم: «تثبيت التطبيق»'}">
+    <span class="ir-t"><b>ثبّت SIRAJ على شاشتك</b></span>
     ${ready ? `<button class="ir-btn" id="inst-go">ثبّت</button>` : `<button class="ir-x" id="inst-x" aria-label="إخفاء">${icon('close')}</button>`}
   </section>`;
 }
@@ -104,13 +102,13 @@ export async function renderHome(view) {
       <span class="h2-vref">${esc(refName(v.b, v.c, v.v))}</span>
     </a>
 
-    ${installRow()}
-
     <a class="h2-agp" href="#/agpeya${next ? `/${next.id}` : ''}">
       <span class="h2-aring">${next ? ar(agpMins(next)) : ''}</span>
       <span class="h2-at"><b>الأجبية${next ? ` · صلاة ${next.name}` : ''}</b></span>
       <span class="h2-atime">${icon('clock')} ${next ? next.time : ''}</span>
     </a>
+
+    ${installRow()}
   `;
 
   view.querySelector('#go-settings').onclick = () => { location.hash = '#/settings'; };
