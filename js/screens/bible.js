@@ -1,7 +1,7 @@
 import { icon, toast, haptic } from '../lib/ui.js';
 import { ar, esc } from '../lib/format.js';
 import { booksByTestament, bookInfo } from '../lib/bible.js';
-import { store, isRead, markRead, unmarkRead, advancePlan } from '../lib/state.js';
+import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js';
 import { lukaFor } from '../lib/luka.js';
 
 export async function renderBible(view) {
@@ -66,6 +66,7 @@ export async function renderChapters(view, bookId) {
         <span class="sp">سلسلة ${esc(b.name)} على يوتيوب<span class="tiny muted">${esc(lk.channelName)}</span></span>
         ${icon('chevronLeft')}
       </a>` : ''}
+      <button class="btn btn-ghost btn-sm" id="bookdone" style="margin-top:12px">${readCount === b.chapters ? 'شيل تعليم السفر كله' : `${icon('check')} خلّصت السفر كله`}</button>
       ${marking ? `<p class="small center" style="color:var(--gold);margin:14px 0 0">دوس على الإصحاح اللي خلصته — بيتحفظ على طول</p>` : ''}
       <div class="chgrid" style="margin-top:${marking ? '12px' : '18px'}">
         ${Array.from({ length: b.chapters }, (_, i) => i + 1).map(c => {
@@ -102,6 +103,24 @@ export async function renderChapters(view, bookId) {
       };
     });
     view.querySelector('#markmode').onclick = () => { marking = !marking; draw(); };
+    view.querySelector('#bookdone').onclick = () => {
+      if (countRead(b) === b.chapters) {
+        const { removed } = clearWholeBook(bookId);
+        haptic(12);
+        toast(`اتشال تعليم ${ar(removed.length)} إصحاح`, {
+          label: 'تراجع',
+          fn: () => { markChapters(bookId, removed, { backfill: true }); draw(); },
+        });
+      } else {
+        const { added } = markWholeBook(bookId);
+        haptic(14);
+        toast(`اتعلّم ${ar(added.length)} إصحاح — اتحفظوا في تقدمك`, {
+          label: 'تراجع',
+          fn: () => { unmarkChapters(bookId, added); draw(); },
+        });
+      }
+      draw();
+    };
   };
 
   draw();

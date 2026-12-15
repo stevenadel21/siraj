@@ -414,3 +414,23 @@ a.badge{padding:7px 12px}
 .luka-row .sp{flex:1;font-size:13px;font-weight:600;line-height:1.4}
 .luka-row .sp .tiny{display:block;font-weight:400;margin-top:1px}
 .luka-row > svg{width:17px;height:17px;color:var(--dim)}
+
+/* ---- تعليم سفَر كاملة / اللي قريته قبل كده ---- */
+.bf-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:var(--radius-sm);
+  background:var(--card);border:1px solid var(--line);margin-bottom:8px;width:100%;text-align:right;
+  transition:transform .16s var(--ease),background .2s}
+.bf-item:active{transform:scale(.985)}
+.bf-item.on{background:var(--gold-soft);border-color:rgba(216,169,79,.35)}
+.bf-item .tick{width:24px;height:24px;border-radius:99px;border:1px solid var(--line-2);
+  display:grid;place-items:center;flex:none;color:transparent;transition:all .2s}
+.bf-item.on .tick{background:var(--gold);border-color:var(--gold);color:#1A1206}
+.bf-item .tick svg{width:13px;height:13px;stroke-width:2.6}
+.bf-item .nm{flex:1;min-width:0}
+.bf-item .nm b{display:block;font-size:14.5px;font-weight:600}
+.bf-item .nm span{font-size:11.5px;color:var(--muted)}
+.bf-item .st{font-size:11.5px;font-weight:700;color:var(--muted);flex:none}
+.bf-item.on .st{color:var(--gold)}
+
+.toast{display:flex;align-items:center;gap:10px}
+.toast-act{font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid rgba(216,169,79,.4);
+  border-radius:99px;padding:5px 12px;background:var(--gold-soft);white-space:nowrap;flex:none}

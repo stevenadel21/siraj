@@ -10,6 +10,7 @@ import { renderNotebook } from './screens/notebook.js';
 import { renderProgress } from './screens/progress.js';
 import { renderSettings } from './screens/settings.js';
 import { renderPlan } from './screens/plan.js';
+import { renderBackfill } from './screens/backfill.js';
 
 const NAV = [
   { key: 'home', href: '#/', label: 'اليوم', icon: 'home' },
@@ -53,6 +54,7 @@ async function route() {
     else if (p[0] === 'progress') { active = 'progress'; await renderProgress(view); }
     else if (p[0] === 'settings') { active = 'home'; bare = true; await renderSettings(view); }
     else if (p[0] === 'plan') { active = 'home'; await renderPlan(view, p[1]); }
+    else if (p[0] === 'backfill') { active = 'home'; await renderBackfill(view); }
     else { active = 'home'; await renderHome(view); }
   } catch (err) {
     console.error(err);
@@ -70,6 +72,10 @@ window.addEventListener('hashchange', route);
 
 async function boot() {
   try { await initStore(); } catch (e) { console.error('store init', e); }
+  // نطلب من المتصفح إنه مايمسحش التخزين لو الذاكرة اتملت
+  if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().then(ok => { window.__persistent = ok; }).catch(() => {});
+  }
   applyPrefs();
   if (!location.hash) location.replace('#/');
   await route();

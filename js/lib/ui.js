@@ -32,13 +32,27 @@ export function icon(name, cls = '') {
 }
 
 let toastTimer = null;
-export function toast(msg) {
+export function toast(msg, action) {
   const el = document.getElementById('toast');
   if (!el) return;
-  el.textContent = msg;
+  el.textContent = '';
+  const text = document.createElement('span');
+  text.textContent = msg;
+  el.appendChild(text);
+  if (action && action.label && typeof action.fn === 'function') {
+    const btn = document.createElement('button');
+    btn.className = 'toast-act';
+    btn.textContent = action.label;
+    btn.onclick = () => {
+      el.classList.remove('on');
+      clearTimeout(toastTimer);
+      action.fn();
+    };
+    el.appendChild(btn);
+  }
   el.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('on'), 2000);
+  toastTimer = setTimeout(() => el.classList.remove('on'), action ? 5000 : 2000);
 }
 export function haptic(ms = 8) { if (navigator.vibrate) navigator.vibrate(ms); }
 

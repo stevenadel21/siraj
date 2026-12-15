@@ -125,6 +125,11 @@ export async function renderPlan(view, editT) {
         </div>
         <p class="small muted" style="margin:12px 0 0">يعني تخلص حوالي <b style="color:var(--gold)">${dateLong(est.finish)}</b> لو مشيت على ${ar(wk.length)} ${wk.length === 1 ? 'يوم' : 'أيام'} في الأسبوع.</p>
       </section>
+
+      <a class="switch" href="#/backfill">
+        <span class="lab"><b>قريت حاجات قبل كده؟</b><span>علّم السفر اللي خلصته، والتقدم يبدأ من الحقيقة</span></span>
+        <span style="color:var(--dim)">${icon('chevronLeft')}</span>
+      </a>
     `;
   }
 

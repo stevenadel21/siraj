@@ -151,18 +151,82 @@ export function dayNumber() {
 export function isRead(book, ch) {
   return Boolean(store.data.read[`${book}.${ch}`]);
 }
-export function markRead(book, ch) {
+export function markRead(book, ch, opts = {}) {
   const key = `${book}.${ch}`;
   const fresh = !store.data.read[key];
   store.data.read[key] = new Date().toISOString();
   const t = testamentOf(book) === 2 ? 'nt' : 'ot';
-  const dk = dayKey();
-  const d = store.data.days[dk] = Object.assign({ ot: false, nt: false }, store.data.days[dk] || {});
-  d[t] = true;
-  if (!Array.isArray(d.list)) d.list = [];
-  if (!d.list.includes(key)) d.list.push(key);
+  // backfill = بيتحفظ في التقدم بس مش بيتحسب على قراية النهاردة
+  if (!opts.backfill) {
+    const dk = dayKey();
+    const d = store.data.days[dk] = Object.assign({ ot: false, nt: false }, store.data.days[dk] || {});
+    d[t] = true;
+    if (!Array.isArray(d.list)) d.list = [];
+    if (!d.list.includes(key)) d.list.push(key);
+  }
   persist();
   return { fresh, testament: t };
+}
+
+export function markChapters(book, list, opts = {}) {
+  const added = [];
+  for (const c of list) if (!isRead(book, c)) { markRead(book, c, opts); added.push(c); }
+  return added;
+}
+
+export function unmarkChapters(book, list) {
+  const removed = [];
+  for (const c of list) {
+    const key = `${book}.${c}`;
+    if (store.data.read[key]) { delete store.data.read[key]; removed.push(c); }
+  }
+  if (removed.length) persist();
+  return removed;
+}
+
+export function chapterNumbers(bookId) {
+  const b = bookInfo(bookId);
+  return b ? Array.from({ length: b.chapters }, (_, i) => i + 1) : [];
+}
+
+export function bookReadCount(bookId) {
+  const b = bookInfo(bookId);
+  if (!b) return 0;
+  let n = 0;
+  for (let c = 1; c <= b.chapters; c++) if (isRead(bookId, c)) n++;
+  return n;
+}
+
+/* بيعلّم السفر كله مقروء من غير ما يتحسب على النهاردة، وبيرجّع اللي اتضاف علشان التراجع */
+export function markWholeBook(bookId) {
+  const b = bookInfo(bookId);
+  if (!b) return { added: [], total: 0 };
+  const added = markChapters(bookId, chapterNumbers(bookId), { backfill: true });
+  advancePlanPastRead(b.testament === 2 ? 'nt' : 'ot');
+  return { added, total: b.chapters };
+}
+
+export function clearWholeBook(bookId) {
+  if (!bookInfo(bookId)) return { removed: [] };
+  return { removed: unmarkChapters(bookId, chapterNumbers(bookId)) };
+}
+
+/* لو مكان الخطة بقى ورا إصحاحات متعلّمة، قدّمه لأول إصحاح لسه مقروءش */
+export function advancePlanPastRead(t) {
+  const p = store.data.pos[t];
+  if (!p) return false;
+  let changed = false;
+  for (let guard = 0; guard < 2000; guard++) {
+    const b = bookInfo(p.book);
+    if (!b) break;
+    if (!isRead(p.book, p.ch)) break;
+    if (p.ch < b.chapters) { p.ch += 1; changed = true; continue; }
+    const nb = nextBookId(p.book, t);
+    if (!nb) break;
+    p.book = nb; p.ch = 1; changed = true;
+  }
+  if (changed) persist();
+  return changed;
 }
 export function unmarkRead(book, ch) {
   const key = `${book}.${ch}`;
