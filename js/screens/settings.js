@@ -1,7 +1,7 @@
-import { icon, toast, themeWipe } from '../lib/ui.js?v=168';
-import { esc } from '../lib/format.js?v=168';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=168';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=168';
+import { icon, toast, themeWipe } from '../lib/ui.js?v=169';
+import { esc } from '../lib/format.js?v=169';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=169';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=169';
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -81,11 +81,23 @@ export async function renderSettings(view) {
     </p>
   `;
 
-  view.querySelector('#name').onchange = e => {
-    const v = e.target.value.trim();
+  // الاسم بيتحفظ وهو بيكتب، مش بس لما يسيب الحقل
+  let nameTimer = null;
+  const saveName = (raw, announce) => {
+    const v = String(raw || '').trim();
     store.data.name = v || 'صديقي';
     persist();
-    toast('اتحفظ');
+    if (announce) toast('اتحفظ');
+  };
+  const nameInput = view.querySelector('#name');
+  nameInput.oninput = e => {
+    clearTimeout(nameTimer);
+    const val = e.target.value;
+    nameTimer = setTimeout(() => saveName(val, false), 350);
+  };
+  nameInput.onchange = e => {
+    clearTimeout(nameTimer);
+    saveName(e.target.value, true);
   };
 
   view.querySelectorAll('[data-theme]').forEach(btn => {

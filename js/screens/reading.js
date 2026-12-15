@@ -1,10 +1,10 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=168';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=168';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=168';
-import { lukaFor } from '../lib/luka.js?v=168';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=168';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=168';
-import { shareVerseCard } from '../lib/card.js?v=168';
+import { icon, toast, haptic } from '../lib/ui.js?v=169';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=169';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=169';
+import { lukaFor } from '../lib/luka.js?v=169';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=169';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=169';
+import { shareVerseCard } from '../lib/card.js?v=169';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -484,7 +484,8 @@ export async function renderReading(view, bookId, ch) {
 
     const pill = pscroll.querySelector('#mark-read');
     if (pill) pill.onclick = () => {
-      if (isRead(bookId, ch)) {
+      const wasDone = isRead(bookId, ch);
+      if (wasDone) {
         unmarkRead(bookId, ch);
         haptic(10);
         toast('اتشالت العلامة');
@@ -494,7 +495,10 @@ export async function renderReading(view, bookId, ch) {
         haptic(14);
         toast('اتعلّم مقروء ✓');
       }
-      renderReading(view, bookId, ch);
+      // بنغيّر الزرار نفسه بس: إعادة رسم الصفحة كانت بترجّع مكان القراءة لفوق
+      const nowDone = !wasDone;
+      pill.classList.toggle('on', nowDone);
+      pill.innerHTML = nowDone ? `${icon('check')} مقروء` : 'علّم كمقروء';
     };
 
     const markBtn = pscroll.querySelector('#markdone');
