@@ -91,7 +91,16 @@ export async function renderCard(text, ref, kind) {
 
   g.font = '600 34px Plex, Cairo, sans-serif';
   g.fillStyle = '#EDCC8C';
-  g.fillText(ref, W / 2, after + 72);
+  // الإصحاح قبل الآية: الأرقام كـ run LTR وبعدها اسم السفر
+  {
+    const clean = String(ref || '').replace(/[\u200E\u200F\u2066-\u2069]/g, '').trim();
+    const sp = clean.lastIndexOf(' ');
+    const nm = sp > 0 ? clean.slice(0, sp) : '';
+    const num = sp > 0 ? clean.slice(sp + 1) : clean;
+    g.direction = 'ltr';
+    g.fillText(nm ? num + ' ' + nm : num, W / 2, after + 72);
+    g.direction = 'rtl';
+  }
 
   g.letterSpacing = '0px';
   g.font = '700 30px "Noto Naskh Arabic", serif';
