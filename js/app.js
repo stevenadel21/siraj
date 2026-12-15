@@ -1,24 +1,24 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=130';
-import { icon } from './lib/ui.js?v=130';
-import { esc } from './lib/format.js?v=130';
-import { renderHome } from './screens/home.js?v=130';
-import { renderBible, renderChapters } from './screens/bible.js?v=130';
-import { renderReading } from './screens/reading.js?v=130';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=130';
-import { renderRecorder } from './screens/recorder.js?v=130';
-import { renderNotebook } from './screens/notebook.js?v=130';
-import { renderProgress } from './screens/progress.js?v=130';
-import { renderSettings } from './screens/settings.js?v=130';
-import { renderPlan } from './screens/plan.js?v=130';
-import { renderBackfill } from './screens/backfill.js?v=130';
-import { renderNotify } from './screens/notify.js?v=130';
-import { renderBackup } from './screens/backup.js?v=130';
-import { renderPlans } from './screens/plans.js?v=130';
-import { renderShared } from './screens/shared.js?v=130';
-import { bootNotify } from './lib/notify.js?v=130';
-import { bootPush } from './lib/push.js?v=130';
-import { syncNative } from './lib/native.js?v=130';
-import { cfg as notifyCfg } from './lib/notify.js?v=130';
+import { initStore, store, applyPrefs } from './lib/state.js?v=131';
+import { icon } from './lib/ui.js?v=131';
+import { esc } from './lib/format.js?v=131';
+import { renderHome } from './screens/home.js?v=131';
+import { renderBible, renderChapters } from './screens/bible.js?v=131';
+import { renderReading } from './screens/reading.js?v=131';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=131';
+import { renderRecorder } from './screens/recorder.js?v=131';
+import { renderNotebook } from './screens/notebook.js?v=131';
+import { renderProgress } from './screens/progress.js?v=131';
+import { renderSettings } from './screens/settings.js?v=131';
+import { renderPlan } from './screens/plan.js?v=131';
+import { renderBackfill } from './screens/backfill.js?v=131';
+import { renderNotify } from './screens/notify.js?v=131';
+import { renderBackup } from './screens/backup.js?v=131';
+import { renderPlans } from './screens/plans.js?v=131';
+import { renderShared } from './screens/shared.js?v=131';
+import { bootNotify } from './lib/notify.js?v=131';
+import { bootPush } from './lib/push.js?v=131';
+import { syncNative } from './lib/native.js?v=131';
+import { cfg as notifyCfg } from './lib/notify.js?v=131';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -128,7 +128,17 @@ async function boot() {
   }
   applyPrefs();
   if (!location.hash) location.replace('#/');
+  // الشاشة الافتتاحية: الصليب بيرسم نفسه على الأرضية الداكنة، وبيقفل أول ما أول
+  // شاشة تبقى جاهزة — من غير ما يستنى الـSW ولا التحديثات اللي بتشتغل في الخلفية
+  const drew = new Promise(r => setTimeout(r, 620));
   await route();
+  await drew;
+  document.body.classList.add('ready');
+  const sp = document.getElementById('splash');
+  if (sp) {
+    sp.classList.add('gone');
+    setTimeout(() => sp.remove(), 300);
+  }
   bootNotify().catch(e => console.warn('notify', e));
   // جوه تطبيق أندرويد: التذكيرات بتتجدول على التليفون، فبنبعت المواعيد ونصّها للتطبيق
   syncNative().catch(() => {});
@@ -147,17 +157,10 @@ async function boot() {
       swapped = true;
       location.reload();
     });
-    try {
-      const reg = await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' });
-      reg.update().catch(() => {});
-    } catch (e) { console.warn('sw', e); }
-  }
-  document.body.classList.add('ready');
-  // الشاشة الافتتاحية بتقفل أول ما التطبيق يبقى جاهز، مش بعد وقت ثابت
-  const sp = document.getElementById('splash');
-  if (sp) {
-    sp.classList.add('gone');
-    setTimeout(() => sp.remove(), 300);
+    // التسجيل مش بنستناه: التطبيق ظاهر خلاص، والـSW بيكمّل في الخلفية
+    navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' })
+      .then(reg => reg.update().catch(() => {}))
+      .catch(e => console.warn('sw', e));
   }
 }
 
