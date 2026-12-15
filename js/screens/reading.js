@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=68';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=68';
-import { bookInfo, booksByTestament, getChapter, refName } from '../lib/bible.js?v=68';
-import { lukaFor } from '../lib/luka.js?v=68';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=68';
+import { icon, toast, haptic } from '../lib/ui.js?v=69';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=69';
+import { bookInfo, booksByTestament, getChapter, refName } from '../lib/bible.js?v=69';
+import { lukaFor } from '../lib/luka.js?v=69';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=69';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -200,16 +200,7 @@ export async function renderReading(view, bookId, ch) {
         <a class="btn btn-ghost btn-sm" id="sv-reflect" style="margin-top:10px">${icon('pen')} أضف تأمل على الآية</a>
       </div>
 
-    <div class="idx-wrap" id="idx" hidden>
-      <div class="idx-card">
-        <header class="idx-h">
-          <button class="idx-bk" id="idx-all">كل الأسفار</button>
-          <b id="idx-title">${esc(b.name)}</b>
-          <button class="idx-x" id="idx-close" aria-label="قفل">${icon('close')}</button>
-        </header>
-        <div class="idx-body" id="idx-body"></div>
-      </div>
-    </div>
+
     </div>
   `;
 
@@ -241,9 +232,24 @@ export async function renderReading(view, bookId, ch) {
     });
 
     // ---- الفهرس: أسفار ← إصحاحات ----
-    const idxWrap = view.querySelector('#idx');
-    const idxBody = view.querySelector('#idx-body');
-    const idxTitle = view.querySelector('#idx-title');
+    // بيركب على body مش جوه الصفحة، لأن صفحة القراءة فيها transforms
+    // وبتكسر position:fixed لو حطيناها جوه.
+    document.querySelectorAll('.idx-wrap').forEach(x => x.remove());
+    const idxWrap = document.createElement('div');
+    idxWrap.className = 'idx-wrap';
+    idxWrap.id = 'idx';
+    idxWrap.hidden = true;
+    idxWrap.innerHTML = `<div class="idx-card">
+        <header class="idx-h">
+          <button class="idx-bk" id="idx-all">كل الأسفار</button>
+          <b id="idx-title"></b>
+          <button class="idx-x" id="idx-close" aria-label="قفل">${icon('close')}</button>
+        </header>
+        <div class="idx-body" id="idx-body"></div>
+      </div>`;
+    document.body.appendChild(idxWrap);
+    const idxBody = idxWrap.querySelector('#idx-body');
+    const idxTitle = idxWrap.querySelector('#idx-title');
     const showChapters = (bid) => {
       const info = bookInfo(bid);
       if (!info) return;
@@ -268,9 +274,9 @@ export async function renderReading(view, bookId, ch) {
       showChapters(bookId);        // بيفتح على السفر اللي هو فيه
       idxWrap.hidden = false;
     };
-    const idxAll = view.querySelector('#idx-all');
+    const idxAll = idxWrap.querySelector('#idx-all');
     if (idxAll) idxAll.onclick = () => showBooks();
-    const idxClose = view.querySelector('#idx-close');
+    const idxClose = idxWrap.querySelector('#idx-close');
     if (idxClose) idxClose.onclick = () => { idxWrap.hidden = true; };
     if (idxWrap) idxWrap.onclick = (e) => { if (e.target === idxWrap) idxWrap.hidden = true; };
     if (idxBody) idxBody.onclick = (e) => {
