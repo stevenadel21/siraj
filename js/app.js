@@ -1,24 +1,24 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=194';
-import { icon } from './lib/ui.js?v=194';
-import { esc } from './lib/format.js?v=194';
-import { renderHome } from './screens/home.js?v=194';
-import { renderBible, renderChapters } from './screens/bible.js?v=194';
-import { renderReading } from './screens/reading.js?v=194';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=194';
-import { renderRecorder } from './screens/recorder.js?v=194';
-import { renderNotebook } from './screens/notebook.js?v=194';
-import { renderProgress } from './screens/progress.js?v=194';
-import { renderSettings } from './screens/settings.js?v=194';
-import { renderPlan } from './screens/plan.js?v=194';
-import { renderBackfill } from './screens/backfill.js?v=194';
-import { renderNotify } from './screens/notify.js?v=194';
-import { renderBackup } from './screens/backup.js?v=194';
-import { renderPlans } from './screens/plans.js?v=194';
-import { renderShared } from './screens/shared.js?v=194';
-import { bootNotify } from './lib/notify.js?v=194';
-import { bootPush } from './lib/push.js?v=194';
-import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=194';
-import { cfg as notifyCfg } from './lib/notify.js?v=194';
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=195';
+import { icon } from './lib/ui.js?v=195';
+import { esc } from './lib/format.js?v=195';
+import { renderHome } from './screens/home.js?v=195';
+import { renderBible, renderChapters } from './screens/bible.js?v=195';
+import { renderReading } from './screens/reading.js?v=195';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=195';
+import { renderRecorder } from './screens/recorder.js?v=195';
+import { renderNotebook } from './screens/notebook.js?v=195';
+import { renderProgress } from './screens/progress.js?v=195';
+import { renderSettings } from './screens/settings.js?v=195';
+import { renderPlan } from './screens/plan.js?v=195';
+import { renderBackfill } from './screens/backfill.js?v=195';
+import { renderNotify } from './screens/notify.js?v=195';
+import { renderBackup } from './screens/backup.js?v=195';
+import { renderPlans } from './screens/plans.js?v=195';
+import { renderShared } from './screens/shared.js?v=195';
+import { bootNotify } from './lib/notify.js?v=195';
+import { bootPush } from './lib/push.js?v=195';
+import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=195';
+import { cfg as notifyCfg } from './lib/notify.js?v=195';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -262,11 +262,22 @@ export function maybeAskNotify() {
 /* بنخلي الـSW ينزّل أسفار الخطة بدري، فالقراية تشتغل من غير نت */
 function precachePlanBooks() {
   try {
-    const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
-    if (!sw) return;
+    if (!('serviceWorker' in navigator)) return;
     const pos = store.data.pos || {};
     const books = [store.data.otBook, store.data.ntBook, pos.ot && pos.ot.book, pos.nt && pos.nt.book]
       .filter(Boolean).map(String).filter((b, i, a) => a.indexOf(b) === i);
-    if (books.length) sw.postMessage({ type: 'siraj-precache-books', books });
+    if (!books.length) return;
+    const send = () => {
+      const sw = navigator.serviceWorker.controller;
+      if (!sw) return false;
+      try { sw.postMessage({ type: 'siraj-precache-books', books }); } catch (e) { return false; }
+      return true;
+    };
+    // الـSW الجديد بياخد السيطرة بعد لحظة، فبنبعت أكتر من مرة بدل ما الرسالة تضيع
+    send();
+    navigator.serviceWorker.ready.then(send).catch(() => {});
+    try { navigator.serviceWorker.addEventListener('controllerchange', send); } catch (e) {}
+    setTimeout(send, 2500);
+    setTimeout(send, 6000);
   } catch (e) {}
 }
