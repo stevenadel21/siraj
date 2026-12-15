@@ -1,24 +1,24 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=176';
-import { icon } from './lib/ui.js?v=176';
-import { esc } from './lib/format.js?v=176';
-import { renderHome } from './screens/home.js?v=176';
-import { renderBible, renderChapters } from './screens/bible.js?v=176';
-import { renderReading } from './screens/reading.js?v=176';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=176';
-import { renderRecorder } from './screens/recorder.js?v=176';
-import { renderNotebook } from './screens/notebook.js?v=176';
-import { renderProgress } from './screens/progress.js?v=176';
-import { renderSettings } from './screens/settings.js?v=176';
-import { renderPlan } from './screens/plan.js?v=176';
-import { renderBackfill } from './screens/backfill.js?v=176';
-import { renderNotify } from './screens/notify.js?v=176';
-import { renderBackup } from './screens/backup.js?v=176';
-import { renderPlans } from './screens/plans.js?v=176';
-import { renderShared } from './screens/shared.js?v=176';
-import { bootNotify } from './lib/notify.js?v=176';
-import { bootPush } from './lib/push.js?v=176';
-import { syncNative } from './lib/native.js?v=176';
-import { cfg as notifyCfg } from './lib/notify.js?v=176';
+import { initStore, store, applyPrefs } from './lib/state.js?v=177';
+import { icon } from './lib/ui.js?v=177';
+import { esc } from './lib/format.js?v=177';
+import { renderHome } from './screens/home.js?v=177';
+import { renderBible, renderChapters } from './screens/bible.js?v=177';
+import { renderReading } from './screens/reading.js?v=177';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=177';
+import { renderRecorder } from './screens/recorder.js?v=177';
+import { renderNotebook } from './screens/notebook.js?v=177';
+import { renderProgress } from './screens/progress.js?v=177';
+import { renderSettings } from './screens/settings.js?v=177';
+import { renderPlan } from './screens/plan.js?v=177';
+import { renderBackfill } from './screens/backfill.js?v=177';
+import { renderNotify } from './screens/notify.js?v=177';
+import { renderBackup } from './screens/backup.js?v=177';
+import { renderPlans } from './screens/plans.js?v=177';
+import { renderShared } from './screens/shared.js?v=177';
+import { bootNotify } from './lib/notify.js?v=177';
+import { bootPush } from './lib/push.js?v=177';
+import { syncNative } from './lib/native.js?v=177';
+import { cfg as notifyCfg } from './lib/notify.js?v=177';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -180,6 +180,7 @@ async function boot() {
   await drew;
   window.__boot.step = 'dismissing';
   document.body.classList.add('ready');
+  try { sessionStorage.removeItem('siraj-boot-retry'); } catch (e) {}
   const sp = document.getElementById('splash');
   if (sp) {
     sp.classList.add('gone');
