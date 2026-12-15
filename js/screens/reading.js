@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=59';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=59';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=59';
-import { lukaFor } from '../lib/luka.js?v=59';
-import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, findSave, persist } from '../lib/state.js?v=59';
+import { icon, toast, haptic } from '../lib/ui.js?v=60';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=60';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=60';
+import { lukaFor } from '../lib/luka.js?v=60';
+import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, findSave, persist } from '../lib/state.js?v=60';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -58,12 +58,18 @@ function pageOfVerse(pages, v) {
 
 
 // ---- أسئلة نهاية الإصحاح (اختيارية بالكامل) ----
+// ملف الأسئلة بيتقرأ مباشرة باسم السفر: أي سفر ملفه موجود بيشتغل لوحده،
+// وأي سفر لسه ملفه مش موجود بيرجع null من غير أي خطأ.
+const quizCache = new Map();
 async function loadQuiz(bookId, ch) {
   try {
-    const idx = await (await fetch('data/quizzes/index.json')).json();
-    const has = (idx.books || []).some(x => x.id === bookId);
-    if (!has) return null;
-    const data = await (await fetch(`data/quizzes/${bookId}.json`)).json();
+    let data = quizCache.get(bookId);
+    if (data === undefined) {
+      const r = await fetch(`data/quizzes/${bookId}.json`, { cache: 'no-cache' });
+      data = r.ok ? await r.json() : null;
+      quizCache.set(bookId, data);
+    }
+    if (!data) return null;
     const arr = (data.chapters || [])[ch - 1];
     return Array.isArray(arr) && arr.length ? arr : null;
   } catch (e) { return null; }
@@ -75,8 +81,8 @@ function quizHtml(qs) {
       <div class="quiz-in">
         ${qs.map((q, i) => `<div class="qz" data-i="${i}">
           <p class="qz-q">${esc(q.q)}</p>
-          <div class="qz-opts">${q.choices.map((c, j) => `<button class="qz-o" data-j="${j}">${esc(c)}</button>`).join('')}</div>
           <p class="qz-a"></p>
+          <div class="qz-opts">${q.choices.map((c, j) => `<button class="qz-o" data-j="${j}"><span class="qz-m"></span><span class="qz-t">${esc(c)}</span></button>`).join('')}</div>
         </div>`).join('')}
         <p class="qz-note">الأسئلة اختيارية — لو مش عايز تجاوب، كمّل عادي.</p>
       </div>
@@ -338,7 +344,7 @@ export async function renderReading(view, bookId, ch) {
             x.disabled = true;
           });
           const a = box.querySelector('.qz-a');
-          a.textContent = ok ? 'صح ✓' : `لأ — الصح: ${q.choices[q.correct]}`;
+          a.textContent = ok ? 'صح ✓' : `مش ده — الصح: ${q.choices[q.correct]}`;
           a.className = 'qz-a ' + (ok ? 'ok' : 'no');
         };
       });

@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=59';
-import { dayKey, daysAgoKey } from './format.js?v=59';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=59';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=60';
+import { dayKey, daysAgoKey } from './format.js?v=60';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=60';
 
 export const FS = [0.86, 0.94, 1, 1.1, 1.22];
 

@@ -1,7 +1,7 @@
-import { icon, toast, themeWipe } from '../lib/ui.js?v=59';
-import { esc } from '../lib/format.js?v=59';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=59';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=59';
+import { icon, toast, themeWipe } from '../lib/ui.js?v=60';
+import { esc } from '../lib/format.js?v=60';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=60';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=60';
 
 export async function renderSettings(view) {
   const d = store.data;

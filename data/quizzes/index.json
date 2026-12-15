@@ -1,39 +1,103 @@
 {
- "v": 1,
- "perChapter": 3,
- "choices": 3,
  "books": [
   {
-   "id": "MAT",
-   "name": "متى",
-   "testament": 2,
-   "chapters": 28,
-   "questions": 84,
-   "updated": "2026-12-15"
-  },
-  {
-   "id": "MRK",
-   "name": "مرقس",
+   "id": "1CO",
+   "name": "كورنثوس الأولى",
    "testament": 2,
    "chapters": 16,
-   "questions": 48,
-   "updated": "2026-12-15"
+   "questions": 48
   },
   {
-   "id": "LUK",
-   "name": "لوقا",
+   "id": "1TH",
+   "name": "تسالونيكي الأولى",
    "testament": 2,
-   "chapters": 24,
-   "questions": 72,
-   "updated": "2026-12-15"
+   "chapters": 5,
+   "questions": 15
+  },
+  {
+   "id": "2CO",
+   "name": "كورنثوس الثانية",
+   "testament": 2,
+   "chapters": 13,
+   "questions": 39
+  },
+  {
+   "id": "2TH",
+   "name": "تسالونيكي الثانية",
+   "testament": 2,
+   "chapters": 3,
+   "questions": 9
+  },
+  {
+   "id": "ACT",
+   "name": "أعمال الرسل",
+   "testament": 2,
+   "chapters": 28,
+   "questions": 84
+  },
+  {
+   "id": "COL",
+   "name": "كولوسي",
+   "testament": 2,
+   "chapters": 4,
+   "questions": 12
+  },
+  {
+   "id": "EPH",
+   "name": "أفسس",
+   "testament": 2,
+   "chapters": 6,
+   "questions": 18
+  },
+  {
+   "id": "GAL",
+   "name": "غلاطية",
+   "testament": 2,
+   "chapters": 6,
+   "questions": 18
   },
   {
    "id": "JHN",
    "name": "يوحنا",
    "testament": 2,
    "chapters": 21,
-   "questions": 63,
-   "updated": "2026-12-15"
+   "questions": 63
+  },
+  {
+   "id": "LUK",
+   "name": "لوقا",
+   "testament": 2,
+   "chapters": 24,
+   "questions": 72
+  },
+  {
+   "id": "MAT",
+   "name": "متى",
+   "testament": 2,
+   "chapters": 28,
+   "questions": 84
+  },
+  {
+   "id": "MRK",
+   "name": "مرقس",
+   "testament": 2,
+   "chapters": 16,
+   "questions": 48
+  },
+  {
+   "id": "PHP",
+   "name": "فيلبي",
+   "testament": 2,
+   "chapters": 4,
+   "questions": 12
+  },
+  {
+   "id": "ROM",
+   "name": "رومية",
+   "testament": 2,
+   "chapters": 16,
+   "questions": 48
   }
- ]
+ ],
+ "updated": "2026-12-15"
 }

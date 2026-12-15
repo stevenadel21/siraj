@@ -1,9 +1,9 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js?v=59';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=59';
-import { ar, esc, greeting, dateLine } from '../lib/format.js?v=59';
-import { verseOfDay } from '../lib/verse.js?v=59';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=59';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=59';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments } from '../lib/state.js?v=60';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=60';
+import { ar, esc, greeting, dateLine } from '../lib/format.js?v=60';
+import { verseOfDay } from '../lib/verse.js?v=60';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=60';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=60';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);

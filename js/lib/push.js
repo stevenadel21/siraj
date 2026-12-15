@@ -1,6 +1,6 @@
 /* ويب بوش حقيقي — بيتفعّل لما يبقى فيه سيرفر.
    الفلاج ده مقفول دلوقتي: مفيش سيرفر منشور، فالتطبيق بيكمل على التذكير المحلي. */
-import { upcoming } from './notify.js?v=59';
+import { upcoming } from './notify.js?v=60';
 
 export const PUSH = {
   enabled: false,          // ← بيتحوّل true يوم ما السيرفر يبقى شغال
