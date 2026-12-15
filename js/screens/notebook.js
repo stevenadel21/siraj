@@ -1,8 +1,8 @@
-import { icon, toast, emptyState } from '../lib/ui.js?v=101';
-import { ar, esc, dateLine, duration } from '../lib/format.js?v=101';
-import { store, removeSave, removeReflection } from '../lib/state.js?v=101';
-import { bookInfo, refName } from '../lib/bible.js?v=101';
-import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=101';
+import { icon, toast, emptyState } from '../lib/ui.js?v=102';
+import { ar, esc, dateLine, duration } from '../lib/format.js?v=102';
+import { store, removeSave, removeReflection } from '../lib/state.js?v=102';
+import { bookInfo, refName } from '../lib/bible.js?v=102';
+import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=102';
 
 const COLORS = { g: '#C89A3E', gr: '#4E7A57', b: '#3E6486', w: '#8A7A63' };
 
@@ -89,7 +89,7 @@ export async function renderNotebook(view) {
 
     view.innerHTML = `
       <div class="pagehead">
-        <h1>مدكراتي</h1>
+        <h1>مذكراتي</h1>
         <p>${ar(saves.length)} آية محفوظة · ${ar(refs.length)} تأمل</p>
       </div>
       <div class="tabs">
