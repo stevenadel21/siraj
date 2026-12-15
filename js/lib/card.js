@@ -54,13 +54,13 @@ export async function renderCard(text, ref, kind) {
 
   const maxW = W - 200;
   const body = String(text || '').trim();
-  let size = kind === 'story' ? 78 : 68;
+  let size = kind === 'story' ? 132 : 112;
   let lines = [];
-  for (; size >= 34; size -= 2) {
+  for (; size >= 30; size -= 2) {
     g.font = `700 ${size}px "Noto Naskh Arabic", serif`;
     lines = wrap(g, body, maxW);
     const lh = size * 1.62;
-    if (lines.length * lh < H * 0.52) break;
+    if (lines.length * lh < H * 0.50) break;
   }
   const lh = size * 1.62;
   const blockH = lines.length * lh;
@@ -81,7 +81,7 @@ export async function renderCard(text, ref, kind) {
   g.shadowBlur = 0;
   g.shadowOffsetY = 0;
 
-  const after = cy + blockH / 2 + 46;
+  const after = cy + blockH / 2 + 64;
   g.strokeStyle = 'rgba(216,169,79,.85)';
   g.lineWidth = 2;
   g.beginPath();
@@ -91,7 +91,7 @@ export async function renderCard(text, ref, kind) {
 
   g.font = '600 34px Plex, Cairo, sans-serif';
   g.fillStyle = '#EDCC8C';
-  g.fillText(ref, W / 2, after + 62);
+  g.fillText(ref, W / 2, after + 72);
 
   g.font = '700 26px Plex, Cairo, sans-serif';
   g.fillStyle = 'rgba(251,243,226,.55)';
