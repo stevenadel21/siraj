@@ -1,7 +1,7 @@
-import { icon, toast, haptic } from '../lib/ui.js';
-import { ar, esc } from '../lib/format.js';
-import { booksByTestament, bookInfo } from '../lib/bible.js';
-import { bookReadCount, chaptersRead, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js';
+import { icon, toast, haptic } from '../lib/ui.js?v=53';
+import { ar, esc } from '../lib/format.js?v=53';
+import { booksByTestament, bookInfo } from '../lib/bible.js?v=53';
+import { bookReadCount, chaptersRead, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=53';
 
 export async function renderBackfill(view) {
   let tab = sessionStorage.getItem('siraj.bf') || 'nt';

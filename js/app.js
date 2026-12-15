@@ -1,22 +1,22 @@
-import { initStore, store, applyPrefs } from './lib/state.js';
-import { icon } from './lib/ui.js';
-import { esc } from './lib/format.js';
-import { renderHome } from './screens/home.js';
-import { renderBible, renderChapters } from './screens/bible.js';
-import { renderReading } from './screens/reading.js';
-import { renderAgpeya, renderHour } from './screens/agpeya.js';
-import { renderRecorder } from './screens/recorder.js';
-import { renderNotebook } from './screens/notebook.js';
-import { renderProgress } from './screens/progress.js';
-import { renderSettings } from './screens/settings.js';
-import { renderPlan } from './screens/plan.js';
-import { renderBackfill } from './screens/backfill.js';
-import { renderNotify } from './screens/notify.js';
-import { renderBackup } from './screens/backup.js';
-import { renderPlans } from './screens/plans.js';
-import { renderShared } from './screens/shared.js';
-import { bootNotify } from './lib/notify.js';
-import { bootPush } from './lib/push.js';
+import { initStore, store, applyPrefs } from './lib/state.js?v=53';
+import { icon } from './lib/ui.js?v=53';
+import { esc } from './lib/format.js?v=53';
+import { renderHome } from './screens/home.js?v=53';
+import { renderBible, renderChapters } from './screens/bible.js?v=53';
+import { renderReading } from './screens/reading.js?v=53';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=53';
+import { renderRecorder } from './screens/recorder.js?v=53';
+import { renderNotebook } from './screens/notebook.js?v=53';
+import { renderProgress } from './screens/progress.js?v=53';
+import { renderSettings } from './screens/settings.js?v=53';
+import { renderPlan } from './screens/plan.js?v=53';
+import { renderBackfill } from './screens/backfill.js?v=53';
+import { renderNotify } from './screens/notify.js?v=53';
+import { renderBackup } from './screens/backup.js?v=53';
+import { renderPlans } from './screens/plans.js?v=53';
+import { renderShared } from './screens/shared.js?v=53';
+import { bootNotify } from './lib/notify.js?v=53';
+import { bootPush } from './lib/push.js?v=53';
 
 const NAV = [
   { key: 'home', href: '#/', label: 'اليوم', icon: 'home' },
