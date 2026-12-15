@@ -74,7 +74,7 @@ async function boot() {
   if (!location.hash) location.replace('#/');
   await route();
   if ('serviceWorker' in navigator) {
-    try { await navigator.serviceWorker.register('sw.js', { scope: './' }); } catch (e) { console.warn('sw', e); }
+    try { await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }); } catch (e) { console.warn('sw', e); }
   }
   document.body.classList.add('ready');
 }

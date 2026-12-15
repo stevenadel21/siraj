@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v4';
+const VERSION = 'siraj-v5';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
@@ -42,7 +42,9 @@ self.addEventListener('fetch', e => {
     // الصفحة: الشبكة الأول (علشان التحديثات توصل)، والكاش لو مفيش نت
     if (isDoc || isCode) {
       try {
-        const res = await fetch(req);
+        // cache:'reload' بيتخطى كاش المتصفح نفسه، مش بس كاش الـSW —
+        // Pages بيحط الملفات ١٠ دقايق في كاش المتصفح، فالتحديث كان بيتأخر
+        const res = await fetch(new Request(req, { cache: 'reload' }));
         if (res && res.ok) cache.put(isDoc ? 'index.html' : req, res.clone());
         return res;
       } catch (err) {
