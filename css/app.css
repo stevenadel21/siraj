@@ -323,3 +323,15 @@ a.badge{padding:7px 12px}
 .prayer + .section-title{margin-top:26px}
 .scripture .v.has-ref .n::after{content:"●";font-size:5px;vertical-align:super;margin-right:2px;color:var(--gold);opacity:.9}
 .endnote .btn + .btn{margin-top:10px}
+
+/* ---- شاشة كبيرة: التطبيق بيبان كعمود موبايل في النص ---- */
+@media (min-width:560px){
+  body{background:#04060b}
+  html[data-theme="light"] body{background:#EDE6D8}
+  #app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);
+       box-shadow:0 0 0 1px var(--line),0 40px 120px -50px rgba(0,0,0,.95)}
+  html[data-theme="light"] #app{box-shadow:0 0 0 1px var(--line),0 40px 120px -60px rgba(60,44,10,.5)}
+  .stars{width:520px;left:50%;right:auto;transform:translateX(-50%);height:360px}
+  body::before{background:none}
+  #app::before{content:"";position:absolute;inset:0;background:var(--glow);pointer-events:none;z-index:0}
+}
