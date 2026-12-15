@@ -34,5 +34,5 @@ export function refName(id, ch, verse) {
   const digits = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
   // الإصحاح قبل الآية، ومعزولين LTR عشان الترتيب ما يتقلبش في السياق العربي
   const num = verse ? `${digits(ch)}:${digits(verse)}` : digits(ch);
-  return `${name} \u2066${num}\u2069`;
+  return `${name} \u200E${num}\u200E`;
 }
