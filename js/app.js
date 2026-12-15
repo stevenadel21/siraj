@@ -1,23 +1,23 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=109';
-import { icon } from './lib/ui.js?v=109';
-import { esc } from './lib/format.js?v=109';
-import { renderHome } from './screens/home.js?v=109';
-import { renderBible, renderChapters } from './screens/bible.js?v=109';
-import { renderReading } from './screens/reading.js?v=109';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=109';
-import { renderRecorder } from './screens/recorder.js?v=109';
-import { renderNotebook } from './screens/notebook.js?v=109';
-import { renderProgress } from './screens/progress.js?v=109';
-import { renderSettings } from './screens/settings.js?v=109';
-import { renderPlan } from './screens/plan.js?v=109';
-import { renderBackfill } from './screens/backfill.js?v=109';
-import { renderNotify } from './screens/notify.js?v=109';
-import { renderBackup } from './screens/backup.js?v=109';
-import { renderPlans } from './screens/plans.js?v=109';
-import { renderShared } from './screens/shared.js?v=109';
-import { bootNotify } from './lib/notify.js?v=109';
-import { bootPush } from './lib/push.js?v=109';
-import { cfg as notifyCfg } from './lib/notify.js?v=109';
+import { initStore, store, applyPrefs } from './lib/state.js?v=110';
+import { icon } from './lib/ui.js?v=110';
+import { esc } from './lib/format.js?v=110';
+import { renderHome } from './screens/home.js?v=110';
+import { renderBible, renderChapters } from './screens/bible.js?v=110';
+import { renderReading } from './screens/reading.js?v=110';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=110';
+import { renderRecorder } from './screens/recorder.js?v=110';
+import { renderNotebook } from './screens/notebook.js?v=110';
+import { renderProgress } from './screens/progress.js?v=110';
+import { renderSettings } from './screens/settings.js?v=110';
+import { renderPlan } from './screens/plan.js?v=110';
+import { renderBackfill } from './screens/backfill.js?v=110';
+import { renderNotify } from './screens/notify.js?v=110';
+import { renderBackup } from './screens/backup.js?v=110';
+import { renderPlans } from './screens/plans.js?v=110';
+import { renderShared } from './screens/shared.js?v=110';
+import { bootNotify } from './lib/notify.js?v=110';
+import { bootPush } from './lib/push.js?v=110';
+import { cfg as notifyCfg } from './lib/notify.js?v=110';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -94,6 +94,21 @@ async function route() {
 }
 
 window.addEventListener('hashchange', route);
+
+// التنقل بين الإصحاحات جوه القراية بيستبدل المدخل بدل ما يضيف واحد،
+// فتاريخ الصفحة يفضل [الرئيسية، القراية] — والرجوع من أي إصحاح بيرجع للرئيسية
+window.__replaceRoute = (hash) => {
+  try { history.replaceState({ siraj: 1 }, '', hash); route(); }
+  catch (e) { location.hash = hash; }
+};
+document.addEventListener('click', (e) => {
+  const a = e.target && e.target.closest
+    ? e.target.closest('.paper-scroll a[href^="#/read/"], #idx-body a[href^="#/read/"]')
+    : null;
+  if (!a) return;
+  e.preventDefault();
+  window.__replaceRoute(a.getAttribute('href'));
+}, true);
 
 
 async function boot() {

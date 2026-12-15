@@ -1,9 +1,9 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=109';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=109';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=109';
-import { lukaFor } from '../lib/luka.js?v=109';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=109';
-import { shareVerseCard } from '../lib/card.js?v=109';
+import { icon, toast, haptic } from '../lib/ui.js?v=110';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=110';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=110';
+import { lukaFor } from '../lib/luka.js?v=110';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=110';
+import { shareVerseCard } from '../lib/card.js?v=110';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -493,10 +493,10 @@ export async function renderReading(view, bookId, ch) {
       const v = nav();
       // السحب لليمين (زي تقليب الكتاب العربي) بيروح للإصحاح اللي بعده، والسحب للشمال بيرجع
       if (dx > 0) {
-        if (v.n) { haptic(10); location.hash = `#/read/${v.b}/${v.n}`; }
+        if (v.n) { haptic(10); window.__replaceRoute(`#/read/${v.b}/${v.n}`); }
         else toast('ده آخر إصحاح في السفر');
       } else {
-        if (v.p) { haptic(10); location.hash = `#/read/${v.b}/${v.p}`; }
+        if (v.p) { haptic(10); window.__replaceRoute(`#/read/${v.b}/${v.p}`); }
         else toast('ده أول إصحاح في السفر');
       }
     };
