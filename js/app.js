@@ -1,24 +1,24 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=190';
-import { icon } from './lib/ui.js?v=190';
-import { esc } from './lib/format.js?v=190';
-import { renderHome } from './screens/home.js?v=190';
-import { renderBible, renderChapters } from './screens/bible.js?v=190';
-import { renderReading } from './screens/reading.js?v=190';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=190';
-import { renderRecorder } from './screens/recorder.js?v=190';
-import { renderNotebook } from './screens/notebook.js?v=190';
-import { renderProgress } from './screens/progress.js?v=190';
-import { renderSettings } from './screens/settings.js?v=190';
-import { renderPlan } from './screens/plan.js?v=190';
-import { renderBackfill } from './screens/backfill.js?v=190';
-import { renderNotify } from './screens/notify.js?v=190';
-import { renderBackup } from './screens/backup.js?v=190';
-import { renderPlans } from './screens/plans.js?v=190';
-import { renderShared } from './screens/shared.js?v=190';
-import { bootNotify } from './lib/notify.js?v=190';
-import { bootPush } from './lib/push.js?v=190';
-import { syncNative } from './lib/native.js?v=190';
-import { cfg as notifyCfg } from './lib/notify.js?v=190';
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=191';
+import { icon } from './lib/ui.js?v=191';
+import { esc } from './lib/format.js?v=191';
+import { renderHome } from './screens/home.js?v=191';
+import { renderBible, renderChapters } from './screens/bible.js?v=191';
+import { renderReading } from './screens/reading.js?v=191';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=191';
+import { renderRecorder } from './screens/recorder.js?v=191';
+import { renderNotebook } from './screens/notebook.js?v=191';
+import { renderProgress } from './screens/progress.js?v=191';
+import { renderSettings } from './screens/settings.js?v=191';
+import { renderPlan } from './screens/plan.js?v=191';
+import { renderBackfill } from './screens/backfill.js?v=191';
+import { renderNotify } from './screens/notify.js?v=191';
+import { renderBackup } from './screens/backup.js?v=191';
+import { renderPlans } from './screens/plans.js?v=191';
+import { renderShared } from './screens/shared.js?v=191';
+import { bootNotify } from './lib/notify.js?v=191';
+import { bootPush } from './lib/push.js?v=191';
+import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=191';
+import { cfg as notifyCfg } from './lib/notify.js?v=191';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -188,6 +188,9 @@ async function boot() {
     setTimeout(() => sp.remove(), 300);
   }
   bootNotify().catch(e => console.warn('notify', e));
+  // أول فتحة في التطبيق: سطر واحد بيقول التذكيرات بتاعت إيه، وبعدها طلب النظام.
+  // كده الطلب الوحيد اللي النظام بيسمح بيه بيتصرف على حاجة هو فاهمها.
+  maybeAskNotify();
   // جوه تطبيق أندرويد: التذكيرات بتتجدول على التليفون، فبنبعت المواعيد ونصّها للتطبيق
   syncNative().catch(() => {});
   document.addEventListener('visibilitychange', () => {
@@ -224,4 +227,33 @@ async function boot() {
 
 boot();
 
-
+/* طلب الإشعارات في التطبيق: كلمة قبل الطلب، مرة واحدة بس */
+function maybeAskNotify() {
+  try {
+    if (!inShell() || store.data.notifyAsk) return;
+    if (nativePermission() === 'granted') { store.data.notifyAsk = true; persist(); return; }
+    if (!store.data.onboarded) return; // بنستنى ما يخلص اختيار الأسفار الأول
+    const wrap = document.createElement('div');
+    wrap.className = 'cfx nask-open';
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;background:rgba(0,0,0,.55)';
+    wrap.innerHTML = `
+      <div class="card" style="width:100%;margin:0;border-radius:22px 22px 0 0;padding:20px 18px 26px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <span style="color:var(--gold)">${icon('bell')}</span>
+          <b style="font-size:17px">التذكيرات</b>
+        </div>
+        <p class="small muted" style="line-height:1.9;margin:0 0 16px">عايزين نفكّرك بآية الصبح ولو لسه مقريتش.</p>
+        <button class="btn btn-gold" id="na-yes" style="width:100%">تمام، فعّل التذكيرات</button>
+        <button class="btn btn-ghost" id="na-no" style="width:100%;margin-top:10px">مش دلوقتي</button>
+      </div>`;
+    document.body.appendChild(wrap);
+    const done = (ask) => {
+      store.data.notifyAsk = true;
+      persist();
+      wrap.remove();
+      if (ask) { askNative(); syncNative().catch(() => {}); }
+    };
+    wrap.querySelector('#na-yes').onclick = () => done(true);
+    wrap.querySelector('#na-no').onclick = () => done(false);
+  } catch (e) { console.warn('notify ask', e); }
+}
