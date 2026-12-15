@@ -1,9 +1,9 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=102';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=102';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=102';
-import { lukaFor } from '../lib/luka.js?v=102';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=102';
-import { shareVerseCard } from '../lib/card.js?v=102';
+import { icon, toast, haptic } from '../lib/ui.js?v=103';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=103';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=103';
+import { lukaFor } from '../lib/luka.js?v=103';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=103';
+import { shareVerseCard } from '../lib/card.js?v=103';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -491,7 +491,8 @@ export async function renderReading(view, bookId, ch) {
     const nav = () => { try { return JSON.parse(pscroll.dataset.nav || '{}'); } catch (e) { return {}; } };
     const go = (dx) => {
       const v = nav();
-      if (dx < 0) {
+      // السحب لليمين (زي تقليب الكتاب العربي) بيروح للإصحاح اللي بعده، والسحب للشمال بيرجع
+      if (dx > 0) {
         if (v.n) { haptic(10); location.hash = `#/read/${v.b}/${v.n}`; }
         else toast('ده آخر إصحاح في السفر');
       } else {
