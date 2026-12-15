@@ -1266,3 +1266,6 @@ html[data-theme="light"] .h2-card-btn{background:rgba(255,255,255,.55);border-co
 
 /* تاب المدى بيتقسم سطرين بدل ما يتقص */
 .bk-tabs button{white-space:normal;line-height:1.2;height:44px;padding:4px 8px;text-align:center}
+
+/* تاب المدى قصير وبسطر واحد — النص الطويل كان بيتقسم سطرين ويتقص */
+.bk-tabs button{white-space:nowrap;height:42px;padding:0 8px;font-size:14px}
