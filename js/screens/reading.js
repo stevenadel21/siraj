@@ -1,9 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=53';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=53';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=53';
-import { lukaFor } from '../lib/luka.js?v=53';
-import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, findSave, persist } from '../lib/state.js?v=53';
-import { paginate } from '../lib/pages.js?v=53';
+import { icon, toast, haptic } from '../lib/ui.js?v=54';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=54';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=54';
+import { lukaFor } from '../lib/luka.js?v=54';
+import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, findSave, persist } from '../lib/state.js?v=54';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -99,7 +98,16 @@ export async function renderReading(view, bookId, ch) {
     <p class="tiny center" style="color:var(--dim);margin-top:18px">النص: ترجمة فان دايك ١٨٦٥ — ملف eBible.org المعلن ملك عام</p>`;
 
   document.body.classList.add('paged');
+  document.body.classList.add('bare');
   view.classList.add('paged');
+
+  const verseSpans = texts.map((t, i) =>
+    `<span class="v" data-v="${i + 1}"><span class="n">${ar(i + 1)}</span>${t} </span>`).join('');
+
+  const folio = `<div class="folio" aria-hidden="true">
+      <i class="dash"></i><span>${esc(b.name)} ${ar(ch)}</span><i class="dash"></i>
+    </div>`;
+
   view.innerHTML = `
     <div class="rtop">
       <a class="iconbtn" href="#/bible/${bookId}" aria-label="رجوع">${icon('chevronRight')}</a>
@@ -110,12 +118,33 @@ export async function renderReading(view, bookId, ch) {
       ${[0, 1, 2, 3, 4].map(i => `<button data-s="${i}" class="${d.fs === i ? 'on' : ''}">${['ص', 'ص+', 'م', 'م+', 'ك'][i]}</button>`).join('')}
     </div>
 
-    <div class="pages" id="pages"></div>
+    <div class="desk">
+      <div class="paper" id="paper">
+        <div class="paper-under" aria-hidden="true"></div>
+        <div class="paper-scroll" id="pscroll">
+          ${headHtml}
+          <div class="scripture ${showTashkeel ? '' : 'no-tashkeel'}">${verseSpans}</div>
+          ${folio}
+          <div class="endnote">
+            ${done
+              ? `<div class="t done">محفوظ إنك خلصت الإصحاح ده ✓</div>
+                 <div class="t small">${next ? `اللي بعده ${esc(b.name)} ${ar(next.ch)}` : 'ده آخر إصحاح في السفر'}</div>
+                 <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الخلاص</button>`
+              : `<div class="t">خلصت الإصحاح؟ علّمه علشان يتحفظ في تقدمك</div>
+                 <button class="btn btn-gold btn-sm" id="markdone">${icon('check')} أيوه، خلصت</button>`}
+            <a class="btn btn-ghost btn-sm" href="#/rec/${bookId}/${ch}" style="margin-top:10px">${icon('pen')} ${chapterRefs.length ? `عندك ${ar(chapterRefs.length)} تأمل — أضف كمان` : 'أضف تأملك'}</a>
+            ${lukaHtml(lk, b, ch)}
+          </div>
 
-    <div class="pfoot">
-      <button class="pbtn" id="pprev" aria-label="الصفحة اللي فاتت">${icon('chevronRight')}</button>
-      <span class="pnum" id="pnum"></span>
-      <button class="pbtn" id="pnext" aria-label="الصفحة اللي بعدها">${icon('chevronLeft')}</button>
+          <div class="chnav">
+            ${prev ? `<a class="btn btn-ghost btn-sm" href="#/read/${prev.book}/${prev.ch}">${icon('chevronRight')} السابق</a>` : ''}
+            ${next ? `<a class="btn btn-ghost btn-sm" href="#/read/${next.book}/${next.ch}">التالي ${icon('chevronLeft')}</a>` : ''}
+          </div>
+          <p class="tiny center colophon">النص: ترجمة فان دايك ١٨٦٥ — ملف eBible.org المعلن ملك عام</p>
+        </div>
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="paper-gutter" aria-hidden="true"></div>
+      </div>
     </div>
 
     <div class="sheet-wrap" id="vsheet">
@@ -136,49 +165,17 @@ export async function renderReading(view, bookId, ch) {
     </div>
   `;
 
-  const pagesEl = view.querySelector('#pages');
-  const pnum = view.querySelector('#pnum');
-  const pprev = view.querySelector('#pprev');
-  const pnext = view.querySelector('#pnext');
+  const pscroll = view.querySelector('#pscroll');
   const sheet = view.querySelector('#vsheet');
   const svRef = view.querySelector('#sv-ref');
   const svText = view.querySelector('#sv-text');
   const svNote = view.querySelector('#sv-note');
   let cur = { v: 0, text: '' };
-  let pages = [];
-  let idx = 0;
   let scrollTimer = 0;
 
-  const paint = () => {
-    pnum.textContent = `صفحة ${ar(idx + 1)} من ${ar(pages.length + 1)}`;
-    pprev.disabled = idx <= 0;
-    pnext.disabled = idx >= pages.length;
-  };
-
-  const currentIdx = () => {
-    const w = pagesEl.clientWidth || 1;
-    const off = Math.abs(pagesEl.scrollLeft); // RTL: الرقم بيبقى سالب في كروم
-    return Math.max(0, Math.min(pages.length, Math.round(off / w)));
-  };
-
-  const savePos = () => {
-    const p = pages[idx];
-    if (!p || !p.firstVerse) return;
-    if (!d.pagePos) d.pagePos = {};
-    if (d.pagePos[key] !== p.firstVerse) { d.pagePos[key] = p.firstVerse; persist(); }
-  };
-
-  const goTo = (i, smooth = true) => {
-    idx = Math.max(0, Math.min(pages.length, i));
-    const pg = pagesEl.children[idx];
-    if (pg) pg.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', inline: 'start', block: 'nearest' });
-    paint();
-    savePos();
-  };
-
-  // ---- تجهيز الآيات بعد كل تقسيم: الألوان، التأملات، والضغط على الآية ----
+  // ---- الألوان والتأملات والضغط على الآية ----
   const decorate = () => {
-    pagesEl.querySelectorAll('.scripture .v').forEach(el => {
+    pscroll.querySelectorAll('.scripture .v').forEach(el => {
       const n = Number(el.dataset.v);
       const sv = savedMap.get(n);
       if (sv) el.dataset.color = sv.color || 'g';
@@ -195,7 +192,7 @@ export async function renderReading(view, bookId, ch) {
       });
     });
 
-    const markBtn = pagesEl.querySelector('#markdone');
+    const markBtn = pscroll.querySelector('#markdone');
     if (markBtn) markBtn.onclick = () => {
       const res = markRead(bookId, ch);
       const p = d.pos[res.testament];
@@ -206,7 +203,7 @@ export async function renderReading(view, bookId, ch) {
       renderReading(view, bookId, ch);
     };
 
-    const undoBtn = pagesEl.querySelector('#markundo');
+    const undoBtn = pscroll.querySelector('#markundo');
     if (undoBtn) undoBtn.onclick = () => {
       unmarkRead(bookId, ch);
       haptic(10);
@@ -215,18 +212,31 @@ export async function renderReading(view, bookId, ch) {
     };
   };
 
-  const layout = () => {
-    const W = pagesEl.clientWidth - 40;
-    const availH = pagesEl.clientHeight - 14;
-    if (W <= 0 || availH <= 0) return;
-    const res = paginate({ texts, headHtml, availH, width: W, cls: showTashkeel ? '' : 'no-tashkeel' });
-    pages = res.pages.length ? res.pages : [{ items: [], firstVerse: 1 }];
-    pagesEl.innerHTML = pages.map((p, i) =>
-      `<div class="page" data-pi="${i}">${i === 0 ? headHtml : ''}<div class="scripture ${showTashkeel ? '' : 'no-tashkeel'}">${p.items.join('')}</div></div>`
-    ).join('') + `<div class="page notes" data-pi="${pages.length}">${endnote}</div>`;
-    decorate();
-    const want = d.pagePos && d.pagePos[key] ? pageOfVerse(pages, d.pagePos[key]) : 0;
-    goTo(want, false);
+  // ---- موضع القراءة: أول آية باينة فوق ----
+  const verseAtTop = () => {
+    const top = pscroll.getBoundingClientRect().top + 8;
+    let found = 1;
+    for (const el of pscroll.querySelectorAll('.scripture .v')) {
+      const r = el.getClientRects()[0];
+      if (!r) continue;
+      if (r.bottom > top) { found = Number(el.dataset.v); break; }
+    }
+    return found;
+  };
+
+  const savePos = () => {
+    const v = verseAtTop();
+    if (!d.pagePos) d.pagePos = {};
+    if (d.pagePos[key] !== v) { d.pagePos[key] = v; persist(); }
+  };
+
+  const restorePos = () => {
+    const want = d.pagePos && d.pagePos[key];
+    if (!want || want <= 1) return;
+    const el = pscroll.querySelector(`.scripture .v[data-v="${want}"]`);
+    if (!el) return;
+    const off = el.getBoundingClientRect().top - pscroll.getBoundingClientRect().top;
+    pscroll.scrollTop = Math.max(0, pscroll.scrollTop + off - 14);
   };
 
   const paintDots = (color) => {
@@ -245,7 +255,7 @@ export async function renderReading(view, bookId, ch) {
     const color = (view.querySelector('.dot.on') || {}).dataset?.c || 'g';
     const id = `${bookId}.${ch}.${cur.v}`;
     await saveVerse({ id, book: bookId, ch, v: cur.v, text: cur.text, color, note: svNote.value.trim(), source: 'reader' });
-    pagesEl.querySelectorAll(`.scripture .v[data-v="${cur.v}"]`).forEach(el => { el.dataset.color = color; });
+    pscroll.querySelectorAll(`.scripture .v[data-v="${cur.v}"]`).forEach(el => { el.dataset.color = color; });
     haptic(12);
     toast('اتحفظت في الدفتر');
     sheet.classList.remove('open');
@@ -256,33 +266,10 @@ export async function renderReading(view, bookId, ch) {
     catch (e) { toast('مش قادر أنسخ'); }
   };
 
-  pagesEl.addEventListener('scroll', () => {
-    idx = currentIdx();
-    paint();
+  pscroll.addEventListener('scroll', () => {
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(savePos, 220);
   }, { passive: true });
-
-  pprev.onclick = () => goTo(idx - 1);
-  pnext.onclick = () => goTo(idx + 1);
-
-  const onKey = (e) => {
-    if (e.key === 'ArrowLeft') goTo(idx + 1);
-    else if (e.key === 'ArrowRight') goTo(idx - 1);
-  };
-  window.addEventListener('keydown', onKey);
-
-  let resizeTimer = 0;
-  const onResize = () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      const v = (pages[idx] && pages[idx].firstVerse) || 1;
-      if (!d.pagePos) d.pagePos = {};
-      d.pagePos[key] = v;
-      layout();
-    }, 260);
-  };
-  window.addEventListener('resize', onResize);
 
   const fsbtn = view.querySelector('#fsbtn');
   const sizebar = view.querySelector('#sizebar');
@@ -291,26 +278,21 @@ export async function renderReading(view, bookId, ch) {
   };
   sizebar.querySelectorAll('button').forEach(btn => {
     btn.onclick = () => {
-      const v = (pages[idx] && pages[idx].firstVerse) || 1;
       d.fs = Number(btn.dataset.s);
-      if (!d.pagePos) d.pagePos = {};
-      d.pagePos[key] = v;
       persist();
       document.documentElement.style.setProperty('--fs', String(FS[d.fs]));
       sizebar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === btn));
-      layout();
     };
   });
 
   window.__screenCleanup = () => {
     document.body.classList.remove('paged');
+    document.body.classList.remove('bare');
     view.classList.remove('paged');
-    window.removeEventListener('keydown', onKey);
-    window.removeEventListener('resize', onResize);
     clearTimeout(scrollTimer);
-    clearTimeout(resizeTimer);
   };
 
+  decorate();
   await document.fonts.ready;
-  layout();
+  restorePos();
 }
