@@ -80,12 +80,12 @@ export async function renderHome(view) {
   view.innerHTML = `
     <div class="h2-scene h2-${scene}" aria-hidden="true"><i class="sc-top"></i><i class="sc-bot"></i></div>
     <header class="h2-top">
-      <button class="h2-round" id="go-settings" aria-label="الإعدادات">${icon('settings')}</button>
+      <a class="h2-round" href="#/notify" aria-label="الإشعارات">${icon('bell')}<i class="h2-dot"></i></a>
       <div class="h2-title">
         <h1>الصلاة</h1>
         <p>القوة في الإيمان</p>
       </div>
-      <a class="h2-round" href="#/notify" aria-label="الإشعارات">${icon('bell')}</a>
+      <button class="h2-round" id="go-settings" aria-label="الإعدادات">${icon('settings')}</button>
     </header>
 
     <div class="h2-cards">
