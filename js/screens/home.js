@@ -80,7 +80,7 @@ export async function renderHome(view) {
   };
 
   view.innerHTML = `
-    <div class="h2-scene h2-${scene}" aria-hidden="true"></div>
+    <div class="h2-scene h2-${scene}" aria-hidden="true"><i class="sc-top"></i><i class="sc-bot"></i></div>
     <header class="h2-top">
       <button class="h2-round" id="go-settings" aria-label="الإعدادات">${icon('settings')}</button>
       <div class="h2-title">
