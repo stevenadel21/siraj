@@ -54,7 +54,7 @@ export async function renderHome(view) {
 
   view.innerHTML = `
     <header class="h-top">
-      <button class="h-lamp" id="go-settings" aria-label="الإعدادات">${icon('lamp')}</button>
+      <button class="h-lamp" id="go-settings" aria-label="الإعدادات">${markIcon(true)}</button>
       <div class="h-greet">
         <div class="h-hi">${greeting()} يا <span class="nm">${esc(d.name)}</span></div>
         <div class="h-line">${dateLine()}${st > 0 ? ` · ${ar(st)} ${st === 1 ? 'يوم' : 'أيام'} ورا بعض` : ''}</div>

@@ -560,7 +560,7 @@ a.badge{padding:7px 12px}
 .h-top{display:flex;align-items:center;gap:12px;padding:14px 0 6px}
 .h-lamp{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;
   background:var(--card);color:var(--gold);box-shadow:var(--shadow)}
-.h-lamp svg{width:19px;height:19px}
+.h-lamp svg{width:24px;height:24px}
 .h-greet{flex:1;text-align:center}
 .h-hi{font-size:15px;font-weight:600}
 .h-hi .nm{color:var(--gold)}
@@ -569,8 +569,8 @@ a.badge{padding:7px 12px}
 
 .hero{margin-top:12px;padding:24px;border-radius:var(--radius);background:var(--card);
   box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-30% 20% 55% 20%;
-  background:radial-gradient(circle at 50% 0,rgba(242,192,105,.28),transparent 70%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 74% at 50% -6%,rgba(242,192,105,.26),transparent 72%);pointer-events:none}
 .hero-mark{width:76px;height:76px;margin:2px auto 14px;border-radius:22px;display:grid;place-items:center;
   background:var(--gold-soft);color:var(--gold)}
 .hero-mark svg{width:40px;height:40px}
@@ -590,7 +590,7 @@ a.badge{padding:7px 12px}
   border-radius:var(--radius-sm);background:var(--card-2)}
 .ir-ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
   background:var(--gold-soft);color:var(--gold);flex:none}
-.ir-ic svg{width:15px;height:15px}
+.ir-ic svg{width:18px;height:18px}
 .ir-t{flex:1;display:flex;flex-direction:column;gap:1px}
 .ir-t b{font-size:12.5px;font-weight:700}
 .ir-t span{font-size:11px;color:var(--muted);line-height:1.5}
@@ -607,7 +607,7 @@ a.badge{padding:7px 12px}
   border-radius:var(--radius-sm);background:var(--card);box-shadow:var(--shadow);margin-bottom:9px}
 .nr-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
   background:var(--gold-soft);color:var(--gold);flex:none}
-.nr-mark svg{width:17px;height:17px}
+.nr-mark svg{width:20px;height:20px}
 .nr-sp{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
 .nr-sp b{font-size:14px;font-weight:600}
 .nr-sp span{font-size:11px;color:var(--muted)}
