@@ -1,10 +1,10 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=170';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=170';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=170';
-import { lukaFor } from '../lib/luka.js?v=170';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=170';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=170';
-import { shareVerseCard } from '../lib/card.js?v=170';
+import { icon, toast, haptic } from '../lib/ui.js?v=171';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=171';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=171';
+import { lukaFor } from '../lib/luka.js?v=171';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=171';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=171';
+import { shareVerseCard } from '../lib/card.js?v=171';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -114,8 +114,15 @@ export async function renderReading(view, bookId, ch) {
   const refVerses = new Set(chapterRefs.filter(r => r.verse).map(r => r.verse));
   const done = isRead(bookId, ch);
   const lk = await lukaFor(bookId, ch, b.name);
-  const prev = ch > 1 ? { book: bookId, ch: ch - 1 } : null;
-  const next = ch < b.chapters ? { book: bookId, ch: ch + 1 } : null;
+  // التنقل بيكمل لآخر سفر وآول سفر اللي بعده، مش بيقف على حدود السفر
+  const siblings = booksByTestament(b.testament);
+  const bi = siblings.findIndex(x => x.id === bookId);
+  const prevBook = bi > 0 ? siblings[bi - 1] : null;
+  const nextBook = bi >= 0 && bi < siblings.length - 1 ? siblings[bi + 1] : null;
+  const prev = ch > 1 ? { book: bookId, ch: ch - 1 }
+    : (prevBook ? { book: prevBook.id, ch: prevBook.chapters } : null);
+  const next = ch < b.chapters ? { book: bookId, ch: ch + 1 }
+    : (nextBook ? { book: nextBook.id, ch: 1 } : null);
 
   const texts = verses.map(t => esc(showTashkeel ? t : noTashkeel(t)).replace(/\n/g, '<br>'));
 
@@ -701,7 +708,23 @@ export async function renderReading(view, bookId, ch) {
     };
   });
 
+  // سهمين عايمين على الجانبين للتنقل بين الإصحاحات من غير ما ينزل لآخر الصفحة
+  document.querySelectorAll('.chfloat').forEach(x => x.remove());
+  const mkFloat = (dir, target) => {
+    if (!target) return;
+    const b = document.createElement('button');
+    b.className = 'chfloat ' + dir;
+    b.type = 'button';
+    b.setAttribute('aria-label', dir === 'prev' ? 'الإصحاح اللي قبله' : 'الإصحاح اللي بعده');
+    b.innerHTML = icon(dir === 'prev' ? 'chevronRight' : 'chevronLeft');
+    b.onclick = () => { haptic(8); location.hash = `#/read/${target.book}/${target.ch}`; };
+    document.body.appendChild(b);
+  };
+  mkFloat('prev', prev);
+  mkFloat('next', next);
+
   window.__screenCleanup = () => {
+    document.querySelectorAll('.chfloat').forEach(x => x.remove());
     document.body.classList.remove('paged');
     document.body.classList.remove('bare');
     view.classList.remove('paged');
