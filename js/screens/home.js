@@ -1,9 +1,9 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, advancePlanPastRead, persist } from '../lib/state.js?v=66';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=66';
-import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=66';
-import { verseOfDay } from '../lib/verse.js?v=66';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=66';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=66';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, persist } from '../lib/state.js?v=67';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=67';
+import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=67';
+import { verseOfDay } from '../lib/verse.js?v=67';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=67';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=67';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -83,13 +83,16 @@ export async function renderHome(view) {
     const ok = isRead(pt.book, pt.ch);
     const n = (info.counts && info.counts[pt.ch - 1]) || 0;
     return `<div class="td-row${ok ? ' done' : ''}">
-      <a class="td-open" href="#/read/${pt.book}/${pt.ch}">
+      <span class="td-open">
         <b>${esc(info.name)} ${ar(pt.ch)}</b>
         <span>${t === 'ot' ? 'العهد القديم' : 'العهد الجديد'}${n ? ` · ${ar(n)} آية` : ''}</span>
-      </a>
-      ${ok
-        ? `<span class="td-ok">${icon('check')} تم</span>`
-        : `<button class="td-mark" data-t="${t}">تم</button>`}
+      </span>
+      <span class="td-acts">
+        <a class="td-read" href="#/read/${pt.book}/${pt.ch}">اقرأ</a>
+        ${ok
+          ? `<button class="td-undo" data-u="${t}" aria-label="تراجع">↩ تم</button>`
+          : `<button class="td-mark" data-t="${t}">تم</button>`}
+      </span>
     </div>`;
   }).join('');
 
@@ -97,7 +100,7 @@ export async function renderHome(view) {
   const prayCard = `<a class="td-pray" href="#/agpeya/${pray.id}">
       <span class="td-pbody">
         <b>صلاة ${pray.name}</b>
-        <span class="td-pk">صلاة الساعة · ${pray.time}</span>
+        <span class="td-pk">${pray.time}</span>
       </span>
       <span class="td-pgo">اقرأ</span>
     </a>`;
@@ -113,15 +116,13 @@ export async function renderHome(view) {
       <button class="h2-round" id="go-settings" aria-label="الإعدادات">${icon('settings')}</button>
     </header>
 
+    <h2 class="td-h">صلاتك دلوقتي</h2>
     ${prayCard}
 
+    <h2 class="td-h">قرايتك النهاردة</h2>
     <section class="td-ward">
-      <header class="td-wh">
-        <b>ورد النهاردة</b>
-        <span class="td-count">${ar(marked.length)} من ${ar(order.length)}</span>
-      </header>
       ${allDone
-        ? `<div class="td-finish">${icon('check')} خلصت ورد النهاردة</div>`
+        ? `<div class="td-finish">خلصت قرايتك النهاردة ✓</div>`
         : rows}
     </section>
 
@@ -143,6 +144,17 @@ export async function renderHome(view) {
       if (!pt) return;
       markRead(pt.book, pt.ch);
       advancePlanPastRead(t);
+      try { haptic(); } catch (e) {}
+      renderHome(view);
+    };
+  });
+
+  // تراجع عن «تم» لو اتداس بالغلط
+  view.querySelectorAll('.td-undo').forEach(btn => {
+    btn.onclick = () => {
+      const pt = day.portion[btn.dataset.u];
+      if (!pt) return;
+      unmarkRead(pt.book, pt.ch);
       try { haptic(); } catch (e) {}
       renderHome(view);
     };

@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=66';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=66';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=66';
-import { lukaFor } from '../lib/luka.js?v=66';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=66';
+import { icon, toast, haptic } from '../lib/ui.js?v=67';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=67';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=67';
+import { lukaFor } from '../lib/luka.js?v=67';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=67';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -144,7 +144,11 @@ export async function renderReading(view, bookId, ch) {
 
   view.innerHTML = `
     <div class="rtop">
-      <a class="iconbtn" href="#/bible/${bookId}" aria-label="رجوع">${icon('chevronRight')}</a>
+      <div class="rnav">
+        <a class="iconbtn" href="#/bible/${bookId}" aria-label="رجوع">${icon('chevronRight')}</a>
+        ${prev ? `<a class="chbtn" href="#/read/${prev.book}/${prev.ch}" aria-label="الإصحاح السابق">›</a>` : `<span class="chbtn off">›</span>`}
+        ${next ? `<a class="chbtn" href="#/read/${next.book}/${next.ch}" aria-label="الإصحاح التالي">‹</a>` : `<span class="chbtn off">‹</span>`}
+      </div>
       <div class="ttl"><b>${esc(b.name)}</b><span>فان دايك ١٨٦٥ · ${showTashkeel ? 'بالتشكيل' : 'من غير تشكيل'}</span></div>
       <button class="fschip" id="fsbtn" aria-label="حجم الخط"><span style="font-size:15px;line-height:1">أ</span><span style="font-size:10px;opacity:.8">+</span></button>
     </div>
@@ -160,15 +164,18 @@ export async function renderReading(view, bookId, ch) {
           <div class="scripture ${showTashkeel ? '' : 'no-tashkeel'}">${verseSpans}</div>
           ${folio}
           <div class="endnote">
+            <div class="chapend">
+              <button class="ce" id="ce-q">الأسئلة</button>
+              <a class="ce" href="#/rec/${bookId}/${ch}">قل تأملك</a>
+              <button class="ce" id="ce-t">التفسير</button>
+            </div>
             ${done
               ? `<div class="t done">خلصت الإصحاح ده ✓</div>
-                 <div class="t small">${next ? `اللي بعده ${esc(b.name)} ${ar(next.ch)}` : 'ده آخر إصحاح في السفر'}</div>
                  <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الإكمال</button>`
               : `<div class="t">خلصت الإصحاح؟ علّمه علشان يتحفظ في تقدمك</div>
                  <button class="btn btn-gold btn-sm" id="markdone">${icon('check')} أيوه، خلصت</button>`}
-            <a class="btn btn-ghost btn-sm" href="#/rec/${bookId}/${ch}" style="margin-top:10px">${icon('pen')} ${chapterRefs.length ? `عندك ${ar(chapterRefs.length)} تأمل — أضف كمان` : 'أضف تأملك'}</a>
             <div id="quiz-slot"></div>
-            ${lukaHtml(lk, b, ch)}
+            <div id="luka-slot">${lukaHtml(lk, b, ch)}</div>
           </div>
 
           <div class="chnav">
@@ -226,6 +233,20 @@ export async function renderReading(view, bookId, ch) {
         sheet.classList.add('open');
       });
     });
+
+    // الأسئلة: بيفتح بلوك الأسئلة اللي تحت الإصحاح ويروح له
+    const ceQ = pscroll.querySelector('#ce-q');
+    if (ceQ) ceQ.onclick = () => {
+      const dq = pscroll.querySelector('.quiz');
+      if (!dq) { toast('الأسئلة لسه مش جاهزة للإصحاح ده'); return; }
+      dq.open = true;
+      dq.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    const ceT = pscroll.querySelector('#ce-t');
+    if (ceT) ceT.onclick = () => {
+      const lkEl = pscroll.querySelector('#luka-slot');
+      if (lkEl) lkEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
 
     const pill = pscroll.querySelector('#mark-read');
     if (pill) pill.onclick = () => {

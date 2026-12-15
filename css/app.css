@@ -932,3 +932,25 @@ html[data-theme="light"] .td-ok,html[data-theme="light"] .td-finish{color:#3F6E4
   font-size:12.5px;font-weight:600;color:var(--ink-2);border:1px solid var(--paper-rule);background:transparent}
 .mark-read svg{width:13px;height:13px}
 .mark-read.on{color:#4E7A57;border-color:#4E7A57}
+
+/* ===== اليوم: عناوين الأقسام وأزرار القراءة/تم ===== */
+.td-h{margin:18px 27px 9px;font-size:12.5px;font-weight:700;letter-spacing:.2px;color:var(--cream);opacity:.92}
+html[data-theme="light"] .td-h{color:#3A2710;opacity:.85}
+.td-acts{display:flex;align-items:center;gap:7px;flex:none}
+.td-read{padding:7px 15px;border-radius:11px;font-size:12.5px;font-weight:700;color:var(--gold-2);
+  border:1px solid rgba(226,183,109,.55);background:rgba(226,183,109,.06)}
+.td-undo{padding:7px 11px;border-radius:11px;font-size:12px;font-weight:600;color:var(--cream-dim);
+  border:1px solid rgba(255,255,255,.16);background:transparent}
+html[data-theme="light"] .td-read{color:#8A6117;border-color:rgba(138,97,23,.45);background:rgba(192,139,44,.07)}
+html[data-theme="light"] .td-undo{color:rgba(43,28,11,.6);border-color:rgba(90,60,20,.2)}
+
+/* ===== القراءة: أسهم الإصحاحات + أزرار آخر الإصحاح ===== */
+.rnav{display:flex;align-items:center;gap:5px}
+.rnav .chbtn{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;
+  border:1px solid var(--line-2);color:var(--text-2);font-size:17px;line-height:1;font-family:Cairo,sans-serif}
+.rnav .chbtn.off{opacity:.28;pointer-events:none}
+.chapend{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 16px}
+.ce{display:flex;align-items:center;justify-content:center;padding:12px 4px;border-radius:13px;
+  font-size:13px;font-weight:700;color:var(--text-2);background:var(--card-2);border:1px solid var(--line)}
+.ce:active{transform:scale(.98)}
+html[data-theme="light"] .ce{background:#F3EADA;border-color:rgba(90,60,20,.14);color:#3A2710}
