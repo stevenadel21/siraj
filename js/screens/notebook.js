@@ -1,8 +1,9 @@
-import { icon, toast, emptyState } from '../lib/ui.js?v=186';
-import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=186';
-import { store, removeSave, removeReflection } from '../lib/state.js?v=186';
-import { bookInfo, refName } from '../lib/bible.js?v=186';
-import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=186';
+import { icon, toast, emptyState } from '../lib/ui.js?v=187';
+import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=187';
+import { store, removeSave, removeReflection, hideRemoteReflection } from '../lib/state.js?v=187';
+import { deleteRemoteReflection } from '../lib/reflections.js?v=187';
+import { bookInfo, refName } from '../lib/bible.js?v=187';
+import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=187';
 
 const COLORS = { g: '#C89A3E', gr: '#4E7A57', b: '#3E6486', w: '#8A7A63' };
 
@@ -133,7 +134,15 @@ view.querySelectorAll('.audioslot').forEach(slot => {
         const { kind, id } = btn.dataset;
         const ok = window.confirm(kind === 'save' ? 'تمسح الآية من الدفتر؟' : 'تمسح التأمل ده؟');
         if (!ok) return;
-        if (kind === 'save') await removeSave(id); else await removeReflection(id);
+        if (kind === 'save') await removeSave(id);
+        else {
+          const rec = await removeReflection(id);
+          // نسخة السيرفر: بنحاول نمسحها، ولو رفضت بنخفيها من عرض تأملات الإصحاح
+          if (rec && rec.remoteId) {
+            hideRemoteReflection(rec.remoteId);
+            deleteRemoteReflection(rec.remoteId).catch(() => {});
+          }
+        }
         toast('اتمسح');
         draw();
       };

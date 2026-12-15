@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=186';
-import { dayKey, daysAgoKey } from './format.js?v=186';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=186';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=187';
+import { dayKey, daysAgoKey } from './format.js?v=187';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=187';
 
 export const FS = [0.86, 0.94, 1, 1.1, 1.22];
 
@@ -46,6 +46,7 @@ const DEFAULTS = {
     read: { on: true },
   },
   notifyLog: {},
+  hiddenRefs: [],
   read: {},
   completed: {},
   startedAt: new Date().toISOString(),
@@ -408,9 +409,32 @@ export async function saveReflection(entry) {
   store.reflections = [item].concat(store.reflections);
   return item;
 }
+/* التأمل اللي بيتشال: بنرجع الصف نفسه عشان اللي بينادي يعرف يمسح نسخته المنشورة */
 export async function removeReflection(id) {
+  const rec = store.reflections.find(r => r.id === id) || null;
   await del('reflections', id);
   store.reflections = store.reflections.filter(r => r.id !== id);
+  return rec;
+}
+
+/* نسخة السيرفر: السيرفر بيرفض المسح، فبنخفيه من كل عرض في التطبيق */
+export function hideRemoteReflection(remoteId) {
+  if (!remoteId) return;
+  if (!Array.isArray(store.data.hiddenRefs)) store.data.hiddenRefs = [];
+  if (!store.data.hiddenRefs.includes(remoteId)) {
+    store.data.hiddenRefs.push(remoteId);
+    persist();
+  }
+}
+
+/* بعد النشر: بنربط صف الدفتر بصف السيرفر عشان المسح يلاقيه */
+export async function setReflectionRemote(id, remoteId, audioUrl) {
+  const r = store.reflections.find(x => x.id === id);
+  if (!r) return null;
+  if (remoteId) r.remoteId = remoteId;
+  if (audioUrl) r.audioUrl = audioUrl;
+  await put('reflections', r);
+  return r;
 }
 
 export async function resetAll() {

@@ -8,6 +8,8 @@ const SB = 'https://eszjrjtitrmkbjjkdntg.supabase.co';
 const KEY = 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 
+import { store } from './state.js?v=187';
+
 const jsonH = { ...H, 'Content-Type': 'application/json' };
 const devH = () => ({ 'x-device-id': deviceId() });
 
@@ -92,9 +94,26 @@ export async function feedFor(bookId, ch) {
     const res = await fetch(url, { headers: { ...H, ...devH() } });
     if (!res.ok) return [];
     const rows = await res.json();
-    return Array.isArray(rows) ? rows : [];
+    if (!Array.isArray(rows)) return [];
+    const hidden = (store && Array.isArray(store.data.hiddenRefs)) ? store.data.hiddenRefs : [];
+    return hidden.length ? rows.filter(r => !hidden.includes(r.id)) : rows;
   } catch (e) {
     return [];
+  }
+}
+
+/* مسح الصف المنشور: لو السيرفر رفض، بنخفيه عندنا (الصف بيفضل على السيرفر) */
+export async function deleteRemoteReflection(id) {
+  if (!id) return false;
+  try {
+    const res = await fetch(`${SB}/rest/v1/reflections?id=eq.${encodeURIComponent(id)}`, {
+      method: 'DELETE', headers: { ...H, ...devH(), Prefer: 'return=representation' },
+    });
+    if (!res.ok) return false;
+    const rows = await res.json().catch(() => null);
+    return Array.isArray(rows) && rows.length === 0 ? false : true;
+  } catch (e) {
+    return false;
   }
 }
 
@@ -189,11 +208,16 @@ export async function publishReflection({ book, chapter, body, displayName, audi
     };
     const res = await fetch(`${SB}/rest/v1/reflections`, {
       method: 'POST',
-      headers: { ...jsonH, ...devH(), Prefer: 'return=minimal' },
+      headers: { ...jsonH, ...devH(), Prefer: 'return=representation' },
       body: JSON.stringify([row]),
     });
-    return { ok: res.ok || res.status === 201, audioUrl, status: res.status };
+    let id = null;
+    if (res.ok || res.status === 201) {
+      const rows = await res.json().catch(() => null);
+      if (Array.isArray(rows) && rows[0] && rows[0].id) id = rows[0].id;
+    }
+    return { ok: res.ok || res.status === 201, audioUrl, status: res.status, id };
   } catch (e) {
-    return { ok: false, audioUrl };
+    return { ok: false, audioUrl, id: null };
   }
 }

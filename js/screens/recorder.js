@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=186';
-import { ar, esc, duration, withYa } from '../lib/format.js?v=186';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=186';
-import { store, saveReflection, persist } from '../lib/state.js?v=186';
-import { publishReflection } from '../lib/reflections.js?v=186';
+import { icon, toast, haptic } from '../lib/ui.js?v=187';
+import { ar, esc, duration, withYa } from '../lib/format.js?v=187';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=187';
+import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=187';
+import { publishReflection } from '../lib/reflections.js?v=187';
 
 export async function renderRecorder(view, bookId, ch, verse = null) {
   const b = bookInfo(bookId);
@@ -202,7 +202,7 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
       text: text || '', dur: recDur || 0,
     };
     if (kind === 'voice' && recBlob) entry.audio = recBlob;
-    await saveReflection(entry);
+    const item = await saveReflection(entry);
     haptic(16);
     // بينشر على طول في تأملات الإصحاح، والدفتر بيحتفظ بنسخته
     const name = anonState ? null : (store.data.name || null);
@@ -212,6 +212,8 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
       displayName: name,
       audioBlob: kind === 'voice' ? recBlob : null,
     }).catch(() => ({ ok: false }));
+    // بنربط صف الدفتر بصف السيرفر عشان لو مسح التأمل يلاقي نسخته المنشورة
+    if (item && pub && pub.id) await setReflectionRemote(item.id, pub.id, pub.audioUrl).catch(() => {});
     toast(pub && pub.ok ? 'اتحفظ في دفترك واتنشر في تأملات الإصحاح' : 'اتحفظ في دفترك — النشر ماحصلش');
     cleanup();
     window.__screenCleanup = null;
