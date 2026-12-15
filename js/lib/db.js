@@ -70,6 +70,13 @@ export async function del(store, id) {
   catch (e) { memory[store].delete(id); }
 }
 
+export async function clear(store) {
+  const db = await open();
+  if (!db || useMemory) { memory[store].clear(); return; }
+  try { await wrap(tx(db, store, 'readwrite').clear()); }
+  catch (e) { memory[store].clear(); }
+}
+
 export async function clearAll() {
   const db = await open();
   if (!db || useMemory) { STORES.forEach(s => memory[s].clear()); return; }

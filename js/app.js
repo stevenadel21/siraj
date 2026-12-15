@@ -12,6 +12,7 @@ import { renderSettings } from './screens/settings.js';
 import { renderPlan } from './screens/plan.js';
 import { renderBackfill } from './screens/backfill.js';
 import { renderNotify } from './screens/notify.js';
+import { renderBackup } from './screens/backup.js';
 import { bootNotify } from './lib/notify.js';
 
 const NAV = [
@@ -58,6 +59,7 @@ async function route() {
     else if (p[0] === 'plan') { active = 'home'; await renderPlan(view, p[1]); }
     else if (p[0] === 'backfill') { active = 'home'; await renderBackfill(view); }
     else if (p[0] === 'notify') { active = 'home'; bare = true; await renderNotify(view); }
+    else if (p[0] === 'backup') { active = 'home'; bare = true; await renderBackup(view); }
     else { active = 'home'; await renderHome(view); }
   } catch (err) {
     console.error(err);

@@ -51,6 +51,11 @@ export async function renderSettings(view) {
       <button class="tgl ${d.anon ? 'on' : ''}" id="anon" role="switch" aria-checked="${d.anon}"></button>
     </div>
 
+    <a class="switch" href="#/backup" style="margin-top:4px">
+      <span class="lab"><b>النسخة الاحتياطية</b><span>صدّر تقدمك في ملف، واستورده على أي تليفون</span></span>
+      <span style="color:var(--dim)">${icon('chevronLeft')}</span>
+    </a>
+
     <a class="switch" href="#/notify" style="margin-top:4px">
       <span class="lab"><b>الإشعارات</b><span>آية الصبح، تذكير الصلاة، وتذكير القراية</span></span>
       <span style="color:var(--dim)">${icon('chevronLeft')}</span>

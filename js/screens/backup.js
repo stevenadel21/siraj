@@ -1,0 +1,128 @@
+import { icon, toast } from '../lib/ui.js';
+import { ar, dateLong } from '../lib/format.js';
+import { store, persist, initStore } from '../lib/state.js';
+import { kvSet, put, clear } from '../lib/db.js';
+
+function stamp(d = new Date()) {
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+}
+
+async function collect() {
+  return {
+    app: 'SIRAJ',
+    format: 1,
+    exportedAt: new Date().toISOString(),
+    data: store.data,
+    saves: store.saves,
+    reflections: store.reflections,
+  };
+}
+
+function counts(d) {
+  const read = Object.keys((d.data && d.data.read) || {}).length;
+  return { read, saves: (d.saves || []).length, refs: (d.reflections || []).length };
+}
+
+async function writeAll(d) {
+  await kvSet('app', d.data);
+  await clear('saves');
+  await clear('reflections');
+  for (const s of d.saves || []) await put('saves', s);
+  for (const r of d.reflections || []) await put('reflections', r);
+  await initStore();
+}
+
+export async function renderBackup(view) {
+  const d = store.data;
+  const n = counts({ data: d, saves: store.saves, reflections: store.reflections });
+  const last = d.lastExport ? new Date(d.lastExport) : null;
+
+  view.innerHTML = `
+    <div class="rtop" style="background:none">
+      <a class="iconbtn" href="#/settings" aria-label="رجوع">${icon('chevronRight')}</a>
+      <div class="ttl"><b>النسخة الاحتياطية</b><span>ملف بتحتفظ بيه</span></div>
+      <span style="width:44px"></span>
+    </div>
+
+    <div class="ncard">
+      <b>${icon('check')} اللي على الجهاز دلوقتي</b>
+      <p>${ar(n.read)} إصحاح معلّم · ${ar(n.saves)} آية في الدفتر · ${ar(n.refs)} تأمل</p>
+    </div>
+
+    <button class="btn btn-gold" id="exp">${icon('bookOpen')} صدّر نسخة</button>
+    <p class="tiny muted center" style="margin:9px 0 0">${last ? `آخر نسخة: ${dateLong(last)}` : 'لسه ماعملتش نسخة'}</p>
+
+    <button class="btn btn-ghost" id="imp" style="margin-top:22px">${icon('plus')} استورد نسخة من ملف</button>
+    <input type="file" id="file" accept="application/json,.json" style="display:none">
+
+    <p class="small muted" style="margin:22px 2px 0;line-height:1.8">
+      الملف فيه تقدمك، خطتك، الآيات المحفوظة، وتأملاتك — مفيش فيه أي حاجة عن تليفونك.
+      خزّنه في مكان بترجعله (درايف أو واتساب لنفسك). ولما تفتحه على تليفون تاني،
+      الاستيراد بيرجّع كل حاجة زي ما كانت.
+    </p>
+    <p class="tiny" style="margin:14px 2px 0;color:var(--dim)">الاستيراد بيستبدل اللي على الجهاز، وفيه «تراجع» بعدها لو غلطت.</p>
+  `;
+
+  view.querySelector('#exp').onclick = async () => {
+    try {
+      const payload = await collect();
+      const text = JSON.stringify(payload);
+      const name = `siraj-${stamp()}.json`;
+      const file = new File([text], name, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'SIRAJ — نسخة احتياطية' });
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+          throw e;
+        }
+      } else {
+        const url = URL.createObjectURL(file);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+      store.data.lastExport = new Date().toISOString();
+      persist();
+      toast('النسخة جاهزة');
+      renderBackup(view);
+    } catch (e) {
+      toast('ماعرفتش أجهّز الملف');
+    }
+  };
+
+  const input = view.querySelector('#file');
+  view.querySelector('#imp').onclick = () => input.click();
+  input.onchange = async () => {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    let payload = null;
+    try {
+      payload = JSON.parse(await f.text());
+    } catch (e) {
+      toast('الملف مش مقروء');
+      return;
+    }
+    if (!payload || payload.app !== 'SIRAJ' || !payload.data || typeof payload.data !== 'object') {
+      toast('الملف ده مش نسخة SIRAJ');
+      return;
+    }
+    const c = counts(payload);
+    const ok = window.confirm(`النسخة فيها ${c.read} إصحاح معلّم، ${c.saves} آية، ${c.refs} تأمل.\nهتستبدل اللي على الجهاز. نكمّل؟`);
+    if (!ok) return;
+
+    const prev = { data: structuredClone(store.data), saves: store.saves.slice(), reflections: store.reflections.slice() };
+    try {
+      await writeAll(payload);
+      toast('اترجع كل حاجة', { label: 'تراجع', fn: async () => { await writeAll(prev); renderBackup(view); } });
+      renderBackup(view);
+    } catch (e) {
+      toast('الاستيراد ماحصلش');
+    }
+  };
+}
