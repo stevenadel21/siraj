@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=161';
-import { ar, esc, duration, withYa } from '../lib/format.js?v=161';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=161';
-import { store, saveReflection, persist } from '../lib/state.js?v=161';
-import { publishReflection } from '../lib/reflections.js?v=161';
+import { icon, toast, haptic } from '../lib/ui.js?v=162';
+import { ar, esc, duration, withYa } from '../lib/format.js?v=162';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=162';
+import { store, saveReflection, persist } from '../lib/state.js?v=162';
+import { publishReflection } from '../lib/reflections.js?v=162';
 
 export async function renderRecorder(view, bookId, ch, verse = null) {
   const b = bookInfo(bookId);
@@ -202,7 +202,7 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
     const name = anonState ? null : (store.data.name || null);
     const pub = await publishReflection({
       book: bookId, chapter: ch,
-      body: kind === 'text' ? text : '',
+      body: text,
       displayName: name,
       audioBlob: kind === 'voice' ? recBlob : null,
     }).catch(() => ({ ok: false }));

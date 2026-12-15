@@ -174,10 +174,13 @@ export async function publishReflection({ book, chapter, body, displayName, audi
     }
   }
   try {
+    // قاعدة البيانات بترفض تأمل فاضي، والتسجيل الصوتي مالهوش نص،
+    // فبنكتب عليه «تسجيل صوتي» عشان الصف ينشر ولحد ما يسمعه يلاقي وصف
+    const txt = String(body || '').trim();
     const row = {
       book: b,
       chapter: c,
-      body: String(body || '').trim(),
+      body: txt || (audioUrl ? 'تسجيل صوتي' : txt),
       display_name: displayName ? String(displayName).trim() : null,
       device_id: deviceId(),
       audio_url: audioUrl,
