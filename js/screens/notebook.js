@@ -33,20 +33,21 @@ function openShare(refl) {
   };
   const lk = sheet.querySelector('#sh-link');
   if (lk) lk.onclick = async () => {
-    try {
-      if (navigator.share && navigator.canShare && !navigator.canShare({ files: [] })) {
+    close();
+    if (navigator.share) {
+      try {
         await navigator.share({ title: 'تأمل من SIRAJ', url: link });
-        close();
         return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
       }
-    } catch (e) {}
+    }
     try {
       await navigator.clipboard.writeText(link);
       toast('اللينك اتنسخ');
     } catch (e) {
       window.prompt('انسخ اللينك:', link);
     }
-    close();
   };
 }
 
