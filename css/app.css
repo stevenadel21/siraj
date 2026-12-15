@@ -14,11 +14,12 @@
   --fs:1;
   --ease:cubic-bezier(.22,.61,.36,1);
   --read-font:Amiri,"Noto Naskh Arabic",serif;
-  --read-lh:2.06;
-  --read-size:21px;
+  --read-lh:1.95;
+  --read-size:25px;
+  --read-weight:700;
 }
-html[data-font="naskh"]{--read-font:Amiri,"Noto Naskh Arabic",serif;--read-lh:2.06;--read-size:21px}
-html[data-font="sans"]{--read-font:Cairo,Plex,system-ui,-apple-system,"Segoe UI",sans-serif;--read-lh:2;--read-size:22px}
+html[data-font="naskh"]{--read-font:Amiri,"Noto Naskh Arabic",serif;--read-lh:1.95;--read-size:25px;--read-weight:700}
+html[data-font="sans"]{--read-font:Cairo,Plex,system-ui,-apple-system,"Segoe UI",sans-serif;--read-lh:2;--read-size:22px;--read-weight:400}
 html[data-theme="dark"]{
   --bg:#1A1611; --bg-2:#201A14; --bg-3:#241E17;
   --card:#241E17; --card-2:#2C251C; --card-3:#332A20;
@@ -174,12 +175,28 @@ html[data-theme="light"] .stars{opacity:.28}
 .rtop .ttl span{font-size:10.5px;color:var(--muted)}
 .fschip{display:flex;align-items:center;gap:4px;height:38px;padding:0 11px;border-radius:11px;background:var(--card);
   border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--text-2)}
+/* ---- شريط القراية: شيب السفر وشيب الإصحاح ---- */
+.rhead{display:flex;align-items:center;gap:8px;padding:10px 0 8px}
+.chip{display:flex;align-items:center;gap:9px;height:46px;padding:0 7px 0 12px;border-radius:13px;
+  background:linear-gradient(180deg,#2247C8 0%,#16309B 100%);
+  border:1.5px solid #5B7DFF;color:#fff;font-family:Cairo,Plex,sans-serif;font-weight:700;
+  box-shadow:0 10px 20px -14px rgba(20,45,150,.85);min-width:0}
+.chip .cv{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:15px;line-height:1}
+.chip .car{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  background:#9BDCF7;color:#122C86;font-size:11px;line-height:0}
+.chip .car svg{width:12px;height:12px;stroke-width:2.6}
+.chip:active{transform:scale(.985)}
+.chip-bk{flex:1.5}
+.chip-ch{flex:1}
+.chip-ch .cv{font-size:17px;letter-spacing:.5px}
+.rhead .fschip{height:46px;border-radius:13px;flex:none}
 .chapter-head{text-align:center;padding:22px 0 20px}
 .chapter-head .crosses{color:var(--gold);opacity:.75;font-size:13px;letter-spacing:6px}
 .chapter-head .bk{font-size:11.5px;color:var(--muted);margin-top:10px;letter-spacing:.4px}
 .chapter-head .nm{font-size:25px;font-weight:700;margin-top:6px;letter-spacing:-.3px}
 .chapter-head .rule{width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto 0}
-.scripture{font-family:var(--read-font);font-size:calc(var(--read-size) * var(--fs));line-height:var(--read-lh);color:var(--text);text-align:right}
+.scripture{font-family:var(--read-font);font-size:calc(var(--read-size) * var(--fs));line-height:var(--read-lh);font-weight:var(--read-weight,400);color:var(--text);text-align:right}
 .scripture .v{position:relative;padding-right:0;border-radius:8px;transition:background .25s}
 /* رقم الآية: حارة واحدة ثابتة على سطر النص، نفس المقاس واللون في كل آية */
 .scripture .v .n{position:static;display:inline-block;width:1.85em;margin-inline-end:.1em;
@@ -803,7 +820,7 @@ html[data-theme="light"] .paper-gutter{
 .view.paged .chapter-head .rule{width:44px;height:1px;background:var(--ink-faint);opacity:.55;margin:13px auto 0}
 
 .view.paged .scripture{font-family:var(--read-font);font-size:calc(var(--read-size) * var(--fs));
-  line-height:var(--read-lh);color:var(--ink);text-align:justify;text-align-last:right;
+  line-height:var(--read-lh);font-weight:var(--read-weight,400);color:var(--ink);text-align:justify;text-align-last:right;
   padding-right:32px;hyphens:none;-webkit-hyphens:none}
 .view.paged .scripture .v{display:inline;position:relative;border-radius:6px;
   transition:background .2s;padding:.1em 0}

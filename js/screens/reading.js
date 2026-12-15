@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=70';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=70';
-import { bookInfo, booksByTestament, getChapter, refName } from '../lib/bible.js?v=70';
-import { lukaFor } from '../lib/luka.js?v=70';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=70';
+import { icon, toast, haptic } from '../lib/ui.js?v=71';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=71';
+import { bookInfo, booksByTestament, getChapter, refName } from '../lib/bible.js?v=71';
+import { lukaFor } from '../lib/luka.js?v=71';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=71';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -142,14 +142,9 @@ export async function renderReading(view, bookId, ch) {
     </div>`;
 
   view.innerHTML = `
-    <div class="rtop">
-      <div class="rnav">
-        <button class="iconbtn" id="idx-btn" aria-label="الفهرس">${icon('bookOpen')}</button>
-        <a class="iconbtn" href="#/bible/${bookId}" aria-label="رجوع">${icon('chevronRight')}</a>
-        ${prev ? `<a class="chbtn" href="#/read/${prev.book}/${prev.ch}" aria-label="الإصحاح السابق">›</a>` : `<span class="chbtn off">›</span>`}
-        ${next ? `<a class="chbtn" href="#/read/${next.book}/${next.ch}" aria-label="الإصحاح التالي">‹</a>` : `<span class="chbtn off">‹</span>`}
-      </div>
-      <div class="ttl"><b>${esc(b.name)}</b><span>فان دايك ١٨٦٥ · ${showTashkeel ? 'بالتشكيل' : 'من غير تشكيل'}</span></div>
+    <div class="rhead">
+      <button class="chip chip-bk" type="button" id="chip-bk" aria-label="اختيار السفر"><span class="cv">${esc(b.name)}</span><span class="car">${icon('chevronDown')}</span></button>
+      <button class="chip chip-ch" type="button" id="chip-ch" aria-label="اختيار الإصحاح"><span class="cv">${ar(ch)}</span><span class="car">${icon('chevronDown')}</span></button>
       <button class="fschip" id="fsbtn" aria-label="حجم الخط"><span style="font-size:15px;line-height:1">أ</span><span style="font-size:10px;opacity:.8">+</span></button>
     </div>
     <div id="sizebar" class="sizes" style="display:none">
@@ -269,11 +264,11 @@ export async function renderReading(view, bookId, ch) {
         bt.onclick = () => showChapters(bt.dataset.b);
       });
     };
-    const idxBtn = view.querySelector('#idx-btn');
-    if (idxBtn) idxBtn.onclick = () => {
-      showChapters(bookId);        // بيفتح على السفر اللي هو فيه
-      idxWrap.hidden = false;
-    };
+    // شيب السفر بيفتح قايمة الأسفار، وشيب الإصحاح بيفتح شبكة إصحاحات السفر الحالي
+    const chipBk = view.querySelector('#chip-bk');
+    if (chipBk) chipBk.onclick = () => { showBooks(); idxWrap.hidden = false; };
+    const chipCh = view.querySelector('#chip-ch');
+    if (chipCh) chipCh.onclick = () => { showChapters(bookId); idxWrap.hidden = false; };
     const idxAll = idxWrap.querySelector('#idx-all');
     if (idxAll) idxAll.onclick = () => showBooks();
     const idxClose = idxWrap.querySelector('#idx-close');

@@ -1,9 +1,9 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, persist } from '../lib/state.js?v=70';
-import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=70';
-import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=70';
-import { verseOfDay } from '../lib/verse.js?v=70';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=70';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=70';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, persist } from '../lib/state.js?v=71';
+import { icon, markIcon, toast, haptic } from '../lib/ui.js?v=71';
+import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=71';
+import { verseOfDay } from '../lib/verse.js?v=71';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=71';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=71';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);

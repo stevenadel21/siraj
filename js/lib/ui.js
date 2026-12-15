@@ -1,4 +1,4 @@
-import { esc, ar } from './format.js?v=70';
+import { esc, ar } from './format.js?v=71';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
@@ -14,6 +14,7 @@ export const icons = {
   check: S('<path d="M4.8 12.6 9.4 17l9.8-10"/>'),
   chevronRight: S('<path d="M9.6 5.4 16.2 12l-6.6 6.6"/>'),
   chevronLeft: S('<path d="M14.4 5.4 7.8 12l6.6 6.6"/>'),
+  chevronDown: S('<path d="M5.4 9.4 12 15.8l6.6-6.4"/>'),
   close: S('<path d="M6 6l12 12M18 6 6 18"/>'),
   play: S('<path d="M8 5.4 18.4 12 8 18.6z"/>'),
   pause: S('<path d="M9 5.6v12.8M15 5.6v12.8"/>'),
