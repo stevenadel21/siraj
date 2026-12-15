@@ -840,7 +840,7 @@ html[data-theme="light"] .paper-gutter{
 
 .view.paged .scripture{font-family:var(--read-font);font-size:calc(var(--read-size) * var(--fs));
   line-height:var(--read-lh);font-weight:var(--read-weight,400);color:var(--ink);text-align:right;text-align-last:right;
-  padding:0;hyphens:none;-webkit-hyphens:none}
+  padding:0 13px;hyphens:none;-webkit-hyphens:none}
 .view.paged .scripture .v{display:inline;position:relative;border-radius:6px;
   transition:background .2s;padding:.1em 0}
 .view.paged .scripture .v .n{position:static;display:inline-block;width:1.75em;margin-inline-end:.12em;
@@ -965,15 +965,15 @@ html[data-theme="light"] .td-ok,html[data-theme="light"] .td-finish{color:#3F6E4
 
 /* زر «علّم كمقروء» جوه صفحة القراءة */
 /* أسهم التنقل بين الإصحاحات: عايمة على الجنبين فوق النص */
-.chfloat{position:fixed;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;
+.chfloat{position:fixed;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;
   display:grid;place-items:center;z-index:32;cursor:pointer;
   background:color-mix(in srgb, var(--card) 86%, transparent);border:1px solid var(--line-2);
   color:var(--gold);backdrop-filter:blur(8px) saturate(130%);
   box-shadow:0 10px 24px -14px rgba(0,0,0,.7);transition:transform .16s var(--ease), opacity .16s}
 .chfloat:active{transform:translateY(-50%) scale(.94)}
-.chfloat svg{width:17px;height:17px;stroke-width:2.2}
-.chfloat.prev{inset-inline-start:4px}
-.chfloat.next{inset-inline-end:4px}
+.chfloat svg{width:15px;height:15px;stroke-width:2.3}
+.chfloat.prev{inset-inline-start:2px}
+.chfloat.next{inset-inline-end:2px}
 html[data-theme="light"] .chfloat{background:rgba(255,255,255,.9);border-color:rgba(90,60,20,.18);color:#8A6420}
 @media (min-width:520px){.chfloat.prev{inset-inline-start:calc(50% - 240px)}.chfloat.next{inset-inline-end:calc(50% - 240px)}}
 .mark-read{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 0;padding:8px 16px;border-radius:11px;min-width:132px;box-sizing:border-box;
