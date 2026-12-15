@@ -8,6 +8,13 @@
    "questions": 48
   },
   {
+   "id": "1JN",
+   "name": "يوحنا الأولى",
+   "testament": 2,
+   "chapters": 5,
+   "questions": 15
+  },
+  {
    "id": "1PE",
    "name": "بطرس الأولى",
    "testament": 2,
@@ -36,6 +43,20 @@
    "questions": 39
   },
   {
+   "id": "2JN",
+   "name": "يوحنا الثانية",
+   "testament": 2,
+   "chapters": 1,
+   "questions": 3
+  },
+  {
+   "id": "2PE",
+   "name": "بطرس الثانية",
+   "testament": 2,
+   "chapters": 3,
+   "questions": 9
+  },
+  {
    "id": "2TH",
    "name": "تسالونيكي الثانية",
    "testament": 2,
@@ -48,6 +69,13 @@
    "testament": 2,
    "chapters": 4,
    "questions": 12
+  },
+  {
+   "id": "3JN",
+   "name": "يوحنا الثالثة",
+   "testament": 2,
+   "chapters": 1,
+   "questions": 3
   },
   {
    "id": "ACT",
@@ -99,6 +127,13 @@
    "questions": 63
   },
   {
+   "id": "JUD",
+   "name": "يهوذا",
+   "testament": 2,
+   "chapters": 1,
+   "questions": 3
+  },
+  {
    "id": "LUK",
    "name": "لوقا",
    "testament": 2,
@@ -132,6 +167,13 @@
    "testament": 2,
    "chapters": 4,
    "questions": 12
+  },
+  {
+   "id": "REV",
+   "name": "رؤيا يوحنا",
+   "testament": 2,
+   "chapters": 22,
+   "questions": 66
   },
   {
    "id": "ROM",
