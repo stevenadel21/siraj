@@ -1,11 +1,11 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=133';
-import { openBulk } from '../lib/bulk.js?v=133';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=133';
-import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=133';
-import { verseOfDay } from '../lib/verse.js?v=133';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=133';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=133';
-import { shareVerseCard } from '../lib/card.js?v=133';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=134';
+import { openBulk } from '../lib/bulk.js?v=134';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=134';
+import { ar, esc, greeting, dateLine, dayKey } from '../lib/format.js?v=134';
+import { verseOfDay } from '../lib/verse.js?v=134';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=134';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=134';
+import { shareVerseCard } from '../lib/card.js?v=134';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
