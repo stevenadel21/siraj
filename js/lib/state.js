@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=105';
-import { dayKey, daysAgoKey } from './format.js?v=105';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=105';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=106';
+import { dayKey, daysAgoKey } from './format.js?v=106';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=106';
 
 export const FS = [0.86, 0.94, 1, 1.1, 1.22];
 
@@ -148,6 +148,13 @@ export function setPlanPos(t, bookId, ch) {
   const c = Math.min(Math.max(1, Number(ch) || 1), b.chapters);
   store.data.pos[t] = { book: bookId, ch: c };
   if (t === 'nt') store.data.ntBook = bookId; else store.data.otBook = bookId;
+  // لو غيّر خطته النهاردة، ورد النهاردة يمشي ورا الخطة الجديدة —
+  // إلا لو الإصحاح ده اتقرا خلاص، فمش بنلمس اللي اتعمل
+  const day = store.data.days[dayKey()];
+  if (day && day.portion && day.portion[t]) {
+    const cur = day.portion[t];
+    if (!isRead(cur.book, cur.ch)) day.portion[t] = { book: bookId, ch: c };
+  }
   persist();
 }
 
