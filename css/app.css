@@ -177,14 +177,14 @@ html[data-theme="light"] .stars{opacity:.28}
   border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--text-2)}
 /* ---- شريط القراية: شيب السفر وشيب الإصحاح ---- */
 .rhead{display:flex;align-items:center;gap:8px;padding:10px 14px 8px}
-.rdchip{display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 12px;border-radius:13px;
+.rdchip{display:flex;align-items:center;gap:6px;height:52px;padding:0 6px 0 16px;border-radius:13px;
   background:var(--card-2);border:1px solid rgba(216,169,79,.40);color:var(--text);
   font-family:Cairo,Plex,sans-serif;font-weight:700;
   box-shadow:0 10px 22px -18px rgba(0,0,0,.9);min-width:0}
 html[data-theme="light"] .rdchip{background:#FFFCF4;border-color:rgba(150,105,35,.28);color:#2E1F0C;
   box-shadow:0 8px 18px -16px rgba(90,60,20,.55)}
-.rdchip .cv{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  font-size:14px;line-height:1.1}
+.rdchip .cv{flex:1;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-family:var(--read-font);font-weight:var(--read-weight,700);font-size:19px;line-height:1.25}
 .rdchip .car{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
   background:rgba(216,169,79,.18);color:var(--gold);font-size:11px;line-height:0}
 html[data-theme="light"] .rdchip .car{background:rgba(216,169,79,.20);color:#8A6420}
@@ -192,8 +192,8 @@ html[data-theme="light"] .rdchip .car{background:rgba(216,169,79,.20);color:#8A6
 .rdchip:active{transform:scale(.985)}
 .rdchip-bk{flex:1.7}
 .rdchip-ch{flex:1}
-.rdchip-ch .cv{font-size:17px}
-.rhead .fschip{height:46px;border-radius:13px;flex:none;background:var(--card);border:1px solid var(--line-2)}
+.rdchip-ch .cv{font-size:24px}
+.rhead .fschip{height:52px;border-radius:13px;flex:none;background:var(--card);border:1px solid var(--line-2)}
 html[data-theme="light"] .rhead .fschip{background:#fff;border-color:rgba(90,60,20,.22);color:#3A2710}
 .chapter-head{text-align:center;padding:22px 0 20px}
 .chapter-head .crosses{color:var(--gold);opacity:.75;font-size:13px;letter-spacing:6px}
