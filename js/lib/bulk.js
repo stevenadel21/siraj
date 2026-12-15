@@ -1,10 +1,10 @@
 /* تحديد بالجملة: سفر كامل، أو كذا سفر مرة واحدة، أو من إصحاح لإصحاح.
    الشيت بيتبني مرة واحدة، وأي دوسة بتغيّر الحالة بس — مفيش إعادة رسم،
    علشان السكرول ما ينطّش لفوق والكتابة في الخانات ما تضيعش. */
-import { icon, toast, haptic } from './ui.js?v=152';
-import { ar, esc } from './format.js?v=152';
-import { booksByTestament, bookInfo } from './bible.js?v=152';
-import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=152';
+import { icon, toast, haptic } from './ui.js?v=153';
+import { ar, esc } from './format.js?v=153';
+import { booksByTestament, bookInfo } from './bible.js?v=153';
+import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=153';
 
 // قائمة الأسفار بتتحسب وقت الضغط، مش وقت تحميل الموديول — كتب الكتاب المقدس
 // بتوصل بعد كده، فحسابها بدري كان بيرجّع قائمة فاضية.
@@ -142,7 +142,11 @@ export function openBulk(opts = {}) {
     const p = plan();
     const n = p.reduce((s, g) => s + g.list.length, 0);
     const fresh = p.reduce((s, g) => s + g.list.filter(c => !isRead(g.book, c)).length, 0);
-    const booksTxt = p.length === 1 ? (bookInfo(p[0].book)?.name || '') : `${ar(p.length)} أسفار`;
+    const bn = p.length;
+    const booksTxt = bn === 1 ? (bookInfo(p[0].book)?.name || '')
+      : bn === 2 ? 'سفرين'
+      : bn <= 10 ? `${ar(bn)} أسفار`
+      : `${ar(bn)} سفر`;
     const sum = q('.bk-sum');
     sum.querySelector('b').textContent = n ? `${ar(n)} إصحاح · ${booksTxt}` : 'اختار حاجة الأول';
     sum.querySelector('span').textContent = n ? (fresh === n ? 'كلهم جداد عليك' : `${ar(fresh)} جديد و${ar(n - fresh)} متعلّم قبل كده`) : 'مفيش حاجة متحددة';

@@ -1253,3 +1253,10 @@ html[data-theme="light"] .h2-card-btn{background:rgba(255,255,255,.55);border-co
 .ntx > svg{width:18px;height:18px;flex:0 0 18px;opacity:.55}
 .ntx figure svg{display:block;width:38px;height:auto}
 .ntx .tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* أي أيقونة جوه زرار في الشيت أو كارت التحديد لازم تفضل بمقاسها،
+   مش تتمدد وتبوّظ الصف (ده اللي كان بيطلّع سهم عملاق فوق زرار «علّم») */
+.bk-go svg, .bk-un svg, .bk-x svg, .bk-preset svg, .bk-tabs svg, .bk-ttabs svg,
+.bulk-card button svg, .ntx > svg{width:18px;height:18px;flex:0 0 18px}
+.bk-x svg{width:16px;height:16px}
+.bk-go{overflow:hidden}
