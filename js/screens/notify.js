@@ -1,8 +1,8 @@
-import { icon, toast } from '../lib/ui.js?v=80';
-import { store } from '../lib/state.js?v=80';
-import { ar } from '../lib/format.js?v=80';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=80';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=80';
+import { icon, toast } from '../lib/ui.js?v=81';
+import { store } from '../lib/state.js?v=81';
+import { ar } from '../lib/format.js?v=81';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=81';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=81';
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));

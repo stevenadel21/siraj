@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=80';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=80';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=80';
-import { lukaFor } from '../lib/luka.js?v=80';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=80';
+import { icon, toast, haptic } from '../lib/ui.js?v=81';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=81';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=81';
+import { lukaFor } from '../lib/luka.js?v=81';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=81';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -35,10 +35,8 @@ function lukaHtml(lk, b, ch) {
       <a class="btn btn-gold btn-sm" href="${esc(lk.playlist.url)}" target="_blank" rel="noopener">${icon('play')} سلسلة ${esc(b.name)}</a>
     </div>`;
   }
-  return `<div class="luka">${head}
-    <a class="btn btn-ghost btn-sm" href="${esc(lk.search)}" target="_blank" rel="noopener">${icon('play')} دوّر على ${esc(b.name)} ${ar(ch)} في قناته</a>
-    <p class="tiny muted" style="margin:10px 0 0">بيفتح نتايج البحث على قناته في يوتيوب</p>
-  </div>`;
+  // مفيش مصدر متأكد للسفر ده — منخترعش رابط، والبلوك مبيظهرش خالص
+  return '';
 }
 
 const COLORS = [

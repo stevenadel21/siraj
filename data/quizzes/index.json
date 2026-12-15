@@ -1,6 +1,279 @@
 {
  "books": [
   {
+   "id": "1CH",
+   "name": "أخبار الأيام الأول",
+   "testament": 1,
+   "chapters": 29,
+   "questions": 87
+  },
+  {
+   "id": "1KI",
+   "name": "الملوك الأول",
+   "testament": 1,
+   "chapters": 22,
+   "questions": 66
+  },
+  {
+   "id": "1SA",
+   "name": "صموئيل الأول",
+   "testament": 1,
+   "chapters": 31,
+   "questions": 93
+  },
+  {
+   "id": "2CH",
+   "name": "أخبار الأيام الثاني",
+   "testament": 1,
+   "chapters": 36,
+   "questions": 108
+  },
+  {
+   "id": "2KI",
+   "name": "الملوك الثاني",
+   "testament": 1,
+   "chapters": 25,
+   "questions": 75
+  },
+  {
+   "id": "2SA",
+   "name": "صموئيل الثاني",
+   "testament": 1,
+   "chapters": 24,
+   "questions": 72
+  },
+  {
+   "id": "AMO",
+   "name": "عاموس",
+   "testament": 1,
+   "chapters": 9,
+   "questions": 27
+  },
+  {
+   "id": "DAN",
+   "name": "دانيآل",
+   "testament": 1,
+   "chapters": 12,
+   "questions": 36
+  },
+  {
+   "id": "DEU",
+   "name": "التثنية",
+   "testament": 1,
+   "chapters": 34,
+   "questions": 102
+  },
+  {
+   "id": "ECC",
+   "name": "الجامعة",
+   "testament": 1,
+   "chapters": 12,
+   "questions": 36
+  },
+  {
+   "id": "EST",
+   "name": "أستير",
+   "testament": 1,
+   "chapters": 10,
+   "questions": 30
+  },
+  {
+   "id": "EXO",
+   "name": "الخروج",
+   "testament": 1,
+   "chapters": 40,
+   "questions": 120
+  },
+  {
+   "id": "EZK",
+   "name": "حزقيال",
+   "testament": 1,
+   "chapters": 48,
+   "questions": 144
+  },
+  {
+   "id": "EZR",
+   "name": "عزرا",
+   "testament": 1,
+   "chapters": 10,
+   "questions": 30
+  },
+  {
+   "id": "GEN",
+   "name": "التكوين",
+   "testament": 1,
+   "chapters": 50,
+   "questions": 150
+  },
+  {
+   "id": "HAB",
+   "name": "حبقوق",
+   "testament": 1,
+   "chapters": 3,
+   "questions": 9
+  },
+  {
+   "id": "HAG",
+   "name": "حجّي",
+   "testament": 1,
+   "chapters": 2,
+   "questions": 6
+  },
+  {
+   "id": "HOS",
+   "name": "هوشع",
+   "testament": 1,
+   "chapters": 14,
+   "questions": 42
+  },
+  {
+   "id": "ISA",
+   "name": "إشعياء",
+   "testament": 1,
+   "chapters": 66,
+   "questions": 198
+  },
+  {
+   "id": "JDG",
+   "name": "القضاة",
+   "testament": 1,
+   "chapters": 21,
+   "questions": 63
+  },
+  {
+   "id": "JER",
+   "name": "إرميا",
+   "testament": 1,
+   "chapters": 52,
+   "questions": 156
+  },
+  {
+   "id": "JOB",
+   "name": "أيوب",
+   "testament": 1,
+   "chapters": 42,
+   "questions": 126
+  },
+  {
+   "id": "JOL",
+   "name": "يوئيل",
+   "testament": 1,
+   "chapters": 3,
+   "questions": 9
+  },
+  {
+   "id": "JON",
+   "name": "يونان",
+   "testament": 1,
+   "chapters": 4,
+   "questions": 12
+  },
+  {
+   "id": "JOS",
+   "name": "يشوع",
+   "testament": 1,
+   "chapters": 24,
+   "questions": 72
+  },
+  {
+   "id": "LAM",
+   "name": "مراثي إرميا",
+   "testament": 1,
+   "chapters": 5,
+   "questions": 15
+  },
+  {
+   "id": "LEV",
+   "name": "اللاويين",
+   "testament": 1,
+   "chapters": 27,
+   "questions": 81
+  },
+  {
+   "id": "MAL",
+   "name": "ملاخي",
+   "testament": 1,
+   "chapters": 4,
+   "questions": 12
+  },
+  {
+   "id": "MIC",
+   "name": "ميخا",
+   "testament": 1,
+   "chapters": 7,
+   "questions": 21
+  },
+  {
+   "id": "NAM",
+   "name": "ناحوم",
+   "testament": 1,
+   "chapters": 3,
+   "questions": 9
+  },
+  {
+   "id": "NEH",
+   "name": "نحميا",
+   "testament": 1,
+   "chapters": 13,
+   "questions": 39
+  },
+  {
+   "id": "NUM",
+   "name": "العدد",
+   "testament": 1,
+   "chapters": 36,
+   "questions": 108
+  },
+  {
+   "id": "OBA",
+   "name": "عوبديا",
+   "testament": 1,
+   "chapters": 1,
+   "questions": 3
+  },
+  {
+   "id": "PRO",
+   "name": "الأمثال",
+   "testament": 1,
+   "chapters": 31,
+   "questions": 93
+  },
+  {
+   "id": "PSA",
+   "name": "المزامير",
+   "testament": 1,
+   "chapters": 150,
+   "questions": 449
+  },
+  {
+   "id": "RUT",
+   "name": "راعوث",
+   "testament": 1,
+   "chapters": 4,
+   "questions": 12
+  },
+  {
+   "id": "SNG",
+   "name": "نشيد الأنشاد",
+   "testament": 1,
+   "chapters": 8,
+   "questions": 24
+  },
+  {
+   "id": "ZEC",
+   "name": "زكريا",
+   "testament": 1,
+   "chapters": 14,
+   "questions": 42
+  },
+  {
+   "id": "ZEP",
+   "name": "صفنيا",
+   "testament": 1,
+   "chapters": 3,
+   "questions": 9
+  },
+  {
    "id": "1CO",
    "name": "كورنثوس الأولى",
    "testament": 2,
@@ -106,13 +379,6 @@
    "questions": 18
   },
   {
-   "id": "GEN",
-   "name": "التكوين",
-   "testament": 1,
-   "chapters": 50,
-   "questions": 150
-  },
-  {
    "id": "HEB",
    "name": "العبرانيين",
    "testament": 2,
@@ -128,7 +394,7 @@
   },
   {
    "id": "JHN",
-   "name": "يوحنا",
+   "name": "إنجيل يوحنا",
    "testament": 2,
    "chapters": 21,
    "questions": 63
@@ -142,21 +408,21 @@
   },
   {
    "id": "LUK",
-   "name": "لوقا",
+   "name": "إنجيل لوقا",
    "testament": 2,
    "chapters": 24,
    "questions": 72
   },
   {
    "id": "MAT",
-   "name": "متى",
+   "name": "إنجيل متى",
    "testament": 2,
    "chapters": 28,
    "questions": 84
   },
   {
    "id": "MRK",
-   "name": "مرقس",
+   "name": "إنجيل مرقس",
    "testament": 2,
    "chapters": 16,
    "questions": 48
@@ -197,5 +463,6 @@
    "questions": 9
   }
  ],
- "updated": "2026-12-15"
+ "generated_from": "data/quizzes/*.json",
+ "count": 66
 }
