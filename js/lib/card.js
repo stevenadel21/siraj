@@ -91,15 +91,38 @@ export async function renderCard(text, ref, kind) {
 
   g.font = '600 34px Plex, Cairo, sans-serif';
   g.fillStyle = '#EDCC8C';
-  // الإصحاح قبل الآية: الأرقام كـ run LTR وبعدها اسم السفر
+  // الإصحاح قبل الآية — كل جزء لوحده عشان الترتيب ما يتقلبش
   {
     const clean = String(ref || '').replace(/[\u200E\u200F\u2066-\u2069]/g, '').trim();
     const sp = clean.lastIndexOf(' ');
     const nm = sp > 0 ? clean.slice(0, sp) : '';
     const num = sp > 0 ? clean.slice(sp + 1) : clean;
+    const y = after + 72;
+    const parts = num.split(':');
     g.direction = 'ltr';
-    g.fillText(nm ? num + ' ' + nm : num, W / 2, after + 72);
-    g.direction = 'rtl';
+    g.textAlign = 'left';
+    const wA = g.measureText(parts[0] || '').width;
+    const wC = parts.length > 1 ? g.measureText(':').width : 0;
+    const wB = parts.length > 1 ? g.measureText(parts[1] || '').width : 0;
+    const numW = wA + wC + wB;
+    const gapW = g.measureText(' ').width;
+    const nameW = nm ? g.measureText(nm).width : 0;
+    const total = numW + (nm ? gapW + nameW : 0);
+    let x = W / 2 - total / 2;
+    g.fillText(parts[0] || '', x, y);
+    x += wA;
+    if (parts.length > 1) {
+      g.fillText(':', x, y);
+      x += wC;
+      g.fillText(parts[1], x, y);
+      x += wB;
+    }
+    if (nm) {
+      g.direction = 'rtl';
+      g.textAlign = 'right';
+      g.fillText(nm, x + gapW + nameW, y);
+      g.textAlign = 'center';
+    }
   }
 
   g.letterSpacing = '0px';
