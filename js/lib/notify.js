@@ -267,3 +267,24 @@ export async function testNotify() {
   rec.body = 'كده التذكيرات هتوصلك في وقتها.';
   return show(rec);
 }
+
+/* التذكيرات الجاهزة للأيام الجاية — بتتستخدم في الويب بوش */
+export async function upcoming(days = 7, from = new Date()) {
+  const c = cfg();
+  const items = [];
+  for (let d = 0; d < days; d++) {
+    const day = new Date(from);
+    day.setDate(day.getDate() + d);
+    const add = async (kind, h, mi) => {
+      const at = new Date(day);
+      at.setHours(h, mi, 0, 0);
+      if (at.getTime() <= from.getTime()) return;
+      const rec = await buildReminder(kind, at);
+      items.push(Object.assign({ at: at.toISOString(), windowMin: WIN[kind] || 60 }, rec));
+    };
+    if (c.verse.on) { const t = hm(c.verse.at); if (t) await add('verse', t.h, t.mi); }
+    if (c.prayer.on) { const t = hm(c.prayer.at); if (t) await add('prayer', t.h, t.mi); }
+    if (c.read.on) { const t = readClock(); await add('read', t.h, t.mi); }
+  }
+  return items;
+}

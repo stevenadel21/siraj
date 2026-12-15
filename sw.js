@@ -1,8 +1,8 @@
-const VERSION = 'siraj-v25';
+const VERSION = 'siraj-v26';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
-  'js/lib/state.js', 'js/lib/verse.js', 'js/lib/luka.js', 'js/lib/notify.js', 'js/lib/church.js', 'js/lib/install.js', 'js/lib/share.js',
+  'js/lib/state.js', 'js/lib/verse.js', 'js/lib/luka.js', 'js/lib/notify.js', 'js/lib/church.js', 'js/lib/install.js', 'js/lib/share.js', 'js/lib/push.js',
   'js/screens/home.js', 'js/screens/bible.js', 'js/screens/reading.js', 'js/screens/agpeya.js',
   'js/screens/recorder.js', 'js/screens/notebook.js', 'js/screens/progress.js', 'js/screens/settings.js', 'js/screens/plan.js', 'js/screens/backfill.js', 'js/screens/notify.js', 'js/screens/backup.js', 'js/screens/plans.js', 'js/screens/shared.js',
   'data/bible/books.json', 'data/agpeya.json', 'data/verses.json', 'data/luka.json',
@@ -155,4 +155,19 @@ self.addEventListener('notificationclick', e => {
     }
     return self.clients.openWindow(url);
   })());
+});
+
+/* ---------- ويب بوش (بيشتغل لما السيرفر يبقى متظبط) ---------- */
+self.addEventListener('push', e => {
+  let data = {};
+  try { data = e.data ? e.data.json() : {}; } catch (err) { data = { body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(data.title || 'SIRAJ', {
+    body: data.body || '',
+    icon: 'icons/icon-192.png',
+    badge: 'icons/icon-192.png',
+    tag: data.tag || 'siraj',
+    lang: 'ar',
+    dir: 'rtl',
+    data: { url: data.url || './' },
+  }));
 });

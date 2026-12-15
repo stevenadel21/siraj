@@ -16,6 +16,7 @@ import { renderBackup } from './screens/backup.js';
 import { renderPlans } from './screens/plans.js';
 import { renderShared } from './screens/shared.js';
 import { bootNotify } from './lib/notify.js';
+import { bootPush } from './lib/push.js';
 
 const NAV = [
   { key: 'home', href: '#/', label: 'اليوم', icon: 'home' },
@@ -90,6 +91,7 @@ async function boot() {
   if (!location.hash) location.replace('#/');
   await route();
   bootNotify().catch(e => console.warn('notify', e));
+  bootPush();
   if ('serviceWorker' in navigator) {
     // نسخة قديمة متثبتة؟ نطلب تحديث الـSW فورًا (بيتخطى كاش المتصفح)،
     // وأول ما النسخة الجديدة تاخد السيطرة بنعمل reload مرة واحدة.
