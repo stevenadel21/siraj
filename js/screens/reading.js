@@ -1,8 +1,9 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=87';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=87';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=87';
-import { lukaFor } from '../lib/luka.js?v=87';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=87';
+import { icon, toast, haptic } from '../lib/ui.js?v=88';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=88';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=88';
+import { lukaFor } from '../lib/luka.js?v=88';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=88';
+import { shareVerseCard } from '../lib/card.js?v=88';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -202,8 +203,16 @@ export async function renderReading(view, bookId, ch) {
         </div>
         <input id="sv-note" placeholder="اكتب سطر جنب الآية (اختياري)" style="width:100%;background:var(--card-2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:13px;outline:none;margin-bottom:12px">
         <div class="acts">
-          <button class="btn btn-gold btn-sm" id="sv-save">${icon('bookmark')} احفظ في الدفتر</button>
-          <button class="btn btn-ghost btn-sm" id="sv-copy">${icon('share')} انسخ</button>
+          <button class="btn btn-gold btn-sm" id="sv-share">${icon('share')} مشاركة كصورة</button>
+          <button class="btn btn-ghost btn-sm" id="sv-bm">${icon('bookmark')} علامة</button>
+        </div>
+        <div class="sv-kinds" id="sv-kinds" hidden>
+          <button type="button" data-k="square">مربع ١:١</button>
+          <button type="button" data-k="story">ستوري ٩:١٦</button>
+        </div>
+        <div class="acts" style="margin-top:8px">
+          <button class="btn btn-ghost btn-sm" id="sv-save">${icon('pen')} احفظ في الدفتر</button>
+          <button class="btn btn-ghost btn-sm" id="sv-copy">${icon('copy')} انسخ</button>
         </div>
         <a class="btn btn-ghost btn-sm" id="sv-reflect" style="margin-top:10px">${icon('pen')} أضف تأمل على الآية</a>
       </div>
@@ -421,6 +430,29 @@ export async function renderReading(view, bookId, ch) {
     try { await navigator.clipboard.writeText(text); toast('اتنسخت'); }
     catch (e) { toast('مش قادر أنسخ'); }
   };
+  view.querySelector('#sv-share').onclick = () => {
+    const k = view.querySelector('#sv-kinds');
+    k.hidden = !k.hidden;
+  };
+  view.querySelectorAll('#sv-kinds button').forEach(b => {
+    b.onclick = async () => {
+      const kind = b.dataset.k;
+      toast('بنجهّز الكارت…');
+      try {
+        const r = await shareVerseCard(cur.text, refName(bookId, ch, cur.v), kind);
+        if (r === 'shared') toast('تمام');
+        else if (r === 'downloaded') toast('اتنزّل في الصور');
+      } catch (e) { toast('مش قادر أعمل الكارت'); }
+    };
+  });
+  view.querySelector('#sv-bm').onclick = async () => {
+    const id = `${bookId}.${ch}.${cur.v}`;
+    const had = findSave(id);
+    const bm = !(had && had.bm);
+    await saveVerse({ id, book: bookId, ch, v: cur.v, text: cur.text, color: (had && had.color) || 'g', note: (had && had.note) || '', source: 'reader', bm });
+    haptic(10);
+    toast(bm ? 'اتحطت علامة على الآية' : 'اتشالت العلامة');
+  };
 
   pscroll.addEventListener('scroll', () => {
     clearTimeout(scrollTimer);
@@ -478,6 +510,36 @@ export async function renderReading(view, bookId, ch) {
       go(dx);
     }, { passive: true });
     pscroll.addEventListener('touchcancel', () => { active = false; }, { passive: true });
+  }
+
+  // ---- زووم بالصوابع على النص: بيحرك نفس إعداد حجم الخط ----
+  {
+    let d0 = 0, base = null, zooming = false;
+    const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    pscroll.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) { d0 = dist(e.touches); base = d.fs; zooming = true; }
+    }, { passive: true });
+    pscroll.addEventListener('touchmove', (e) => {
+      if (!zooming || e.touches.length !== 2 || base === null) return;
+      const ratio = dist(e.touches) / (d0 || 1);
+      let idx = base + Math.round(Math.log(ratio) / Math.log(1.18));
+      idx = Math.max(0, Math.min(FS.length - 1, idx));
+      if (idx !== d.fs) {
+        d.fs = idx;
+        document.documentElement.style.setProperty('--fs', String(FS[d.fs]));
+        const bar = view.querySelector('#sizebar');
+        if (bar) bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', Number(x.dataset.s) === idx));
+      }
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    pscroll.addEventListener('touchend', (e) => {
+      if (!zooming) return;
+      if (e.touches.length < 2) {
+        zooming = false;
+        if (base !== null && d.fs !== base) { persist(); haptic(8); }
+        base = null;
+      }
+    }, { passive: true });
   }
 
   const fsbtn = view.querySelector('#fsbtn');

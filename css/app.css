@@ -1044,3 +1044,10 @@ html[data-theme="light"] .idx-book.on{border-color:var(--gold-deep);color:#7A521
 /* القراية عمرها ما تتوسط */
 .scripture,.scripture .v,.view.paged .scripture,.view.paged .scripture .v{
   text-align:right!important;text-align-last:right!important;direction:rtl}
+
+/* اختيار شكل كارت المشاركة */
+.sv-kinds{display:flex;gap:8px;margin-top:10px}
+.sv-kinds[hidden]{display:none}
+.sv-kinds button{flex:1;height:42px;border-radius:11px;border:1px solid var(--line-2);background:var(--card-2);
+  color:var(--text);font-family:Cairo,Plex,sans-serif;font-weight:600;font-size:13px}
+.sv-kinds button:active{transform:scale(.98)}
