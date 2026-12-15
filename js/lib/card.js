@@ -109,13 +109,17 @@ export async function renderCard(text, ref, kind) {
     const nameW = nm ? g.measureText(nm).width : 0;
     const total = numW + (nm ? gapW + nameW : 0);
     let x = W / 2 - total / 2;
-    g.fillText(parts[0] || '', x, y);
-    x += wA;
+    // من الشمال لليمين: الآية، النقطتين، الإصحاح — فالقراية بالعربي تطلع إصحاح:آية
     if (parts.length > 1) {
+      g.fillText(parts[1] || '', x, y);
+      x += wB;
       g.fillText(':', x, y);
       x += wC;
-      g.fillText(parts[1], x, y);
-      x += wB;
+      g.fillText(parts[0] || '', x, y);
+      x += wA;
+    } else {
+      g.fillText(parts[0] || '', x, y);
+      x += wA;
     }
     if (nm) {
       g.direction = 'rtl';
