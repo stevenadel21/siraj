@@ -1,9 +1,9 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=145';
-import { ar, esc } from '../lib/format.js?v=145';
-import { booksByTestament, bookInfo } from '../lib/bible.js?v=145';
-import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=145';
-import { lukaFor } from '../lib/luka.js?v=145';
-import { openBulk } from '../lib/bulk.js?v=145';
+import { icon, toast, haptic } from '../lib/ui.js?v=146';
+import { ar, esc } from '../lib/format.js?v=146';
+import { booksByTestament, bookInfo } from '../lib/bible.js?v=146';
+import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=146';
+import { lukaFor } from '../lib/luka.js?v=146';
+import { openBulk } from '../lib/bulk.js?v=146';
 
 export async function renderBible(view) {
   const ot = booksByTestament(1), nt = booksByTestament(2);

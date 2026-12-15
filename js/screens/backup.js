@@ -1,7 +1,7 @@
-import { icon, toast } from '../lib/ui.js?v=145';
-import { ar, dateLong } from '../lib/format.js?v=145';
-import { store, persist, initStore } from '../lib/state.js?v=145';
-import { kvSet, put, clear } from '../lib/db.js?v=145';
+import { icon, toast } from '../lib/ui.js?v=146';
+import { ar, dateLong } from '../lib/format.js?v=146';
+import { store, persist, initStore } from '../lib/state.js?v=146';
+import { kvSet, put, clear } from '../lib/db.js?v=146';
 
 function stamp(d = new Date()) {
   const p = n => String(n).padStart(2, '0');
@@ -112,22 +112,22 @@ export async function renderBackup(view) {
       const text = JSON.stringify(payload);
       const area = view.querySelector('#exp-text');
       const hint = view.querySelector('#copy-hint');
+      // النص بيظهر في الصندوق فورًا، والنسخ بيحاول بعده — لو الكليبورد علّق
+      // أو رفض، النص قدامه يحدده وينسخه بإيده بدل ما الزرار يبان ميت.
+      if (area) { area.value = text; area.classList.remove('vh'); }
       let ok = false;
       try {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      } catch (e) {
-        ok = false;
-      }
+        ok = await Promise.race([
+          navigator.clipboard.writeText(text).then(() => true),
+          new Promise(r => setTimeout(() => r(false), 1200)),
+        ]);
+      } catch (e) { ok = false; }
       if (!ok && area) {
-        area.classList.remove('vh');
-        area.value = text;
         area.focus();
         area.select();
         try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       }
       if (hint) hint.style.display = 'block';
-      if (area) { area.value = text; area.classList.remove('vh'); }
       store.data.lastExport = new Date().toISOString();
       persist();
       toast(ok ? 'النسخة اتنسخت' : 'حدّد النص وانسخه بإيدك');
