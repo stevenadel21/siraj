@@ -1,24 +1,24 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=175';
-import { icon } from './lib/ui.js?v=175';
-import { esc } from './lib/format.js?v=175';
-import { renderHome } from './screens/home.js?v=175';
-import { renderBible, renderChapters } from './screens/bible.js?v=175';
-import { renderReading } from './screens/reading.js?v=175';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=175';
-import { renderRecorder } from './screens/recorder.js?v=175';
-import { renderNotebook } from './screens/notebook.js?v=175';
-import { renderProgress } from './screens/progress.js?v=175';
-import { renderSettings } from './screens/settings.js?v=175';
-import { renderPlan } from './screens/plan.js?v=175';
-import { renderBackfill } from './screens/backfill.js?v=175';
-import { renderNotify } from './screens/notify.js?v=175';
-import { renderBackup } from './screens/backup.js?v=175';
-import { renderPlans } from './screens/plans.js?v=175';
-import { renderShared } from './screens/shared.js?v=175';
-import { bootNotify } from './lib/notify.js?v=175';
-import { bootPush } from './lib/push.js?v=175';
-import { syncNative } from './lib/native.js?v=175';
-import { cfg as notifyCfg } from './lib/notify.js?v=175';
+import { initStore, store, applyPrefs } from './lib/state.js?v=176';
+import { icon } from './lib/ui.js?v=176';
+import { esc } from './lib/format.js?v=176';
+import { renderHome } from './screens/home.js?v=176';
+import { renderBible, renderChapters } from './screens/bible.js?v=176';
+import { renderReading } from './screens/reading.js?v=176';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=176';
+import { renderRecorder } from './screens/recorder.js?v=176';
+import { renderNotebook } from './screens/notebook.js?v=176';
+import { renderProgress } from './screens/progress.js?v=176';
+import { renderSettings } from './screens/settings.js?v=176';
+import { renderPlan } from './screens/plan.js?v=176';
+import { renderBackfill } from './screens/backfill.js?v=176';
+import { renderNotify } from './screens/notify.js?v=176';
+import { renderBackup } from './screens/backup.js?v=176';
+import { renderPlans } from './screens/plans.js?v=176';
+import { renderShared } from './screens/shared.js?v=176';
+import { bootNotify } from './lib/notify.js?v=176';
+import { bootPush } from './lib/push.js?v=176';
+import { syncNative } from './lib/native.js?v=176';
+import { cfg as notifyCfg } from './lib/notify.js?v=176';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -198,10 +198,20 @@ async function boot() {
     // وأول ما النسخة الجديدة تاخد السيطرة بنعمل reload مرة واحدة.
     const hadController = !!navigator.serviceWorker.controller;
     let swapped = false;
+    // مش بنعمل reload والتطبيق في نص حاجة: شيت مفتوح، أو حد بيكتب، أو بيسجل
+    // صوته — النسخة الجديدة تستنى لحد ما يقفل اللي في إيده
+    const busy = () => !!document.querySelector('.bk-wrap, .idx-wrap, .rec-card#take')
+      || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')
+      || !!document.querySelector('#micbtn.rec');
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (swapped || !hadController) return;
       swapped = true;
-      location.reload();
+      const go = () => location.reload();
+      if (!busy()) { go(); return; }
+      const tick = setInterval(() => {
+        if (!busy()) { clearInterval(tick); go(); }
+      }, 4000);
+      setTimeout(() => clearInterval(tick), 120000);
     });
     // التسجيل مش بنستناه: التطبيق ظاهر خلاص، والـSW بيكمّل في الخلفية
     navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' })
