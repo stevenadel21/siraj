@@ -1,7 +1,8 @@
-import { icon, toast, themeWipe } from '../lib/ui.js?v=195';
-import { esc } from '../lib/format.js?v=195';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=195';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=195';
+import { icon, toast, themeWipe } from '../lib/ui.js?v=196';
+import { esc, ar } from '../lib/format.js?v=196';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=196';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=196';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=196';
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -66,6 +67,11 @@ export async function renderSettings(view) {
       <span class="lab"><b>خطة القراية</b><span>السفرين، الأيام، ووقت القراية</span></span>
       <span style="color:var(--dim)">${icon('chevronLeft')}</span>
     </a>
+
+    <div class="switch" id="offline-row" style="margin-top:4px;display:none">
+      <span class="lab"><b>الكتاب كله على التليفون</b><span id="offline-sub">—</span></span>
+    </div>
+    <button class="btn btn-ghost" id="offline-dl" style="margin-top:10px;display:none">${icon('bookOpen')} نزّل الكتاب كله</button>
 
     <button class="btn btn-ghost" id="install" style="margin-top:14px;display:none">${icon('plus')} ثبّت SIRAJ على الشاشة</button>
 
@@ -155,5 +161,46 @@ export async function renderSettings(view) {
     await resetAll();
     toast('اتمسح كله');
     location.hash = '#/';
+  };
+
+  // حالة الكتاب على التليفون: سطر هادي + زرار لو لسه مش منزّل كله
+  const offlineRow = view.querySelector('#offline-row');
+  const offlineSub = view.querySelector('#offline-sub');
+  const offlineBtn = view.querySelector('#offline-dl');
+  const paintOffline = async () => {
+    const st = await cacheStatus();
+    if (!offlineRow || !offlineSub) return;
+    if (st.cached >= st.total) {
+      offlineRow.style.display = 'none';
+      if (offlineBtn) offlineBtn.style.display = 'none';
+      return;
+    }
+    offlineRow.style.display = '';
+    offlineSub.textContent = `منزّل ${ar(st.cached)} من ${ar(st.total)} سفر — الباقي محتاج نت`;
+    if (offlineBtn && !offlineBtn.disabled) offlineBtn.style.display = '';
+  };
+  paintOffline();
+  if (offlineBtn) offlineBtn.onclick = () => {
+    if (!precacheAll()) { toast('افتح التطبيق تاني وجرّب'); return; }
+    offlineBtn.disabled = true;
+    offlineBtn.textContent = 'بيتنزّل…';
+    const poll = setInterval(paintOffline, 1500);
+    const stopPoll = setTimeout(() => clearInterval(poll), 300000);
+    const onMsg = (e) => {
+      const m = e.data || {};
+      if (m.type === 'siraj-precache-progress' && offlineSub) {
+        offlineSub.textContent = `بيتنزّل ${ar(m.done)} من ${ar(m.total)} سفر…`;
+      }
+      if (m.type === 'siraj-precache-done') {
+        clearInterval(poll);
+        clearTimeout(stopPoll);
+        try { navigator.serviceWorker.removeEventListener('message', onMsg); } catch (err) {}
+        offlineBtn.disabled = false;
+        offlineBtn.textContent = 'اتنزّل كله ✓';
+        toast('الكتاب بقى على التليفون');
+        paintOffline();
+      }
+    };
+    try { navigator.serviceWorker.addEventListener('message', onMsg); } catch (err) {}
   };
 }

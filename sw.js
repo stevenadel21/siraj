@@ -1,8 +1,8 @@
-const VERSION = 'siraj-v195';
+const VERSION = 'siraj-v196';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
-  'js/lib/state.js', 'js/lib/verse.js', 'js/lib/pages.js', 'js/lib/bookmarks.js', 'js/lib/luka.js', 'js/lib/notify.js', 'js/lib/church.js', 'js/lib/install.js', 'js/lib/share.js', 'js/lib/push.js', 'js/lib/reflections.js', 'js/lib/native.js', 'js/lib/bulk.js',
+  'js/lib/state.js', 'js/lib/verse.js', 'js/lib/pages.js', 'js/lib/bookmarks.js', 'js/lib/luka.js', 'js/lib/notify.js', 'js/lib/church.js', 'js/lib/install.js', 'js/lib/share.js', 'js/lib/push.js', 'js/lib/reflections.js', 'js/lib/native.js', 'js/lib/bulk.js', 'js/lib/offline.js',
   'js/screens/home.js', 'js/screens/bible.js', 'js/screens/reading.js', 'js/screens/agpeya.js',
   'js/screens/recorder.js', 'js/screens/notebook.js', 'js/screens/progress.js', 'js/screens/settings.js', 'js/screens/plan.js', 'js/screens/backfill.js', 'js/screens/notify.js', 'js/screens/backup.js', 'js/screens/plans.js', 'js/screens/shared.js',
   'data/bible/books.json', 'data/agpeya.json', 'data/verses.json', 'data/luka.json',
@@ -189,18 +189,53 @@ self.addEventListener('push', e => {
 });
 
 // أسفار الخطة بتتحفظ بدري عشان القراية تشتغل من غير نت من أول فتحة
+const broadcast = (msg) => {
+  try {
+    return self.clients.matchAll({ includeUncontrolled: true })
+      .then(cs => { cs.forEach(c => { try { c.postMessage(msg); } catch (e) {} }); })
+      .catch(() => {});
+  } catch (e) { return Promise.resolve(); }
+};
+
+async function cacheBooks(cache, ids, onStep) {
+  let done = 0;
+  for (const id of ids) {
+    const url = `data/bible/books/${id}.json`;
+    try {
+      if (!(await cache.match(url))) await cache.add(new Request(url, { cache: 'reload' }));
+    } catch (err) { /* شبكة وحشة: بيفضل زي ما هو */ }
+    done += 1;
+    if (onStep) onStep(done, ids.length);
+  }
+}
+
 self.addEventListener('message', e => {
   const d = e.data || {};
-  if (d.type !== 'siraj-precache-books' || !Array.isArray(d.books)) return;
-  const job = (async () => {
-    const cache = await caches.open(VERSION);
-    for (const b of d.books.slice(0, 6)) {
-      if (!/^[1-3]?[A-Z]{2,3}$/.test(String(b))) continue;
-      const url = `data/bible/books/${b}.json`;
+  if (d.type === 'siraj-precache-books' && Array.isArray(d.books)) {
+    const job = (async () => {
+      const cache = await caches.open(VERSION);
+      const ids = d.books.slice(0, 6).map(String).filter(b => /^[1-3]?[A-Z]{2,3}$/.test(b));
+      await cacheBooks(cache, ids, null);
+    })();
+    if (e.waitUntil) e.waitUntil(job);
+    return;
+  }
+  if (d.type === 'siraj-precache-all') {
+    const job = (async () => {
+      const cache = await caches.open(VERSION);
+      let ids = [];
       try {
-        if (!(await cache.match(url))) await cache.add(new Request(url, { cache: 'reload' }));
-      } catch (err) { /* شبكة وحشة: بيفضل زي ما هو */ }
-    }
-  })();
-  if (e.waitUntil) e.waitUntil(job);
+        let res = await cache.match('data/bible/books.json');
+        if (!res) res = await fetch('data/bible/books.json', { cache: 'reload' });
+        const meta = await res.json();
+        ids = (Array.isArray(meta) ? meta : []).map(b => b && b.id).filter(Boolean);
+      } catch (err) { ids = []; }
+      if (!ids.length) { broadcast({ type: 'siraj-precache-done', total: 0 }); return; }
+      await cacheBooks(cache, ids, (done, total) => {
+        if (done % 4 === 0 || done === total) broadcast({ type: 'siraj-precache-progress', done, total });
+      });
+      broadcast({ type: 'siraj-precache-done', total: ids.length });
+    })();
+    if (e.waitUntil) e.waitUntil(job);
+  }
 });
