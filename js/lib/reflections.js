@@ -9,6 +9,7 @@ const KEY = 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 
 const jsonH = { ...H, 'Content-Type': 'application/json' };
+const devH = () => ({ 'x-device-id': deviceId() });
 
 /* مفتاح الجهاز: بيتولد مرة وبيفضل في المتصفح */
 export function deviceId() {
@@ -61,7 +62,7 @@ async function fathersLocal(book, ch) {
 async function fathersRemote(book, ch) {
   try {
     const url = `${SB}/rest/v1/father_reflections?select=id,book,chapter,body,author,title&book=eq.${encodeURIComponent(book)}&chapter=eq.${Number(ch)}&limit=1`;
-    const res = await fetch(url, { headers: H });
+    const res = await fetch(url, { headers: { ...H, ...devH() } });
     if (!res.ok) return null;
     const rows = await res.json();
     const r = Array.isArray(rows) ? rows[0] : null;
@@ -87,7 +88,7 @@ export async function feedFor(bookId, ch) {
     const url = `${SB}/rest/v1/reflections_feed?select=id,book,chapter,body,display_name,created_at,like_count,audio_url`
       + `&book=eq.${encodeURIComponent(book)}&chapter=eq.${Number(ch)}`
       + '&order=like_count.desc,created_at.desc&limit=60';
-    const res = await fetch(url, { headers: H });
+    const res = await fetch(url, { headers: { ...H, ...devH() } });
     if (!res.ok) return [];
     const rows = await res.json();
     return Array.isArray(rows) ? rows : [];
@@ -102,7 +103,7 @@ export async function myLikes(ids) {
   if (!list.length) return new Set();
   try {
     const url = `${SB}/rest/v1/reflection_likes?select=reflection_id&device_id=eq.${encodeURIComponent(deviceId())}&reflection_id=in.(${list.map(x => `"${String(x).replace(/"/g, '')}"`).join(',')})`;
-    const res = await fetch(url, { headers: H });
+    const res = await fetch(url, { headers: { ...H, ...devH() } });
     if (!res.ok) return new Set();
     const rows = await res.json();
     return new Set((rows || []).map(r => r.reflection_id));
@@ -115,7 +116,7 @@ export async function myLikes(ids) {
 async function likedNow(id) {
   try {
     const url = `${SB}/rest/v1/reflection_likes?select=reflection_id&reflection_id=eq.${encodeURIComponent(id)}&device_id=eq.${encodeURIComponent(deviceId())}&limit=1`;
-    const res = await fetch(url, { headers: H });
+    const res = await fetch(url, { headers: { ...H, ...devH() } });
     if (!res.ok) return null;
     const rows = await res.json();
     return Array.isArray(rows) ? rows.length > 0 : null;
@@ -131,7 +132,7 @@ export async function setLike(reflectionId, on) {
     if (on) {
       const res = await fetch(`${SB}/rest/v1/reflection_likes`, {
         method: 'POST',
-        headers: { ...jsonH, Prefer: 'resolution=merge-duplicates,return=minimal' },
+        headers: { ...jsonH, ...devH(), Prefer: 'return=minimal' },
         body: JSON.stringify([{ reflection_id: id, device_id: deviceId() }]),
       });
       if (!res.ok && res.status !== 409) return false;
@@ -139,7 +140,7 @@ export async function setLike(reflectionId, on) {
       return now === null ? true : now;   // لو القراءة مش مسموحة بنسيب التفاؤل
     }
     const url = `${SB}/rest/v1/reflection_likes?reflection_id=eq.${encodeURIComponent(id)}&device_id=eq.${encodeURIComponent(deviceId())}`;
-    const res = await fetch(url, { method: 'DELETE', headers: { ...H, Prefer: 'return=minimal' } });
+    const res = await fetch(url, { method: 'DELETE', headers: { ...H, ...devH(), Prefer: 'return=minimal' } });
     if (!res.ok) return false;
     const now = await likedNow(id);
     return now === null ? true : !now;
@@ -160,7 +161,7 @@ export async function publishReflection({ book, chapter, body, displayName, audi
       const path = `${deviceId()}/${b}-${c}-${Date.now()}.${ext}`;
       const up = await fetch(`${SB}/storage/v1/object/reflections-audio/${path}`, {
         method: 'POST',
-        headers: { ...H, 'Content-Type': audioBlob.type || 'audio/webm', 'x-upsert': 'true' },
+        headers: { ...H, ...devH(), 'Content-Type': audioBlob.type || 'audio/webm', 'x-upsert': 'true' },
         body: audioBlob,
       });
       if (up.ok) {
@@ -182,7 +183,7 @@ export async function publishReflection({ book, chapter, body, displayName, audi
     };
     const res = await fetch(`${SB}/rest/v1/reflections`, {
       method: 'POST',
-      headers: { ...jsonH, Prefer: 'return=minimal' },
+      headers: { ...jsonH, ...devH(), Prefer: 'return=minimal' },
       body: JSON.stringify([row]),
     });
     return { ok: res.ok || res.status === 201, audioUrl, status: res.status };
