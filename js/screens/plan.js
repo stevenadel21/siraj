@@ -1,11 +1,11 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=192';
-import { ar, esc, dateLong } from '../lib/format.js?v=192';
-import { bookInfo, booksByTestament } from '../lib/bible.js?v=192';
+import { icon, toast, haptic } from '../lib/ui.js?v=193';
+import { ar, esc, dateLong } from '../lib/format.js?v=193';
+import { bookInfo, booksByTestament } from '../lib/bible.js?v=193';
 import {
   store, PLAN_TIMES, WEEK_NAMES, planFor, planTime, planWeek, isPlanDay,
   enabledTestaments, setTestamentOn, toggleWeekDay, setAllWeek, setPlanTime,
   setPlanPos, planEstimate, isRead, bookProgress,
-} from '../lib/state.js?v=192';
+} from '../lib/state.js?v=193';
 
 const tLabel = t => (t === 'ot' ? 'العهد القديم' : 'العهد الجديد');
 
@@ -51,7 +51,7 @@ export async function renderPlan(view, editT) {
     return head + `
       <div class="chgrid" style="margin-top:14px">
         ${Array.from({ length: b.chapters }, (_, i) => i + 1).map(c =>
-          `<button class="chcell ${isRead(b.id, c) ? 'read' : ''}" data-ch="${c}">${ar(c)}</button>`).join('')}
+          `<button class="chcell ${isRead(b.id, c) ? 'read' : ''}" data-ch="${c}">${c}</button>`).join('')}
       </div>
       <p class="tiny muted center" style="margin-top:16px">دوس على الإصحاح اللي تحب تبدأ منه</p>`;
   }
