@@ -1,24 +1,24 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=131';
-import { icon } from './lib/ui.js?v=131';
-import { esc } from './lib/format.js?v=131';
-import { renderHome } from './screens/home.js?v=131';
-import { renderBible, renderChapters } from './screens/bible.js?v=131';
-import { renderReading } from './screens/reading.js?v=131';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=131';
-import { renderRecorder } from './screens/recorder.js?v=131';
-import { renderNotebook } from './screens/notebook.js?v=131';
-import { renderProgress } from './screens/progress.js?v=131';
-import { renderSettings } from './screens/settings.js?v=131';
-import { renderPlan } from './screens/plan.js?v=131';
-import { renderBackfill } from './screens/backfill.js?v=131';
-import { renderNotify } from './screens/notify.js?v=131';
-import { renderBackup } from './screens/backup.js?v=131';
-import { renderPlans } from './screens/plans.js?v=131';
-import { renderShared } from './screens/shared.js?v=131';
-import { bootNotify } from './lib/notify.js?v=131';
-import { bootPush } from './lib/push.js?v=131';
-import { syncNative } from './lib/native.js?v=131';
-import { cfg as notifyCfg } from './lib/notify.js?v=131';
+import { initStore, store, applyPrefs } from './lib/state.js?v=132';
+import { icon } from './lib/ui.js?v=132';
+import { esc } from './lib/format.js?v=132';
+import { renderHome } from './screens/home.js?v=132';
+import { renderBible, renderChapters } from './screens/bible.js?v=132';
+import { renderReading } from './screens/reading.js?v=132';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=132';
+import { renderRecorder } from './screens/recorder.js?v=132';
+import { renderNotebook } from './screens/notebook.js?v=132';
+import { renderProgress } from './screens/progress.js?v=132';
+import { renderSettings } from './screens/settings.js?v=132';
+import { renderPlan } from './screens/plan.js?v=132';
+import { renderBackfill } from './screens/backfill.js?v=132';
+import { renderNotify } from './screens/notify.js?v=132';
+import { renderBackup } from './screens/backup.js?v=132';
+import { renderPlans } from './screens/plans.js?v=132';
+import { renderShared } from './screens/shared.js?v=132';
+import { bootNotify } from './lib/notify.js?v=132';
+import { bootPush } from './lib/push.js?v=132';
+import { syncNative } from './lib/native.js?v=132';
+import { cfg as notifyCfg } from './lib/notify.js?v=132';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -115,6 +115,15 @@ document.addEventListener('click', (e) => {
 
 
 async function boot() {
+  window.__boot = { step: 'start', t: Date.now() };
+  // شبكة أمان: لو أي خطوة علّقت (تخزين مقفول مثلًا) الشاشة الافتتاحية بتقفل على أي حال
+  setTimeout(() => {
+    if (document.body.classList.contains('ready')) return;
+    window.__boot.stuck = window.__boot.step;
+    document.body.classList.add('ready');
+    const s2 = document.getElementById('splash');
+    if (s2) { s2.classList.add('gone'); setTimeout(() => s2.remove(), 300); }
+  }, 2200);
   try { await initStore(); }
   catch (e) {
     console.error('store init', e);
@@ -126,13 +135,16 @@ async function boot() {
   if (navigator.storage && navigator.storage.persist) {
     navigator.storage.persist().then(ok => { window.__persistent = ok; }).catch(() => {});
   }
+  window.__boot.step = 'store';
   applyPrefs();
   if (!location.hash) location.replace('#/');
   // الشاشة الافتتاحية: الصليب بيرسم نفسه على الأرضية الداكنة، وبيقفل أول ما أول
   // شاشة تبقى جاهزة — من غير ما يستنى الـSW ولا التحديثات اللي بتشتغل في الخلفية
   const drew = new Promise(r => setTimeout(r, 620));
   await route();
+  window.__boot.step = 'routed';
   await drew;
+  window.__boot.step = 'dismissing';
   document.body.classList.add('ready');
   const sp = document.getElementById('splash');
   if (sp) {
