@@ -1,23 +1,23 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=69';
-import { icon } from './lib/ui.js?v=69';
-import { esc } from './lib/format.js?v=69';
-import { renderHome } from './screens/home.js?v=69';
-import { renderBible, renderChapters } from './screens/bible.js?v=69';
-import { renderReading } from './screens/reading.js?v=69';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=69';
-import { renderRecorder } from './screens/recorder.js?v=69';
-import { renderNotebook } from './screens/notebook.js?v=69';
-import { renderProgress } from './screens/progress.js?v=69';
-import { renderSettings } from './screens/settings.js?v=69';
-import { renderPlan } from './screens/plan.js?v=69';
-import { renderBackfill } from './screens/backfill.js?v=69';
-import { renderNotify } from './screens/notify.js?v=69';
-import { renderBackup } from './screens/backup.js?v=69';
-import { renderPlans } from './screens/plans.js?v=69';
-import { renderShared } from './screens/shared.js?v=69';
-import { bootNotify } from './lib/notify.js?v=69';
-import { bootPush } from './lib/push.js?v=69';
-import { cfg as notifyCfg } from './lib/notify.js?v=69';
+import { initStore, store, applyPrefs } from './lib/state.js?v=70';
+import { icon } from './lib/ui.js?v=70';
+import { esc } from './lib/format.js?v=70';
+import { renderHome } from './screens/home.js?v=70';
+import { renderBible, renderChapters } from './screens/bible.js?v=70';
+import { renderReading } from './screens/reading.js?v=70';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=70';
+import { renderRecorder } from './screens/recorder.js?v=70';
+import { renderNotebook } from './screens/notebook.js?v=70';
+import { renderProgress } from './screens/progress.js?v=70';
+import { renderSettings } from './screens/settings.js?v=70';
+import { renderPlan } from './screens/plan.js?v=70';
+import { renderBackfill } from './screens/backfill.js?v=70';
+import { renderNotify } from './screens/notify.js?v=70';
+import { renderBackup } from './screens/backup.js?v=70';
+import { renderPlans } from './screens/plans.js?v=70';
+import { renderShared } from './screens/shared.js?v=70';
+import { bootNotify } from './lib/notify.js?v=70';
+import { bootPush } from './lib/push.js?v=70';
+import { cfg as notifyCfg } from './lib/notify.js?v=70';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -45,9 +45,21 @@ function parts() {
 }
 
 let routing = false;
+
+// عدد الشاشات اللي اتفتحت في الجلسة، وزرار الرجوع بيستخدمه
+let screens = 0;
+
+// الرجوع بيرجع للشاشة اللي كان فيها، ومش بيفتح الإعدادات من نفسه.
+// لو الشاشة دي أول حاجة اتفتحت (زي ما بيحصل لما يدوس على إشعار)، بيروح للرئيسية.
+window.__back = (fallback = '#/') => {
+  if (screens > 1 && history.length > 1) history.back();
+  else location.hash = fallback;
+};
+
 async function route() {
   if (routing) return;
   routing = true;
+  screens += 1;
   if (window.__screenCleanup) { try { window.__screenCleanup(); } catch (e) {} window.__screenCleanup = null; }
   const p = parts();
   let active = 'home';

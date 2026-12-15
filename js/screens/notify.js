@@ -1,8 +1,8 @@
-import { icon, toast } from '../lib/ui.js?v=69';
-import { store } from '../lib/state.js?v=69';
-import { ar } from '../lib/format.js?v=69';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=69';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=69';
+import { icon, toast } from '../lib/ui.js?v=70';
+import { store } from '../lib/state.js?v=70';
+import { ar } from '../lib/format.js?v=70';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=70';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=70';
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
@@ -53,7 +53,7 @@ export async function renderNotify(view) {
 
     view.innerHTML = `
       <div class="rtop" style="background:none">
-        <a class="iconbtn" href="#/settings" aria-label="رجوع">${icon('chevronRight')}</a>
+        <button class="iconbtn" type="button" id="nback" aria-label="رجوع">${icon('chevronRight')}</button>
         <div class="ttl"><b>الإشعارات</b><span>تذكيرات على تليفونك</span></div>
         <span style="width:44px"></span>
       </div>
@@ -89,6 +89,9 @@ export async function renderNotify(view) {
 
       <p class="tiny" style="margin:14px 2px 0;color:var(--dim)">مفيش حساب ومفيش بيانات شخصية. الآية اليومية بس هي اللي بتيجي من السيرفر في وقتها؛ تذكيرات الصلاة والقراية بتتحسب على تليفونك.</p>
     `;
+
+    const nback = view.querySelector('#nback');
+    if (nback) nback.onclick = () => window.__back('#/');
 
     if (perm === 'default') {
       const allow = view.querySelector('#allow');
