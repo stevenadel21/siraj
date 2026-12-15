@@ -2,7 +2,8 @@ import { icon, toast, haptic } from '../lib/ui.js';
 import { ar, esc, ordinal, noTashkeel } from '../lib/format.js';
 import { bookInfo, getChapter, refName } from '../lib/bible.js';
 import { lukaFor } from '../lib/luka.js';
-import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, removeSave, findSave, persist } from '../lib/state.js';
+import { store, isRead, markRead, unmarkRead, advancePlan, saveVerse, findSave, persist } from '../lib/state.js';
+import { paginate } from '../lib/pages.js';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -48,11 +49,20 @@ const COLORS = [
   { k: 'w', hex: '#8A7A63', label: 'دافي' },
 ];
 
+const FS = [0.86, 0.94, 1, 1.1, 1.22];
+
+function pageOfVerse(pages, v) {
+  let idx = 0;
+  for (let i = 0; i < pages.length; i++) if (pages[i].firstVerse && pages[i].firstVerse <= v) idx = i;
+  return idx;
+}
+
 export async function renderReading(view, bookId, ch) {
   const b = bookInfo(bookId);
   const verses = await getChapter(bookId, ch);
   if (!b || !verses.length) { view.innerHTML = `<div class="pagehead"><h1>الإصحاح مش موجود</h1></div>`; return; }
   const d = store.data;
+  const key = `${bookId}.${ch}`;
   const showTashkeel = d.tashkeel !== false;
   const savedMap = new Map(store.saves.filter(s => s.book === bookId && s.ch === ch).map(s => [s.v, s]));
   const chapterRefs = store.reflections.filter(r => r.book === bookId && r.ch === ch);
@@ -62,33 +72,16 @@ export async function renderReading(view, bookId, ch) {
   const prev = ch > 1 ? { book: bookId, ch: ch - 1 } : null;
   const next = ch < b.chapters ? { book: bookId, ch: ch + 1 } : null;
 
-  const body = verses.map((t, i) => {
-    const n = i + 1;
-    const txt = showTashkeel ? t : noTashkeel(t);
-    const sv = savedMap.get(n);
-    return `<span class="v ${refVerses.has(n) ? 'has-ref' : ''}" data-v="${n}" ${sv ? `data-color="${sv.color || 'g'}"` : ''}><span class="n">${ar(n)}</span>${esc(txt).replace(/\n/g, '<br>')}</span>`;
-  }).join('');
+  const texts = verses.map(t => esc(showTashkeel ? t : noTashkeel(t)).replace(/\n/g, '<br>'));
 
-  view.innerHTML = `
-    <div class="rtop">
-      <a class="iconbtn" href="#/bible/${bookId}" aria-label="رجوع">${icon('chevronRight')}</a>
-      <div class="ttl"><b>${esc(b.name)}</b><span>فان دايك ١٨٦٥ · ${showTashkeel ? 'بالتشكيل' : 'من غير تشكيل'}</span></div>
-      <button class="fschip" id="fsbtn" aria-label="حجم الخط"><span style="font-size:15px;line-height:1">أ</span><span style="font-size:10px;opacity:.8">+</span></button>
-    </div>
-    <div id="sizebar" style="display:none;gap:8px;margin:6px 0 4px" class="sizes">
-      ${[0, 1, 2, 3, 4].map(i => `<button data-s="${i}" class="${d.fs === i ? 'on' : ''}">${['ص', 'ص+', 'م', 'م+', 'ك'][i]}</button>`).join('')}
-    </div>
-
-    <div class="chapter-head">
+  const headHtml = `<div class="chapter-head">
       <div class="crosses">✧ ✝ ✧</div>
       <div class="bk">${esc(b.full || b.name)}</div>
       <div class="nm">الأصحاح ${ordinal(ch)}</div>
       <div class="rule"></div>
-    </div>
+    </div>`;
 
-    <div class="scripture ${showTashkeel ? '' : 'no-tashkeel'}">${body}</div>
-
-    <div class="endnote">
+  const endnote = `<div class="endnote">
       ${done
         ? `<div class="t" style="color:var(--gold);font-weight:600">محفوظ إنك خلصت الإصحاح ده ✓</div>
            <div class="t small">${next ? `اللي بعده ${esc(b.name)} ${ar(next.ch)}` : 'ده آخر إصحاح في السفر'}</div>
@@ -103,7 +96,27 @@ export async function renderReading(view, bookId, ch) {
       ${prev ? `<a class="btn btn-ghost btn-sm" href="#/read/${prev.book}/${prev.ch}">${icon('chevronRight')} السابق</a>` : ''}
       ${next ? `<a class="btn btn-ghost btn-sm" href="#/read/${next.book}/${next.ch}">التالي ${icon('chevronLeft')}</a>` : ''}
     </div>
-    <p class="tiny center" style="color:var(--dim);margin-top:20px">النص: ترجمة فان دايك ١٨٦٥ — ملف eBible.org المعلن ملك عام</p>
+    <p class="tiny center" style="color:var(--dim);margin-top:18px">النص: ترجمة فان دايك ١٨٦٥ — ملف eBible.org المعلن ملك عام</p>`;
+
+  document.body.classList.add('paged');
+  view.classList.add('paged');
+  view.innerHTML = `
+    <div class="rtop">
+      <a class="iconbtn" href="#/bible/${bookId}" aria-label="رجوع">${icon('chevronRight')}</a>
+      <div class="ttl"><b>${esc(b.name)}</b><span>فان دايك ١٨٦٥ · ${showTashkeel ? 'بالتشكيل' : 'من غير تشكيل'}</span></div>
+      <button class="fschip" id="fsbtn" aria-label="حجم الخط"><span style="font-size:15px;line-height:1">أ</span><span style="font-size:10px;opacity:.8">+</span></button>
+    </div>
+    <div id="sizebar" class="sizes" style="display:none">
+      ${[0, 1, 2, 3, 4].map(i => `<button data-s="${i}" class="${d.fs === i ? 'on' : ''}">${['ص', 'ص+', 'م', 'م+', 'ك'][i]}</button>`).join('')}
+    </div>
+
+    <div class="pages" id="pages"></div>
+
+    <div class="pfoot">
+      <button class="pbtn" id="pprev" aria-label="الصفحة اللي فاتت">${icon('chevronRight')}</button>
+      <span class="pnum" id="pnum"></span>
+      <button class="pbtn" id="pnext" aria-label="الصفحة اللي بعدها">${icon('chevronLeft')}</button>
+    </div>
 
     <div class="sheet-wrap" id="vsheet">
       <div class="sheet">
@@ -123,29 +136,102 @@ export async function renderReading(view, bookId, ch) {
     </div>
   `;
 
+  const pagesEl = view.querySelector('#pages');
+  const pnum = view.querySelector('#pnum');
+  const pprev = view.querySelector('#pprev');
+  const pnext = view.querySelector('#pnext');
   const sheet = view.querySelector('#vsheet');
   const svRef = view.querySelector('#sv-ref');
   const svText = view.querySelector('#sv-text');
   const svNote = view.querySelector('#sv-note');
   let cur = { v: 0, text: '' };
+  let pages = [];
+  let idx = 0;
+  let scrollTimer = 0;
+
+  const paint = () => {
+    pnum.textContent = `صفحة ${ar(idx + 1)} من ${ar(pages.length + 1)}`;
+    pprev.disabled = idx <= 0;
+    pnext.disabled = idx >= pages.length;
+  };
+
+  const currentIdx = () => {
+    const w = pagesEl.clientWidth || 1;
+    const off = Math.abs(pagesEl.scrollLeft); // RTL: الرقم بيبقى سالب في كروم
+    return Math.max(0, Math.min(pages.length, Math.round(off / w)));
+  };
+
+  const savePos = () => {
+    const p = pages[idx];
+    if (!p || !p.firstVerse) return;
+    if (!d.pagePos) d.pagePos = {};
+    if (d.pagePos[key] !== p.firstVerse) { d.pagePos[key] = p.firstVerse; persist(); }
+  };
+
+  const goTo = (i, smooth = true) => {
+    idx = Math.max(0, Math.min(pages.length, i));
+    const pg = pagesEl.children[idx];
+    if (pg) pg.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', inline: 'start', block: 'nearest' });
+    paint();
+    savePos();
+  };
+
+  // ---- تجهيز الآيات بعد كل تقسيم: الألوان، التأملات، والضغط على الآية ----
+  const decorate = () => {
+    pagesEl.querySelectorAll('.scripture .v').forEach(el => {
+      const n = Number(el.dataset.v);
+      const sv = savedMap.get(n);
+      if (sv) el.dataset.color = sv.color || 'g';
+      if (refVerses.has(n)) el.classList.add('has-ref');
+      el.addEventListener('click', () => {
+        cur = { v: n, text: verses[n - 1] };
+        const s = findSave(`${bookId}.${ch}.${n}`);
+        svRef.textContent = refName(bookId, ch, n);
+        svText.textContent = cur.text;
+        svNote.value = s ? (s.note || '') : '';
+        paintDots(s ? (s.color || 'g') : '');
+        view.querySelector('#sv-reflect').setAttribute('href', `#/rec/${bookId}/${ch}/${n}`);
+        sheet.classList.add('open');
+      });
+    });
+
+    const markBtn = pagesEl.querySelector('#markdone');
+    if (markBtn) markBtn.onclick = () => {
+      const res = markRead(bookId, ch);
+      const p = d.pos[res.testament];
+      const adv = p && p.book === bookId && p.ch === ch ? advancePlan(res.testament) : null;
+      haptic(14);
+      if (adv && adv.finishedBook && adv.book) toast(`خلصت ${bookInfo(adv.finishedBook).name} — كمّلنا بـ${bookInfo(adv.book).name}`);
+      else toast('تمام — اتسجل في تقدمك');
+      renderReading(view, bookId, ch);
+    };
+
+    const undoBtn = pagesEl.querySelector('#markundo');
+    if (undoBtn) undoBtn.onclick = () => {
+      unmarkRead(bookId, ch);
+      haptic(10);
+      toast('اتشالت العلامة');
+      renderReading(view, bookId, ch);
+    };
+  };
+
+  const layout = () => {
+    const W = pagesEl.clientWidth - 40;
+    const availH = pagesEl.clientHeight - 14;
+    if (W <= 0 || availH <= 0) return;
+    const res = paginate({ texts, headHtml, availH, width: W, cls: showTashkeel ? '' : 'no-tashkeel' });
+    pages = res.pages.length ? res.pages : [{ items: [], firstVerse: 1 }];
+    pagesEl.innerHTML = pages.map((p, i) =>
+      `<div class="page" data-pi="${i}">${i === 0 ? headHtml : ''}<div class="scripture ${showTashkeel ? '' : 'no-tashkeel'}">${p.items.join('')}</div></div>`
+    ).join('') + `<div class="page notes" data-pi="${pages.length}">${endnote}</div>`;
+    decorate();
+    const want = d.pagePos && d.pagePos[key] ? pageOfVerse(pages, d.pagePos[key]) : 0;
+    goTo(want, false);
+  };
 
   const paintDots = (color) => {
     view.querySelectorAll('.dot').forEach(dt => dt.classList.toggle('on', dt.dataset.c === color));
   };
-
-  view.querySelectorAll('.scripture .v').forEach(el => {
-    el.addEventListener('click', () => {
-      const n = Number(el.dataset.v);
-      cur = { v: n, text: verses[n - 1] };
-      const sv = findSave(`${bookId}.${ch}.${n}`);
-      svRef.textContent = refName(bookId, ch, n);
-      svText.textContent = cur.text;
-      svNote.value = sv ? (sv.note || '') : '';
-      paintDots(sv ? (sv.color || 'g') : '');
-      view.querySelector('#sv-reflect').setAttribute('href', `#/rec/${bookId}/${ch}/${n}`);
-      sheet.classList.add('open');
-    });
-  });
 
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.classList.remove('open'); });
   view.querySelectorAll('.dot').forEach(dt => {
@@ -159,8 +245,7 @@ export async function renderReading(view, bookId, ch) {
     const color = (view.querySelector('.dot.on') || {}).dataset?.c || 'g';
     const id = `${bookId}.${ch}.${cur.v}`;
     await saveVerse({ id, book: bookId, ch, v: cur.v, text: cur.text, color, note: svNote.value.trim(), source: 'reader' });
-    const el = view.querySelector(`.scripture .v[data-v="${cur.v}"]`);
-    if (el) el.dataset.color = color;
+    pagesEl.querySelectorAll(`.scripture .v[data-v="${cur.v}"]`).forEach(el => { el.dataset.color = color; });
     haptic(12);
     toast('اتحفظت في الدفتر');
     sheet.classList.remove('open');
@@ -171,37 +256,61 @@ export async function renderReading(view, bookId, ch) {
     catch (e) { toast('مش قادر أنسخ'); }
   };
 
-  const markBtn = view.querySelector('#markdone');
-  if (markBtn) markBtn.onclick = () => {
-    const res = markRead(bookId, ch);
-    const p = store.data.pos[res.testament];
-    const adv = p && p.book === bookId && p.ch === ch ? advancePlan(res.testament) : null;
-    haptic(14);
-    if (adv && adv.finishedBook && adv.book) toast(`خلصت ${bookInfo(adv.finishedBook).name} — كمّلنا بـ${bookInfo(adv.book).name}`);
-    else toast('تمام — اتسجل في تقدمك');
-    renderReading(view, bookId, ch);
-  };
+  pagesEl.addEventListener('scroll', () => {
+    idx = currentIdx();
+    paint();
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(savePos, 220);
+  }, { passive: true });
 
-  const undoBtn = view.querySelector('#markundo');
-  if (undoBtn) undoBtn.onclick = () => {
-    unmarkRead(bookId, ch);
-    haptic(10);
-    toast('اتشالت العلامة');
-    renderReading(view, bookId, ch);
+  pprev.onclick = () => goTo(idx - 1);
+  pnext.onclick = () => goTo(idx + 1);
+
+  const onKey = (e) => {
+    if (e.key === 'ArrowLeft') goTo(idx + 1);
+    else if (e.key === 'ArrowRight') goTo(idx - 1);
   };
+  window.addEventListener('keydown', onKey);
+
+  let resizeTimer = 0;
+  const onResize = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const v = (pages[idx] && pages[idx].firstVerse) || 1;
+      if (!d.pagePos) d.pagePos = {};
+      d.pagePos[key] = v;
+      layout();
+    }, 260);
+  };
+  window.addEventListener('resize', onResize);
 
   const fsbtn = view.querySelector('#fsbtn');
   const sizebar = view.querySelector('#sizebar');
   fsbtn.onclick = () => {
-    const open = sizebar.style.display === 'none';
-    sizebar.style.display = open ? 'flex' : 'none';
+    sizebar.style.display = sizebar.style.display === 'none' ? 'flex' : 'none';
   };
   sizebar.querySelectorAll('button').forEach(btn => {
     btn.onclick = () => {
-      store.data.fs = Number(btn.dataset.s);
+      const v = (pages[idx] && pages[idx].firstVerse) || 1;
+      d.fs = Number(btn.dataset.s);
+      if (!d.pagePos) d.pagePos = {};
+      d.pagePos[key] = v;
       persist();
-      document.documentElement.style.setProperty('--fs', String([0.86, 0.94, 1, 1.1, 1.22][store.data.fs]));
+      document.documentElement.style.setProperty('--fs', String(FS[d.fs]));
       sizebar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === btn));
+      layout();
     };
   });
+
+  window.__screenCleanup = () => {
+    document.body.classList.remove('paged');
+    view.classList.remove('paged');
+    window.removeEventListener('keydown', onKey);
+    window.removeEventListener('resize', onResize);
+    clearTimeout(scrollTimer);
+    clearTimeout(resizeTimer);
+  };
+
+  await document.fonts.ready;
+  layout();
 }
