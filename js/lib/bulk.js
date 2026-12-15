@@ -1,10 +1,10 @@
 /* تحديد بالجملة: سفر كامل، أو كذا سفر مرة واحدة، أو من إصحاح لإصحاح.
    الشيت بيتبني مرة واحدة، وأي دوسة بتغيّر الحالة بس — مفيش إعادة رسم،
    علشان السكرول ما ينطّش لفوق والكتابة في الخانات ما تضيعش. */
-import { icon, toast, haptic } from './ui.js?v=172';
-import { ar, esc } from './format.js?v=172';
-import { booksByTestament, bookInfo } from './bible.js?v=172';
-import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=172';
+import { icon, toast, haptic } from './ui.js?v=173';
+import { ar, esc } from './format.js?v=173';
+import { booksByTestament, bookInfo } from './bible.js?v=173';
+import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=173';
 
 // قائمة الأسفار بتتحسب وقت الضغط، مش وقت تحميل الموديول — كتب الكتاب المقدس
 // بتوصل بعد كده، فحسابها بدري كان بيرجّع قائمة فاضية.
@@ -13,6 +13,11 @@ const PRESETS = [
   { id: 'paul', label: 'أسفار بولس', books: () => ['ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL', '1TH', '2TH', '1TI', '2TI', 'TIT', 'PHM'] },
   { id: 'nt', label: 'العهد الجديد كله', books: () => booksByTestament(2).map(b => b.id) },
 ];
+
+/* الوحدة لازم تفضل مع الرقم: «التكوين ٥٠» لوحدها بتتقرا كأنها إشارة لسفر التكوين إصحاح ٥٠ */
+function chWord(n) {
+  return n === 1 ? 'إصحاح' : n === 2 ? 'إصحاحين' : n <= 10 ? 'إصحاحات' : 'إصحاح';
+}
 
 function chaptersOf(bookId) {
   const b = bookInfo(bookId);
@@ -54,7 +59,7 @@ export function openBulk(opts = {}) {
       </header>
       <div class="bk-tabs">
         <button data-m="books">سفر أو أكتر</button>
-        <button data-m="range">مدى إصحاحات</button>
+        <button data-m="range">من إصحاح لإصحاح</button>
       </div>
       <div class="bk-body">
         <div class="bk-pane" data-pane="books">
@@ -66,10 +71,10 @@ export function openBulk(opts = {}) {
             <button data-t="2">العهد الجديد</button>
           </div>
           <div class="bk-grid" data-grid="1">
-            ${booksByTestament(1).map(b => `<button class="bk-book" data-b="${b.id}"><span>${esc(b.name)}</span><i>${ar(b.chapters)}</i></button>`).join('')}
+            ${booksByTestament(1).map(b => `<button class="bk-book" data-b="${b.id}"><span>${esc(b.name)}</span><i>${ar(b.chapters)} ${chWord(b.chapters)}</i></button>`).join('')}
           </div>
           <div class="bk-grid" data-grid="2">
-            ${booksByTestament(2).map(b => `<button class="bk-book" data-b="${b.id}"><span>${esc(b.name)}</span><i>${ar(b.chapters)}</i></button>`).join('')}
+            ${booksByTestament(2).map(b => `<button class="bk-book" data-b="${b.id}"><span>${esc(b.name)}</span><i>${ar(b.chapters)} ${chWord(b.chapters)}</i></button>`).join('')}
           </div>
           <p class="bk-hint">دوس على السفر علشان تختاره. تقدر تختار كام سفر مع بعض.</p>
         </div>
@@ -136,7 +141,7 @@ export function openBulk(opts = {}) {
     if (f) { f.max = String(maxCh); if (document.activeElement !== f) f.value = String(state.from); }
     if (t) { t.max = String(maxCh); if (document.activeElement !== t) t.value = String(state.to); }
     const hint = q('#bk-range-hint');
-    if (hint) hint.textContent = rb ? `${esc(rb.name)} فيه ${ar(maxCh)} إصحاح. مثال: أعمال لحد ٢٠ — سيب «من» على ١.` : '';
+    if (hint) hint.textContent = rb ? `${esc(rb.name)} فيه ${ar(maxCh)} ${chWord(maxCh)}. مثال: أعمال لحد ٢٠ — سيب «من» على ١.` : '';
 
     // الملخص
     const p = plan();
