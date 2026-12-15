@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v193';
+const VERSION = 'siraj-v194';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
@@ -186,4 +186,21 @@ self.addEventListener('push', e => {
   let data = {};
   try { data = e.data ? e.data.json() : {}; } catch (err) { data = { body: e.data ? e.data.text() : '' }; }
   e.waitUntil(showSiraj(data.title, data.body, data.url, data.tag || 'siraj-verse'));
+});
+
+// أسفار الخطة بتتحفظ بدري عشان القراية تشتغل من غير نت من أول فتحة
+self.addEventListener('message', e => {
+  const d = e.data || {};
+  if (d.type !== 'siraj-precache-books' || !Array.isArray(d.books)) return;
+  const job = (async () => {
+    const cache = await caches.open(VERSION);
+    for (const b of d.books.slice(0, 6)) {
+      if (!/^[1-3]?[A-Z]{2,3}$/.test(String(b))) continue;
+      const url = `data/bible/books/${b}.json`;
+      try {
+        if (!(await cache.match(url))) await cache.add(new Request(url, { cache: 'reload' }));
+      } catch (err) { /* شبكة وحشة: بيفضل زي ما هو */ }
+    }
+  })();
+  if (e.waitUntil) e.waitUntil(job);
 });

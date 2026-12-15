@@ -1,24 +1,24 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=193';
-import { icon } from './lib/ui.js?v=193';
-import { esc } from './lib/format.js?v=193';
-import { renderHome } from './screens/home.js?v=193';
-import { renderBible, renderChapters } from './screens/bible.js?v=193';
-import { renderReading } from './screens/reading.js?v=193';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=193';
-import { renderRecorder } from './screens/recorder.js?v=193';
-import { renderNotebook } from './screens/notebook.js?v=193';
-import { renderProgress } from './screens/progress.js?v=193';
-import { renderSettings } from './screens/settings.js?v=193';
-import { renderPlan } from './screens/plan.js?v=193';
-import { renderBackfill } from './screens/backfill.js?v=193';
-import { renderNotify } from './screens/notify.js?v=193';
-import { renderBackup } from './screens/backup.js?v=193';
-import { renderPlans } from './screens/plans.js?v=193';
-import { renderShared } from './screens/shared.js?v=193';
-import { bootNotify } from './lib/notify.js?v=193';
-import { bootPush } from './lib/push.js?v=193';
-import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=193';
-import { cfg as notifyCfg } from './lib/notify.js?v=193';
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=194';
+import { icon } from './lib/ui.js?v=194';
+import { esc } from './lib/format.js?v=194';
+import { renderHome } from './screens/home.js?v=194';
+import { renderBible, renderChapters } from './screens/bible.js?v=194';
+import { renderReading } from './screens/reading.js?v=194';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=194';
+import { renderRecorder } from './screens/recorder.js?v=194';
+import { renderNotebook } from './screens/notebook.js?v=194';
+import { renderProgress } from './screens/progress.js?v=194';
+import { renderSettings } from './screens/settings.js?v=194';
+import { renderPlan } from './screens/plan.js?v=194';
+import { renderBackfill } from './screens/backfill.js?v=194';
+import { renderNotify } from './screens/notify.js?v=194';
+import { renderBackup } from './screens/backup.js?v=194';
+import { renderPlans } from './screens/plans.js?v=194';
+import { renderShared } from './screens/shared.js?v=194';
+import { bootNotify } from './lib/notify.js?v=194';
+import { bootPush } from './lib/push.js?v=194';
+import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=194';
+import { cfg as notifyCfg } from './lib/notify.js?v=194';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -193,6 +193,7 @@ async function boot() {
   maybeAskNotify();
   // جوه تطبيق أندرويد: التذكيرات بتتجدول على التليفون، فبنبعت المواعيد ونصّها للتطبيق
   syncNative().catch(() => {});
+  precachePlanBooks();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') syncNative().catch(() => {});
   });
@@ -256,4 +257,16 @@ export function maybeAskNotify() {
     wrap.querySelector('#na-yes').onclick = () => done(true);
     wrap.querySelector('#na-no').onclick = () => done(false);
   } catch (e) { console.warn('notify ask', e); }
+}
+
+/* بنخلي الـSW ينزّل أسفار الخطة بدري، فالقراية تشتغل من غير نت */
+function precachePlanBooks() {
+  try {
+    const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (!sw) return;
+    const pos = store.data.pos || {};
+    const books = [store.data.otBook, store.data.ntBook, pos.ot && pos.ot.book, pos.nt && pos.nt.book]
+      .filter(Boolean).map(String).filter((b, i, a) => a.indexOf(b) === i);
+    if (books.length) sw.postMessage({ type: 'siraj-precache-books', books });
+  } catch (e) {}
 }
