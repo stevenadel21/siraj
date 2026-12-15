@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=65';
-import { dayKey, daysAgoKey } from './format.js?v=65';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=65';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=66';
+import { dayKey, daysAgoKey } from './format.js?v=66';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=66';
 
 export const FS = [0.86, 0.94, 1, 1.1, 1.22];
 
@@ -67,6 +67,12 @@ export async function initStore() {
     store.data.pos = Object.assign(structuredClone(DEFAULTS.pos), saved.pos || {});
     store.data.plan = Object.assign(structuredClone(DEFAULTS.plan), saved.plan || {});
     if (!Array.isArray(store.data.plan.week)) store.data.plan.week = [0, 1, 2, 3, 4, 5, 6];
+    // هجرة مرة واحدة: الخط الافتراضي القديم (واضح) بيتحوّل للنسخ،
+    // وبعد كده اختياره هو اللي بيمشي.
+    if (!store.data.fontMoved && store.data.font !== 'naskh') {
+      store.data.font = 'naskh';
+      store.data.fontMoved = true;
+    }
   }
   store.saves = (await all('saves')).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
   store.reflections = (await all('reflections')).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
