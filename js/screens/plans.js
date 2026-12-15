@@ -1,5 +1,8 @@
 import { icon } from '../lib/ui.js';
 import { esc, ar, num, dateLine } from '../lib/format.js';
+
+/* المرجع بيتعرض بأرقام عربية وبفاصلة عربية */
+const refAr = r => num(r).replace(/,/g, '،');
 import { bookInfo } from '../lib/bible.js';
 import { dateKey, shift, inRange, loadDay, loadMeta, loadSynaxarium, daysBetween, RANGE } from '../lib/church.js';
 
@@ -26,11 +29,11 @@ function passageRow(p) {
   const name = b ? b.name : book;
   if (!ok) {
     return `<div class="cr-row off"><span class="cr-n">${esc(name)} ${ar(ch)}</span>
-      <span class="cr-t">${esc(num(ref))} · النص غير متاح</span></div>`;
+      <span class="cr-t">${esc(refAr(ref))} · النص غير متاح</span></div>`;
   }
   return `<a class="cr-row" href="#/read/${book}/${ch}">
     <span class="cr-n">${esc(name)} ${ar(ch)}</span>
-    <span class="cr-t">${esc(num(ref))}</span>
+    <span class="cr-t">${esc(refAr(ref))}</span>
     ${icon('chevronLeft')}
   </a>`;
 }
