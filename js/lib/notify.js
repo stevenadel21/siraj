@@ -6,11 +6,11 @@
    - التطبيق مقفول: بنسيب للمتصفح موعد جاهز، وPeriodic Background Sync
      بيصحّي الـSW أقرب فرصة يسمح بيها (مرة أو مرتين في اليوم)، فبيوصل
      لو لسه في وقته. لو فات وقته، مابنبعتهوش متأخر. */
-import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=64';
-import { verseOfDay } from './verse.js?v=64';
-import { ar, dayKey } from './format.js?v=64';
-import { bookInfo } from './bible.js?v=64';
-import { kvGet, kvSet } from './db.js?v=64';
+import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=65';
+import { verseOfDay } from './verse.js?v=65';
+import { ar, dayKey } from './format.js?v=65';
+import { bookInfo } from './bible.js?v=65';
+import { kvGet, kvSet } from './db.js?v=65';
 
 export const DEFAULTS = {
   verse: { on: true, at: '07:00' },
@@ -155,10 +155,16 @@ async function show(rec) {
   if (permission() !== 'granted') return false;
   try {
     const reg = await navigator.serviceWorker.ready;
+    // بنمرّر على السيرفس ووركر نفسه، فالإشعار التجريبي هو نفسه إشعار السيرفر بالحرف
+    if (reg.active) {
+      reg.active.postMessage({ type: 'siraj-notify', title: rec.title, body: rec.body, url: rec.url, tag: rec.tag });
+      return true;
+    }
     await reg.showNotification(rec.title, {
       body: rec.body,
-      icon: 'icons/icon-192.png',
-      badge: 'icons/icon-192.png',
+      icon: new URL('icons/icon-192.png', location.href).href,
+      badge: new URL('icons/badge-96.png', location.href).href,
+      image: new URL('assets/notify-card.png', location.href).href,
       tag: rec.tag,
       lang: 'ar',
       dir: 'rtl',

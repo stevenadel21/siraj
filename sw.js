@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v64';
+const VERSION = 'siraj-v65';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
@@ -9,7 +9,7 @@ const SHELL = [
   'fonts/cairo-400.woff2', 'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex-400.woff2',
   'fonts/plex-500.woff2', 'fonts/plex-600.woff2', 'fonts/plex-700.woff2',
   'icons/apple-touch-icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
-  'icons/favicon-32.png', 'assets/notify-card.png'
+  'icons/favicon-32.png', 'icons/badge-96.png', 'assets/notify-card.png'
 ];
 
 self.addEventListener('install', e => {
@@ -152,12 +152,16 @@ self.addEventListener('notificationclick', e => {
 
 /* ---------- إشعار واحد بشكل واحد، من أي مصدر ---------- */
 // صورة التطبيق الكبيرة + الآية كنص في نفس الإشعار.
+const abs = (p) => new URL(p, self.registration.scope).href;
 async function showSiraj(title, body, url, tag) {
   return self.registration.showNotification(title || 'SIRAJ', {
     body: body || '',
-    icon: 'icons/icon-192.png',
-    badge: 'icons/favicon-32.png',
-    image: 'assets/notify-card.png',
+    // الأيقونة الكبيرة: أيقونة التطبيق الملوّنة
+    icon: abs('icons/icon-192.png'),
+    // شريط الحالة: لازم سيلويت أبيض على شفاف، ولو أخد صورة ملوّنة بيطلع مربع أبيض
+    badge: abs('icons/badge-96.png'),
+    // الصورة الكبيرة: فنه، وبيفضل في الإشعار
+    image: abs('assets/notify-card.png'),
     tag: tag || 'siraj',
     renotify: true,
     lang: 'ar',
@@ -166,6 +170,13 @@ async function showSiraj(title, body, url, tag) {
     data: { url: url || './' },
   });
 }
+
+// نفس المسار بالظبط لزر «جرّب إشعار» جوه التطبيق
+self.addEventListener('message', e => {
+  const m = e.data || {};
+  if (m.type !== 'siraj-notify') return;
+  e.waitUntil(showSiraj(m.title, m.body, m.url, m.tag));
+});
 
 /* ---------- ويب بوش: الآية اليومية من السيرفر ---------- */
 self.addEventListener('push', e => {
