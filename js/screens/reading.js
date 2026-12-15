@@ -1,10 +1,10 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=160';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=160';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=160';
-import { lukaFor } from '../lib/luka.js?v=160';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=160';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=160';
-import { shareVerseCard } from '../lib/card.js?v=160';
+import { icon, toast, haptic } from '../lib/ui.js?v=161';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=161';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=161';
+import { lukaFor } from '../lib/luka.js?v=161';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=161';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=161';
+import { shareVerseCard } from '../lib/card.js?v=161';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -423,11 +423,14 @@ export async function renderReading(view, bookId, ch) {
           const listEl = pscroll.querySelector('#feed-list');
           if (!listEl) return;
           listEl.innerHTML = list.map(r => {
-            const voice = !r.body && r.audio_url;
-            const body = voice ? 'تسجيل صوتي' : esc(String(r.body || '').slice(0, 220));
+            const voice = !!r.audio_url;
+            const textPart = esc(String(r.body || '').slice(0, 220));
+            const play = voice
+              ? `<button class="fr-play" type="button" data-audio="${esc(r.audio_url)}" aria-label="اسمع التأمل"><span class="fr-play-i">${icon('play')}</span><span class="fr-play-l">${textPart || 'تسجيل صوتي'}</span></button>`
+              : textPart;
             const liked = mine.has(r.id);
             return `<div class="fr-item">
-              <span class="fr-item-t${voice ? ' voice' : ''}">${body}</span>
+              <span class="fr-item-t${voice ? ' voice' : ''}">${play}</span>
               <div class="fr-item-f">
                 <span class="fr-name">${esc(r.display_name || 'بدون اسم')}</span>
                 <button class="fr-like${liked ? ' on' : ''}" type="button" data-id="${esc(r.id)}" aria-label="لايك">
@@ -438,6 +441,27 @@ export async function renderReading(view, bookId, ch) {
           }).join('');
           const h = pscroll.querySelector('#feed-h');
           if (h) h.textContent = `تأملاتك وتأملات الناس · ${ar(list.length + chapterRefs.length)}`;
+          // تسجيل صوتي في القايمة: بيتسمع هنا على طول بدل ما يبقى كلمة من غير حاجة وراها
+          let audioNow = null;
+          listEl.querySelectorAll('.fr-play').forEach(btn => {
+            btn.onclick = () => {
+              const src = btn.dataset.audio;
+              if (!src) return;
+              if (audioNow && audioNow.dataset.src === src && !audioNow.el.paused) {
+                audioNow.el.pause();
+                audioNow.btn.querySelector('.fr-play-i').innerHTML = icon('play');
+                return;
+              }
+              if (audioNow) { try { audioNow.el.pause(); } catch (e) {} audioNow.btn.querySelector('.fr-play-i').innerHTML = icon('play'); }
+              const el = new Audio(src);
+              const b = btn;
+              el.onended = () => { b.querySelector('.fr-play-i').innerHTML = icon('play'); };
+              el.onerror = () => { toast('التسجيل مش راضي يفتح'); b.querySelector('.fr-play-i').innerHTML = icon('play'); };
+              b.querySelector('.fr-play-i').innerHTML = icon('pause');
+              el.play().catch(() => { toast('التسجيل مش راضي يفتح'); b.querySelector('.fr-play-i').innerHTML = icon('play'); });
+              audioNow = { el, btn: b, dataset: { src } };
+            };
+          });
           listEl.querySelectorAll('.fr-like').forEach(btn => {
             btn.onclick = async () => {
               const on = !btn.classList.contains('on');
