@@ -1,24 +1,24 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=191';
-import { icon } from './lib/ui.js?v=191';
-import { esc } from './lib/format.js?v=191';
-import { renderHome } from './screens/home.js?v=191';
-import { renderBible, renderChapters } from './screens/bible.js?v=191';
-import { renderReading } from './screens/reading.js?v=191';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=191';
-import { renderRecorder } from './screens/recorder.js?v=191';
-import { renderNotebook } from './screens/notebook.js?v=191';
-import { renderProgress } from './screens/progress.js?v=191';
-import { renderSettings } from './screens/settings.js?v=191';
-import { renderPlan } from './screens/plan.js?v=191';
-import { renderBackfill } from './screens/backfill.js?v=191';
-import { renderNotify } from './screens/notify.js?v=191';
-import { renderBackup } from './screens/backup.js?v=191';
-import { renderPlans } from './screens/plans.js?v=191';
-import { renderShared } from './screens/shared.js?v=191';
-import { bootNotify } from './lib/notify.js?v=191';
-import { bootPush } from './lib/push.js?v=191';
-import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=191';
-import { cfg as notifyCfg } from './lib/notify.js?v=191';
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=192';
+import { icon } from './lib/ui.js?v=192';
+import { esc } from './lib/format.js?v=192';
+import { renderHome } from './screens/home.js?v=192';
+import { renderBible, renderChapters } from './screens/bible.js?v=192';
+import { renderReading } from './screens/reading.js?v=192';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=192';
+import { renderRecorder } from './screens/recorder.js?v=192';
+import { renderNotebook } from './screens/notebook.js?v=192';
+import { renderProgress } from './screens/progress.js?v=192';
+import { renderSettings } from './screens/settings.js?v=192';
+import { renderPlan } from './screens/plan.js?v=192';
+import { renderBackfill } from './screens/backfill.js?v=192';
+import { renderNotify } from './screens/notify.js?v=192';
+import { renderBackup } from './screens/backup.js?v=192';
+import { renderPlans } from './screens/plans.js?v=192';
+import { renderShared } from './screens/shared.js?v=192';
+import { bootNotify } from './lib/notify.js?v=192';
+import { bootPush } from './lib/push.js?v=192';
+import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=192';
+import { cfg as notifyCfg } from './lib/notify.js?v=192';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -228,7 +228,7 @@ async function boot() {
 boot();
 
 /* طلب الإشعارات في التطبيق: كلمة قبل الطلب، مرة واحدة بس */
-function maybeAskNotify() {
+export function maybeAskNotify() {
   try {
     if (!inShell() || store.data.notifyAsk) return;
     if (nativePermission() === 'granted') { store.data.notifyAsk = true; persist(); return; }
