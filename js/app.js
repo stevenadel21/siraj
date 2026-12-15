@@ -1,24 +1,24 @@
-import { initStore, store, applyPrefs } from './lib/state.js?v=169';
-import { icon } from './lib/ui.js?v=169';
-import { esc } from './lib/format.js?v=169';
-import { renderHome } from './screens/home.js?v=169';
-import { renderBible, renderChapters } from './screens/bible.js?v=169';
-import { renderReading } from './screens/reading.js?v=169';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=169';
-import { renderRecorder } from './screens/recorder.js?v=169';
-import { renderNotebook } from './screens/notebook.js?v=169';
-import { renderProgress } from './screens/progress.js?v=169';
-import { renderSettings } from './screens/settings.js?v=169';
-import { renderPlan } from './screens/plan.js?v=169';
-import { renderBackfill } from './screens/backfill.js?v=169';
-import { renderNotify } from './screens/notify.js?v=169';
-import { renderBackup } from './screens/backup.js?v=169';
-import { renderPlans } from './screens/plans.js?v=169';
-import { renderShared } from './screens/shared.js?v=169';
-import { bootNotify } from './lib/notify.js?v=169';
-import { bootPush } from './lib/push.js?v=169';
-import { syncNative } from './lib/native.js?v=169';
-import { cfg as notifyCfg } from './lib/notify.js?v=169';
+import { initStore, store, applyPrefs } from './lib/state.js?v=170';
+import { icon } from './lib/ui.js?v=170';
+import { esc } from './lib/format.js?v=170';
+import { renderHome } from './screens/home.js?v=170';
+import { renderBible, renderChapters } from './screens/bible.js?v=170';
+import { renderReading } from './screens/reading.js?v=170';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=170';
+import { renderRecorder } from './screens/recorder.js?v=170';
+import { renderNotebook } from './screens/notebook.js?v=170';
+import { renderProgress } from './screens/progress.js?v=170';
+import { renderSettings } from './screens/settings.js?v=170';
+import { renderPlan } from './screens/plan.js?v=170';
+import { renderBackfill } from './screens/backfill.js?v=170';
+import { renderNotify } from './screens/notify.js?v=170';
+import { renderBackup } from './screens/backup.js?v=170';
+import { renderPlans } from './screens/plans.js?v=170';
+import { renderShared } from './screens/shared.js?v=170';
+import { bootNotify } from './lib/notify.js?v=170';
+import { bootPush } from './lib/push.js?v=170';
+import { syncNative } from './lib/native.js?v=170';
+import { cfg as notifyCfg } from './lib/notify.js?v=170';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -37,7 +37,26 @@ function renderNav(active) {
   nav.innerHTML = NAV.map(n =>
     `<a href="${n.href}" class="${n.key === active ? 'on' : ''}">${icon(n.icon)}<span>${n.label}</span></a>`
   ).join('');
+  // الضغط على تابات تحت معناها «من الأول»، مش رجوع لمكان قديم
+  nav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => { window.__navTap = true; });
+  });
 }
+
+/* مكان النزول بيتحفظ لكل صفحة، فالرجوع من سفر أو صلاة بيرجّعه مكانه
+   بدل ما يرميه أول القايمة */
+const SCROLL_KEY = 'siraj.scroll.map';
+function scrollMap() {
+  try { return JSON.parse(sessionStorage.getItem(SCROLL_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function saveScrollMap(m) {
+  try {
+    const keys = Object.keys(m);
+    if (keys.length > 24) keys.slice(0, keys.length - 24).forEach(k => delete m[k]);
+    sessionStorage.setItem(SCROLL_KEY, JSON.stringify(m));
+  } catch (e) {}
+}
+let lastHash = location.hash || '#/';
 
 function parts() {
   const raw = location.hash.replace(/^#/, '') || '/';
@@ -60,6 +79,12 @@ async function route() {
   if (routing) return;
   routing = true;
   screens += 1;
+  const hashNow = location.hash || '#/';
+  const map = scrollMap();
+  if (lastHash !== hashNow) {
+    map[lastHash] = Math.round(document.scrollingElement ? document.scrollingElement.scrollTop : 0);
+    saveScrollMap(map);
+  }
   if (window.__screenCleanup) { try { window.__screenCleanup(); } catch (e) {} window.__screenCleanup = null; }
   // أي شيت مفتوح (تأمل أب/مشاركة) يتقفل مع تغيير الصفحة، مش يفضل معلّق فوق الإصحاح الجديد
   document.querySelectorAll('.fr-sheet-wrap').forEach(x => x.remove());
@@ -92,7 +117,16 @@ async function route() {
   document.body.classList.toggle('bare', bare);
   view.classList.toggle('reader', p[0] === 'read' || p[0] === 'agpeya' && p.length > 1 || p[0] === 'rec' || p[0] === 'settings');
   renderNav(active);
+  const restore = window.__navTap ? 0 : (Number(map[hashNow]) || 0);
+  delete window.__navTap;
+  if (!restore) { map[hashNow] = 0; saveScrollMap(map); }
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  if (restore > 0) {
+    const put = () => window.scrollTo({ top: restore, behavior: 'auto' });
+    requestAnimationFrame(put);
+    setTimeout(put, 200);
+  }
+  lastHash = hashNow;
   routing = false;
 }
 
