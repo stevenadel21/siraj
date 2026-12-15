@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=184';
-import { store } from '../lib/state.js?v=184';
-import { ar } from '../lib/format.js?v=184';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=184';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=184';
-import { inShell, nativePermission, askNative, testNative, syncNative } from '../lib/native.js?v=184';
+import { icon, toast } from '../lib/ui.js?v=185';
+import { store } from '../lib/state.js?v=185';
+import { ar } from '../lib/format.js?v=185';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=185';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=185';
+import { inShell, nativePermission, askNative, testNative, syncNative } from '../lib/native.js?v=185';
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));

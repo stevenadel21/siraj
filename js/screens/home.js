@@ -1,11 +1,11 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=184';
-import { openBulk } from '../lib/bulk.js?v=184';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=184';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=184';
-import { verseOfDay } from '../lib/verse.js?v=184';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=184';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=184';
-import { shareVerseCard } from '../lib/card.js?v=184';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=185';
+import { openBulk } from '../lib/bulk.js?v=185';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=185';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=185';
+import { verseOfDay } from '../lib/verse.js?v=185';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=185';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=185';
+import { shareVerseCard } from '../lib/card.js?v=185';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -146,7 +146,7 @@ export async function renderHome(view) {
       ${d.last && d.last.book && bookInfo(d.last.book)
         ? `<a class="td-cont" href="#/read/${d.last.book}/${d.last.ch}">
              <span class="td-cont-ic">${icon('play')}</span>
-             <span class="td-cont-t"><b>كمّل من حيث وقفت</b><span>${esc(bookInfo(d.last.book).name)} ${d.last.ch}</span></span>
+             <span class="td-cont-t"><b>كمّل من حيث وقفت</b><span>${esc(bookInfo(d.last.book).name)} ${ar(d.last.ch)}</span></span>
            </a>`
         : ''}
       <div class="td-mini">
