@@ -3,6 +3,11 @@ import { esc, ar, dateLine } from '../lib/format.js';
 import { bookInfo } from '../lib/bible.js';
 import { dateKey, shift, inRange, loadDay, loadMeta, loadSynaxarium, daysBetween, RANGE } from '../lib/church.js';
 
+function longDate(key) {
+  const d = new Date(key + 'T12:00:00');
+  return `${dateLine(d)} ${ar(d.getFullYear())}`;
+}
+
 const GROUPS = {
   vespers_psalm: 'عشية', vespers_gospel: 'عشية',
   matins_psalm: 'باكر', matins_gospel: 'باكر',
@@ -88,7 +93,7 @@ async function renderDay(view, key) {
 
     <div class="daycard">
       <div class="dc-coptic">${esc(day.c || '')}</div>
-      <div class="dc-date">${esc(day.w || '')} · ${esc(dateLine(new Date(date + 'T12:00:00')))}</div>
+      <div class="dc-date">${esc(dateLine(new Date(date + 'T12:00:00')))}</div>
       ${feast ? `<div class="dc-oc">${esc(feast)}</div>` : ''}
       ${day.oc ? `<div class="dc-oc small">${esc(day.oc)}</div>` : ''}
       ${fastHtml(day, date)}
@@ -96,7 +101,8 @@ async function renderDay(view, key) {
 
     <div class="dnav">
       <a class="iconbtn" href="#/plans/${shift(date, -1)}" aria-label="اليوم السابق">${icon('chevronRight')}</a>
-      <input type="date" id="jump" value="${date}" min="${RANGE.from}" max="${RANGE.to}" aria-label="اختار تاريخ">
+      <button class="dbtn" id="jumpbtn">${icon('calendar')} ${esc(longDate(date))}</button>
+      <input type="date" id="jump" class="vh" value="${date}" min="${RANGE.from}" max="${RANGE.to}" aria-label="اختار تاريخ">
       <a class="iconbtn" href="#/plans/${shift(date, 1)}" aria-label="اليوم اللي بعده">${icon('chevronLeft')}</a>
     </div>
     ${date !== today ? `<a class="btn btn-ghost btn-sm" href="#/plans">رجوع للنهاردة</a>` : ''}
@@ -116,6 +122,11 @@ async function renderDay(view, key) {
   const jump = view.querySelector('#jump');
   jump.onchange = () => {
     if (/^\d{4}-\d{2}-\d{2}$/.test(jump.value)) location.hash = `#/plans/${jump.value}`;
+  };
+  const jb = view.querySelector('#jumpbtn');
+  if (jb) jb.onclick = () => {
+    if (typeof jump.showPicker === 'function') { try { jump.showPicker(); return; } catch (e) {} }
+    jump.click();
   };
 }
 
