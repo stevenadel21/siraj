@@ -147,3 +147,46 @@ export async function setLike(reflectionId, on) {
     return false;
   }
 }
+
+/* ---------- النشر: التأمل بيتحفظ في الدفتر وبيتنشر في نفس الوقت ---------- */
+export async function publishReflection({ book, chapter, body, displayName, audioBlob }) {
+  const b = String(book || '').toUpperCase();
+  const c = Number(chapter);
+  if (!b || !c) return { ok: false };
+  let audioUrl = null;
+  if (audioBlob) {
+    try {
+      const ext = (audioBlob.type || '').includes('mp4') ? 'm4a' : 'webm';
+      const path = `${deviceId()}/${b}-${c}-${Date.now()}.${ext}`;
+      const up = await fetch(`${SB}/storage/v1/object/reflections-audio/${path}`, {
+        method: 'POST',
+        headers: { ...H, 'Content-Type': audioBlob.type || 'audio/webm', 'x-upsert': 'true' },
+        body: audioBlob,
+      });
+      if (up.ok) {
+        const j = await up.json().catch(() => null);
+        audioUrl = j && j.Key ? `${SB}/storage/v1/object/public/reflections-audio/${path}` : `${SB}/storage/v1/object/public/reflections-audio/${path}`;
+      }
+    } catch (e) {
+      audioUrl = null;
+    }
+  }
+  try {
+    const row = {
+      book: b,
+      chapter: c,
+      body: String(body || '').trim(),
+      display_name: displayName ? String(displayName).trim() : null,
+      device_id: deviceId(),
+      audio_url: audioUrl,
+    };
+    const res = await fetch(`${SB}/rest/v1/reflections`, {
+      method: 'POST',
+      headers: { ...jsonH, Prefer: 'return=minimal' },
+      body: JSON.stringify([row]),
+    });
+    return { ok: res.ok || res.status === 201, audioUrl, status: res.status };
+  } catch (e) {
+    return { ok: false, audioUrl };
+  }
+}

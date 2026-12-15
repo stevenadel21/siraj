@@ -1116,6 +1116,10 @@ html[data-theme="light"] .tp-tabs button.on{background:var(--gold-grad);color:#2
 .myref-add{display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border-radius:12px;
   border:1px dashed var(--paper-rule);color:var(--ink-2);text-decoration:none;font-size:12.5px;font-weight:600}
 .myref-add svg{width:14px;height:14px}
+/* تأملاته هو جوه نفس القايمة، من غير زرار لايك */
+.myref.own{display:block;padding:12px 13px;border-radius:12px;margin-bottom:8px;text-decoration:none;
+  border:1px solid rgba(216,169,79,.28);background:rgba(216,169,79,.05)}
+.myref.own .fr-name{color:#C08B2C;font-weight:700}
 
 /* تأمل الآباء: مثبّت أول القايمة، بإطار دهبي عشان يبان إنه مش تأمل شخصي */
 .fathers .myrefs-h{color:#C08B2C}

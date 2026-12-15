@@ -1,10 +1,10 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=115';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=115';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=115';
-import { lukaFor } from '../lib/luka.js?v=115';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=115';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=115';
-import { shareVerseCard } from '../lib/card.js?v=115';
+import { icon, toast, haptic } from '../lib/ui.js?v=116';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=116';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=116';
+import { lukaFor } from '../lib/luka.js?v=116';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=116';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=116';
+import { shareVerseCard } from '../lib/card.js?v=116';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -194,16 +194,15 @@ export async function renderReading(view, bookId, ch) {
             <div id="luka-slot">${lukaHtml(lk, b, ch)}</div>
             <div id="fathers-slot"></div>
             <div id="feed-slot"></div>
-            ${chapterRefs.length ? `<div class="myrefs">
-              <div class="myrefs-h">تأملاتك على الإصحاح · ${chapterRefs.length}</div>
-              ${chapterRefs.map(r => `<a class="myref" href="#/rec/${bookId}/${ch}${r.verse ? '/' + r.verse : ''}">
-                <span class="myref-t">${r.kind === 'voice' ? 'تسجيل صوتي' + (r.dur ? ` · ${Math.round(r.dur)} ث` : '') : esc((r.text || '').slice(0, 160))}</span>
-                <span class="myref-r">${r.verse ? esc(refName(bookId, ch, r.verse)) : esc(b.name) + ' ' + ch}</span>
+            <div class="myrefs feed">
+              <div class="myrefs-h" id="feed-h">تأملاتك وتأملات الناس${chapterRefs.length ? ` · ${ar(chapterRefs.length)}` : ''}</div>
+              ${chapterRefs.map(r => `<a class="myref own" href="#/rec/${bookId}/${ch}${r.verse ? '/' + r.verse : ''}">
+                <span class="fr-item-t">${r.kind === 'voice' ? 'تسجيل صوتي' + (r.dur ? ` · ${Math.round(r.dur)} ث` : '') : esc((r.text || '').slice(0, 220))}</span>
+                <span class="fr-item-f"><span class="fr-name">أنت${r.verse ? ' · ' + esc(refName(bookId, ch, r.verse)) : ''}</span></span>
               </a>`).join('')}
-            </div>` : `<div class="myrefs myrefs-empty">
-              <div class="myrefs-h">تأملاتك على الإصحاح</div>
+              <div id="feed-list"></div>
               <a class="myref-add" href="#/rec/${bookId}/${ch}">${icon('pen')} اكتب أو سجّل تأملك على الإصحاح ده</a>
-            </div>`}
+            </div>
             <div class="chnav">
               ${prev ? `<a class="btn btn-ghost btn-sm" href="#/read/${prev.book}/${prev.ch}">${icon('chevronRight')} السابق</a>` : ''}
               ${next ? `<a class="btn btn-ghost btn-sm" href="#/read/${next.book}/${next.ch}">التالي ${icon('chevronLeft')}</a>` : ''}
@@ -404,24 +403,25 @@ export async function renderReading(view, bookId, ch) {
         feedFor(bookId, ch).then(async list => {
           if (!fd.isConnected || !list.length) return;
           const mine = await myLikes(list.map(r => r.id)).catch(() => new Set());
-          fd.innerHTML = `<div class="myrefs feed">
-            <div class="myrefs-h">تأملات على الإصحاح · ${ar(list.length)}</div>
-            ${list.map(r => {
-              const voice = !r.body && r.audio_url;
-              const body = voice ? 'تسجيل صوتي' : esc(String(r.body || '').slice(0, 220));
-              const liked = mine.has(r.id);
-              return `<div class="fr-item">
-                <span class="fr-item-t${voice ? ' voice' : ''}">${body}</span>
-                <div class="fr-item-f">
-                  <span class="fr-name">${esc(r.display_name || 'بدون اسم')}</span>
-                  <button class="fr-like${liked ? ' on' : ''}" type="button" data-id="${esc(r.id)}" aria-label="لايك">
-                    <span class="fr-heart">♥</span><span class="fr-n">${ar(Number(r.like_count) || 0)}</span>
-                  </button>
-                </div>
-              </div>`;
-            }).join('')}
-          </div>`;
-          fd.querySelectorAll('.fr-like').forEach(btn => {
+          const listEl = pscroll.querySelector('#feed-list');
+          if (!listEl) return;
+          listEl.innerHTML = list.map(r => {
+            const voice = !r.body && r.audio_url;
+            const body = voice ? 'تسجيل صوتي' : esc(String(r.body || '').slice(0, 220));
+            const liked = mine.has(r.id);
+            return `<div class="fr-item">
+              <span class="fr-item-t${voice ? ' voice' : ''}">${body}</span>
+              <div class="fr-item-f">
+                <span class="fr-name">${esc(r.display_name || 'بدون اسم')}</span>
+                <button class="fr-like${liked ? ' on' : ''}" type="button" data-id="${esc(r.id)}" aria-label="لايك">
+                  <span class="fr-heart">♥</span><span class="fr-n">${ar(Number(r.like_count) || 0)}</span>
+                </button>
+              </div>
+            </div>`;
+          }).join('');
+          const h = pscroll.querySelector('#feed-h');
+          if (h) h.textContent = `تأملاتك وتأملات الناس · ${ar(list.length + chapterRefs.length)}`;
+          listEl.querySelectorAll('.fr-like').forEach(btn => {
             btn.onclick = async () => {
               const on = !btn.classList.contains('on');
               const n = btn.querySelector('.fr-n');

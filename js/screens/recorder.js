@@ -1,7 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=115';
-import { ar, esc, duration } from '../lib/format.js?v=115';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=115';
-import { store, saveReflection, persist } from '../lib/state.js?v=115';
+import { icon, toast, haptic } from '../lib/ui.js?v=116';
+import { ar, esc, duration } from '../lib/format.js?v=116';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=116';
+import { store, saveReflection, persist } from '../lib/state.js?v=116';
+import { publishReflection } from '../lib/reflections.js?v=116';
 
 export async function renderRecorder(view, bookId, ch, verse = null) {
   const b = bookInfo(bookId);
@@ -197,7 +198,15 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
     if (kind === 'voice' && recBlob) entry.audio = recBlob;
     await saveReflection(entry);
     haptic(16);
-    toast('اتحفظ — يفضل في دفترك');
+    // بينشر على طول في تأملات الإصحاح، والدفتر بيحتفظ بنسخته
+    const name = anonState ? null : (store.data.name || null);
+    const pub = await publishReflection({
+      book: bookId, chapter: ch,
+      body: kind === 'text' ? text : '',
+      displayName: name,
+      audioBlob: kind === 'voice' ? recBlob : null,
+    }).catch(() => ({ ok: false }));
+    toast(pub && pub.ok ? 'اتحفظ في دفترك واتنشر في تأملات الإصحاح' : 'اتحفظ في دفترك — النشر ماحصلش');
     cleanup();
     window.__screenCleanup = null;
     location.hash = `#/read/${bookId}/${ch}`;
