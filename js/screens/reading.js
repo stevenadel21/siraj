@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=82';
-import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=82';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=82';
-import { lukaFor } from '../lib/luka.js?v=82';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=82';
+import { icon, toast, haptic } from '../lib/ui.js?v=83';
+import { ar, esc, ordinal, noTashkeel } from '../lib/format.js?v=83';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=83';
+import { lukaFor } from '../lib/luka.js?v=83';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=83';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -426,6 +426,50 @@ export async function renderReading(view, bookId, ch) {
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(savePos, 220);
   }, { passive: true });
+
+  // ---- سحب بين الإصحاحات ----
+  {
+    const bk = bookInfo(bookId);
+    const prevCh = ch > 1 ? ch - 1 : null;
+    const nextCh = bk && ch < bk.chapters ? ch + 1 : null;
+    let sx = 0, sy = 0, st = 0, decided = '', active = false;
+    const go = (dx) => {
+      if (dx < 0) {
+        if (nextCh) { haptic(10); location.hash = `#/read/${bookId}/${nextCh}`; }
+        else toast('ده آخر إصحاح في السفر');
+      } else {
+        if (prevCh) { haptic(10); location.hash = `#/read/${bookId}/${prevCh}`; }
+        else toast('ده أول إصحاح في السفر');
+      }
+    };
+    pscroll.addEventListener('touchstart', (e) => {
+      active = false;
+      if (e.touches.length !== 1) return;
+      if (e.target.closest('a,button,.sheet-wrap.open,.idx-wrap:not([hidden])')) return;
+      const t = e.touches[0];
+      sx = t.clientX; sy = t.clientY; st = Date.now(); decided = ''; active = true;
+    }, { passive: true });
+    pscroll.addEventListener('touchmove', (e) => {
+      if (!active || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      if (!decided) {
+        if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.8) decided = 'x';
+        else if (Math.abs(dy) > 10) { decided = 'y'; active = false; return; }
+      }
+      if (decided === 'x' && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    pscroll.addEventListener('touchend', (e) => {
+      if (!active) return;
+      const t = e.changedTouches && e.changedTouches[0];
+      active = false;
+      if (!t || decided !== 'x') return;
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - st > 700) return;
+      go(dx);
+    }, { passive: true });
+    pscroll.addEventListener('touchcancel', () => { active = false; }, { passive: true });
+  }
 
   const fsbtn = view.querySelector('#fsbtn');
   const sizebar = view.querySelector('#sizebar');
