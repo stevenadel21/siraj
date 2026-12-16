@@ -1418,3 +1418,44 @@ html[data-font="naskh"]{--read-lh:1.75}
 
 /* كارت آية اليوم وهو بيتنزّل */
 .h2-vpend{display:flex;align-items:center;justify-content:center;min-height:74px;opacity:.75}
+
+/* ===== نظام التصميم من شاشات المستخدم: الألوان مأخوذة من البكسل، مش من العين ===== */
+:root{
+  --ds-page:#0B0705;        /* أسود بنّي غامق */
+  --ds-wood:#1C1412;        /* أزرار الشريط العلوي */
+  --ds-panel:#241A15;
+  --ds-gold:#D5B687;        /* ذهبي العناوين */
+  --ds-gold-hi:#F3D9B0;     /* لمعة الذهب */
+  --ds-gold-deep:#8A5A2B;
+  --ds-sel-from:#7A3A14;    /* بداية تدرّج التاب المختار */
+  --ds-sel-to:#C98A3C;
+  --ds-parch:#F3D0A4;       /* لون الورقة */
+  --ds-parch-2:#F8DAB6;
+  --ds-ink:#1A0E05;         /* حبر الآيات على الورقة */
+  --ds-line:rgba(213,182,135,.28);
+}
+/* شريط سفلي زي التصميم: خمسة عناصر، النشِط ذهبي بلمعة فوقه */
+.nav{
+  background:linear-gradient(180deg, rgba(20,13,10,.97), rgba(11,7,5,.99));
+  border-top:1px solid var(--ds-line);
+  box-shadow:0 -14px 30px -22px rgba(0,0,0,.95);
+}
+.nav a{color:#9C8A72}
+.nav a.on{color:var(--ds-gold-hi)}
+.nav a.on::after{content:none!important}
+.nav a.on::before{
+  content:""!important;position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  width:44px;height:26px;border-radius:0 0 22px 22px;
+  background:radial-gradient(60% 100% at 50% 0%, rgba(243,217,176,.45), rgba(243,217,176,0) 70%);
+  pointer-events:none;
+}
+.nav a.on svg{filter:drop-shadow(0 0 6px rgba(243,217,176,.55))}
+.nav a.on span{font-weight:700}
+/* شاشة التماجيد المؤقتة */
+.hymn-soon{padding:56px 24px;text-align:center;color:var(--ds-gold)}
+.hymn-soon .hs-ic{width:64px;height:64px;margin:0 auto 18px;display:grid;place-items:center;
+  border-radius:20px;border:1px solid var(--ds-line);color:var(--ds-gold-hi);background:rgba(213,182,135,.06)}
+.hymn-soon .hs-ic svg{width:32px;height:32px}
+.hymn-soon h2{font-size:22px;margin:0 0 10px;color:var(--ds-gold-hi)}
+.hymn-soon p{margin:0 auto 22px;max-width:280px;line-height:1.9;font-size:14px;color:#B9A78E}
+.hymn-soon .btn{display:inline-flex;gap:8px;align-items:center}
