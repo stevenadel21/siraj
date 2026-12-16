@@ -1,5 +1,5 @@
-import { icon } from '../lib/ui.js?v=294';
-import { esc } from '../lib/format.js?v=294';
+import { icon } from '../lib/ui.js?v=295';
+import { esc } from '../lib/format.js?v=295';
 
 /* أقسام القداس: تابات أفقية بتقلب بينها، مش سكرول واحد طويل */
 export const PARTS = [

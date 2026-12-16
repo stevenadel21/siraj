@@ -1,31 +1,31 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=294';
-import { icon } from './lib/ui.js?v=294';
-import { esc } from './lib/format.js?v=294';
-import { renderHome } from './screens/home.js?v=294';
-import { renderBible, renderChapters } from './screens/bible.js?v=294';
-import { renderReading } from './screens/reading.js?v=294';
-import { renderLiturgy, renderRite } from './screens/liturgy.js?v=294';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=294';
-import { renderRecorder } from './screens/recorder.js?v=294';
-import { renderNotebook } from './screens/notebook.js?v=294';
-import { renderProgress } from './screens/progress.js?v=294';
-import { renderSettings } from './screens/settings.js?v=294';
-import { renderPlan } from './screens/plan.js?v=294';
-import { renderBackfill } from './screens/backfill.js?v=294';
-import { renderNotify } from './screens/notify.js?v=294';
-import { renderBackup } from './screens/backup.js?v=294';
-import { renderPlans } from './screens/plans.js?v=294';
-import { renderShared } from './screens/shared.js?v=294';
-import { renderExplain } from './screens/explain.js?v=294';
-import { renderSearch, renderFather } from './screens/search.js?v=294';
-import { bootNotify } from './lib/notify.js?v=294';
-import { bootPush } from './lib/push.js?v=294';
-import { syncNative } from './lib/native.js?v=294';
-import { maybeAskNotify } from './lib/notify-ask.js?v=294';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=294';
-import { cfg as notifyCfg } from './lib/notify.js?v=294';
-import { maybeStartTour } from './lib/tour.js?v=294';
-import './lib/stats.js?v=294';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=295';
+import { icon } from './lib/ui.js?v=295';
+import { esc } from './lib/format.js?v=295';
+import { renderHome } from './screens/home.js?v=295';
+import { renderBible, renderChapters } from './screens/bible.js?v=295';
+import { renderReading } from './screens/reading.js?v=295';
+import { renderLiturgy, renderRite } from './screens/liturgy.js?v=295';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=295';
+import { renderRecorder } from './screens/recorder.js?v=295';
+import { renderNotebook } from './screens/notebook.js?v=295';
+import { renderProgress } from './screens/progress.js?v=295';
+import { renderSettings } from './screens/settings.js?v=295';
+import { renderPlan } from './screens/plan.js?v=295';
+import { renderBackfill } from './screens/backfill.js?v=295';
+import { renderNotify } from './screens/notify.js?v=295';
+import { renderBackup } from './screens/backup.js?v=295';
+import { renderPlans } from './screens/plans.js?v=295';
+import { renderShared } from './screens/shared.js?v=295';
+import { renderExplain } from './screens/explain.js?v=295';
+import { renderSearch, renderFather } from './screens/search.js?v=295';
+import { bootNotify } from './lib/notify.js?v=295';
+import { bootPush } from './lib/push.js?v=295';
+import { syncNative } from './lib/native.js?v=295';
+import { maybeAskNotify } from './lib/notify-ask.js?v=295';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=295';
+import { cfg as notifyCfg } from './lib/notify.js?v=295';
+import { maybeStartTour } from './lib/tour.js?v=295';
+import './lib/stats.js?v=295';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -34,6 +34,10 @@ const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 /* الأسماء اللي المستخدم ثبّتها: مذكراتي · الإنجيل · اليوم · الأجبية · تقدمي
    (من اليمين للشمال، واليوم في النص). «الأغنية» كانت غلطة في التصميم وأصلها «الأجبية»،
    و«تقصي» أصلها «تقدمي» — والكنيسة في الشريط هي الأجبية زي شاشة الساعة اللي بعتها. */
+/* القداس لسه مش في البناء الحيّ: الشاشة موجودة بس متنها لسه مش نص الصلاة الحقيقي.
+   لما النص يبقى جاهز، الفلاج دي بتتحوّل true وبيرجع التاب السادس في مكانه. */
+const LITURGY_LIVE = false;
+
 /* ترتيب التابات زي ما هو حدده: مذكراتي · الإنجيل · اليوم · الأجبية · القداس · تقدمي
    (الأول في المصفوفة هو الأقرب لليمين في الشاشة العربية) */
 const NAV = [
@@ -41,7 +45,7 @@ const NAV = [
   { key: 'bible', href: '#/bible', label: 'الإنجيل', icon: 'book' },
   { key: 'home', href: '#/', label: 'اليوم', icon: 'home' },
   { key: 'agpeya', href: '#/agpeya', label: 'الأجبية', icon: 'church' },
-  { key: 'liturgy', href: '#/liturgy', label: 'القداس', icon: 'lamp' },
+  ...(LITURGY_LIVE ? [{ key: 'liturgy', href: '#/liturgy', label: 'القداس', icon: 'lamp' }] : []),
   { key: 'progress', href: '#/progress', label: 'تقدمي', icon: 'progress' },
 ];
 
@@ -124,8 +128,8 @@ async function route() {
     else if (p[0] === 'read') { active = 'bible'; bare = true; await renderReading(view, p[1], Number(p[2])); }
     else if (p[0] === 'agpeya' && p.length === 1) { active = 'agpeya'; await renderAgpeya(view); }
     else if (p[0] === 'agpeya') { active = 'agpeya'; await renderHour(view, p[1]); }
-    else if (p[0] === 'liturgy' && p.length === 1) { active = 'agpeya'; await renderLiturgy(view); }
-    else if (p[0] === 'liturgy') { active = 'agpeya'; await renderRite(view, p[1]); }
+    else if (p[0] === 'liturgy' && p.length === 1 && LITURGY_LIVE) { active = 'agpeya'; await renderLiturgy(view); }
+    else if (p[0] === 'liturgy' && LITURGY_LIVE) { active = 'agpeya'; await renderRite(view, p[1]); }
     else if (p[0] === 'rec') { active = 'bible'; bare = true; await renderRecorder(view, p[1], Number(p[2]), p[3] ? Number(p[3]) : null); }
     else if (p[0] === 'hymns') { active = 'hymns'; renderHymns(view); }
     else if (p[0] === 'notebook') { active = 'notebook'; await renderNotebook(view); }
