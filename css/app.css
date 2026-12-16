@@ -1899,7 +1899,7 @@ html[data-theme="light"] .nav a.on{color:#9A6416}
 .ix-hot{position:absolute;display:block;text-decoration:none}
 .ix-hot.home{top:12px;right:20px;width:30px;height:30px;border-radius:9px}
 .ix-hot.search{top:49px;right:21px;width:137px;height:51px;border-radius:26px}
-.homebar:has(+ .ix-hero){display:none}
+.homebar:has(+ .ix-hero),.homebar:has(+ .lt-hero){display:none}
 .ix-toggle{display:flex;height:42px;margin:12px 0 14px;border-radius:21px;overflow:hidden;
   background:var(--card);border:1px solid var(--ds-line)}
 .ix-toggle button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--muted)}
@@ -1970,3 +1970,29 @@ body.no-nav .nav{display:none}
 .ix-art{position:relative;overflow:hidden}
 .ix-art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .ix-medal{position:relative;z-index:1}
+
+/* ===== القداس: على مقاسات شاشته ===== */
+.lt-hero{position:relative;margin:0 -20px;height:168px;background:url("../assets/scenes/liturgy/hero.webp") center top/cover no-repeat}
+.lt-list{display:grid;gap:12px;margin-top:14px;padding-bottom:8px}
+.lt-row{display:flex;align-items:center;gap:12px;height:74px;padding:0 0 0 10px;border-radius:26px;
+  background:rgba(24,15,10,.46);border:1px solid rgba(213,182,135,.22);text-decoration:none;
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);position:relative;overflow:hidden}
+.lt-row::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(243,217,176,.85),rgba(213,182,135,.30) 30%,rgba(140,95,40,.16) 62%,rgba(243,217,176,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 6px rgba(243,217,176,.18))}
+.lt-art{flex:none;width:108px;height:100%;border-radius:0 26px 26px 0;background-size:cover;background-position:center}
+.lt-txt{flex:1;min-width:0;text-align:right}
+.lt-txt b{display:block;font-size:19px;font-weight:700;color:var(--ds-gold-hi)}
+.lt-txt span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.lt-chev{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(213,182,135,.55);color:var(--gold);background:rgba(40,25,14,.5)}
+.lt-chev svg{width:16px;height:16px;stroke-width:2.2}
+.lt-info{height:66px}
+.lt-pending{margin:16px 2px;padding:18px;border-radius:20px;background:rgba(24,15,10,.5);
+  border:1px solid rgba(213,182,135,.28);font-size:14.5px;line-height:1.9;color:var(--text-2)}
+.lt-pending .tiny{margin-top:10px}
+
+/* الآية تحت كلمة القداس: نص حي مش صورة */
+.lt-sub{position:absolute;right:24px;bottom:10px;font-size:13.5px;font-weight:600;color:var(--ds-gold-hi);
+  text-shadow:0 2px 10px rgba(0,0,0,.85)}
