@@ -1,10 +1,10 @@
-import { emblem } from '../lib/emblems.js?v=283';
-import { icon, toast, haptic } from '../lib/ui.js?v=283';
-import { ar, esc } from '../lib/format.js?v=283';
-import { booksByTestament, bookInfo } from '../lib/bible.js?v=283';
-import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=283';
-import { lukaFor } from '../lib/luka.js?v=283';
-import { openBulk } from '../lib/bulk.js?v=283';
+import { emblem } from '../lib/emblems.js?v=284';
+import { icon, toast, haptic } from '../lib/ui.js?v=284';
+import { ar, esc } from '../lib/format.js?v=284';
+import { booksByTestament, bookInfo } from '../lib/bible.js?v=284';
+import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=284';
+import { lukaFor } from '../lib/luka.js?v=284';
+import { openBulk } from '../lib/bulk.js?v=284';
 
 /* أيقونات التبديل: منارة للعهد القديم وصليب للعهد الجديد، زي شاشته */
 const MENORAH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M7.4 20.6h9.2"/><path d="M7.6 14V9.6M12 14V7.6M16.4 14V9.6"/><path d="M5.8 9.6a1.8 1.8 0 0 1 3.6 0M10.2 7.6a1.8 1.8 0 0 1 3.6 0M14.6 9.6a1.8 1.8 0 0 1 3.6 0"/></svg>';
@@ -36,7 +36,7 @@ export async function renderBible(view) {
         ${list.map(b => {
           const readCount = b.counts ? countRead(b) : 0;
           return `<a class="ix-row" href="#/bible/${b.id}">
-            <span class="ix-art"><span class="ix-medal">${emblem(b.id)}</span></span>
+            <span class="ix-art"><span class="ix-medal">${emblem(b.id)}</span><img class="ix-art-img" loading="lazy" decoding="async" alt="" src="assets/scenes/books-art/${b.id}.webp" onerror="this.remove()"></span>
             <span class="ix-txt">
               <span class="ix-name">${esc(b.name)}</span>
               <span class="ix-sub">(${chapterWord(b.chapters)})${readCount ? ` · قريت ${readCount}` : ''}</span>

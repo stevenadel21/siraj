@@ -1,4 +1,4 @@
-import { esc, ar } from './format.js?v=283';
+import { esc, ar } from './format.js?v=284';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
@@ -106,24 +106,6 @@ function riseRect(w, h, pct, prev) {
 }
 
 /* الصليب الممتد — بيتعبأ من تحت لفوق */
-export function crossFigure(pct, size = 150) {
-  const h = 160;
-  const id = 'cx' + Math.random().toString(36).slice(2, 7);
-  const rect = riseRect(120, h, pct, lastCrossPct);
-  lastCrossPct = Math.max(0, Math.min(1, Number(pct) || 0));
-  return `<svg viewBox="0 0 120 160" width="${size}" height="${size * 160 / 120}" aria-hidden="true">
-    <defs>
-      <linearGradient id="${id}g" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#C4933C"/><stop offset="1" stop-color="#EDCC8C"/>
-      </linearGradient>
-      <clipPath id="${id}c">${rect}</clipPath>
-    </defs>
-    <path d="M50 8h20v34h42v18H70v92H50V60H8V42h42z" fill="url(#${id}g)" clip-path="url(#${id}c)" opacity=".92"/>
-    <path d="M50 8h20v34h42v18H70v92H50V60H8V42h42z" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity=".55"/>
-  </svg>`;
-}
-
-/* الهيكل — بيتعبأ من تحت لفوق */
 export function templeFigure(pct, size = 150) {
   const h = 150;
   const id = 'tp' + Math.random().toString(36).slice(2, 7);
