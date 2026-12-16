@@ -104,6 +104,16 @@ function rpc(fn, body) {
 
 /* الاسم ممكن يتكتب بعد ما الفتحة تتبعت (أول تشغيل)، أو يتغيّر من الإعدادات:
    بنشوفه كذا مرة ونبعته لوحده لو اتغيّر — نفس الصف بيتحدّث، مفيش صف جديد. */
+export function pushName(raw) {
+  try {
+    const nm = String(raw || '').trim().slice(0, 40);
+    const id = dev();
+    if (!nm || !id || id.length < 6) return;
+    localStorage.setItem('siraj-open-name', nm);
+    rpc('siraj_name', { p_device: id, p_name: nm });
+  } catch (e) {}
+}
+
 async function syncName(id) {
   try {
     const nm = await personName();

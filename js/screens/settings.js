@@ -1,10 +1,11 @@
-import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=221';
-import { esc, ar } from '../lib/format.js?v=221';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=221';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=221';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=221';
-import { isMemoryOnly } from '../lib/db.js?v=221';
-import { startTour } from '../lib/tour.js?v=221';
+import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=222';
+import { esc, ar } from '../lib/format.js?v=222';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=222';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=222';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=222';
+import { isMemoryOnly } from '../lib/db.js?v=222';
+import { startTour } from '../lib/tour.js?v=222';
+import { pushName } from '../lib/stats.js?v=222';
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -109,7 +110,11 @@ export async function renderSettings(view) {
   const saveName = (raw, announce) => {
     const v = String(raw || '').trim();
     store.data.name = v || 'صديقي';
+    /* الاسم اللي بيكتبه هنا كان بيتحفظ من غير ما يتعلّم إنه كتبه،
+       فالعدّاد ما كانش بيبعته. دلوقتي بيتعلّم وبينزل على طول. */
+    if (v) store.data.nameSet = true;
     persist();
+    if (v) { try { pushName(v); } catch (e) {} }
     if (announce) toast('اتحفظ');
   };
   const nameInput = view.querySelector('#name');

@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=221';
-import { dayKey, daysAgoKey } from './format.js?v=221';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=221';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=222';
+import { dayKey, daysAgoKey } from './format.js?v=222';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=222';
 
 export const FS = [0.86, 0.94, 1, 1.18, 1.4];
 
@@ -70,6 +70,11 @@ export async function initStore() {
     store.data.pos = Object.assign(structuredClone(DEFAULTS.pos), saved.pos || {});
     store.data.plan = Object.assign(structuredClone(DEFAULTS.plan), saved.plan || {});
     if (!Array.isArray(store.data.plan.week)) store.data.plan.week = [0, 1, 2, 3, 4, 5, 6];
+    // هجرة مرة واحدة: الإعدادات كانت بتحفظ الاسم من غير ما تعلّم إنه هو اللي كتبه،
+    // فأي اسم متسجل ومش الافتراضي يبقى هو كتبه فعلاً.
+    if (!store.data.nameSet && store.data.name && store.data.name !== DEFAULTS.name) {
+      store.data.nameSet = true;
+    }
     // هجرة مرة واحدة: الخط الافتراضي القديم (واضح) بيتحوّل للنسخ،
     // وبعد كده اختياره هو اللي بيمشي.
     if (!store.data.fontMoved && store.data.font !== 'naskh') {
