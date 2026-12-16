@@ -1,0 +1,64 @@
+{
+ "book": "PROV",
+ "name": "الأمثال",
+ "chapters": {
+  "1": {
+   "reflections": [
+    {
+     "father": "ديديموس الضرير",
+     "work": "تفسير أمثال سليمان، الشذرة 1:1 — النص الإنجليزي كما في موقع spsa.church (الكنيسة القبطية الأرثوذكسية)، وهو لا يذكر اسم المترجم؛ ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://spsa.church/bible/proverbs/1/",
+     "text": "المثل قول كقولهم: «الحرب عذبة لمن لم يجرّبها»، أو «القطرة التي تتكرر على الحجر تحفره». وقد أُخذ اسم «المثل» من أن الطرق في القديم كانت تُحدَّد بعلامات بلا كتابة. أما اليوم فللعلامات كتابة، ويسميها الرومانيون «ميلياريا»، أي أحجار الأميال، وكانت قبل ذلك تُسمى علامات فقط.",
+     "original": "A proverb is a saying such as, \"War is pleasant to the inexperienced,\" or \"A drop constantly falling hollows a stone.\" The name proverb derived from the fact that once roads were marked off with no signs. Now there are signs, which are called miliaria (milestones) by the Romans, while they were just called signs before."
+    },
+    {
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "تفسير أمثال سليمان، الشذرة 1:3 — النص الإنجليزي كما في موقع spsa.church (الكنيسة القبطية الأرثوذكسية)، وهو لا يذكر اسم المترجم؛ ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://spsa.church/bible/proverbs/1/",
+     "text": "تلك المعاني التي يعبّر عنها الروح القدس بالأمثال، بما يقابلها من الكلام، تصير واضحة تمامًا حين يقدمها الإنسان أمام الله بقلب أمين. لأنهم يفهمون البر الحقيقي الذي أعلنه المسيح.",
+     "original": "Those concepts which are expressed by the Holy Spirit in parables through their counterpart of speech become quite clear when one brings them before God with a faithful heart. For they understand the true righteousness which was announced by Christ."
+    },
+    {
+     "father": "ديديموس الضرير",
+     "work": "تفسير أمثال سليمان، الشذرة 1:7 — النص الإنجليزي كما في موقع spsa.church (الكنيسة القبطية الأرثوذكسية)، وهو لا يذكر اسم المترجم؛ ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://spsa.church/bible/proverbs/1/",
+     "text": "معرفة الصلاح لا تكفي للوصول إلى الطوبى، إن لم يضع الإنسان الصلاح موضع العمل بالأفعال. فالتقوى نحو الله هي في الحقيقة بداية المعرفة.",
+     "original": "To know goodness is not sufficient to reach blessedness, if one does not put goodness into practice with works. Piety toward God is actually the beginning of knowledge."
+    },
+    {
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "تفسير أمثال سليمان، الشذرة 1:7 — النص الإنجليزي كما في موقع spsa.church (الكنيسة القبطية الأرثوذكسية)، وهو لا يذكر اسم المترجم؛ ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://spsa.church/bible/proverbs/1/",
+     "text": "فهي تعمل كينبوع ومصدر لتمييز الأمور الإلهية، بحسب الإنسان الداخلي فينا، حتى نرى النور الحقيقي، ونسمع الأقوال السرية، ونتغذى بخبز الحياة، وننال عرف المسيح، ونتعلم تعليم هذه الحياة. ومتى كانت لنا التقوى، صارت حواسنا أيضًا حليفة لنا، إذ لا ترى أعيننا ولا يتكلم فمنا شرًا.",
+     "original": "It acts as a fountain and source for discerning the divine, according to our inner being, so that we may see the true light, hear the secret oracles, be nourished with the bread of life, obtain the fragrance of Christ and learn the doctrine of this life. When we have piety, our senses too are allied with us, when neither our eyes see nor our mouth speaks evil."
+    },
+    {
+     "father": "ديديموس الضرير",
+     "work": "تفسير أمثال سليمان، الشذرة 1:8 — النص الإنجليزي كما في موقع spsa.church (الكنيسة القبطية الأرثوذكسية)، وهو لا يذكر اسم المترجم؛ ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://spsa.church/bible/proverbs/1/",
+     "text": "الله هو أب الأبرار. ومن يعمل البر فقد وُلد من الله. وأمنا هي الكنيسة، الذي هو عريسها ربنا يسوع المسيح.",
+     "original": "God is Father of the righteous. Whoever practices justice was born from God. Our mother is the church, whose bridegroom is our Lord Jesus Christ."
+    },
+    {
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "تفسير أمثال سليمان، الشذرة 1:9 — النص الإنجليزي كما في موقع spsa.church (الكنيسة القبطية الأرثوذكسية)، وهو لا يذكر اسم المترجم؛ ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://spsa.church/bible/proverbs/1/",
+     "text": "إن حفظت ناموس أبيك في قلبك الأمين وراعيت وصايا أمك، نلت إكليل النعم على رأسك والقلادة الذهبية في قيامة الأبرار. وتُمجَّد في الملكوت السماوي غير الفاسد، ويُكلّلك المسيح إن جاهدت جهادًا يليق بمثل هذا الإكليل. فإنه لا يُكلَّل أحد إلا إذا جاهد جهادًا قويًا وشرعيًا.",
+     "original": "If you preserve in your faithful heart the law of your Father and observe the commands of your mother, you will receive the crown of graces on your head and the golden necklace in the resurrection of the righteous ones. You will be glorified in the heavenly and imperishable kingdom and crowned by Christ if you fight in a manner worthy of such a crown. No athlete is crowned unless such a person has contended strongly and legitimately."
+    }
+   ]
+  }
+ }
+}
