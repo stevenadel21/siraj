@@ -98,6 +98,17 @@ function rpc(fn, body) {
   }
 }
 
+/* الاسم ممكن يتكتب بعد ما الفتحة تتبعت (أول تشغيل)، أو يتغيّر من الإعدادات:
+   بنشوفه كذا مرة ونبعته لوحده لو اتغيّر — نفس الصف بيتحدّث، مفيش صف جديد. */
+async function syncName(id) {
+  try {
+    const nm = await personName();
+    if (!nm || nm === localStorage.getItem('siraj-open-name')) return;
+    localStorage.setItem('siraj-open-name', nm);
+    await rpc('siraj_name', { p_device: id, p_name: nm });
+  } catch (e) {}
+}
+
 async function run() {
   try {
     const id = dev();
@@ -106,22 +117,28 @@ async function run() {
     const nm = await personName();
     const last = Number(localStorage.getItem('siraj-open-at') || 0);
     if (now - last < GAP) {
-      /* نفس الفتحة: بنبعت الاسم لوحده بس لو اتغيّر من الإعدادات */
+      /* نفس الفتحة: مفيش صف جديد، بس الاسم لو اتغيّر */
       if (nm && nm !== localStorage.getItem('siraj-open-name')) {
         localStorage.setItem('siraj-open-name', nm);
         await rpc('siraj_name', { p_device: id, p_name: nm });
       }
-      return;
+    } else {
+      const p = plat();
+      localStorage.setItem('siraj-open-at', String(now));
+      localStorage.setItem('siraj-open-name', nm);
+      await rpc('siraj_open', {
+        p_device: id,
+        p_name: nm || null,
+        p_platform: p.platform,
+        p_version: p.version || null,
+      });
     }
-    const p = plat();
-    localStorage.setItem('siraj-open-at', String(now));
-    localStorage.setItem('siraj-open-name', nm);
-    await rpc('siraj_open', {
-      p_device: id,
-      p_name: nm || null,
-      p_platform: p.platform,
-      p_version: p.version || null,
+    setTimeout(() => syncName(id), 6000);
+    setTimeout(() => syncName(id), 40000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncName(id);
     });
+    window.addEventListener('pagehide', () => syncName(id));
   } catch (e) {}
 }
 
