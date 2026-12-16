@@ -1,8 +1,8 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=206';
-import { dayKey, daysAgoKey } from './format.js?v=206';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=206';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=207';
+import { dayKey, daysAgoKey } from './format.js?v=207';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=207';
 
-export const FS = [0.86, 0.94, 1, 1.1, 1.22];
+export const FS = [0.86, 0.94, 1, 1.18, 1.4];
 
 export const HOURS = [
   { id: 'prime', name: 'باكر', time: '٦:٠٠ ص', at: 6 },

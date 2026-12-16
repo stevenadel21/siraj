@@ -17,12 +17,12 @@
   --fs:1;
   --ease:cubic-bezier(.22,.61,.36,1);
   --read-font:'Noto Naskh Arabic',Amiri,serif;
-  --read-lh:1.7;
-  --read-size:32px;
+  --read-lh:1.75;
+  --read-size:19px;
   --read-weight:700;
 }
-html[data-font="naskh"]{--read-font:'Noto Naskh Arabic',Amiri,serif;--read-lh:1.7;--read-size:32px;--read-weight:700}
-html[data-font="sans"]{--read-font:Cairo,Plex,system-ui,-apple-system,"Segoe UI",sans-serif;--read-lh:2;--read-size:22px;--read-weight:400}
+html[data-font="naskh"]{--read-font:'Noto Naskh Arabic',Amiri,serif;--read-lh:1.75;--read-size:19px;--read-weight:700}
+html[data-font="sans"]{--read-font:Cairo,Plex,system-ui,-apple-system,"Segoe UI",sans-serif;--read-lh:1.8;--read-size:18px;--read-weight:400}
 html[data-theme="dark"]{
   --bg:#1A1611; --bg-2:#201A14; --bg-3:#241E17;
   --card:#241E17; --card-2:#2C251C; --card-3:#332A20;
@@ -122,7 +122,7 @@ html[data-theme="light"] .stars{opacity:.28}
 .btn-sm{height:44px;font-size:14px;font-weight:600;border-radius:12px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 
-.vod .quote{font-family:var(--read-font);font-size:calc(var(--read-size) * .78);line-height:1.85;color:var(--text);margin:2px 0 12px}
+.vod .quote{font-family:var(--read-font);font-size:25px;line-height:1.85;color:var(--text);margin:2px 0 12px}
 .vod .ref{font-size:12px;color:var(--gold)}
 .vod .tools{display:flex;gap:8px;align-items:center;margin-top:14px}
 .vod .tools .iconbtn{width:38px;height:38px;border-radius:11px}
@@ -1287,8 +1287,8 @@ html[data-theme="light"] .h2-card-btn{background:rgba(255,255,255,.55);border-co
 .bk-tabs button{white-space:nowrap;height:42px;padding:0 8px;font-size:14px}
 
 /* ── تنفّس أوسع: المحتوى كان لازق في بعضه ───────────────────────── */
-:root{--read-lh:1.86}
-html[data-font="naskh"]{--read-lh:1.88}
+:root{--read-lh:1.78}
+html[data-font="naskh"]{--read-lh:1.75}
 .reader{padding:0 22px calc(var(--nav-h) + 56px + env(safe-area-inset-bottom))}
 .card{padding:18px}
 .bookitem{padding:16px}
