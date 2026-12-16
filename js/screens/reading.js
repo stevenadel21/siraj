@@ -1,11 +1,11 @@
-import { dailyLine } from '../lib/voice.js?v=234';
-import { icon, toast, haptic } from '../lib/ui.js?v=234';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=234';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=234';
-import { lukaFor } from '../lib/luka.js?v=234';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=234';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=234';
-import { shareVerseCard } from '../lib/card.js?v=234';
+import { dailyLine } from '../lib/voice.js?v=235';
+import { icon, toast, haptic } from '../lib/ui.js?v=235';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=235';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=235';
+import { lukaFor } from '../lib/luka.js?v=235';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=235';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=235';
+import { shareVerseCard } from '../lib/card.js?v=235';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -241,11 +241,12 @@ export async function renderReading(view, bookId, ch) {
         <div class="grab"></div>
         <div class="vref" id="sv-ref"></div>
         <div class="vtext" id="sv-text"></div>
+        <a class="btn btn-gold" id="sv-explain" style="height:54px;font-size:16px;font-weight:700;justify-content:center;margin:2px 0 6px">${icon('book')} مش فاهم؟ اشرحهولي</a>
+        <p class="sv-explain-hint">شرح بالعامية المصرية، وأقوال من آباء الكنيسة بمصادرها</p>
         <div class="colors">
           ${COLORS.map(c => `<button class="dot ${c.k}" data-c="${c.k}" aria-label="${c.label}"></button>`).join('')}
         </div>
         <input id="sv-note" placeholder="اكتب سطر جنب الآية (اختياري)" style="width:100%;background:var(--card-2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:13px;outline:none;margin-bottom:12px">
-        <a class="btn btn-gold btn-sm" id="sv-explain" style="width:100%;justify-content:center;margin-bottom:10px">${icon('book')} مش فاهم؟ اشرحهولي</a>
         <div class="acts">
           <button class="btn btn-ghost btn-sm" id="sv-share">${icon('share')} مشاركة كصورة</button>
           <button class="btn btn-ghost btn-sm" id="sv-bm">${icon('bookmark')} علامة</button>

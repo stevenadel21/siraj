@@ -5,7 +5,7 @@ const cache = new Map();
 /* شرح مباشر من دالة Supabase. فاضي لحد ما الدالة تتنشر والمفتاح يتظبط،
    وساعتها الشاشة بتعرض الشرح المباشر فوق اللي عندنا. */
 export const LIVE = {
-  url: '',
+  url: 'https://eszjrjtitrmkbjjkdntg.supabase.co/functions/v1/siraj-explain',
   key: 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9',
 };
 

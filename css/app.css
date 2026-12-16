@@ -213,10 +213,10 @@ html[data-theme="light"] .rhead .fschip{background:#fff;border-color:rgba(90,60,
 .chapter-head .rule{width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto 0}
 .scripture{font-family:var(--read-font);font-size:calc(var(--read-size) * var(--fs));line-height:var(--read-lh);font-weight:var(--read-weight,400);color:var(--text);text-align:right}
 .scripture .v{position:relative;padding-right:0;border-radius:8px;transition:background .25s}
-/* رقم الآية: حارة واحدة ثابتة على سطر النص، نفس المقاس واللون في كل آية */
-.scripture .v .n{position:static;display:inline-block;width:1.85em;margin-inline-end:.1em;
-  font-family:Cairo,Plex,sans-serif;font-size:12.5px;font-weight:600;line-height:1;
-  color:var(--goldtx);opacity:.92;text-align:center;vertical-align:baseline}
+/* رقم الآية: على قد خط القراية، حارة واحدة ثابتة على سطر النص، نفس المقاس واللون في كل آية */
+.scripture .v .n{position:static;display:inline-block;min-width:1.2em;margin-inline-end:.22em;
+  font-family:Cairo,Plex,sans-serif;font-size:.9em;font-weight:700;line-height:1;
+  color:var(--goldtx);opacity:.95;text-align:center;vertical-align:baseline}
 .scripture .v.marked{background:var(--gold-soft);box-shadow:0 0 0 6px var(--gold-soft)}
 .endnote{margin:26px 0 0;padding:18px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);text-align:center}
 .endnote .t{font-size:13px;color:var(--text-2);margin-bottom:12px}
@@ -231,6 +231,7 @@ html[data-theme="light"] .rhead .fschip{background:#fff;border-color:rgba(90,60,
 .sheet .grab{width:38px;height:4px;border-radius:99px;background:var(--line-2);margin:0 auto 14px}
 .sheet .vtext{font-family:var(--read-font);font-size:17px;line-height:1.9;color:var(--text-2);margin-bottom:16px;max-height:22vh;overflow:auto}
 .sheet .vref{font-size:11.5px;color:var(--gold);margin-bottom:10px}
+.sheet .sv-explain-hint{font-size:11.5px;color:var(--muted);text-align:center;margin:0 0 12px}
 .colors{display:flex;gap:12px;align-items:center;justify-content:center;padding:6px 0 16px}
 .dot{width:30px;height:30px;border-radius:99px;border:2px solid transparent;transition:transform .16s var(--ease),border-color .2s}
 .dot:active{transform:scale(.9)}
@@ -877,9 +878,9 @@ html[data-theme="light"] .paper-gutter{
   padding:0 13px;hyphens:none;-webkit-hyphens:none}
 .view.paged .scripture .v{display:inline;position:relative;border-radius:6px;
   transition:background .2s;padding:.1em 0}
-.view.paged .scripture .v .n{position:static;display:inline-block;width:1.75em;margin-inline-end:.12em;
-  text-align:center;vertical-align:baseline;font-family:Cairo,Plex,sans-serif;font-size:12.5px;font-weight:600;
-  line-height:1;color:var(--goldtx);opacity:.92}
+.view.paged .scripture .v .n{position:static;display:inline-block;min-width:1.2em;margin-inline-end:.22em;
+  text-align:center;vertical-align:baseline;font-family:Cairo,Plex,sans-serif;font-size:.9em;font-weight:700;
+  line-height:1;color:var(--goldtx);opacity:.95}
 .view.paged .scripture .v[data-color]{background:none!important;box-shadow:none!important}
 .view.paged .scripture .v[data-color] .n{color:var(--goldtx);font-weight:600}
 .view.paged .scripture .v[data-color] .n::after{content:"";display:inline-block;width:4px;height:4px;

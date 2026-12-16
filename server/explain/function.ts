@@ -4,18 +4,17 @@
 //
 // الأسرار المطلوبة (Supabase → Edge Functions → Secrets):
 //   GEMINI_API_KEY   مفتاح Google Gemini
-//   GEMINI_MODEL     اختياري، الافتراضي gemini-2.0-flash
+//   GEMINI_MODEL     اختياري، بيفضّل نفسه على قائمة الموديلات
 //   SUPABASE_URL و SUPABASE_SERVICE_ROLE_KEY بيتحطوا تلقائيًا.
 //
-// النشر: supabase functions deploy siraj-explain --no-verify-jwt
 // الجدول: server/explain/schema.sql
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-type Req = { book?: string; chapter?: number; verse?: number; text?: string; ref?: string };
+type Req = { book?: string; chapter?: number; verse?: number; text?: string; ref?: string; probe?: string };
 
 const CORS = {
   'access-control-allow-origin': '*',
-  'access-control-allow-headers': 'content-type',
+  'access-control-allow-headers': 'content-type, apikey, authorization',
   'access-control-allow-methods': 'POST, OPTIONS',
 };
 
@@ -44,14 +43,31 @@ Deno.serve(async (req) => {
 
   let body: Req;
   try { body = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
+
+  // المفتاح بيتنضف من أي مسافة أو علامات حواليه قبل الاستخدام
+  const key = String(Deno.env.get('GEMINI_API_KEY') || '').trim().replace(/^["'`]+|["'`]+$/g, '').trim();
+  if (!key) return json({ error: 'not_configured' }, 503);
+
+  // مسار تشخيص: بيقول الموديلات اللي المفتاح شايفها، من غير أي سر
+  if (body.probe === 'models') {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
+      headers: { 'x-goog-api-key': key },
+    });
+    const d = await r.json().catch(() => ({}));
+    const names = (d?.models || []).map((m: { name?: string; supportedGenerationMethods?: string[] }) => ({
+      name: String(m.name || '').replace('models/', ''),
+      gen: (m.supportedGenerationMethods || []).includes('generateContent'),
+    }));
+    let detail = '';
+    try { detail = String((d?.error?.message || '')).slice(0, 220); } catch { /* ignore */ }
+    return json({ status: r.status, count: names.length, detail, models: names.filter((m: { gen: boolean }) => m.gen) });
+  }
+
   const book = String(body.book || '').toUpperCase().slice(0, 4);
   const chapter = Number(body.chapter);
   const verse = Number(body.verse);
   const text = String(body.text || '').trim().slice(0, 800);
   if (!book || !chapter || !verse || !text) return json({ error: 'book, chapter, verse and text are required' }, 400);
-
-  const key = Deno.env.get('GEMINI_API_KEY');
-  if (!key) return json({ error: 'not_configured' }, 503);
 
   const supa = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
@@ -63,32 +79,51 @@ Deno.serve(async (req) => {
     .maybeSingle();
   if (hit && hit.body) return json({ body: hit.body, cached: true });
 
-  const model = Deno.env.get('GEMINI_MODEL') || 'gemini-2.0-flash';
+  const tried: { model: string; status: number; detail: string }[] = [];
+  const models = [Deno.env.get('GEMINI_MODEL'), 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']
+    .filter((m): m is string => !!m)
+    .filter((m, i, a) => a.indexOf(m) === i);
   const ref = String(body.ref || `${book} ${chapter}:${verse}`);
   let out = '';
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: PROMPT(ref, text) }] }],
-          generationConfig: { temperature: 0.6, maxOutputTokens: 500 },
-        }),
-      },
-    );
-    if (!res.ok) return json({ error: 'gemini_failed', status: res.status }, 502);
+  let used = '';
+  for (const model of models) {
+    let res: Response;
+    try {
+      res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: PROMPT(ref, text) }] }],
+            generationConfig: { temperature: 0.6, maxOutputTokens: 500 },
+          }),
+        },
+      );
+    } catch (e) {
+      tried.push({ model, status: 0, detail: 'fetch_threw' });
+      continue;
+    }
+    if (!res.ok) {
+      const raw = await res.text().catch(() => '');
+      let msg = raw.slice(0, 220);
+      try { msg = String((JSON.parse(raw)?.error?.message || raw)).slice(0, 220); } catch { /* keep raw */ }
+      tried.push({ model, status: res.status, detail: msg });
+      // ٤٠٤ أو موديل مش متاح: نجرب اللي بعده. غيره: نقف.
+      if (res.status === 404 || /not found|not supported|unknown model|not available/i.test(msg)) continue;
+      return json({ error: 'gemini_failed', status: res.status, detail: msg, tried }, 502);
+    }
     const data = await res.json();
     out = (data?.candidates?.[0]?.content?.parts || []).map((p: { text?: string }) => p.text || '').join('').trim();
-  } catch (e) {
-    return json({ error: 'gemini_threw' }, 502);
+    used = model;
+    if (out) break;
+    tried.push({ model, status: 200, detail: 'empty_candidate' });
   }
-  if (!out) return json({ error: 'empty_answer' }, 502);
+  if (!out) return json({ error: 'no_model_answered', tried }, 502);
 
   await supa.from('verse_explanations').upsert(
-    { book, chapter, verse, body: out, model, source: 'gemini' },
+    { book, chapter, verse, body: out, model: used, source: 'gemini' },
     { onConflict: 'book,chapter,verse' },
   );
-  return json({ body: out, cached: false });
+  return json({ body: out, cached: false, model: used });
 });
