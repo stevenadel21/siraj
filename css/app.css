@@ -1620,3 +1620,30 @@ html[data-font="naskh"]{--read-lh:1.75}
 .view.paged .endnote .lk-t,.view.paged .endnote .lk-s{color:#6B4420!important}
 .view.paged .endnote .btn{background:rgba(255,246,228,.5);border:1px solid rgba(138,90,43,.4);color:#5A3A18!important}
 .view.paged .endnote .btn.btn-gold{background:linear-gradient(180deg,#F3D79E,#D2A04A);color:#2A1B06!important}
+/* الشريحة الصغيرة اللي كانت تحت التحية: شيلناها، الزخرفة فوق العنوان كفاية */
+.view.paged .rd-hero .chapter-head::after{content:none!important;display:none!important}
+/* اسم السفر في الشريط العلوي يبان كامل */
+.view.paged .rhead{gap:6px}
+.view.paged .rdchip-bk{flex:2.6;padding-inline-end:4px}
+.view.paged .rdchip-bk .cv{font-size:14px}
+.view.paged .rdchip-ch{min-width:56px}
+.view.paged .rhead .fschip{padding:0 11px}
+.view.paged #paper{color:#1A0E05;position:relative}
+.view.paged #paper .qz,.view.paged #paper .qz-q,.view.paged #paper .qz-opts button,
+.view.paged #paper .note,.view.paged #paper .people,.view.paged #paper .people-note,
+.view.paged #paper .refl,.view.paged #paper .endnote,.view.paged #paper .endnote .t,
+.view.paged #paper .endnote .small,.view.paged #paper .muted,
+.view.paged #paper p,.view.paged #paper li,.view.paged #paper span,.view.paged #paper b,
+.view.paged #paper h3,.view.paged #paper h4,.view.paged #paper label{color:#241206!important}
+.view.paged #paper .qz-opts button{background:rgba(255,246,228,.55);border:1px solid rgba(138,90,43,.35)}
+.view.paged #paper .qz-opts button.on{background:linear-gradient(180deg,#F3D79E,#D2A04A);color:#2A1B06!important}
+.view.paged #paper a{color:#7A4A22!important}
+.view.paged #paper .paper-scroll{position:relative;z-index:1}
+.view.paged #paper .endnote{padding-bottom:8px}
+.view.paged #paper .chnav{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.view.paged #paper .chnav .btn{color:#5A3A18!important;border-color:rgba(138,90,43,.45)!important;background:rgba(255,246,228,.5)!important}
+.view.paged #paper .colophon,.view.paged #paper p.tiny{color:#7A4A22!important;font-size:11px;margin-top:12px}
+.view.paged #paper,.view.paged #paper *{touch-action:pan-y}
+.view.paged #paper,.view.paged #paper *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.view.paged #paper .paper-scroll{overflow:visible!important;height:auto!important;max-height:none!important}
+.view.paged #paper{overflow:visible!important}

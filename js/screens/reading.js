@@ -1,13 +1,13 @@
-import { dailyLine } from '../lib/voice.js?v=256';
-import { icon, toast, haptic } from '../lib/ui.js?v=256';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=256';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=256';
-import { lukaFor } from '../lib/luka.js?v=256';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=256';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=256';
-import { shareVerseCard } from '../lib/card.js?v=256';
-import { warmChapter, verbatimFor } from '../lib/explain.js?v=256';
-import { takeFindTarget } from '../lib/search.js?v=256';
+import { dailyLine } from '../lib/voice.js?v=257';
+import { icon, toast, haptic } from '../lib/ui.js?v=257';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=257';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=257';
+import { lukaFor } from '../lib/luka.js?v=257';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=257';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=257';
+import { shareVerseCard } from '../lib/card.js?v=257';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=257';
+import { takeFindTarget } from '../lib/search.js?v=257';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -19,6 +19,7 @@ function coversText(covers) {
 }
 
 function lukaHtml(lk, b, ch) {
+  if (!lk) return '';
   const head = `<div class="lk-head"><span class="lk-ic">${icon('play')}</span>
       <span class="lk-t"><b>تفسير الأصحاح</b><span>${esc(lk.channelName)}</span></span></div>`;
   const v = lk.video;
@@ -128,7 +129,8 @@ export async function renderReading(view, bookId, ch) {
   const chapterRefs = store.reflections.filter(r => r.book === bookId && r.ch === ch);
   const refVerses = new Set(chapterRefs.filter(r => r.verse).map(r => r.verse));
   const done = isRead(bookId, ch);
-  const lk = await lukaFor(bookId, ch, b.name);
+  /* أبونا لوقا بيتجاب في الخلفية: الإصحاح مينفعش يستنى كارت فيديو */
+  const lk = null;
   // التنقل بيكمل لآخر سفر وآول سفر اللي بعده، مش بيقف على حدود السفر
   const siblings = booksByTestament(b.testament);
   const bi = siblings.findIndex(x => x.id === bookId);
@@ -163,7 +165,7 @@ export async function renderReading(view, bookId, ch) {
         : `<div class="t">خلصت الإصحاح؟ علّمه علشان يتحفظ في تقدمك</div>
            <button class="btn btn-gold btn-sm" id="markdone">${icon('check')} أيوه، خلصت</button>`}
       <a class="btn btn-ghost btn-sm" href="#/rec/${bookId}/${ch}" style="margin-top:10px">${icon('pen')} ${chapterRefs.length ? `عندك ${ar(chapterRefs.length)} تأمل — أضف كمان` : 'أضف تأملك'}</a>
-      ${lukaHtml(lk, b, ch)}
+      ${lk ? lukaHtml(lk, b, ch) : ''}
     </div>
 
     <div class="chnav">
@@ -215,7 +217,7 @@ export async function renderReading(view, bookId, ch) {
                  <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الإكمال</button>`
               : ''}
             <div id="quiz-slot"></div>
-            <div id="luka-slot">${lukaHtml(lk, b, ch)}</div>
+            <div id="luka-slot">${lk ? lukaHtml(lk, b, ch) : ''}</div>
             <div id="fathers-slot"></div>
             <div id="feed-slot"></div>
             <div class="myrefs feed">
@@ -285,6 +287,18 @@ export async function renderReading(view, bookId, ch) {
   } catch (e) {}
 
   const pscroll = view.querySelector('#pscroll');
+
+  lukaFor(bookId, ch, b.name).then((lkData) => {
+    const slot = view.querySelector('#luka-slot');
+    if (slot && lkData) slot.innerHTML = lukaHtml(lkData, b, ch);
+  }).catch(() => {});
+
+  /* الإصحاح اللي قبله واللي بعده بيتنزّلوا في وقت الفراغ */
+  const prefetch = () => {
+    [prev, next].forEach((t) => { if (t) getChapter(t.book, t.ch).catch(() => {}); });
+  };
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(prefetch, { timeout: 2500 });
+  else setTimeout(prefetch, 1200);
   const sheet = view.querySelector('#vsheet');
   const svRef = view.querySelector('#sv-ref');
   const svText = view.querySelector('#sv-text');
@@ -716,8 +730,9 @@ export async function renderReading(view, bookId, ch) {
       const t = e.touches[0];
       const dx = t.clientX - sx, dy = t.clientY - sy;
       if (!decided) {
-        if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.8) decided = 'x';
-        else if (Math.abs(dy) > 10) { decided = 'y'; active = false; return; }
+        // السحب الأفقي لازم يكون واضح جدًا، وإلا بنسيب الصفحة تتزحلق عادي
+        if (Math.abs(dx) > 30 && Math.abs(dy) < 12 && Math.abs(dx) > Math.abs(dy) * 3) decided = 'x';
+        else if (Math.abs(dy) > 8) { decided = 'y'; active = false; return; }
       }
       if (decided === 'x' && e.cancelable) e.preventDefault();
     }, { passive: false });

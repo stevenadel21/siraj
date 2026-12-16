@@ -1,15 +1,15 @@
-import { watchHour } from '../lib/clock.js?v=256';
-import { maybeStartTour } from '../lib/tour.js?v=256';
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=256';
-import { openBulk } from '../lib/bulk.js?v=256';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=256';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=256';
-import { dailyLine, homeNameSlot } from '../lib/voice.js?v=256';
-import { verseOfDay, storedVerse } from '../lib/verse.js?v=256';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=256';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=256';
-import { shareVerseCard } from '../lib/card.js?v=256';
-import { homeNotifyRow, wireHomeNotify } from '../lib/notify-ask.js?v=256';
+import { watchHour } from '../lib/clock.js?v=257';
+import { maybeStartTour } from '../lib/tour.js?v=257';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=257';
+import { openBulk } from '../lib/bulk.js?v=257';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=257';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=257';
+import { dailyLine, homeNameSlot } from '../lib/voice.js?v=257';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=257';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=257';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=257';
+import { shareVerseCard } from '../lib/card.js?v=257';
+import { homeNotifyRow, wireHomeNotify } from '../lib/notify-ask.js?v=257';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -114,7 +114,50 @@ export async function renderHome(view) {
       <span class="td-pgo">اقرأ</span>
     </a>`;
 
+  /* أرقام حقيقية للتقدم: إصحاحات مقروءة من إجمالي إصحاحات كل عهد */
+  const readKeys = Object.keys((store.data && store.data.read) || {});
+  const otList = booksByTestament(1), ntList = booksByTestament(2);
+  const totalOf = (list) => list.reduce((n, b) => n + (b.chapters || 0), 0);
+  const readIn = (list) => {
+    const ids = new Set(list.map(b => b.id));
+    return readKeys.filter(k => ids.has(String(k).split('.')[0])).length;
+  };
+  const otTotal = totalOf(otList), ntTotal = totalOf(ntList);
+  const otRead = readIn(otList), ntRead = readIn(ntList);
+  const allRead = otRead + ntRead, allTotal = otTotal + ntTotal;
+  const pct = allTotal ? Math.round((allRead / allTotal) * 100) : 0;
+  const ring = (p, size, w) => {
+    const r = (size - w) / 2, c = 2 * Math.PI * r;
+    const dash = (Math.max(0, Math.min(100, p)) / 100) * c;
+    return `<svg class="ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(243,215,158,.16)" stroke-width="${w}"/>
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="url(#goldgrad)" stroke-width="${w}"
+        stroke-linecap="round" stroke-dasharray="${dash} ${c - dash}"
+        transform="rotate(-90 ${size / 2} ${size / 2})"/>
+    </svg>`;
+  };
+  const goldDefs = `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+      <linearGradient id="goldgrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F7E3B8"/><stop offset="55%" stop-color="#E0B36A"/><stop offset="100%" stop-color="#B8802F"/>
+      </linearGradient></defs></svg>`;
+  const covenant = (kind, title, books, read, total, art) => {
+    const p = planFor(kind);
+    return `<a class="h3-card" href="#/read/${p.book}/${p.ch}">
+      <span class="h3-panel" style="background-image:url(assets/scenes/${art}.webp)"></span>
+      <span class="h3-body">
+        <b class="h3-ct">${title}</b>
+        <span class="h3-cs">${ar(books)} سفر · ${ar(total)} إصحاح</span>
+        <span class="h3-ring">
+          ${ring(total ? (read / total) * 100 : 0, 96, 9)}
+          <span class="h3-rn"><b>${ar(read)}</b><i>من ${ar(total)}</i></span>
+        </span>
+        <span class="h3-go">${icon('book')} متابعة القراءة</span>
+      </span>
+    </a>`;
+  };
+
   view.innerHTML = `
+    ${goldDefs}
     <div class="h2-scene h2-${scene}" aria-hidden="true"><i class="sc-top"></i><i class="sc-bot"></i></div>
     <header class="h2-top">
       <a class="h2-round" href="#/notify" aria-label="الإشعارات">${icon('bell')}<i class="h2-dot"></i></a>
