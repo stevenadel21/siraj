@@ -31,9 +31,24 @@ export async function getBook(id) {
   cache.set(id, json);
   return json;
 }
+const chapterCache = new Map();
+
+/* الإصحاح لوحده في ملف صغير (٦ كيلو في المتوسط) بدل ما ننزّل السفر كله (٣٥١ كيلو).
+   على نت ضعيف الفرق بين ثانية ودقيقة، ولو الملف مش موجود بنرجع للسفر كامل. */
 export async function getChapter(id, ch) {
+  const key = `${id}-${ch}`;
+  if (chapterCache.has(key)) return chapterCache.get(key);
+  try {
+    const res = await fetch(`data/bible/ch/${id}-${ch}.json`, { cache: 'force-cache' });
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    if (res.ok && ct.includes('json')) {
+      const arr = await res.json();
+      if (Array.isArray(arr)) { chapterCache.set(key, arr); return arr; }
+    }
+  } catch (e) { /* نرجع للسفر كامل */ }
   const book = await getBook(id);
   const c = book && book[ch - 1];
+  if (Array.isArray(c)) chapterCache.set(key, c);
   return Array.isArray(c) ? c : [];
 }
 export function nextBookId(id, testament) {
