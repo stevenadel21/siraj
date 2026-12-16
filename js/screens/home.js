@@ -1,15 +1,15 @@
-import { watchHour } from '../lib/clock.js?v=259';
-import { maybeStartTour } from '../lib/tour.js?v=259';
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=259';
-import { openBulk } from '../lib/bulk.js?v=259';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=259';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=259';
-import { dailyLine, homeNameSlot } from '../lib/voice.js?v=259';
-import { verseOfDay, storedVerse } from '../lib/verse.js?v=259';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=259';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=259';
-import { shareVerseCard } from '../lib/card.js?v=259';
-import { homeNotifyRow, wireHomeNotify } from '../lib/notify-ask.js?v=259';
+import { watchHour } from '../lib/clock.js?v=260';
+import { maybeStartTour } from '../lib/tour.js?v=260';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=260';
+import { openBulk } from '../lib/bulk.js?v=260';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=260';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=260';
+import { dailyLine, homeNameSlot } from '../lib/voice.js?v=260';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=260';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=260';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=260';
+import { shareVerseCard } from '../lib/card.js?v=260';
+import { homeNotifyRow, wireHomeNotify } from '../lib/notify-ask.js?v=260';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -174,7 +174,7 @@ export async function renderHome(view) {
 
   view.innerHTML = `
     ${goldDefs}
-    <section class="h3-hero">
+    <section class="h3-hero" style="background-image:url(assets/scenes/hero.webp)">
       <a class="h3-round h3-bell" href="#/notify" aria-label="الإشعارات">${icon('bell')}<i class="h2-dot"></i></a>
       <button class="h3-round h3-set" id="go-settings" aria-label="الإعدادات">${icon('settings')}</button>
       <img class="h3-wm" src="assets/scenes/wordmark.webp" alt="سراج" width="163" height="101">
@@ -183,23 +183,6 @@ export async function renderHome(view) {
         <span>${esc(refName(v.b, v.c, v.v))}</span>
       </div>` : `<div class="h3-verse h3-vpend" id="h3-verse"><p>بنجيب آية النهارده…</p></div>`}
       <div class="h3-rule" aria-hidden="true"><i></i><span>✝</span><i></i></div>
-    </section>
-
-    <section class="h3-cards">
-      ${covenant('ot', 'العهد القديم', otList.length, otRead, otTotal, 'card-ot')}
-      ${covenant('nt', 'العهد الجديد', ntList.length, ntRead, ntTotal, 'card-nt')}
-    </section>
-
-    <section class="h3-total" style="margin-bottom:0">
-      <div class="h3-tt">إجمالي التقدم</div>
-      <div class="h3-trow">
-        <span class="h3-tring">
-          ${ring(pct, 108, 10)}
-          <span class="h3-tn"><b>${ar(pct)}٪</b></span>
-        </span>
-      </div>
-      <p class="h3-note">${allRead ? `${ar(allRead)} إصحاح قريتهم من ${ar(allTotal)}` : 'لسه ما بدأتش — ابدأ من إصحاح واحد النهارده'}</p>
-      <p class="h3-heart">${icon('check')} استمر في قراءة كلمة الله</p>
     </section>
 
     <div class="h3-navpad" aria-hidden="true"></div>

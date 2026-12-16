@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v259';
+const VERSION = 'siraj-v260';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
