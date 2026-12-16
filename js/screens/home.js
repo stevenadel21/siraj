@@ -1,14 +1,14 @@
-import { watchHour } from '../lib/clock.js?v=217';
-import { maybeStartTour } from '../lib/tour.js?v=217';
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=217';
-import { openBulk } from '../lib/bulk.js?v=217';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=217';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=217';
-import { dailyLine, homeNameSlot } from '../lib/voice.js?v=217';
-import { verseOfDay } from '../lib/verse.js?v=217';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=217';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=217';
-import { shareVerseCard } from '../lib/card.js?v=217';
+import { watchHour } from '../lib/clock.js?v=219';
+import { maybeStartTour } from '../lib/tour.js?v=219';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=219';
+import { openBulk } from '../lib/bulk.js?v=219';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=219';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=219';
+import { dailyLine, homeNameSlot } from '../lib/voice.js?v=219';
+import { verseOfDay } from '../lib/verse.js?v=219';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=219';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=219';
+import { shareVerseCard } from '../lib/card.js?v=219';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);

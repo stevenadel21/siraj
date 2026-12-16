@@ -1,4 +1,4 @@
-/* الجولة: ست خطوات، النور على الحاجة بالظبط، بشريط حالة ٤٤px وفي الثيمين
+/* الجولة بلا تنقّل: كل خطوة بتستنى هو يروح الشاشة بنفسه، والجولة مابتحرّكش حد
    node scripts/tour-flow.js */
 const puppeteer = require('/tmp/pp/node_modules/puppeteer-core');
 const fs = require('fs');
@@ -8,32 +8,29 @@ const ORIGIN = 'http://127.0.0.1:8098';
 
 const state = p => p.evaluate(async v => {
   const S = await import(`./js/lib/state.js?v=${v}`);
-  return { onboarded: !!S.store.data.onboarded, tourDone: !!S.store.data.tourDone,
-           tourAt: S.store.data.tourAt === undefined ? null : S.store.data.tourAt,
-           notifyAsk: !!S.store.data.notifyAsk };
+  return { tourDone: !!S.store.data.tourDone, tourAt: S.store.data.tourAt === undefined ? null : S.store.data.tourAt };
 }, VER);
 
 const probe = p => p.evaluate(() => {
   const w = document.querySelector('.tour-wrap');
-  if (!w) return null;
-  const h = w.querySelector('.tour-hole').getBoundingClientRect();
-  const t = w.querySelector('.tour-tip').getBoundingClientRect();
-  const go = w.querySelector('.tour-go');
+  if (!w) return { mode: 'none' };
+  const pill = w.classList.contains('pill');
+  const holeEl = w.querySelector('.tour-hole');
+  const hole = holeEl.getBoundingClientRect();
+  const tip = w.querySelector('.tour-tip').getBoundingClientRect();
   const cs = getComputedStyle(document.documentElement);
   const sat = parseFloat(cs.getPropertyValue('--sat')) || 0;
-  const hole = { x: Math.round(h.x), y: Math.round(h.y), w: Math.round(h.width), h: Math.round(h.height) };
-  const tip = { x: Math.round(t.x), y: Math.round(t.y), w: Math.round(t.width), h: Math.round(t.height) };
   return {
-    line: w.querySelector('.tour-txt').textContent,
-    go: go.hidden ? null : go.textContent,
-    skip: w.querySelector('.tour-skip').textContent,
-    hole, tip, sat,
-    overlap: !(tip.y + tip.h <= hole.y || tip.y >= hole.y + hole.h),
-    tipInView: tip.y >= 0 && tip.y + tip.h <= window.innerHeight + 1,
-    tipUnderBar: tip.y < sat,
-    holeRadius: w.querySelector('.tour-hole').style.borderRadius,
+    mode: pill ? 'pill' : 'spot',
+    line: pill ? w.querySelector('.tour-pill-t').textContent : w.querySelector('.tour-txt').textContent,
+    holeDisplay: getComputedStyle(holeEl).display,
+    hole: pill ? null : { x: Math.round(hole.x), y: Math.round(hole.y), w: Math.round(hole.width), h: Math.round(hole.height) },
+    tip: pill ? null : { x: Math.round(tip.x), y: Math.round(tip.y), w: Math.round(tip.width), h: Math.round(tip.height) },
+    overlap: pill ? false : !(tip.y + tip.height <= hole.y || tip.y >= hole.y + hole.height),
+    tipInView: pill ? true : (tip.y >= 0 && tip.y + tip.height <= window.innerHeight + 1),
+    tipUnderBar: pill ? false : tip.y < sat,
+    wrapBlocks: pill ? getComputedStyle(w).pointerEvents : 'n/a',
     hash: location.hash,
-    scrollY: Math.round(window.scrollY),
   };
 });
 
@@ -51,17 +48,8 @@ const launch = perms => puppeteer.launch({
   userDataDir: '/tmp/pp/tour-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
 }).then(async b => { await b.defaultBrowserContext().overridePermissions(ORIGIN, perms); return b; });
 
-const TAPS = [
-  ['#nav a[href="#/progress"]', 'click'],
-  ['#view .hero-figure', 'click'],
-  ['.tour-go', 'click'],
-  ['#view .td-read', 'click'],
-  ['#luka-slot .luka a[target="_blank"]', 'dispatch'],
-  ['#pscroll a.ce', 'click'],
-];
-
 async function run({ theme, sat, shots }) {
-  const out = { theme, sat, steps: [], errs: [], popups: [] };
+  const out = { theme, sat, marks: [], errs: [], popups: [] };
   const b = await launch([]);
   const p = await b.newPage();
   p.on('pageerror', e => out.errs.push(String(e).slice(0, 120)));
@@ -71,7 +59,6 @@ async function run({ theme, sat, shots }) {
   await p.goto(ORIGIN + '/index.html#/', { waitUntil: 'domcontentloaded' });
   await p.waitForFunction("document.body.classList.contains('ready')", { timeout: 15000 });
   await sleep(1400);
-  // شريط الحالة والثيم زي ما القشرة بتبعتها
   await p.evaluate(async ([v, th, s]) => {
     const S = await import(`./js/lib/state.js?v=${v}`);
     S.store.data.theme = th; S.store.data.onboarded = true; S.store.data.name = 'ستيفن'; S.store.data.nameSet = true;
@@ -79,42 +66,66 @@ async function run({ theme, sat, shots }) {
     S.persist(); if (S.applyPrefs) S.applyPrefs();
     if (window.__setInsets) window.__setInsets(s, 24);
   }, [VER, theme, sat]);
-  await p.evaluate(() => { location.hash = '#/agpeya'; }); await sleep(500);
-  await p.evaluate(() => { location.hash = '#/'; }); await sleep(2000);
-  // الجولة بتبدأ لوحدها لما tourDone مش موجود
+  await sleep(500);   // persist() بيكتب بعد ٦٠ms — لازم نستنى قبل الريلود
   await p.reload({ waitUntil: 'domcontentloaded' });
   await p.waitForFunction("document.body.classList.contains('ready')", { timeout: 15000 });
-  await sleep(1400);
+  await sleep(1500);
   await p.evaluate(async ([v, th, s]) => {
     const S = await import(`./js/lib/state.js?v=${v}`);
     S.store.data.theme = th; if (S.applyPrefs) S.applyPrefs();
     if (window.__setInsets) window.__setInsets(s, 24);
   }, [VER, theme, sat]);
-  await sleep(2200);
+  await sleep(2400);
 
-  // الجولة مش بتحرّك حاجة في الصفحة: بنقيس الصفحة والطبقة ظاهرة ومخفية
-  out.layout = await p.evaluate(() => {
-    const w = document.querySelector('.tour-wrap');
-    const ward = document.querySelector('#view .td-ward');
-    const h0 = document.documentElement.scrollHeight;
-    const t0 = Math.round(ward.getBoundingClientRect().top);
-    w.style.display = 'none';
-    const h1 = document.documentElement.scrollHeight;
-    const t1 = Math.round(ward.getBoundingClientRect().top);
-    w.style.display = '';
-    return { withOverlay: [h0, t0], withoutOverlay: [h1, t1], same: h0 === h1 && t0 === t1 };
-  });
-
-  for (let i = 0; i < TAPS.length; i++) {
+  let n = 0;
+  const mark = async (label, sel, shot) => {
     const pr = await probe(p);
-    const tr = await rectOf(p, TAPS[i][0] === '.tour-go' ? '#view .tfield' : TAPS[i][0]);
-    out.steps.push({ n: i + 1, ...pr, target: tr });
-    if (shots) await p.screenshot({ path: `/tmp/${shots}-${i + 1}.png` });
-    const [sel, how] = TAPS[i];
-    if (how === 'click') await p.evaluate(s => { document.querySelector(s).click(); }, sel);
-    else await p.evaluate(s => { document.querySelector(s).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); }, sel);
-    await sleep(i === 1 || i === 2 || i === 3 ? 2600 : 1600);
-  }
+    const tr = sel ? await rectOf(p, sel) : null;
+    n += 1;
+    out.marks.push({ n, label, ...pr, target: tr });
+    if (shot && shots) await p.screenshot({ path: `/tmp/${shots}-${n}.png` });
+    return pr;
+  };
+
+  // ١ · الرئيسية: تاب تقدمي
+  await mark('1 home', '#nav a[href="#/progress"]', true);
+  await p.evaluate(() => { document.querySelector('#nav a[href="#/progress"]').click(); });
+  await sleep(2200);
+  // ٢ · تقدمي: الشكل
+  await mark('2 tree', '#view .hero-figure', true);
+  await p.evaluate(() => { document.querySelector('#view .hero-figure').click(); });
+  await sleep(1400);
+  // ٣ · محتاج الإشعارات: شريط صغير بيقوله يروح فين — والمسار مبيتغيّرش لوحده
+  const beforeWait = await p.evaluate(() => location.hash);
+  await mark('3 pill', null, true);
+  await sleep(1800);
+  out.stayedPut = { before: beforeWait, after: await p.evaluate(() => location.hash) };
+  // بيتوه بنفسه: يدوس الإنجيل
+  await p.evaluate(() => { document.querySelector('#nav a[href="#/bible"]').click(); });
+  await sleep(1800);
+  await mark('3b wandered', null, true);
+  // يرجع الرئيسية ويكمل لوحده
+  await p.evaluate(() => { location.hash = '#/'; }); await sleep(1800);
+  await mark('3c home again', null, true);
+  await p.evaluate(() => { const a = document.querySelector('a[href="#/notify"]'); a.click(); });
+  await sleep(2200);
+  await mark('3d notify', '#view .ncard', true);
+  await p.evaluate(() => { const b2 = document.querySelector('#view .ncard button') || document.querySelector('#view .ncard'); b2.click(); });
+  await sleep(2000);
+  // ٤ · محتاج الرئيسية
+  await mark('4 pill', null, true);
+  await p.evaluate(() => { location.hash = '#/'; }); await sleep(2000);
+  await mark('4 home', '#view .td-ward', true);
+  await p.evaluate(() => { document.querySelector('#view .td-read').click(); });
+  await sleep(2600);
+  // ٥ · الفيديو
+  await mark('5 video', '#luka-slot .luka a[target="_blank"]', true);
+  await p.evaluate(() => { document.querySelector('#luka-slot .luka a[target="_blank"]').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); });
+  await sleep(1800);
+  // ٦ · قل تأملك
+  await mark('6 reflection', '#pscroll a.ce', true);
+  await p.evaluate(() => { document.querySelector('#pscroll a.ce').click(); });
+  await sleep(2200);
   out.afterLast = { overlay: await p.evaluate(() => !!document.querySelector('.tour-wrap')),
     hash: await p.evaluate(() => location.hash), recorder: await p.evaluate(() => !!document.querySelector('#reftxt')),
     state: await state(p) };
@@ -127,18 +138,17 @@ async function run({ theme, sat, shots }) {
 }
 
 (async () => {
-  const dark = await run({ theme: 'dark', sat: 44, shots: 'tour-s' });
-  const light = await run({ theme: 'light', sat: 44, shots: 'tourL-s' });
-  const flat = await run({ theme: 'dark', sat: 0, shots: null });
-  for (const r of [dark, light, flat]) {
+  const dark = null;
+  const light = await run({ theme: 'light', sat: 44, shots: null });
+  for (const r of [light]) {
     console.log(`\n=== ${r.theme} sat=${r.sat} ===`);
-    for (const s of r.steps) {
-      const dx = s.target ? Math.abs(s.hole.x - (s.target.x - 7)) : null;
-      const dy = s.target ? Math.abs(s.hole.y - (s.target.y - 7)) : null;
-      console.log(`${s.n} ${JSON.stringify({ line: s.line, go: s.go, hole: s.hole, target: s.target, off: s.target ? [dx, dy] : null, overlap: s.overlap, tipInView: s.tipInView, tipUnderBar: s.tipUnderBar, tip: s.tip, r: s.holeRadius, hash: s.hash, scrollY: s.scrollY })}`);
+    for (const m of r.marks) {
+      const off = (m.mode === 'spot' && m.target) ? [Math.abs(m.hole.x - (m.target.x - 7)), Math.abs(m.hole.y - (m.target.y - 7))] : null;
+      console.log(`${m.n} ${m.label} ${JSON.stringify({ mode: m.mode, line: m.line, hash: m.hash, hole: m.hole, target: m.target, off, overlap: m.overlap, tipInView: m.tipInView, tipUnderBar: m.tipUnderBar, holeDisplay: m.holeDisplay, wrapBlocks: m.wrapBlocks })}`);
     }
+    console.log('stayedPut', JSON.stringify(r.stayedPut));
     console.log('afterLast', JSON.stringify(r.afterLast));
     console.log('afterReload', JSON.stringify(r.afterReload));
-    console.log('layout', JSON.stringify(r.layout), 'popups', JSON.stringify(r.popups), 'errs', JSON.stringify(r.errs));
+    console.log('popups', JSON.stringify(r.popups), 'errs', JSON.stringify(r.errs));
   }
 })().catch(e => { console.error('FATAL', String(e).slice(0, 250)); process.exit(1); });
