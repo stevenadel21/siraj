@@ -1,7 +1,7 @@
-import { explainFor, liveExplain, cachedLive, BUSY } from '../lib/explain.js?v=235';
-import { icon } from '../lib/ui.js?v=235';
-import { esc, ar } from '../lib/format.js?v=235';
-import { bookInfo, getChapter } from '../lib/bible.js?v=235';
+import { explainFor, liveExplain, cachedLive, BUSY } from '../lib/explain.js?v=236';
+import { icon } from '../lib/ui.js?v=236';
+import { esc, ar } from '../lib/format.js?v=236';
+import { bookInfo, getChapter } from '../lib/bible.js?v=236';
 
 export async function renderExplain(view, bookId, ch, verseNo) {
   const b = bookInfo(bookId);
@@ -68,6 +68,17 @@ export async function renderExplain(view, bookId, ch, verseNo) {
     }
     box.hidden = false;
   };
-  paintLive(cachedLive(bookId, chNum, vNum));
+  const known = cachedLive(bookId, chNum, vNum);
+  paintLive(known);
+  if (!known) {
+    // مش في الكاش: بنقول له إن الشرح بييجي، الشاشة مش بتتجمّد
+    const box = view.querySelector('#ex-live');
+    const txt = view.querySelector('#ex-live-body');
+    if (box && txt) {
+      txt.textContent = 'بنجهز الشرح دلوقتي… ثانية واحدة.';
+      txt.classList.add('muted');
+      box.hidden = false;
+    }
+  }
   liveExplain(bookId, chNum, vNum, verse, ref).then(paintLive).catch(() => {});
 }

@@ -53,6 +53,28 @@ export async function liveExplain(bookId, ch, v, verseText, ref) {
   }
 }
 
+/* تسخين الأصحاح في الخلفية: بنطلب من الدالة تجهّز شرح الآيات وتخزنه،
+   عشان لما يفتح آية يلاقيها جاهزة بدل ما يستنى. مش بنستنى الرد. */
+const warmed = new Set();
+
+export function warmChapter(bookId, ch) {
+  const book = String(bookId || '').toUpperCase();
+  const chapter = Number(ch);
+  if (!LIVE.url || !book || !chapter) return;
+  const tag = `${book}:${chapter}`;
+  if (warmed.has(tag)) return;
+  warmed.add(tag);
+  try {
+    const body = JSON.stringify({ warm: { book, chapter, budgetMs: 60000 } });
+    fetch(LIVE.url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', apikey: LIVE.key },
+      body,
+      keepalive: true,
+    }).catch(() => {});
+  } catch (e) { /* التسخين مش حرج */ }
+}
+
 export async function explainFor(bookId, ch) {
   const book = String(bookId || '').toUpperCase();
   if (!book) return null;

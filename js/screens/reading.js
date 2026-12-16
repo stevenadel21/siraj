@@ -1,11 +1,12 @@
-import { dailyLine } from '../lib/voice.js?v=235';
-import { icon, toast, haptic } from '../lib/ui.js?v=235';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=235';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=235';
-import { lukaFor } from '../lib/luka.js?v=235';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=235';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=235';
-import { shareVerseCard } from '../lib/card.js?v=235';
+import { dailyLine } from '../lib/voice.js?v=236';
+import { icon, toast, haptic } from '../lib/ui.js?v=236';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=236';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=236';
+import { lukaFor } from '../lib/luka.js?v=236';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=236';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=236';
+import { shareVerseCard } from '../lib/card.js?v=236';
+import { warmChapter } from '../lib/explain.js?v=236';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -95,6 +96,7 @@ function quizHtml(qs) {
 }
 
 export async function renderReading(view, bookId, ch) {
+  warmChapter(bookId, ch); // بنجهّز شرح الأصحاح في الخلفية من غير ما يستنى
   let b = bookInfo(bookId);
   // لو فهرس الأسفار لسه ماوصلش (أول فتحة أو الشبكة قطعت) بنحاول تاني قبل ما نقول مش موجود
   if (!b) { try { await loadMeta(); } catch (e) {} b = bookInfo(bookId); }
