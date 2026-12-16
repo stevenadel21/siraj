@@ -1,8 +1,8 @@
-import { icon, toast, themeWipe } from '../lib/ui.js?v=198';
-import { esc, ar } from '../lib/format.js?v=198';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=198';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=198';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=198';
+import { icon, toast, themeWipe } from '../lib/ui.js?v=199';
+import { esc, ar } from '../lib/format.js?v=199';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=199';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=199';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=199';
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -67,6 +67,11 @@ export async function renderSettings(view) {
       <span class="lab"><b>خطة القراية</b><span>السفرين، الأيام، ووقت القراية</span></span>
       <span style="color:var(--dim)">${icon('chevronLeft')}</span>
     </a>
+
+    ${isMemoryOnly() ? `<div class="ncard warn" id="storage-warn" style="margin-top:14px">
+      <b>${icon('trash')} التخزين على الجهاز مش شغال</b>
+      <p>المتصفح رافض يخزّن، فتقدمك وتأملاتك بيفضلوا في الذاكرة بس — لو قفلت الصفحة بيروحوا. جرّب تفتح التطبيق في نافذة عادية (مش تصفح متخفي)، أو صدّر نسخة من تحت.</p>
+    </div>` : ''}
 
     <div class="switch" id="offline-row" style="margin-top:4px;display:none">
       <span class="lab"><b>الكتاب كله على التليفون</b><span id="offline-sub">—</span></span>

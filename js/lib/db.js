@@ -98,3 +98,6 @@ export async function clearAll() {
   try { for (const s of STORES) await wrap(tx(db, s, 'readwrite').clear()); }
   catch (e) { STORES.forEach(s => memory[s].clear()); }
 }
+
+/* هل التخزين الحقيقي مش شغال؟ لو كده كل حاجة في الذاكرة وبتتمسح مع الصفحة */
+export function isMemoryOnly() { return useMemory; }
