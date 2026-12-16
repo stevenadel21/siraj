@@ -15,12 +15,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.waitForFunction("document.body.classList.contains('ready')", { timeout: 20000 });
   await sleep(1200);
   await p.evaluate(async () => {
-    const S = await import('./js/lib/state.js?v=242');
+    const S = await import('./js/lib/state.js?v=243');
     S.store.data.onboarded = true; S.store.data.theme = 'dark'; S.persist();
     if (S.applyPrefs) S.applyPrefs();
   });
   const out = [];
-  for (const route of ['#/read/ACT/1', '#/read/ACT/20']) {
+  for (const route of ['#/read/ROM/1', '#/read/ROM/16']) {
     await p.evaluate(h => { location.hash = h; }, route);
     await sleep(2600);
     const r = await p.evaluate(() => {

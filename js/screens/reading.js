@@ -1,12 +1,12 @@
-import { dailyLine } from '../lib/voice.js?v=242';
-import { icon, toast, haptic } from '../lib/ui.js?v=242';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=242';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=242';
-import { lukaFor } from '../lib/luka.js?v=242';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=242';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=242';
-import { shareVerseCard } from '../lib/card.js?v=242';
-import { warmChapter, verbatimFor } from '../lib/explain.js?v=242';
+import { dailyLine } from '../lib/voice.js?v=243';
+import { icon, toast, haptic } from '../lib/ui.js?v=243';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=243';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=243';
+import { lukaFor } from '../lib/luka.js?v=243';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=243';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=243';
+import { shareVerseCard } from '../lib/card.js?v=243';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=243';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
