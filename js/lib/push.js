@@ -1,7 +1,12 @@
-/* ويب بوش حقيقي: الآية اليومية بتيجي من السيرفر في وقتها، وباقي التذكيرات
-   بتتحسب على التليفون. الاشتراك بيتخزن في جدول واحد، والمفتاح العام هنا مش سر. */
+/* ويب بوش: الكود كامل، بس مفيش سيرفر بيبعت.
+   اتأكدنا ١٦ ديسمبر ٢٠٢٦ على المشروع نفسه:
+   - جدول push_subscriptions مش موجود أصلًا (POST بيرجع 404 PGRST205)
+   - الدالة siraj-push مش منشورة (functions/v1/siraj-push بيرجع 404 NOT_FOUND)
+   فكل اشتراك كان بيتبعت في الفاضي، و«آية الصبح» مكانتوش بتيجي من السيرفر.
+   والفلاج مقفول لحد ما يتعملوا: الجدول + الدالة + كرون كل ربع ساعة + أسرار VAPID
+   (الخطوات في server/push/README.md). التذكيرات المحلية شغالة عادي من غير ده. */
 export const PUSH = {
-  enabled: true,
+  enabled: false,
   supabaseUrl: 'https://eszjrjtitrmkbjjkdntg.supabase.co',
   anonKey: 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9',
   table: 'push_subscriptions',

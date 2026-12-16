@@ -1,9 +1,10 @@
-import { icon, toast } from '../lib/ui.js?v=223';
-import { store } from '../lib/state.js?v=223';
-import { ar } from '../lib/format.js?v=223';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=223';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=223';
-import { inShell, nativePermission, askNative, testNative, syncNative } from '../lib/native.js?v=223';
+import { icon, toast } from '../lib/ui.js?v=224';
+import { store } from '../lib/state.js?v=224';
+import { ar } from '../lib/format.js?v=224';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=224';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=224';
+import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings } from '../lib/native.js?v=224';
+import { askNow } from '../lib/notify-ask.js?v=224';
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
@@ -46,8 +47,9 @@ export async function renderNotify(view) {
              <p>هتوصل من التطبيق نفسه — مش من كروم.</p>
              <button class="btn btn-ghost btn-sm" id="test" style="margin-top:10px">${icon('play')} جرّب إشعار</button></div>`
         : `<div class="ncard"><b>لسه مسمحتش بالإشعارات</b>
-             <p>سماح واحد من التطبيق، وبعدها التذكيرات توصلك في وقتها.</p>
-             <button class="btn btn-gold btn-sm" id="allow" style="margin-top:10px">${icon('check')} اسمح بالإشعارات</button></div>`)
+             <p>سماح واحد من التطبيق، وبعدها التذكيرات توصلك في وقتها. ولو مسحت بيانات التطبيق قبل كده، الصلاحية بترجع مقفولة لوحدها.</p>
+             <button class="btn btn-gold btn-sm" id="allow" style="margin-top:10px">${icon('check')} اسمح بالإشعارات</button>
+             <button class="btn btn-ghost btn-sm" id="openset" style="margin-top:8px">${icon('settings')} افتح إعدادات الإشعارات</button></div>`)
       : !supported()
       ? `<div class="ncard"><b>المتصفح ده مابيدعمش الإشعارات</b>
            <p>التطبيق شغال عادي، بس الإشعارات محتاجة متصفح حديث على أندرويد أو الكمبيوتر.</p></div>`
@@ -91,11 +93,11 @@ export async function renderNotify(view) {
 
       <p class="small muted" style="margin:20px 2px 0;line-height:1.75">
         ${inApp
-          ? 'التطبيق بيجدول التذكيرات على تليفونك نفسه، فبتوصلك في وقتها والتطبيق مقفول كمان — من غير سيرفر ومن غير إنترنت.'
+          ? 'التطبيق بيجدول التذكيرات على تليفونك نفسه، فبتوصلك في وقتها والتطبيق مقفول كمان — من غير سيرفر ومن غير إنترنت. وطول ما صلاحية الإشعارات مقفولة، شريط على الرئيسية بيقولك.'
           : 'الإشعار بييجي في وقته بالظبط والتطبيق مفتوح أو في الخلفية. ولو التطبيق مقفول، أندرويد بيصحّي التطبيق أقرب فرصة يسمح بيها، فممكن يتأخر شوية — ولو فات وقته مش هيوصلك متأخر.'}
       </p>
 
-      <p class="tiny" style="margin:14px 2px 0;color:var(--dim)">مفيش حساب ومفيش رقم تليفون.${inApp ? ' التذكيرات بتتحسب على تليفونك.' : ' الآية اليومية بس هي اللي بتيجي من السيرفر في وقتها؛ تذكيرات الصلاة والقراية بتتحسب على تليفونك.'}</p>
+      <p class="tiny" style="margin:14px 2px 0;color:var(--dim)">مفيش حساب ومفيش رقم تليفون.${inApp ? ' التذكيرات بتتحسب على تليفونك.' : ' التذكيرات بتتحسب على جهازك؛ والتطبيق المثبّت على أندرويد هو اللي بيوصّلها والتطبيق مقفول.'}</p>
     `;
 
     // راجع من إعدادات النظام؟ نعيد الرسم بالحالة الحقيقية
@@ -114,21 +116,20 @@ export async function renderNotify(view) {
     if (allow) allow.onclick = async () => {
       if (inApp) {
         // السماح بياخد وقت على شاشة النظام، فبنستنى النتيجة ونعيد الرسم لما تتغير
-        const before = nativePermission();
-        askNative();
-        let tries = 0;
-        const tick = () => {
-          tries += 1;
-          if (nativePermission() !== before) { syncNative().then(draw).catch(draw); return; }
-          if (tries < 40) setTimeout(tick, 400);
-        };
-        setTimeout(tick, 400);
+        askNow((perm) => {
+          if (perm === 'granted') { toast('تمام، الإشعارات شغالة'); syncNative().then(draw).catch(draw); return; }
+          // أندرويد مابقاش بيسأل (رفض مرتين)؟ نوديه على إعدادات النظام على طول
+          openNativeSettings();
+          draw();
+        });
         return;
       }
       const p = await ask();
       if (p === 'granted') toast('تمام، الإشعارات شغالة');
       draw();
     };
+    const openset = view.querySelector('#openset');
+    if (openset) openset.onclick = () => { openNativeSettings(); toast('افتح الإشعارات من هناك وارجع'); };
     const test = view.querySelector('#test');
     if (test) test.onclick = async () => {
       if (inApp) {

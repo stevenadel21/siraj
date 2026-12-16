@@ -1,27 +1,28 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=223';
-import { icon } from './lib/ui.js?v=223';
-import { esc } from './lib/format.js?v=223';
-import { renderHome } from './screens/home.js?v=223';
-import { renderBible, renderChapters } from './screens/bible.js?v=223';
-import { renderReading } from './screens/reading.js?v=223';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=223';
-import { renderRecorder } from './screens/recorder.js?v=223';
-import { renderNotebook } from './screens/notebook.js?v=223';
-import { renderProgress } from './screens/progress.js?v=223';
-import { renderSettings } from './screens/settings.js?v=223';
-import { renderPlan } from './screens/plan.js?v=223';
-import { renderBackfill } from './screens/backfill.js?v=223';
-import { renderNotify } from './screens/notify.js?v=223';
-import { renderBackup } from './screens/backup.js?v=223';
-import { renderPlans } from './screens/plans.js?v=223';
-import { renderShared } from './screens/shared.js?v=223';
-import { bootNotify } from './lib/notify.js?v=223';
-import { bootPush } from './lib/push.js?v=223';
-import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=223';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=223';
-import { cfg as notifyCfg } from './lib/notify.js?v=223';
-import { maybeStartTour } from './lib/tour.js?v=223';
-import './lib/stats.js?v=223';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=224';
+import { icon } from './lib/ui.js?v=224';
+import { esc } from './lib/format.js?v=224';
+import { renderHome } from './screens/home.js?v=224';
+import { renderBible, renderChapters } from './screens/bible.js?v=224';
+import { renderReading } from './screens/reading.js?v=224';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=224';
+import { renderRecorder } from './screens/recorder.js?v=224';
+import { renderNotebook } from './screens/notebook.js?v=224';
+import { renderProgress } from './screens/progress.js?v=224';
+import { renderSettings } from './screens/settings.js?v=224';
+import { renderPlan } from './screens/plan.js?v=224';
+import { renderBackfill } from './screens/backfill.js?v=224';
+import { renderNotify } from './screens/notify.js?v=224';
+import { renderBackup } from './screens/backup.js?v=224';
+import { renderPlans } from './screens/plans.js?v=224';
+import { renderShared } from './screens/shared.js?v=224';
+import { bootNotify } from './lib/notify.js?v=224';
+import { bootPush } from './lib/push.js?v=224';
+import { syncNative } from './lib/native.js?v=224';
+import { maybeAskNotify } from './lib/notify-ask.js?v=224';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=224';
+import { cfg as notifyCfg } from './lib/notify.js?v=224';
+import { maybeStartTour } from './lib/tour.js?v=224';
+import './lib/stats.js?v=224';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -292,37 +293,6 @@ async function boot() {
 }
 
 boot();
-
-/* طلب الإشعارات في التطبيق: كلمة قبل الطلب، مرة واحدة بس */
-export function maybeAskNotify() {
-  try {
-    if (!inShell() || store.data.notifyAsk) return;
-    if (nativePermission() === 'granted') { store.data.notifyAsk = true; persist(); return; }
-    if (!store.data.onboarded) return; // بنستنى ما يخلص اختيار الأسفار الأول
-    const wrap = document.createElement('div');
-    wrap.className = 'cfx nask-open';
-    wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;background:rgba(0,0,0,.55)';
-    wrap.innerHTML = `
-      <div class="card" style="width:100%;margin:0;border-radius:22px 22px 0 0;padding:20px 18px 26px">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
-          <span style="color:var(--gold)">${icon('bell')}</span>
-          <b style="font-size:17px">التذكيرات</b>
-        </div>
-        <p class="small muted" style="line-height:1.9;margin:0 0 16px">عايزين نفكّرك بآية الصبح ولو لسه مقريتش.</p>
-        <button class="btn btn-gold" id="na-yes" style="width:100%">تمام، فعّل التذكيرات</button>
-        <button class="btn btn-ghost" id="na-no" style="width:100%;margin-top:10px">مش دلوقتي</button>
-      </div>`;
-    document.body.appendChild(wrap);
-    const done = (ask) => {
-      store.data.notifyAsk = true;
-      persist();
-      wrap.remove();
-      if (ask) { askNative(); syncNative().catch(() => {}); }
-    };
-    wrap.querySelector('#na-yes').onclick = () => done(true);
-    wrap.querySelector('#na-no').onclick = () => done(false);
-  } catch (e) { console.warn('notify ask', e); }
-}
 
 /* بنخلي الـSW ينزّل أسفار الخطة بدري، فالقراية تشتغل من غير نت */
 function precachePlanBooks() {

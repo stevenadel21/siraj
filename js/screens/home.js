@@ -1,14 +1,15 @@
-import { watchHour } from '../lib/clock.js?v=223';
-import { maybeStartTour } from '../lib/tour.js?v=223';
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=223';
-import { openBulk } from '../lib/bulk.js?v=223';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=223';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=223';
-import { dailyLine, homeNameSlot } from '../lib/voice.js?v=223';
-import { verseOfDay } from '../lib/verse.js?v=223';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=223';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=223';
-import { shareVerseCard } from '../lib/card.js?v=223';
+import { watchHour } from '../lib/clock.js?v=224';
+import { maybeStartTour } from '../lib/tour.js?v=224';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=224';
+import { openBulk } from '../lib/bulk.js?v=224';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=224';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=224';
+import { dailyLine, homeNameSlot } from '../lib/voice.js?v=224';
+import { verseOfDay } from '../lib/verse.js?v=224';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=224';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=224';
+import { shareVerseCard } from '../lib/card.js?v=224';
+import { homeNotifyRow, wireHomeNotify } from '../lib/notify-ask.js?v=224';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -123,6 +124,8 @@ export async function renderHome(view) {
       <button class="h2-round" id="go-settings" aria-label="الإعدادات">${icon('settings')}</button>
     </header>
 
+    ${homeNotifyRow()}
+
     ${(() => {
       const r = chaptersRead();
       const pct = r.nt / 260;
@@ -173,6 +176,7 @@ export async function renderHome(view) {
   `;
 
   view.querySelector('#go-settings').onclick = () => { location.hash = '#/settings'; };
+  wireHomeNotify(view, () => renderHome(view));
 
   view.querySelectorAll('.td-mark').forEach(btn => {
     btn.onclick = () => {

@@ -4,8 +4,9 @@
    - «تخطي» ظاهر دايمًا، ومفيش أي زرار تاني غير الحاجة نفسها.
    - خلصها أو خطاها = tourDone، ومش بترجع لوحدها تاني أبدًا.
    - اتقفل التطبيق في نصها = tourAt محفوظ، فبتكمّل من نفس الخطوة المرة الجاية. */
-import { store, persist } from './state.js?v=223';
-import { inShell, nativePermission } from './native.js?v=223';
+import { store, persist } from './state.js?v=224';
+import { inShell, nativePermission } from './native.js?v=224';
+import { maybeAskNotify } from './notify-ask.js?v=224';
 
 /* screen: الشاشة اللي الخطوة بتاعتها · sel: الحاجة اللي النور عليها
    tapSel: اللي بيكمّل الخطوة لما يدوس عليه · away: السطر اللي بيقوله يروح فين */
@@ -160,6 +161,8 @@ function finish() {
   store.data.tourDone = true;
   delete store.data.tourAt;
   persist();
+  // الجولة خلصت أو اتخطّت: لو الإشعارات مقفولة، ده الوقت اللي نسأل فيه
+  setTimeout(() => { try { maybeAskNotify(); } catch (e) {} }, 260);
 }
 
 function paint(el, st) {

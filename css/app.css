@@ -809,6 +809,11 @@ html[data-theme="dark"] .h2-verse{background:rgba(14,10,6,.94)}
 .inst-row .ir-t b{color:var(--cream)}
 .inst-row .ir-t span{color:var(--cream-dim)}
 
+/* شريط «التذكيرات واقفة»: سطرين، مش سطر واحد مقصوص */
+.inst-row.nrow-off{white-space:normal;margin:12px 16px 0;min-height:56px;height:auto}
+.inst-row.nrow-off .ir-t{white-space:normal}
+.inst-row.nrow-off .ir-t b{white-space:normal}
+
 .nav{inset-inline:12px;bottom:calc(30px + var(--sab));height:56px;border-radius:18px;
   background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(14px);
   box-shadow:0 20px 40px -26px rgba(0,0,0,.95);padding-bottom:0;overflow:hidden}

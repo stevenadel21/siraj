@@ -1,9 +1,9 @@
 /* الجسر مع تطبيق أندرويد. التطبيق المثبّت بيحقن SirajNative، والتذكيرات
    بتتجدول على التليفون نفسه — مش على المتصفح ومش على سيرفر.
    في المتصفح العادي مفيش SirajNative، فكل الدوال بترجع من غير ما تعمل حاجة. */
-import { cfg, buildReminder, readClock, hm } from './notify.js?v=223';
-import { todayDone } from './state.js?v=223';
-import { dayKey } from './format.js?v=223';
+import { cfg, buildReminder, readClock, hm } from './notify.js?v=224';
+import { todayDone } from './state.js?v=224';
+import { dayKey } from './format.js?v=224';
 
 export function shell() {
   try {
@@ -40,8 +40,11 @@ export async function syncNative(now = new Date()) {
     for (const [kind, t] of plan) {
       if (!t) continue;
       const when = nextAt(t.h, t.mi, now);
-      const rec = await buildReminder(kind, when);
-      items.push({ kind, h: t.h, m: t.mi, title: rec.title, body: rec.body, url: rec.url });
+      // تذكير واحد بيقع مايوقّعش الباقي: كل واحد لوحده
+      try {
+        const rec = await buildReminder(kind, when);
+        items.push({ kind, h: t.h, m: t.mi, title: rec.title, body: rec.body, url: rec.url });
+      } catch (e) {}
     }
     s.setReminders(JSON.stringify({ items }));
     markReadToday();
@@ -79,6 +82,19 @@ export function askNative() {
   try {
     s.requestNotificationPermission();
   } catch (e) {}
+}
+
+/* لما أندرويد مابقاش بيسأل (رفض مرتين)، الطريق الوحيد هو إعدادات النظام */
+export function openNativeSettings() {
+  const s = shell();
+  if (!s) return false;
+  try {
+    if (typeof s.openNotificationSettings !== 'function') return false;
+    s.openNotificationSettings();
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 
 export function testNative(kind) {
