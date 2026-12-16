@@ -58,26 +58,30 @@ function personName() {
     };
     setTimeout(() => fin(''), 1500);
     try {
-      if (!indexedDB || !indexedDB.databases) return fin('');
-      indexedDB.databases().then(list => {
-        if (!list || !list.some(d => d && d.name === 'siraj')) return fin('');
-        const r = indexedDB.open('siraj');
-        r.onerror = () => fin('');
-        r.onsuccess = () => {
-          try {
-            const db = r.result;
-            const g = db.transaction('kv', 'readonly').objectStore('kv').get('app');
-            g.onsuccess = () => {
-              const d = g.result;
-              const nm = d && d.nameSet ? String(d.name || '').trim().slice(0, 40) : '';
-              fin(nm);
-            };
-            g.onerror = () => fin('');
-          } catch (e) {
-            fin('');
-          }
-        };
-      }).catch(() => fin(''));
+      const r = indexedDB.open('siraj', 1);
+      /* لو القاعدة لسه مش موجودة بنعمل نفس المخازن اللي التطبيق بيعملها،
+         علشان ما نسيبش ورانا قاعدة ناقصة تعطّله بعد كده */
+      r.onupgradeneeded = () => {
+        const db = r.result;
+        if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+        if (!db.objectStoreNames.contains('reflections')) db.createObjectStore('reflections', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('saves')) db.createObjectStore('saves', { keyPath: 'id' });
+      };
+      r.onerror = () => fin('');
+      r.onsuccess = () => {
+        try {
+          const db = r.result;
+          const g = db.transaction('kv', 'readonly').objectStore('kv').get('app');
+          g.onsuccess = () => {
+            const d = g.result;
+            const nm = d && d.nameSet ? String(d.name || '').trim().slice(0, 40) : '';
+            fin(nm);
+          };
+          g.onerror = () => fin('');
+        } catch (e) {
+          fin('');
+        }
+      };
     } catch (e) {
       fin('');
     }
