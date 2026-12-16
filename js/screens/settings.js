@@ -1,8 +1,9 @@
-import { icon, toast, themeWipe } from '../lib/ui.js?v=199';
-import { esc, ar } from '../lib/format.js?v=199';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=199';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=199';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=199';
+import { icon, toast, themeWipe } from '../lib/ui.js?v=200';
+import { esc, ar } from '../lib/format.js?v=200';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=200';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=200';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=200';
+import { isMemoryOnly } from '../lib/db.js?v=200';
 
 export async function renderSettings(view) {
   const d = store.data;
