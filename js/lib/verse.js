@@ -5,11 +5,26 @@ function dayKey(d = new Date()) {
   return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 }
 
-export async function versePool() {
-  if (pool) return pool;
-  const res = await fetch('data/verses.json', { cache: 'force-cache' });
-  pool = await res.json();
-  return pool;
+// طلب واحد بس للمجموع: أكتر من شاشة بتطلبه في نفس اللحظة (الرئيسية والإشعارات)،
+// وكان بينزل مرتين على نت ضعيف وبيزاحم الإصحاح اللي المستخدم مستنيه
+let poolPromise = null;
+// بنستنى الجهاز يبقى فاضي (أو ٦ ثواني على الأكثر) قبل ما نطلب المجموع،
+// علشان الإصحاح اللي المستخدم داس عليه يبقى له الأولوية في النت
+function idle() {
+  return new Promise((res) => {
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(() => res(), { timeout: 6000 });
+    else setTimeout(res, 3000);
+  });
+}
+export function versePool() {
+  if (pool) return Promise.resolve(pool);
+  if (!poolPromise) {
+    poolPromise = idle().then(() => fetch('data/verses.json', { cache: 'force-cache' }))
+      .then(r => r.json())
+      .then((j) => { pool = j; return j; })
+      .catch((e) => { poolPromise = null; throw e; });
+  }
+  return poolPromise;
 }
 
 export function dayOfYear(d = new Date()) {

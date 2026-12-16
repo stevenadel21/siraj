@@ -1,15 +1,15 @@
-import { watchHour } from '../lib/clock.js?v=246';
-import { maybeStartTour } from '../lib/tour.js?v=246';
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=246';
-import { openBulk } from '../lib/bulk.js?v=246';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=246';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=246';
-import { dailyLine, homeNameSlot } from '../lib/voice.js?v=246';
-import { verseOfDay, storedVerse } from '../lib/verse.js?v=246';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=246';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=246';
-import { shareVerseCard } from '../lib/card.js?v=246';
-import { homeNotifyRow, wireHomeNotify } from '../lib/notify-ask.js?v=246';
+import { watchHour } from '../lib/clock.js?v=248';
+import { maybeStartTour } from '../lib/tour.js?v=248';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=248';
+import { openBulk } from '../lib/bulk.js?v=248';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=248';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=248';
+import { dailyLine, homeNameSlot } from '../lib/voice.js?v=248';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=248';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=248';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=248';
+import { shareVerseCard } from '../lib/card.js?v=248';
+import { homeNotifyRow, wireHomeNotify } from '../lib/notify-ask.js?v=248';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -282,7 +282,8 @@ export async function renderHome(view) {
   wireVerseCard(v);
   // المجموع بيتنزّل بعد ما الشاشة تكون ظاهرة، والكارت بيتملى لوحده لما يوصل
   if (!v) {
-    verseOfDay().then((late) => {
+    // بنستنى شوية قبل ما نطلب المجموع، علشان لو دخل يقرأ على طول الإصحاح يبقى له الأولوية
+    new Promise((res) => setTimeout(res, 3000)).then(() => verseOfDay()).then((late) => {
       const slot = view.querySelector('#verse-slot');
       if (!slot || !late || !late.t) return;
       const hello = slot.querySelector('.h2-vhello');
