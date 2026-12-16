@@ -1791,7 +1791,10 @@ html[data-font="naskh"]{--read-lh:1.75}
 /* ============================================================
    الرئيسية — شاشة «الصلاة» (تصميم المستخدم، مقاس ٨٧٨ → ٣٩٠)
    ============================================================ */
-.view:has(.ph-hero){padding:0 0 calc(60px + 16px + var(--sab));background:url(../assets/scenes/home-bg.webp) top center/cover no-repeat}
+.view:has(.ph-hero){padding:0 0 calc(60px + 16px + var(--sab));background:url(../assets/scenes/home-bg.webp) top center/cover no-repeat;
+  display:flex;flex-direction:column;min-height:100dvh}
+/* «كمّل من حيث وقفت» يقعد فوق الشريط بالظبط زي تصميمه، مهما كان طول الشاشة */
+.view:has(.ph-hero) .ph-cont{margin-top:auto;margin-bottom:10px}
 .ph-hero{position:relative;height:26.42vw}
 .ph-art{position:relative;line-height:0}
 .ph-art img{display:block;width:100%;height:auto}
@@ -1816,7 +1819,7 @@ html[data-font="naskh"]{--read-lh:1.75}
 .ph-strip-body{position:relative;display:block;padding:15px 26px 26px;text-align:center;
   padding-inline-start:32%;padding-inline-end:34px}
 .ph-ref{display:block;font-size:15.5px;font-weight:700;color:#3A2410;letter-spacing:.1px}
-.ph-vtext{margin:8px 0 0;font-size:13.5px;line-height:1.8;color:#2A1808;font-weight:500;
+.ph-vtext{margin:8px 0 0;font-size:14.5px;line-height:1.75;color:#2A1808;font-weight:500;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ph-bar{position:absolute;inset-inline:24%;bottom:12px;height:6px;border-radius:4px;background:rgba(120,74,30,.2);overflow:hidden}
 .ph-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#E9BC77,#B87724);transition:width .4s ease}
@@ -1831,7 +1834,7 @@ html[data-font="naskh"]{--read-lh:1.75}
 
 /* السطور */
 .ph-row{display:flex;align-items:center;gap:12px;margin:12px 8px 0;padding:0 14px;border-radius:14px;
-  background:linear-gradient(180deg,rgba(44,31,21,.9),rgba(25,17,11,.95));
+  background:linear-gradient(180deg,rgba(42,29,19,.82),rgba(22,15,10,.88));
   border:1px solid rgba(213,182,135,.3);box-shadow:0 8px 20px rgba(0,0,0,.34);
   text-decoration:none;color:inherit}
 .ph-row:active{transform:scale(.994)}
@@ -1845,10 +1848,10 @@ html[data-font="naskh"]{--read-lh:1.75}
   background:linear-gradient(180deg,#F8DCA6,#DFAE68);color:#2A1B06;font-size:14px;font-weight:700}
 .ph-go svg{width:14px;height:14px}
 .ph-acts{flex:none;display:flex;align-items:center;gap:8px}
-.ph-b{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 15px;border-radius:999px;
-  font-size:13px;font-weight:700;text-decoration:none;min-width:52px}
-.ph-ghost{color:#F3D19A;border:1px solid rgba(213,182,135,.55);background:rgba(255,255,255,.02)}
-.ph-solid{background:linear-gradient(180deg,#FBE3B4,#E8B771);color:#2A1B06;border:1px solid transparent}
+.ph-b{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 13px;border-radius:999px;
+  font-size:13px;font-weight:700;text-decoration:none;min-width:48px}
+.ph-ghost{color:#F7DCAE;border:1px solid rgba(230,199,150,.75);background:rgba(255,255,255,.03)}
+.ph-solid{background:linear-gradient(180deg,#FDEBC4,#EAB96C);color:#2A1B06;border:1px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .ph-b svg{width:15px;height:15px}
 .ph-read.done .ph-solid{background:rgba(240,201,138,.14);color:#F3D19A;border-color:rgba(213,182,135,.5)}
 .ph-read.done .ph-txt b{color:#E9D8BC}
@@ -1861,8 +1864,8 @@ html[data-font="naskh"]{--read-lh:1.75}
 .ph-play{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
   background:linear-gradient(180deg,#F8DCA6,#DFAE68);color:#2A1B06;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .ph-play svg{width:16px;height:16px;fill:currentColor;stroke:none;margin-inline-start:2px}
-.ph-route{flex:none;width:54px;height:28px;color:rgba(240,201,138,.7)}
-.ph-route svg{width:100%;height:100%}
+.ph-route{flex:none;width:64px;height:32px;color:rgba(245,208,148,.85)}
+.ph-route svg,.ph-route img{width:100%;height:auto;display:block}
 
 /* المظهر الفاتح: نفس التصميم بورق فاتح */
 html[data-theme="light"] .ph-strip{box-shadow:0 10px 22px rgba(90,60,20,.18)}

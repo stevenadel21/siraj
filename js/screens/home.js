@@ -1,10 +1,10 @@
-import { watchHour } from '../lib/clock.js?v=265';
-import { maybeStartTour } from '../lib/tour.js?v=265';
-import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=265';
-import { icon, toast, haptic, themeWipe } from '../lib/ui.js?v=265';
-import { ar, esc, dayKey } from '../lib/format.js?v=265';
-import { verseOfDay, storedVerse } from '../lib/verse.js?v=265';
-import { refName, bookInfo } from '../lib/bible.js?v=265';
+import { watchHour } from '../lib/clock.js?v=270';
+import { maybeStartTour } from '../lib/tour.js?v=270';
+import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=270';
+import { icon, toast, haptic, themeWipe } from '../lib/ui.js?v=270';
+import { ar, esc, dayKey } from '../lib/format.js?v=270';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=270';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=270';
 
 /* الرئيسية = شاشة «الصلاة» اللي المستخدم بعتها بالظبط.
    مفيش حاجة زيادة عليها: صورة فوق، شريط الآية، «صلاتك دلوقتي»، سطر الصلاة،
@@ -44,8 +44,29 @@ export async function renderHome(view) {
     </div>`;
   }).join('');
 
-  const last = d.last && d.last.book && bookInfo(d.last.book) ? d.last : null;
-  const lastInfo = last ? bookInfo(last.book) : null;
+  /* كمّل من حيث وقفت: آخر مكان قريته، ولو لسه مفيش، أول إصحاح لسه مقروءش —
+     السطر ما يغيبش أبدًا عشان الشاشة تفضل مليانة زي تصميمه */
+  let cont = (d.last && d.last.book && bookInfo(d.last.book)) ? { book: d.last.book, ch: d.last.ch } : null;
+  if (!cont) {
+    for (const t of ['ot', 'nt']) {
+      if (!en.includes(t)) continue;
+      const pp = planFor(t);
+      if (pp && pp.info) { cont = { book: pp.book, ch: pp.ch }; break; }
+    }
+  }
+  const contInfo = cont ? bookInfo(cont.book) : null;
+
+  /* سطر إضافي من اللي جاي، عشان عدد الكروت وكثافة الشاشة تبقى زي صورته */
+  const extra = [];
+  for (const t of ['ot', 'nt']) {
+    if (!en.includes(t)) continue;
+    const pp = planFor(t);
+    if (!pp || !pp.info) continue;
+    let book = pp.book, ch = pp.ch + 1;
+    if (ch > pp.info.chapters) { const nb = nextBookId(book); if (!nb) continue; book = nb; ch = 1; }
+    extra.push({ t, book, ch });
+    break;
+  }
 
   view.innerHTML = `
     <section class="ph-hero">
@@ -74,11 +95,26 @@ export async function renderHome(view) {
     </a>
 
     ${rows}
+    ${extra.map(x => {
+      const info = bookInfo(x.book);
+      if (!info) return '';
+      const ok = isRead(x.book, x.ch);
+      const n = (info.counts && info.counts[x.ch - 1]) || 0;
+      return `<div class="ph-row ph-read ph-next${ok ? ' done' : ''}">
+        <span class="ph-ic"><img src="assets/scenes/${x.t === 'ot' ? 'ic-scroll' : 'ic-cross'}.webp" alt="" width="40" height="40"></span>
+        <span class="ph-txt"><b>${esc(info.name)} ${ar(x.ch)}</b>
+          <span>${x.t === 'ot' ? 'العهد القديم' : 'العهد الجديد'}${n ? ` · ${ar(n)} آية` : ''}</span></span>
+        <span class="ph-acts">
+          <a class="ph-b ph-ghost" href="#/read/${x.book}/${x.ch}">اقرأ</a>
+          <button class="ph-b ph-solid" data-nb="${x.book}" data-nc="${x.ch}" aria-pressed="${ok ? 'true' : 'false'}">${ok ? icon('check') : 'تم'}</button>
+        </span>
+      </div>`;
+    }).join('')}
 
-    ${last ? `<a class="ph-row ph-cont" href="#/read/${last.book}/${last.ch}">
+    ${cont ? `<a class="ph-row ph-cont" href="#/read/${cont.book}/${cont.ch}">
       <span class="ph-play">${icon('play')}</span>
-      <span class="ph-txt"><b>كمّل من حيث وقفت</b><span>${esc(lastInfo.name)} ${ar(last.ch)}</span></span>
-      <span class="ph-route" aria-hidden="true">${icon('route')}</span>
+      <span class="ph-txt"><b>كمّل من حيث وقفت</b><span>${esc(contInfo.name)} ${ar(cont.ch)}</span></span>
+      <span class="ph-route" aria-hidden="true"><img src="assets/scenes/ic-route.webp" alt="" width="64" height="32"></span>
     </a>` : ''}
   `;
 
@@ -102,7 +138,17 @@ export async function renderHome(view) {
     };
   });
 
-  // المظهر: زرار الشمس في الصورة هو نفس زرار المظهر في التطبيق
+  view.querySelectorAll('.ph-b[data-nb]').forEach(btn => {
+    btn.onclick = () => {
+      const b = btn.dataset.nb, c = Number(btn.dataset.nc);
+      if (isRead(b, c)) { unmarkRead(b, c); toast('رجعناها — مش متعلمة خلاص'); }
+      else { markRead(b, c); toast('تمام — اتعلّمت'); }
+      try { haptic(); } catch (e) {}
+      renderHome(view);
+    };
+  });
+
+  // المظهر: زرار الشمس في الصورة هو نفسه زرار المظهر في التطبيق
   const themeBtn = view.querySelector('#ph-theme');
   if (themeBtn) themeBtn.onclick = () => {
     const next = (store.data.theme === 'light') ? 'dark' : 'light';
