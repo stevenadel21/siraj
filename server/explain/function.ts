@@ -224,7 +224,7 @@ Deno.serve(async (req) => {
     if (!verses.length) return { error: 'chapter_not_found' };
     const text = verses.join('\n').slice(0, 12000);
     const g = await generate(key, models, `${bk} ${ch}`, text, CHAPTER_PROMPT(bk, ch, text));
-    if ('error' in g) return { error: g.error };
+    if ('error' in g) return { error: g.error, tried: (g as { tried?: unknown[] }).tried };
     const u = (g.usage || {}) as { promptTokenCount?: number; candidatesTokenCount?: number };
     await sb.from('chapter_explanations').upsert({
       book: bk, chapter: ch, body: g.body, model: g.model, source: 'gemini',
@@ -250,6 +250,8 @@ Deno.serve(async (req) => {
     const made: string[] = [];
     let quotaHit = false;
     let stoppedAt: string | null = null;
+    // آخر سبب فشل، بيترجع مع الرد عشان التيك اللي بعده يعرف ليه اللي قبله ماعملش حاجة
+    let lastError: { error: string; tried?: unknown[] } | null = null;
     const { count: doneBefore } = await sb.from('chapter_explanations').select('*', { count: 'exact', head: true });
     for (const bk of READING_ORDER) {
       if (Date.now() - started > budgetMs || made.length >= maxChapters || quotaHit) break;
@@ -266,15 +268,22 @@ Deno.serve(async (req) => {
         if (have.has(ch)) continue;
         if (Date.now() - started > budgetMs || made.length >= maxChapters) { stoppedAt = `${bk} ${ch}`; break; }
         const r = await genChapter(bk, ch);
-        if (r.error === 'busy') { quotaHit = true; stoppedAt = `${bk} ${ch}`; break; }
-        if (r.error) continue;
+        if (r.error) {
+          // نقص بيانات في المصدر بس هو اللي بنعديه. أي فشل من الموديل (حصة خلصت، مفيش موديل رد)
+          // بيوقف الطابور مكانه — ممنوع نعدّي أصحاح من غير ما نعمله، وإلا الطابور يمشي على الفاضي.
+          if (r.error === 'chapter_text_unavailable' || r.error === 'chapter_not_found') continue;
+          quotaHit = true;
+          lastError = { error: r.error, tried: r.tried };
+          stoppedAt = `${bk} ${ch}`;
+          break;
+        }
         made.push(`${bk} ${ch}`);
       }
       if (stoppedAt) break;
     }
     const { count: doneAfter } = await sb.from('chapter_explanations').select('*', { count: 'exact', head: true });
     return json({
-      made: made.length, madeChapters: made, quotaHit, stoppedAt,
+      made: made.length, madeChapters: made, quotaHit, stoppedAt, lastError,
       chaptersDone: doneAfter || 0, total: 1189, startedFrom: doneBefore || 0,
       ms: Date.now() - started,
     });
