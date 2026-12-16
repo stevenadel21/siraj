@@ -154,7 +154,7 @@ html[data-theme="light"] .stars{opacity:.28}
   color:var(--dim);font-size:10.5px;font-weight:600;position:relative;transition:color .2s}
 .nav a.on{color:var(--gold)}
 .nav a.on::before{content:"";position:absolute;top:0;width:26px;height:2px;border-radius:0 0 3px 3px;background:var(--gold)}
-.nav svg{width:23px;height:23px}
+.nav svg{width:25px;height:25px}
 
 .tabs{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin:6px 0 16px}
 .tabs button{flex:1;height:40px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--muted);transition:all .2s var(--ease)}
@@ -1787,3 +1787,106 @@ html[data-font="naskh"]{--read-lh:1.75}
 .cg-laurel.start{transform:scaleX(-1)}
 .cg-heart{margin:12px 0 0;font-size:13px;color:#E8D3AC;display:inline-flex;align-items:center;gap:7px}
 .cg-heart-ic{color:#E4B667;font-size:13px}
+
+/* ============================================================
+   الرئيسية — شاشة «الصلاة» (تصميم المستخدم، مقاس ٨٧٨ → ٣٩٠)
+   ============================================================ */
+.view:has(.ph-hero){padding:0 0 calc(60px + 16px + var(--sab));background:url(../assets/scenes/home-bg.webp) top center/cover no-repeat}
+.ph-hero{position:relative;height:26.42vw}
+.ph-art{position:relative;line-height:0}
+.ph-art img{display:block;width:100%;height:auto}
+.ph-hit{position:absolute;background:transparent;border:0;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.ph-hit-set{inset-inline-end:6.8%;top:10.8%;width:8.6%;height:34.5%}
+.ph-hit-bell{inset-inline-start:7.2%;top:7.8%;width:9.2%;height:35.3%}
+.ph-hit:active{background:rgba(255,255,255,.08)}
+
+/* شريط الآية: ورق بلون الرق + شريط علامة + فن الصليب على اليمين + شريط تقدم */
+.ph-strip{position:relative;display:block;margin:5px 8px 0;border-radius:15px;overflow:hidden;isolation:isolate;
+  min-height:105px;text-decoration:none;color:#2A1808;
+  background:linear-gradient(168deg,#F9DEB6 0%,#F2C99B 52%,#E7B78A 100%);
+  border:1px solid rgba(122,74,34,.42);
+  box-shadow:0 12px 26px rgba(0,0,0,.5),inset 0 0 44px rgba(120,70,20,.16)}
+.ph-strip-art{position:absolute;inset-block:0;inset-inline-start:0;width:29%;
+  background:url(../assets/scenes/verse-art.webp) center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(to left,#000 55%,rgba(0,0,0,.5) 80%,transparent);mask-image:linear-gradient(to left,#000 55%,rgba(0,0,0,.5) 80%,transparent)}
+.ph-ribbon{position:absolute;top:-1px;inset-inline-end:16px;width:22px;height:42px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#F3C783,#B2741F);color:#FFF6E4;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.ph-ribbon svg{width:11px;height:11px;margin-top:-7px;stroke-width:2}
+.ph-strip-body{position:relative;display:block;padding:15px 26px 26px;text-align:center;
+  padding-inline-start:32%;padding-inline-end:34px}
+.ph-ref{display:block;font-size:15.5px;font-weight:700;color:#3A2410;letter-spacing:.1px}
+.ph-vtext{margin:8px 0 0;font-size:13.5px;line-height:1.8;color:#2A1808;font-weight:500;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ph-bar{position:absolute;inset-inline:24%;bottom:12px;height:6px;border-radius:4px;background:rgba(120,74,30,.2);overflow:hidden}
+.ph-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#E9BC77,#B87724);transition:width .4s ease}
+
+/* «صلاتك دلوقتي» */
+.ph-lead{text-align:start;padding:0 8px;margin-top:28px}
+.ph-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 15px 6px 13px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(46,32,22,.94),rgba(26,18,12,.96));
+  border:1px solid rgba(213,182,135,.34);color:#EFC98A;font-size:13px;font-weight:700}
+.ph-chip svg{width:16px;height:16px;opacity:1;stroke-width:2.6}
+.ph-chip img{width:22px;height:auto;display:block}
+
+/* السطور */
+.ph-row{display:flex;align-items:center;gap:12px;margin:12px 8px 0;padding:0 14px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(44,31,21,.9),rgba(25,17,11,.95));
+  border:1px solid rgba(213,182,135,.3);box-shadow:0 8px 20px rgba(0,0,0,.34);
+  text-decoration:none;color:inherit}
+.ph-row:active{transform:scale(.994)}
+.ph-ic{flex:none;width:40px;height:40px;display:grid;place-items:center;color:#F6CF88}
+.ph-ic svg{width:32px;height:32px;filter:drop-shadow(0 0 9px rgba(245,195,115,.45))}
+.ph-ic img{width:36px;height:auto;display:block;filter:drop-shadow(0 0 8px rgba(245,190,110,.35))}
+.ph-txt{flex:1;min-width:0;text-align:right}
+.ph-txt b{display:block;font-size:18px;font-weight:700;color:#FBF2E2;line-height:1.25}
+.ph-txt span{display:block;margin-top:3px;font-size:11.5px;color:#E3B778}
+.ph-go{flex:none;display:inline-flex;align-items:center;gap:5px;padding:9px 15px;border-radius:999px;
+  background:linear-gradient(180deg,#F8DCA6,#DFAE68);color:#2A1B06;font-size:14px;font-weight:700}
+.ph-go svg{width:14px;height:14px}
+.ph-acts{flex:none;display:flex;align-items:center;gap:8px}
+.ph-b{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 15px;border-radius:999px;
+  font-size:13px;font-weight:700;text-decoration:none;min-width:52px}
+.ph-ghost{color:#F3D19A;border:1px solid rgba(213,182,135,.55);background:rgba(255,255,255,.02)}
+.ph-solid{background:linear-gradient(180deg,#FBE3B4,#E8B771);color:#2A1B06;border:1px solid transparent}
+.ph-b svg{width:15px;height:15px}
+.ph-read.done .ph-solid{background:rgba(240,201,138,.14);color:#F3D19A;border-color:rgba(213,182,135,.5)}
+.ph-read.done .ph-txt b{color:#E9D8BC}
+
+/* ارتفاعات السطور مقاسة من صورته: صلاة ٧٧ · قراية ٦٨ · كمّل ٥٢ */
+.ph-pray{min-height:77px;margin-top:51px}
+.ph-read{min-height:68px}
+.ph-cont{min-height:52px}
+/* «كمّل من حيث وقفت» */
+.ph-play{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,#F8DCA6,#DFAE68);color:#2A1B06;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.ph-play svg{width:16px;height:16px;fill:currentColor;stroke:none;margin-inline-start:2px}
+.ph-route{flex:none;width:54px;height:28px;color:rgba(240,201,138,.7)}
+.ph-route svg{width:100%;height:100%}
+
+/* المظهر الفاتح: نفس التصميم بورق فاتح */
+html[data-theme="light"] .ph-strip{box-shadow:0 10px 22px rgba(90,60,20,.18)}
+html[data-theme="light"] .ph-chip{background:linear-gradient(180deg,#FFF8EC,#F3E3C8);border-color:rgba(150,105,35,.35);color:#8A5A18}
+html[data-theme="light"] .ph-row{background:linear-gradient(180deg,#FFFCF5,#F7EEDC);border-color:rgba(150,105,35,.28);box-shadow:0 6px 16px rgba(90,60,20,.12)}
+html[data-theme="light"] .ph-txt b{color:#33220E}
+html[data-theme="light"] .ph-txt span{color:#8A5A18}
+html[data-theme="light"] .ph-ic{color:#B27A22}
+html[data-theme="light"] .ph-read.done .ph-solid{background:rgba(192,139,44,.12);color:#8A5A18}
+html[data-theme="light"] .ph-read.done .ph-txt b{color:#5C4426}
+
+/* شريط التنقل العايم زي التصميم */
+.nav{inset-inline:10px;bottom:calc(16px + var(--sab));height:60px;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(42,29,19,.97),rgba(18,12,8,.99));
+  border:1px solid rgba(213,182,135,.28);box-shadow:0 12px 30px rgba(0,0,0,.55);
+  display:flex;align-items:stretch;padding:0}
+.nav a{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;font-size:11.5px;font-weight:700;color:#C6AE86;text-decoration:none;background:none}
+.nav a + a{background-image:linear-gradient(rgba(213,182,135,0),rgba(213,182,135,.22) 22%,rgba(213,182,135,.22) 78%,rgba(213,182,135,0));
+  background-repeat:no-repeat;background-size:1px 54%;background-position:right center}
+.nav a.on{color:#F5D49C}
+.nav a.on::after{content:"";position:absolute;bottom:6px;width:30px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,#F8DCA6,#C08B2C);box-shadow:0 0 8px rgba(240,190,110,.5)}
+.nav svg{width:25px;height:25px}
+html[data-theme="light"] .nav{background:linear-gradient(180deg,#FFFCF5,#F2E6D0);border-color:rgba(150,105,35,.3)}
+html[data-theme="light"] .nav a{color:#7A6440}
+html[data-theme="light"] .nav a.on{color:#9A6416}

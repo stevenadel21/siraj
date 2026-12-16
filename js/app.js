@@ -1,30 +1,30 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=260';
-import { icon } from './lib/ui.js?v=260';
-import { esc } from './lib/format.js?v=260';
-import { renderHome } from './screens/home.js?v=260';
-import { renderBible, renderChapters } from './screens/bible.js?v=260';
-import { renderReading } from './screens/reading.js?v=260';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=260';
-import { renderRecorder } from './screens/recorder.js?v=260';
-import { renderNotebook } from './screens/notebook.js?v=260';
-import { renderProgress } from './screens/progress.js?v=260';
-import { renderSettings } from './screens/settings.js?v=260';
-import { renderPlan } from './screens/plan.js?v=260';
-import { renderBackfill } from './screens/backfill.js?v=260';
-import { renderNotify } from './screens/notify.js?v=260';
-import { renderBackup } from './screens/backup.js?v=260';
-import { renderPlans } from './screens/plans.js?v=260';
-import { renderShared } from './screens/shared.js?v=260';
-import { renderExplain } from './screens/explain.js?v=260';
-import { renderSearch, renderFather } from './screens/search.js?v=260';
-import { bootNotify } from './lib/notify.js?v=260';
-import { bootPush } from './lib/push.js?v=260';
-import { syncNative } from './lib/native.js?v=260';
-import { maybeAskNotify } from './lib/notify-ask.js?v=260';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=260';
-import { cfg as notifyCfg } from './lib/notify.js?v=260';
-import { maybeStartTour } from './lib/tour.js?v=260';
-import './lib/stats.js?v=260';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=265';
+import { icon } from './lib/ui.js?v=265';
+import { esc } from './lib/format.js?v=265';
+import { renderHome } from './screens/home.js?v=265';
+import { renderBible, renderChapters } from './screens/bible.js?v=265';
+import { renderReading } from './screens/reading.js?v=265';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=265';
+import { renderRecorder } from './screens/recorder.js?v=265';
+import { renderNotebook } from './screens/notebook.js?v=265';
+import { renderProgress } from './screens/progress.js?v=265';
+import { renderSettings } from './screens/settings.js?v=265';
+import { renderPlan } from './screens/plan.js?v=265';
+import { renderBackfill } from './screens/backfill.js?v=265';
+import { renderNotify } from './screens/notify.js?v=265';
+import { renderBackup } from './screens/backup.js?v=265';
+import { renderPlans } from './screens/plans.js?v=265';
+import { renderShared } from './screens/shared.js?v=265';
+import { renderExplain } from './screens/explain.js?v=265';
+import { renderSearch, renderFather } from './screens/search.js?v=265';
+import { bootNotify } from './lib/notify.js?v=265';
+import { bootPush } from './lib/push.js?v=265';
+import { syncNative } from './lib/native.js?v=265';
+import { maybeAskNotify } from './lib/notify-ask.js?v=265';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=265';
+import { cfg as notifyCfg } from './lib/notify.js?v=265';
+import { maybeStartTour } from './lib/tour.js?v=265';
+import './lib/stats.js?v=265';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -34,10 +34,10 @@ const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
    (من اليمين للشمال، واليوم في النص). «الأغنية» كانت غلطة في التصميم وأصلها «الأجبية»،
    و«تقصي» أصلها «تقدمي» — والكنيسة في الشريط هي الأجبية زي شاشة الساعة اللي بعتها. */
 const NAV = [
-  { key: 'notebook', href: '#/notebook', label: 'مذكراتي', icon: 'notebook' },
   { key: 'bible', href: '#/bible', label: 'الإنجيل', icon: 'book' },
-  { key: 'home', href: '#/', label: 'اليوم', icon: 'home' },
   { key: 'agpeya', href: '#/agpeya', label: 'الأجبية', icon: 'church' },
+  { key: 'home', href: '#/', label: 'اليوم', icon: 'home' },
+  { key: 'notebook', href: '#/notebook', label: 'مذكراتي', icon: 'notebook' },
   { key: 'progress', href: '#/progress', label: 'تقدمي', icon: 'progress' },
 ];
 

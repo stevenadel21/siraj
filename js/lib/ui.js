@@ -1,4 +1,4 @@
-import { esc, ar } from './format.js?v=260';
+import { esc, ar } from './format.js?v=265';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
@@ -31,6 +31,10 @@ export const icons = {
   church: S('<path d="M12 2.6v3.4M10.6 4.2h2.8"/><path d="M12 6 6.6 9.6h10.8z"/><path d="M8.2 9.6v3.2h7.6V9.6"/><path d="M4.6 20.6v-6.2a2.6 2.6 0 0 1 5.2 0v6.2M14.2 20.6v-6.2a2.6 2.6 0 0 1 5.2 0v6.2"/><path d="M2.6 20.6h18.8"/>'),
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>',
   bookOpen: S('<path d="M3.6 5.4h5.2a3 3 0 0 1 3 3v10a2.6 2.6 0 0 0-2.6-2.6H3.6z"/><path d="M20.4 5.4h-5.2a3 3 0 0 0-3 3v10a2.6 2.6 0 0 1 2.6-2.6h5.6z"/>'),
+  crescent: S('<path d="M20.2 15.6A8.3 8.3 0 0 1 9.6 4.4 8.5 8.5 0 1 0 20.2 15.6z" fill="currentColor" stroke="none"/><path d="M16 5.2l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z" fill="currentColor" stroke="none"/><path d="M19.4 10.4l.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4z" fill="currentColor" stroke="none"/>'),
+  scroll: S('<path d="M7.6 4.6h9a2.4 2.4 0 0 1 0 4.8H8.8"/><path d="M8.8 9.4h7.6a2.4 2.4 0 0 1 2.4 2.4v5.2a2 2 0 0 1-2 2H6.6a2 2 0 0 1-2-2V7a2.4 2.4 0 0 1 3-2.4"/><path d="M10.2 13.4h4.4M10.2 16.2h3.2"/>'),
+  route: S('<path d="M3.2 18.6c2.8 0 3.4-4.8 6.4-4.8s3.4 4.4 6.4 4.4" stroke-dasharray="2 2.6"/><path d="M18.4 5.2a2.8 2.8 0 0 1 2.8 2.8c0 2.2-2.8 4.6-2.8 4.6s-2.8-2.4-2.8-4.6a2.8 2.8 0 0 1 2.8-2.8z"/>'),
+  list: S('<path d="M6.2 7.4h11.6M7.6 12h10.4M9 16.6h9.4"/>'),
 };
 /* العلامة (اللهب والجرن) — ليها viewBox بتاعها، مش ٢٤ */
 const MARK_FULL = 'M48 10C54.6 23 63 31 63 40.5 63 48.6 56.6 54.5 48 54.5 39.4 54.5 33 48.6 33 40.5 33 31 41.4 23 48 10ZM19 61H77C77 75 65 84 48 84 31 84 19 75 19 61ZM35 88.5H61A2.5 2.5 0 0 1 61 93.5H35A2.5 2.5 0 0 1 35 88.5Z';
