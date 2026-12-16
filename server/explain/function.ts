@@ -10,6 +10,8 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 type Req = {
   book?: string; chapter?: number; verse?: number; text?: string; ref?: string;
   probe?: string; warm?: { book?: string; chapter?: number; from?: number; budgetMs?: number };
+  chapterExplain?: { book?: string; chapter?: number };
+  queue?: { budgetMs?: number; maxChapters?: number };
 };
 
 const CORS = {
@@ -23,6 +25,23 @@ const json = (body: unknown, status = 200) =>
     status,
     headers: { 'content-type': 'application/json; charset=utf-8', ...CORS },
   });
+
+// ترتيب القراءة: اللي هو فيه والكتب اللي حواليه الأول، وبعدين باقي الكتاب المقدس بترتيبه
+const CANON = ['GEN','EXO','LEV','NUM','DEU','JOS','JDG','RUT','1SA','2SA','1KI','2KI','1CH','2CH','EZR','NEH','EST','JOB','PSA','PRO','ECC','SNG','ISA','JER','LAM','EZK','DAN','HOS','JOL','AMO','OBA','JON','MIC','NAM','HAB','ZEP','HAG','ZEC','MAL','MAT','MRK','LUK','JHN','ACT','ROM','1CO','2CO','GAL','EPH','PHP','COL','1TH','2TH','1TI','2TI','TIT','PHM','HEB','JAS','1PE','2PE','1JN','2JN','3JN','JUD','REV'];
+const PRIORITY = ['JHN','MAT','MRK','LUK','PSA','ROM','HEB','PRO','GEN','ACT','1CO','2CO'];
+const READING_ORDER = [...PRIORITY.filter((b, i, a) => a.indexOf(b) === i), ...CANON];
+
+const CHAPTER_PROMPT = (name: string, chapter: number, text: string) => `أنت بتشرح الكتاب المقدس لشاب مصري.
+الأصحاح: ${name} ${chapter}
+النص:
+${text}
+
+اكتب شرح للأصحاح كله بالعامية المصرية البسيطة:
+- ٦ لـ ٨ جمل قصيرة.
+- ابدأ بفكرة الأصحاح الأساسية، وبعدين أهم اللي فيه، وبعدين إيه اللي يقوله للي بيقراه النهاردة.
+- من غير اقتباسات لأي أب من الكنيسة، ومن غير نسبة كلام لحد.
+- متخترعش تفاصيل تاريخية مش في النص.
+- اكتب بالعربي بس، ومن غير عناوين ولا نقاط مرقمة.`;
 
 const PROMPT = (ref: string, text: string) => `أنت بتشرح الكتاب المقدس لشاب مصري.
 الآية: «${text}»
@@ -44,7 +63,7 @@ const MODEL_ORDER = (preferred?: string) =>
 
 type Gen = { body: string; model: string; usage: unknown } | { error: string; tried: unknown[] };
 
-async function generate(key: string, models: string[], ref: string, text: string): Promise<Gen> {
+async function generate(key: string, models: string[], ref: string, text: string, prompt?: string): Promise<Gen> {
   const tried: { model: string; status: number; detail: string }[] = [];
   // التفكير مطفّي: بيكلّف خمس أضعاف وبيقطع الشرح. الموديلات الصغيرة بترفض الخيار ده،
   // فبنجرب من غيره لو رجّعت «invalid argument».
@@ -53,7 +72,7 @@ async function generate(key: string, models: string[], ref: string, text: string
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: PROMPT(ref, text) }] }],
+        contents: [{ role: 'user', parts: [{ text: prompt || PROMPT(ref, text) }] }],
         generationConfig: thinking
           ? { temperature: 0.6, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } }
           : { temperature: 0.6, maxOutputTokens: 2048 },
@@ -188,6 +207,89 @@ Deno.serve(async (req) => {
       book, chapter, verses: verses.length, alreadyCached: have.size,
       made: made.length, madeVerses: made.slice(0, 60), failed: failed.slice(0, 20),
       nextFrom, ms: Date.now() - started,
+    });
+  }
+
+  // شرح أصحاح كامل — بيتحفظ في chapter_explanations
+  const genChapter = async (bk: string, ch: number) => {
+    const { data: have } = await sb.from('chapter_explanations')
+      .select('body').eq('book', bk).eq('chapter', ch).maybeSingle();
+    if (have && have.body) return { cached: true, body: have.body };
+    let verses: string[] = [];
+    try {
+      const r = await fetch(`https://stevenadel21.github.io/siraj/data/bible/books/${bk}.json`, { cache: 'no-store' });
+      const all = await r.json();
+      verses = (all?.[ch - 1] || []).map((t: unknown) => String(t || ''));
+    } catch { return { error: 'chapter_text_unavailable' }; }
+    if (!verses.length) return { error: 'chapter_not_found' };
+    const text = verses.join('\n').slice(0, 12000);
+    const g = await generate(key, models, `${bk} ${ch}`, text, CHAPTER_PROMPT(bk, ch, text));
+    if ('error' in g) return { error: g.error };
+    const u = (g.usage || {}) as { promptTokenCount?: number; candidatesTokenCount?: number };
+    await sb.from('chapter_explanations').upsert({
+      book: bk, chapter: ch, body: g.body, model: g.model, source: 'gemini',
+      prompt_tokens: u.promptTokenCount || 0, output_tokens: u.candidatesTokenCount || 0,
+    }, { onConflict: 'book,chapter' });
+    return { cached: false, body: g.body, model: g.model, usage: g.usage };
+  };
+
+  if (body.chapterExplain) {
+    const bk = String(body.chapterExplain.book || '').toUpperCase().slice(0, 4);
+    const ch = Number(body.chapterExplain.chapter);
+    if (!bk || !ch) return json({ error: 'chapterExplain needs book and chapter' }, 400);
+    const r = await genChapter(bk, ch);
+    if (r.error) return json(r, r.error === 'busy' ? 503 : 502);
+    return json(r);
+  }
+
+  // الطابور: بيمشي على الكتاب المقدس بالترتيب، بيوقف لو جوجل قال خلصت الحصة
+  if (body.queue) {
+    const budgetMs = Math.min(Math.max(Number(body.queue.budgetMs) || 50000, 5000), 90000);
+    const maxChapters = Math.min(Math.max(Number(body.queue.maxChapters) || 12, 1), 40);
+    const started = Date.now();
+    const made: string[] = [];
+    let quotaHit = false;
+    let stoppedAt: string | null = null;
+    const { count: doneBefore } = await sb.from('chapter_explanations').select('*', { count: 'exact', head: true });
+    for (const bk of READING_ORDER) {
+      if (Date.now() - started > budgetMs || made.length >= maxChapters || quotaHit) break;
+      let total = 0;
+      try {
+        const r = await fetch(`https://stevenadel21.github.io/siraj/data/bible/books/${bk}.json`, { cache: 'no-store' });
+        const all = await r.json();
+        total = Array.isArray(all) ? all.length : 0;
+      } catch { continue; }
+      if (!total) continue;
+      const { data: rows } = await sb.from('chapter_explanations').select('chapter').eq('book', bk);
+      const have = new Set((rows || []).map((x: { chapter: number }) => Number(x.chapter)));
+      for (let ch = 1; ch <= total; ch++) {
+        if (have.has(ch)) continue;
+        if (Date.now() - started > budgetMs || made.length >= maxChapters) { stoppedAt = `${bk} ${ch}`; break; }
+        const r = await genChapter(bk, ch);
+        if (r.error === 'busy') { quotaHit = true; stoppedAt = `${bk} ${ch}`; break; }
+        if (r.error) continue;
+        made.push(`${bk} ${ch}`);
+      }
+      if (stoppedAt) break;
+    }
+    const { count: doneAfter } = await sb.from('chapter_explanations').select('*', { count: 'exact', head: true });
+    return json({
+      made: made.length, madeChapters: made, quotaHit, stoppedAt,
+      chaptersDone: doneAfter || 0, total: 1189, startedFrom: doneBefore || 0,
+      ms: Date.now() - started,
+    });
+  }
+
+  if (body.probe === 'stats') {
+    const { count } = await sb.from('chapter_explanations').select('*', { count: 'exact', head: true });
+    const { data: rows } = await sb.from('chapter_explanations').select('prompt_tokens, output_tokens');
+    let pin = 0, pout = 0;
+    for (const r of (rows || []) as { prompt_tokens: number; output_tokens: number }[]) {
+      pin += Number(r.prompt_tokens || 0); pout += Number(r.output_tokens || 0);
+    }
+    return json({
+      chaptersDone: count || 0, total: 1189, promptTokens: pin, outputTokens: pout,
+      costUsd: +(pin * 0.30 / 1e6 + pout * 2.50 / 1e6).toFixed(6),
     });
   }
 

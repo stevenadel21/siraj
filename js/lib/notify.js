@@ -6,12 +6,12 @@
    - التطبيق مقفول: بنسيب للمتصفح موعد جاهز، وPeriodic Background Sync
      بيصحّي الـSW أقرب فرصة يسمح بيها (مرة أو مرتين في اليوم)، فبيوصل
      لو لسه في وقته. لو فات وقته، مابنبعتهوش متأخر. */
-import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=240';
-import { verseOfDay, storedVerse } from './verse.js?v=240';
-import { dailyLine } from './voice.js?v=240';
-import { ar, dayKey, ya, withYa } from './format.js?v=240';
-import { bookInfo } from './bible.js?v=240';
-import { kvGet, kvSet } from './db.js?v=240';
+import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=242';
+import { verseOfDay, storedVerse } from './verse.js?v=242';
+import { dailyLine } from './voice.js?v=242';
+import { ar, dayKey, ya, withYa } from './format.js?v=242';
+import { bookInfo } from './bible.js?v=242';
+import { kvGet, kvSet } from './db.js?v=242';
 
 export const DEFAULTS = {
   verse: { on: true, at: '07:00' },
@@ -20,6 +20,26 @@ export const DEFAULTS = {
 };
 
 export const KINDS = ['verse', 'prayer', 'read'];
+
+/* لما نص التذكيرات أو مواعيدها تتغير، زوّد الرقم ده: أي جدول قديم بيتلغى
+   وأول فتحة بعد كده بتعيد الجدولة بالنص الجديد، من غير ما يحتاج تثبيت جديد. */
+export const SCHED_VERSION = 2;
+
+/* جوّه تطبيق أندرويد؟ التطبيق المثبّت بيحقن SirajNative، وساعتها الجدولة
+   بتاعت التليفون هي الوحيدة — مسار المتصفح بيقف خالص عشان مفيش إشعار مكرر. */
+export function inShellNow() {
+  try { return Boolean(typeof window !== 'undefined' && window.SirajNative); } catch (e) { return false; }
+}
+
+/* بصمة المواعيد المفعّلة: لو اتغيرت، الجدول القديم مايتنفذش */
+function schedKey() {
+  const c = cfg();
+  return JSON.stringify([
+    ['verse', c.verse.on, c.verse.at],
+    ['prayer', c.prayer.on, c.prayer.at],
+    ['read', c.read.on, readClock().time],
+  ]);
+}
 
 const WIN = { verse: 300, prayer: 240, read: 1440 };
 
@@ -33,6 +53,9 @@ export function cfg() {
 export function setCfg(next) {
   store.data.notify = next;
   persist();
+  // المواعيد اتغيرت: الجدول القديم بيتشال والجديد بيتكتب في نفس اللحظة
+  try { kvSet('reminder', null).catch(() => {}); } catch (e) {}
+  if (!inShellNow()) { try { primeBackground().catch(() => {}); } catch (e) {} }
 }
 
 export function hm(v) {
@@ -182,6 +205,7 @@ async function show(rec) {
 
 /* بيبعت أي تذكير وقته جه وهو لسه مابعتش */
 export async function runDue(now = new Date()) {
+  if (inShellNow()) return [];
   const kinds = due(now);
   if (!kinds.length) return [];
   const sent = [];
@@ -195,6 +219,7 @@ export async function runDue(now = new Date()) {
 
 /* بيسيب للمتصفح موعد جاهز علشان يقدر يبعته والتطبيق مقفول */
 export async function primeBackground(now = new Date()) {
+  if (inShellNow()) return null;
   if (permission() !== 'granted') return null;
   const c = cfg();
   const cands = [];
@@ -211,7 +236,12 @@ export async function primeBackground(now = new Date()) {
   cands.sort((a, b) => a.when - b.when);
   const first = cands[0];
   const rec = await buildReminder(first.kind, first.when);
-  const payload = Object.assign({ at: first.when.toISOString(), windowMin: WIN[first.kind] || 240 }, rec);
+  const payload = Object.assign({
+    at: first.when.toISOString(),
+    windowMin: WIN[first.kind] || 240,
+    ver: SCHED_VERSION,
+    cfgKey: schedKey(),
+  }, rec);
   await kvSet('reminder', payload);
   return payload;
 }
@@ -230,6 +260,7 @@ async function mergeSwSends(now = new Date()) {
 }
 
 export async function registerBackground() {
+  if (inShellNow()) return false;
   try {
     if (!('serviceWorker' in navigator) || !('periodicSync' in ServiceWorkerRegistration.prototype)) return false;
     const reg = await navigator.serviceWorker.ready;
@@ -248,9 +279,41 @@ export async function registerBackground() {
 }
 
 let timer = null;
+
+/* قشرة أندرويد: بنشيل أي جدول كان متسجّل من المتصفح قبل كده،
+   عشان الجهاز اللي كان مشترك في كروم مايفضلش عنده منبهات قديمة */
+async function standDownBrowserPath() {
+  if (timer) { clearInterval(timer); timer = null; }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    if (reg && reg.periodicSync && reg.periodicSync.unregister) {
+      try { await reg.periodicSync.unregister('siraj-reminders'); } catch (e) {}
+    }
+  } catch (e) {}
+  try { await kvSet('reminder', null); } catch (e) {}
+}
+
+/* لو الجدول المحفوظ من نسخة قديمة أو بنص قديم، بنلغيه فورًا وبنجدول من جديد */
+async function rescheduleIfStale() {
+  if (inShellNow()) return false;
+  let rec = null;
+  try { rec = await kvGet('reminder'); } catch (e) { rec = null; }
+  if (!rec) return false;
+  const stale = rec.ver !== SCHED_VERSION || rec.cfgKey !== schedKey();
+  if (!stale) return false;
+  try { await kvSet('reminder', null); } catch (e) {}
+  try { await primeBackground(); } catch (e) {}
+  return true;
+}
+
 export async function bootNotify() {
   if (!supported()) return;
+  // جوّه التطبيق المثبّت: التليفون هو اللي بيجدول، والمتصفح بيقف تمامًا
+  if (inShellNow()) { await standDownBrowserPath(); return; }
   try { await mergeSwSends(); } catch (e) {}
+  // الجدول القديم بيتشال ويتكتب من جديد حتى لو الإذن اتغير،
+  // عشان نص قديم مايفضلش متسجّل على الجهاز
+  try { await rescheduleIfStale(); } catch (e) {}
   if (permission() === 'granted') {
     runDue().catch(() => {});
     registerBackground().catch(() => {});
