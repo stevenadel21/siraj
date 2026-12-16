@@ -1906,16 +1906,16 @@ html[data-theme="light"] .nav a.on{color:#9A6416}
 .ix-toggle button svg{width:17px;height:17px}
 .ix-toggle button.on{background:linear-gradient(180deg,#C98A3C,#8A5A2B);color:#1A1206}
 .ix-list{display:grid;gap:10px;padding-bottom:8px}
-.ix-row{display:flex;align-items:center;gap:10px;height:59px;padding:0 10px 0 6px;
-  border-radius:26px;background:var(--card);border:1px solid var(--ds-line);text-decoration:none;
-  transition:transform .16s var(--ease)}
+.ix-row{display:flex;align-items:center;gap:10px;height:59px;padding:0 0 0 6px;
+  border-radius:26px;background:rgba(24,15,10,.46);border:1px solid rgba(213,182,135,.22);text-decoration:none;
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:transform .16s var(--ease)}
 .ix-row:active{transform:scale(.985)}
-.ix-art{flex:none;width:96px;height:100%;display:grid;place-items:center}
-.ix-medal{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ds-gold-hi);
-  background:radial-gradient(circle at 50% 36%, #6B4620 0%, #3A2410 46%, #1B1008 78%, #120B05 100%);
-  border:1px solid rgba(213,182,135,.42);
-  box-shadow:inset 0 0 20px rgba(243,217,176,.16), inset 0 1px 0 rgba(243,217,176,.22), 0 6px 14px -8px rgba(0,0,0,.95)}
-.ix-art svg{width:26px;height:26px}
+.ix-art{flex:none;width:96px;height:100%;display:grid;place-items:center;color:var(--ds-gold-hi);
+  border-radius:0 26px 26px 0;
+  background:radial-gradient(120% 140% at 70% 20%, #6A4520 0%, #3B2411 42%, #1D1208 78%, #140C06 100%);
+  box-shadow:inset 0 0 22px rgba(243,217,176,.14), inset 1px 0 0 rgba(243,217,176,.10)}
+.ix-art svg{width:30px;height:30px}
+
 .ix-txt{flex:1;min-width:0;text-align:right}
 .ix-name{display:block;font-size:17px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ix-sub{display:block;font-size:12px;color:var(--muted);margin-top:3px}

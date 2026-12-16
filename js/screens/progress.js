@@ -1,8 +1,8 @@
-import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=279';
-import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=279';
-import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=279';
-import { openBulk } from '../lib/bulk.js?v=279';
-import { covenantSection } from '../lib/covenant.js?v=279';
+import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=280';
+import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=280';
+import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=280';
+import { openBulk } from '../lib/bulk.js?v=280';
+import { covenantSection } from '../lib/covenant.js?v=280';
 
 export async function renderProgress(view) {
   const d = store.data;

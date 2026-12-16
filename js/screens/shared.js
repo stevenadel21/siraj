@@ -1,6 +1,6 @@
-import { icon, toast } from '../lib/ui.js?v=279';
-import { esc, num } from '../lib/format.js?v=279';
-import { decode, shareCard } from '../lib/share.js?v=279';
+import { icon, toast } from '../lib/ui.js?v=280';
+import { esc, num } from '../lib/format.js?v=280';
+import { decode, shareCard } from '../lib/share.js?v=280';
 
 /* صفحة التأمل اللي بتتفتح من اللينك — مابتقراش أي حاجة من الجهاز */
 export async function renderShared(view, code) {
