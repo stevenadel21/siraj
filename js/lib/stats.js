@@ -13,6 +13,9 @@ const GAP = 30 * 60 * 1000; /* نفس الفتحة لو رجع في أقل من 
    صفوف أمريكا في الإحصائيات كل مرة بنختبر الموقع الحقيقي. */
 function automated() {
   try {
+    /* أي فحص آلي بيفتح الرابط بـ ?verify=1: بنسيبه من غير صف، حتى لو المتصفح
+       مخبّي إنه بيتحكم فيه برنامج */
+    if (/(^|[?&])verify=1(&|$)/.test(location.search)) return true;
     if (navigator.webdriver) return true;
     const ua = String(navigator.userAgent || '');
     if (/HeadlessChrome|PhantomJS|Playwright|Puppeteer/i.test(ua)) return true;

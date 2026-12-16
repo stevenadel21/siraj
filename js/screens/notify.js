@@ -1,10 +1,10 @@
-import { icon, toast } from '../lib/ui.js?v=228';
-import { store } from '../lib/state.js?v=228';
-import { ar } from '../lib/format.js?v=228';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=228';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=228';
-import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings, scheduleTest } from '../lib/native.js?v=228';
-import { askNow } from '../lib/notify-ask.js?v=228';
+import { icon, toast } from '../lib/ui.js?v=229';
+import { store } from '../lib/state.js?v=229';
+import { ar } from '../lib/format.js?v=229';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=229';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=229';
+import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings, scheduleTest } from '../lib/native.js?v=229';
+import { askNow } from '../lib/notify-ask.js?v=229';
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
