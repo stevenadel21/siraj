@@ -1,12 +1,12 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=211';
-import { openBulk } from '../lib/bulk.js?v=211';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=211';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=211';
-import { dailyLine, homeNameSlot } from '../lib/voice.js?v=211';
-import { verseOfDay } from '../lib/verse.js?v=211';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=211';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=211';
-import { shareVerseCard } from '../lib/card.js?v=211';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=212';
+import { openBulk } from '../lib/bulk.js?v=212';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=212';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=212';
+import { dailyLine, homeNameSlot } from '../lib/voice.js?v=212';
+import { verseOfDay } from '../lib/verse.js?v=212';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=212';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=212';
+import { shareVerseCard } from '../lib/card.js?v=212';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -288,6 +288,8 @@ export async function renderHome(view) {
       const draw = () => {
         if (step === 0) {
           wrap.innerHTML = `<div class="ob-card ob-name">
+            <b class="ob-q">اسمك إيه؟</b>
+            <span class="ob-qs">عشان نكلّمك باسمك في التطبيق</span>
             <input id="ob-name" class="ob-input" placeholder="اسمك" maxlength="24"
                    autocomplete="off" autocapitalize="words" enterkeyhint="done">
             <button class="btn btn-gold" id="ob-name-go">يلا بينا</button>

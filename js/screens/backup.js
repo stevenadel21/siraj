@@ -1,7 +1,7 @@
-import { icon, toast } from '../lib/ui.js?v=211';
-import { ar, dateLong } from '../lib/format.js?v=211';
-import { store, persist, initStore } from '../lib/state.js?v=211';
-import { kvSet, put, clear } from '../lib/db.js?v=211';
+import { icon, toast } from '../lib/ui.js?v=212';
+import { ar, dateLong } from '../lib/format.js?v=212';
+import { store, persist, initStore } from '../lib/state.js?v=212';
+import { kvSet, put, clear } from '../lib/db.js?v=212';
 
 function stamp(d = new Date()) {
   const p = n => String(n).padStart(2, '0');
