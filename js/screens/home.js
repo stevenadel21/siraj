@@ -1,10 +1,10 @@
-import { watchHour } from '../lib/clock.js?v=295';
-import { maybeStartTour } from '../lib/tour.js?v=295';
-import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=295';
-import { icon, toast, haptic, themeWipe } from '../lib/ui.js?v=295';
-import { ar, esc, dayKey } from '../lib/format.js?v=295';
-import { verseOfDay, storedVerse } from '../lib/verse.js?v=295';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=295';
+import { watchHour } from '../lib/clock.js?v=300';
+import { maybeStartTour } from '../lib/tour.js?v=300';
+import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=300';
+import { icon, toast, haptic, themeWipe } from '../lib/ui.js?v=300';
+import { ar, esc, dayKey } from '../lib/format.js?v=300';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=300';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=300';
 
 /* الرئيسية = شاشة «الصلاة» اللي المستخدم بعتها بالظبط.
    مفيش حاجة زيادة عليها: صورة فوق، شريط الآية، «صلاتك دلوقتي»، سطر الصلاة،
@@ -56,16 +56,18 @@ export async function renderHome(view) {
   }
   const contInfo = cont ? bookInfo(cont.book) : null;
 
-  /* سطر إضافي من اللي جاي، عشان عدد الكروت وكثافة الشاشة تبقى زي صورته */
+  /* سطرين قراية وبس، زي تصميمه: سطر لكل عهد، وممنوع نفس السفر مرتين في الاتنين.
+     لو عهد واحد بس شغّال، السطر التاني بيبقى السفر اللي بعده — عشان يفضلوا سفرين مختلفين. */
   const extra = [];
-  for (const t of ['ot', 'nt']) {
-    if (!en.includes(t)) continue;
+  if (order.length < 2) {
+    const t = order[0] || (en.includes('nt') ? 'nt' : 'ot');
     const pp = planFor(t);
-    if (!pp || !pp.info) continue;
-    let book = pp.book, ch = pp.ch + 1;
-    if (ch > pp.info.chapters) { const nb = nextBookId(book); if (!nb) continue; book = nb; ch = 1; }
-    extra.push({ t, book, ch });
-    break;
+    if (pp && pp.info) {
+      let book = pp.book, ch = pp.ch + 1;
+      if (ch > pp.info.chapters) { const nb = nextBookId(book); if (nb) { book = nb; ch = 1; } }
+      if (book === pp.book) { const nb = nextBookId(book); if (nb) { book = nb; ch = 1; } }
+      if (book !== pp.book) extra.push({ t, book, ch });
+    }
   }
 
   view.innerHTML = `
