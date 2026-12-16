@@ -1,7 +1,7 @@
-import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=197';
-import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=197';
-import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=197';
-import { openBulk } from '../lib/bulk.js?v=197';
+import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=198';
+import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=198';
+import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=198';
+import { openBulk } from '../lib/bulk.js?v=198';
 
 export async function renderProgress(view) {
   const d = store.data;

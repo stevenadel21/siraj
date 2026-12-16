@@ -1,8 +1,8 @@
-import { icon, toast, themeWipe } from '../lib/ui.js?v=197';
-import { esc, ar } from '../lib/format.js?v=197';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=197';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=197';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=197';
+import { icon, toast, themeWipe } from '../lib/ui.js?v=198';
+import { esc, ar } from '../lib/format.js?v=198';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=198';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=198';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=198';
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -191,9 +191,19 @@ export async function renderSettings(view) {
   };
 
   const startDownload = () => {
-    if (!precacheAll()) { toast('افتح التطبيق تاني وجرّب'); return; }
+    // أول فتحة ممكن الـSW ميكونش مسك الصفحة لسه، فبنستنى الـready ونبعت تاني
     store.data.offlineWanted = true;
     persist();
+    if (!precacheAll()) {
+      const kick = () => { try { precacheAll(); } catch (e) {} };
+      try { navigator.serviceWorker.ready.then(kick).catch(() => {}); } catch (e) {}
+      setTimeout(kick, 1500);
+      setTimeout(() => {
+        if (offlineBtn && offlineBtn.textContent.trim() === 'بيتنزّل…' && !navigator.serviceWorker.controller) {
+          toast('افتح التطبيق تاني وجرّب');
+        }
+      }, 6000);
+    }
     if (offlineBtn) { offlineBtn.disabled = true; offlineBtn.textContent = 'بيتنزّل…'; }
     if (offlinePoll) clearInterval(offlinePoll);
     offlinePoll = setInterval(() => { paintOffline(); }, 1500);
