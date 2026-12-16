@@ -1926,3 +1926,31 @@ html[data-theme="light"] .nav a.on{color:#9A6416}
    بدل ما يفضل مرسوم وراها ويبلع اللمسات. */
 body.no-nav .nav{display:none}
 .ob-wrap{padding-bottom:calc(16px + var(--sab))}
+
+/* زرار «تم»: الكلمة ثابتة والشكل مايتغيرش تحت الصباع، العلامة بس هي اللي بتزيد */
+.ph-b{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.ph-b.is-done{background:var(--gold-soft);border-color:rgba(216,169,79,.55);color:var(--gold)}
+.ph-b.is-done svg{width:14px;height:14px;stroke-width:2.4}
+
+/* أيام الصلاة على تقدمي — نفس لغة الذهب اللي فوق */
+.pray-days .pd-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:6px}
+.pd-day{display:grid;justify-items:center;gap:6px;padding:9px 4px 7px;border-radius:13px;
+  background:rgba(24,15,10,.42);border:1px solid var(--ds-line)}
+.pd-day.on{background:linear-gradient(180deg,rgba(201,138,60,.30),rgba(120,74,28,.18));
+  border-color:rgba(213,182,135,.55);box-shadow:inset 0 0 14px rgba(243,217,176,.12)}
+.pd-day.today{outline:1px solid rgba(243,217,176,.45);outline-offset:1px}
+.pd-w{font-size:10px;color:var(--muted)}
+.pd-m{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(213,182,135,.30)}
+.pd-day.on .pd-m{background:linear-gradient(180deg,#F3D9B0,#C98A3C);border-color:transparent;color:#1A1206}
+.pd-m svg{width:13px;height:13px;stroke-width:2.6}
+.pd-m i{width:6px;height:6px;border-radius:50%;background:rgba(213,182,135,.28)}
+.pd-n{font-size:11px;font-weight:700;color:var(--gold)}
+.pd-day:not(.on) .pd-n{color:var(--dim)}
+
+/* كروت تقدمي الكبيرة: نفس لغة الذهب بدل الأسود المسطح */
+.hero-figure{background:linear-gradient(180deg,rgba(38,24,14,.72),rgba(18,12,8,.62));
+  border:1px solid rgba(213,182,135,.34);
+  box-shadow:inset 0 0 24px rgba(243,217,176,.07),0 14px 30px -22px rgba(0,0,0,.9)}
+.hero-figure .cap b{color:var(--ds-gold-hi)}
+.hero-figure .big{color:var(--ds-gold-hi)}
+.hero-figure svg{color:var(--gold)}

@@ -1,10 +1,10 @@
-import { watchHour } from '../lib/clock.js?v=280';
-import { maybeStartTour } from '../lib/tour.js?v=280';
-import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=280';
-import { icon, toast, haptic, themeWipe } from '../lib/ui.js?v=280';
-import { ar, esc, dayKey } from '../lib/format.js?v=280';
-import { verseOfDay, storedVerse } from '../lib/verse.js?v=280';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=280';
+import { watchHour } from '../lib/clock.js?v=281';
+import { maybeStartTour } from '../lib/tour.js?v=281';
+import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=281';
+import { icon, toast, haptic, themeWipe } from '../lib/ui.js?v=281';
+import { ar, esc, dayKey } from '../lib/format.js?v=281';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=281';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=281';
 
 /* الرئيسية = شاشة «الصلاة» اللي المستخدم بعتها بالظبط.
    مفيش حاجة زيادة عليها: صورة فوق، شريط الآية، «صلاتك دلوقتي»، سطر الصلاة،
@@ -39,7 +39,7 @@ export async function renderHome(view) {
         <span>${t === 'ot' ? 'العهد القديم' : 'العهد الجديد'}${n ? ` · ${ar(n)} آية` : ''}</span></span>
       <span class="ph-acts">
         <a class="ph-b ph-ghost" href="#/read/${pt.book}/${pt.ch}">اقرأ</a>
-        <button class="ph-b ph-solid" data-t="${t}" aria-pressed="${ok ? 'true' : 'false'}" aria-label="${ok ? 'شيل علامة إنك قريتها' : 'علّم إنك قريتها'}">${ok ? icon('check') : 'تم'}</button>
+        <button class="ph-b ph-solid${ok ? ' is-done' : ''}" data-t="${t}" aria-pressed="${ok ? 'true' : 'false'}" aria-label="${ok ? 'شيل علامة إنك قريتها' : 'علّم إنك قريتها'}">${ok ? icon('check') : ''}<span>تم</span></button>
       </span>
     </div>`;
   }).join('');
@@ -106,7 +106,7 @@ export async function renderHome(view) {
           <span>${x.t === 'ot' ? 'العهد القديم' : 'العهد الجديد'}${n ? ` · ${ar(n)} آية` : ''}</span></span>
         <span class="ph-acts">
           <a class="ph-b ph-ghost" href="#/read/${x.book}/${x.ch}">اقرأ</a>
-          <button class="ph-b ph-solid" data-nb="${x.book}" data-nc="${x.ch}" aria-pressed="${ok ? 'true' : 'false'}">${ok ? icon('check') : 'تم'}</button>
+          <button class="ph-b ph-solid${ok ? ' is-done' : ''}" data-nb="${x.book}" data-nc="${x.ch}" aria-pressed="${ok ? 'true' : 'false'}">${ok ? icon('check') : ''}<span>تم</span></button>
         </span>
       </div>`;
     }).join('')}
@@ -127,11 +127,11 @@ export async function renderHome(view) {
       if (isRead(pt.book, pt.ch)) {
         unmarkRead(pt.book, pt.ch);
         restorePlanPos(t, pt.book, pt.ch);
-        toast('رجعناها — مش متعلمة خلاص');
+        toast('اتشالت');
       } else {
         markRead(pt.book, pt.ch);
         advancePlanPastRead(t);
-        toast('تمام — اتعلّمت');
+        toast('اتعلّمت');
       }
       try { haptic(); } catch (e) {}
       renderHome(view);
@@ -141,8 +141,8 @@ export async function renderHome(view) {
   view.querySelectorAll('.ph-b[data-nb]').forEach(btn => {
     btn.onclick = () => {
       const b = btn.dataset.nb, c = Number(btn.dataset.nc);
-      if (isRead(b, c)) { unmarkRead(b, c); toast('رجعناها — مش متعلمة خلاص'); }
-      else { markRead(b, c); toast('تمام — اتعلّمت'); }
+      if (isRead(b, c)) { unmarkRead(b, c); toast('اتشالت'); }
+      else { markRead(b, c); toast('اتعلّمت'); }
       try { haptic(); } catch (e) {}
       renderHome(view);
     };

@@ -1,10 +1,10 @@
-import { icon } from '../lib/ui.js?v=280';
-import { esc, ar, num, dateLine } from '../lib/format.js?v=280';
+import { icon } from '../lib/ui.js?v=281';
+import { esc, ar, num, dateLine } from '../lib/format.js?v=281';
 
 /* المرجع بيتعرض بأرقام عربية وبفاصلة عربية */
 const refAr = r => num(r).replace(/,/g, '،');
-import { bookInfo } from '../lib/bible.js?v=280';
-import { dateKey, shift, inRange, loadDay, loadMeta, loadSynaxarium, daysBetween, RANGE } from '../lib/church.js?v=280';
+import { bookInfo } from '../lib/bible.js?v=281';
+import { dateKey, shift, inRange, loadDay, loadMeta, loadSynaxarium, daysBetween, RANGE } from '../lib/church.js?v=281';
 
 function longDate(key) {
   const d = new Date(key + 'T12:00:00');

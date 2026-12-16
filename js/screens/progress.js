@@ -1,14 +1,26 @@
-import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=280';
-import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=280';
-import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=280';
-import { openBulk } from '../lib/bulk.js?v=280';
-import { covenantSection } from '../lib/covenant.js?v=280';
+import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=281';
+import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=281';
+import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=281';
+import { openBulk } from '../lib/bulk.js?v=281';
+import { covenantSection } from '../lib/covenant.js?v=281';
 
 export async function renderProgress(view) {
   const d = store.data;
   const st = streak();
   const read = chaptersRead();
   const prayed = prayedToday();
+
+
+  // آخر سبع أيام صلاة من البيانات الحقيقية: يوم صلّى عليه علامة، ويوم لأ عليه فاضي
+  const WEEK = ['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const prayDays = [];
+  for (let i = 6; i >= 0; i--) {
+    const k = daysAgoKey(i);
+    const hours = (d.prayed && d.prayed[k]) || [];
+    const dt = new Date(); dt.setDate(dt.getDate() - i);
+    prayDays.push({ i, k, n: hours.length, wd: WEEK[dt.getDay()], today: i === 0 });
+  }
+  const prayedCount = prayDays.filter(x => x.n > 0).length;
 
   const otPct = read.ot / 929;
   const ntPct = read.nt / 260;
@@ -50,6 +62,20 @@ export async function renderProgress(view) {
       </div>
       <div class="big">${ar(read.ot)} من ${ar(929)} إصحاح</div>
       <div class="sub">${otPct > 0 ? 'الهيكل بيتعبأ مع كل إصحاح تخلصه' : 'لسه مفيش إصحاح من العهد القديم'}</div>
+    </section>
+
+
+    <section class="card pray-days" style="margin-top:16px">
+      <div class="card-head"><span class="card-title">أيام الصلاة · آخر ٧ أيام</span>
+        <span class="badge">${ar(prayedCount)} من ${ar(7)}</span></div>
+      <div class="pd-strip">
+        ${prayDays.map(x => `<div class="pd-day${x.n ? ' on' : ''}${x.today ? ' today' : ''}">
+          <span class="pd-w">${x.wd}</span>
+          <span class="pd-m">${x.n ? icon('check') : '<i></i>'}</span>
+          <span class="pd-n">${x.n ? ar(x.n) : '—'}</span>
+        </div>`).join('')}
+      </div>
+      <p class="tiny muted" style="margin:12px 0 0">اليوم اللي صلّيت فيه ساعة واحدة على الأقل بيتعلّم بعلامة، واليوم اللي فاتك بيفضل فاضي.</p>
     </section>
 
     <div class="kpis">
