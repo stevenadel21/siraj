@@ -1599,3 +1599,24 @@ html[data-font="naskh"]{--read-lh:1.75}
 .view.paged .endnote a,.view.paged .endnote .lk-t{color:#6B4420}
 .view.paged .endnote .btn.btn-gold{color:#2A1B06}
 .view.paged .rd-hero .chapnum{font-family:'Noto Naskh Arabic',Amiri,serif;font-weight:700}
+.view.paged .paper{filter:none;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.view.paged .paper::before{
+  content:"";position:absolute;inset:0;z-index:0;border-radius:10px;
+  background:linear-gradient(178deg,#F8DAB6 0%,#F3D0A4 46%,#EBC491 100%);
+  box-shadow:0 26px 46px -18px rgba(0,0,0,.85), inset 0 0 26px rgba(150,100,45,.28);
+  filter:url(#torn);
+}
+.view.paged .paper-scroll{position:relative;z-index:1}
+.view.paged .scripture{
+  font-family:var(--read-font);font-weight:var(--read-weight,400);
+  font-size:calc(var(--read-size) * var(--fs));line-height:var(--read-lh);
+  color:#1A0E05;text-shadow:none;
+}
+.view.paged .scripture .v{text-shadow:none}
+.view.paged .desk{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.view.paged .paper{flex:0 0 auto;height:auto;max-height:none}
+.view.paged .endnote{background:none;border:0}
+.view.paged .endnote,.view.paged .endnote .small,.view.paged .endnote .muted,
+.view.paged .endnote .lk-t,.view.paged .endnote .lk-s{color:#6B4420!important}
+.view.paged .endnote .btn{background:rgba(255,246,228,.5);border:1px solid rgba(138,90,43,.4);color:#5A3A18!important}
+.view.paged .endnote .btn.btn-gold{background:linear-gradient(180deg,#F3D79E,#D2A04A);color:#2A1B06!important}
