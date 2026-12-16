@@ -6,12 +6,12 @@
    - التطبيق مقفول: بنسيب للمتصفح موعد جاهز، وPeriodic Background Sync
      بيصحّي الـSW أقرب فرصة يسمح بيها (مرة أو مرتين في اليوم)، فبيوصل
      لو لسه في وقته. لو فات وقته، مابنبعتهوش متأخر. */
-import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=229';
-import { verseOfDay } from './verse.js?v=229';
-import { dailyLine } from './voice.js?v=229';
-import { ar, dayKey, ya, withYa } from './format.js?v=229';
-import { bookInfo } from './bible.js?v=229';
-import { kvGet, kvSet } from './db.js?v=229';
+import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=230';
+import { verseOfDay, storedVerse } from './verse.js?v=230';
+import { dailyLine } from './voice.js?v=230';
+import { ar, dayKey, ya, withYa } from './format.js?v=230';
+import { bookInfo } from './bible.js?v=230';
+import { kvGet, kvSet } from './db.js?v=230';
 
 export const DEFAULTS = {
   verse: { on: true, at: '07:00' },
@@ -56,21 +56,20 @@ export function readClock() {
   return { h: t.hour, mi: 0, label: t.label, time: t.time };
 }
 
-function clip(s, n) {
-  const t = String(s || '').replace(/\s+/g, ' ').trim();
-  return t.length > n ? `${t.slice(0, n - 1)}…` : t;
+/* نص الآية ممكن يكون جوّه علامات تنصيص أصلًا، فمابنحطّهاش مرتين */
+function quoted(t) {
+  const s = String(t || '').trim();
+  return /[\u00ab\u00bb]/.test(s) ? s : `\u00ab${s}\u00bb`;
 }
 
 export async function buildReminder(kind, when = new Date()) {
   if (kind === 'verse') {
-    const v = await verseOfDay(when);
+    const v = storedVerse(when) || await verseOfDay(when);
     const b = bookInfo(v.b);
-    const who = (store.data.name || '').trim();
-    const hello = when.getHours() < 12 ? 'صباح الخير' : 'مساء الخير';
     return {
       kind,
-      title: who ? (dailyLine('verseNotify', who, when) || hello) : hello,
-      body: `«${clip(v.t, 150)}» — ${b ? b.name : v.b} ${ar(v.c)}:${ar(v.v)}`,
+      title: 'آية النهاردة',
+      body: `${quoted(v.t)} — ${b ? b.name : v.b} ${ar(v.c)}:${ar(v.v)}`,
       url: `./#/read/${v.b}/${v.c}`,
       tag: 'siraj-verse',
     };

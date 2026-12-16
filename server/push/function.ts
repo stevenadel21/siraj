@@ -58,9 +58,11 @@ Deno.serve(async (req) => {
     if (minute < row.minute || minute >= row.minute + 15) continue;
 
     const v = verses[(dayIndex + row.hour) % verses.length];
+    // نص الآية ممكن يكون جوّه علامات تنصيص أصلًا، فمابنحطّهاش مرتين
+    const quoted = /[«»]/.test(v.t) ? v.t : `«${v.t}»`;
     const payload = JSON.stringify({
       title: 'آية النهاردة',
-      body: `«${v.t}» — ${v.book} ${v.c}:${v.v}`,
+      body: `${quoted} — ${v.book} ${v.c}:${v.v}`,
       url: `./#/read/${v.b}/${v.c}`,
       tag: 'siraj-verse',
     });
