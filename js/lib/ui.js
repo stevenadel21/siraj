@@ -1,4 +1,4 @@
-import { esc, ar } from './format.js?v=205';
+import { esc, ar } from './format.js?v=206';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
@@ -81,16 +81,36 @@ export function ringSvg(pct, size = 44) {
     </svg><span class="pct">${ar(Math.round(pct * 100))}٪</span></div>`;
 }
 
+/* آخر نسبة ظهرت لكل شكل: الحركة بتحصل لما الرقم يتغيّر بس.
+   على أول فتحة (مفيش نسبة قبلها) بيطلع مرة واحدة من الصفر — زي المية وهي بتعلى. */
+let lastCrossPct = null;
+let lastTemplePct = null;
+
+function riseRect(w, h, pct, prev) {
+  const p = Math.max(0, Math.min(1, Number(pct) || 0));
+  const fill = p * h;
+  const fromFill = (prev === null ? 0 : Math.max(0, Math.min(1, Number(prev) || 0))) * h;
+  let reduce = false;
+  try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  const moving = !reduce && (prev === null || Math.abs(fromFill - fill) > 0.5);
+  const anim = moving
+    ? `<animate attributeName="y" from="${(h - fromFill).toFixed(2)}" to="${(h - fill).toFixed(2)}" dur="0.9s" fill="freeze" calcMode="spline" keySplines="0.22 0.61 0.36 1" keyTimes="0;1"/>`
+    : '';
+  return `<rect x="0" y="${(h - fill).toFixed(2)}" width="${w}" height="${fill.toFixed(2)}">${anim}</rect>`;
+}
+
 /* الصليب الممتد — بيتعبأ من تحت لفوق */
 export function crossFigure(pct, size = 150) {
-  const h = 160, fillH = Math.max(0, Math.min(1, pct)) * h;
+  const h = 160;
   const id = 'cx' + Math.random().toString(36).slice(2, 7);
+  const rect = riseRect(120, h, pct, lastCrossPct);
+  lastCrossPct = Math.max(0, Math.min(1, Number(pct) || 0));
   return `<svg viewBox="0 0 120 160" width="${size}" height="${size * 160 / 120}" aria-hidden="true">
     <defs>
       <linearGradient id="${id}g" x1="0" y1="1" x2="0" y2="0">
         <stop offset="0" stop-color="#C4933C"/><stop offset="1" stop-color="#EDCC8C"/>
       </linearGradient>
-      <clipPath id="${id}c"><rect x="0" y="0" width="120" height="${h}" style="transform:translateY(${(1 - Math.max(0, Math.min(1, pct))) * h}px);transition:transform .9s cubic-bezier(.22,.61,.36,1)"/></clipPath>
+      <clipPath id="${id}c">${rect}</clipPath>
     </defs>
     <path d="M50 8h20v34h42v18H70v92H50V60H8V42h42z" fill="url(#${id}g)" clip-path="url(#${id}c)" opacity=".92"/>
     <path d="M50 8h20v34h42v18H70v92H50V60H8V42h42z" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity=".55"/>
@@ -99,15 +119,17 @@ export function crossFigure(pct, size = 150) {
 
 /* الهيكل — بيتعبأ من تحت لفوق */
 export function templeFigure(pct, size = 150) {
-  const h = 150, fillH = Math.max(0, Math.min(1, pct)) * h;
+  const h = 150;
   const id = 'tp' + Math.random().toString(36).slice(2, 7);
+  const rect = riseRect(160, h, pct, lastTemplePct);
+  lastTemplePct = Math.max(0, Math.min(1, Number(pct) || 0));
   const body = 'M80 6v12M74 10h12M56 52a24 24 0 0 1 48 0zM56 52h48v10H56zM24 62a16 16 0 0 1 32 0zM104 62a16 16 0 0 1 32 0zM24 62h112v76H24z';
   return `<svg viewBox="0 0 160 150" width="${size}" height="${size * 150 / 160}" aria-hidden="true">
     <defs>
       <linearGradient id="${id}g" x1="0" y1="1" x2="0" y2="0">
         <stop offset="0" stop-color="#C4933C"/><stop offset="1" stop-color="#EDCC8C"/>
       </linearGradient>
-      <clipPath id="${id}c"><rect x="0" y="0" width="160" height="${h}" style="transform:translateY(${(1 - Math.max(0, Math.min(1, pct))) * h}px);transition:transform .9s cubic-bezier(.22,.61,.36,1)"/></clipPath>
+      <clipPath id="${id}c">${rect}</clipPath>
     </defs>
     <path d="${body}" fill="url(#${id}g)" clip-path="url(#${id}c)" opacity=".92"/>
     <path d="${body}" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity=".55"/>

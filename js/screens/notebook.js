@@ -1,9 +1,9 @@
-import { icon, toast, emptyState } from '../lib/ui.js?v=205';
-import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=205';
-import { store, removeSave, removeReflection, hideRemoteReflection } from '../lib/state.js?v=205';
-import { deleteRemoteReflection } from '../lib/reflections.js?v=205';
-import { bookInfo, refName } from '../lib/bible.js?v=205';
-import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=205';
+import { icon, toast, emptyState } from '../lib/ui.js?v=206';
+import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=206';
+import { store, removeSave, removeReflection, hideRemoteReflection } from '../lib/state.js?v=206';
+import { deleteRemoteReflection } from '../lib/reflections.js?v=206';
+import { bookInfo, refName } from '../lib/bible.js?v=206';
+import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=206';
 
 const COLORS = { g: '#C89A3E', gr: '#4E7A57', b: '#3E6486', w: '#8A7A63' };
 
@@ -72,7 +72,7 @@ export async function renderNotebook(view) {
         ${s.note ? `<div class="mynote">${esc(s.note)}</div>` : ''}
         <div class="foot"><span>${esc(info ? info.name : '')}</span></div>
       </div>`;
-    }).join('') : emptyState('bookmark', 'الدفتر لسه فاضي', 'دوس على أي آية في القراية واحفظها هنا');
+    }).join('') : emptyState('bookmark', withYa('الدفتر لسه فاضي', store.data.name), 'دوس على أي آية في القراية واحفظها هنا');
 
     const refsHtml = refs.length ? refs.map(r => `<div class="note-item" data-id="${esc(r.id)}">
         <div class="top">
@@ -86,7 +86,7 @@ export async function renderNotebook(view) {
         ${r.text ? `<div class="txt" style="font-family:Plex,sans-serif;font-size:14px;line-height:1.8">${esc(r.text)}</div>` : ''}
         ${r.kind === 'voice' ? `<div class="audioslot" data-id="${esc(r.id)}"></div>` : ''}
         <div class="foot"><span>${esc(dateLine(new Date(r.at)))}</span>${r.dur ? `<span>· ${duration(r.dur)}</span>` : ''}</div>
-      </div>`).join('') : emptyState('pen', withYa('مفيش تأملات لسه', store.data.name), 'من أي إصحاح اضغط «أضف تأملك» وسجّل صوتك');
+      </div>`).join('') : emptyState('pen', withYa('مفيش تأملات لسه', store.data.name), 'من أي إصحاح اضغط «قل تأملك» وسجّل صوتك');
 
     view.innerHTML = `
       <div class="pagehead">
