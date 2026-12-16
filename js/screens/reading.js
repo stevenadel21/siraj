@@ -1,13 +1,13 @@
-import { dailyLine } from '../lib/voice.js?v=295';
-import { icon, toast, haptic } from '../lib/ui.js?v=295';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=295';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=295';
-import { lukaFor } from '../lib/luka.js?v=295';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=295';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS } from '../lib/state.js?v=295';
-import { shareVerseCard } from '../lib/card.js?v=295';
-import { warmChapter, verbatimFor } from '../lib/explain.js?v=295';
-import { takeFindTarget } from '../lib/search.js?v=295';
+import { dailyLine } from '../lib/voice.js?v=300';
+import { icon, toast, haptic } from '../lib/ui.js?v=300';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=300';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=300';
+import { lukaFor } from '../lib/luka.js?v=300';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=300';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS } from '../lib/state.js?v=300';
+import { shareVerseCard } from '../lib/card.js?v=300';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=300';
+import { takeFindTarget } from '../lib/search.js?v=300';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -85,7 +85,8 @@ async function loadQuiz(bookId, ch) {
 }
 
 function quizHtml(qs) {
-  return `<div class="quiz" id="quiz-box" hidden>
+  return `<div class="quiz" id="quiz-box">
+      <p class="qz-h">أسئلة الإصحاح</p>
       <div class="quiz-in">
         ${qs.map((q, i) => `<div class="qz" data-i="${i}">
           <p class="qz-q">${esc(q.q)}</p>
@@ -150,7 +151,6 @@ export async function renderReading(view, bookId, ch) {
       <div class="rule"></div>
       <button class="mark-read${done ? ' on' : ''}" id="mark-read">${done ? `${icon('check')} مقروء` : 'علّم كمقروء'}</button>
       <div class="chapend chapend-top">
-        <button class="ce ce-q" type="button">${icon('book')} الأسئلة</button>
         <a class="ce" href="#/rec/${bookId}/${ch}">${icon('pen')} قل تأملك</a>
         <button class="ce ce-t" type="button">${icon('lamp')} التفسير</button>
       </div>
@@ -211,7 +211,6 @@ export async function renderReading(view, bookId, ch) {
           ${folio}
           <div class="endnote">
             <div class="chapend">
-              <button class="ce ce-q" type="button">الأسئلة</button>
               <a class="ce" href="#/rec/${bookId}/${ch}">قل تأملك</a>
               <button class="ce ce-t" type="button">التفسير</button>
             </div>
@@ -407,15 +406,7 @@ export async function renderReading(view, bookId, ch) {
       if (a) idxWrap.hidden = true;
     };
 
-    // الأسئلة: نفس التلات أزرار موجودة تحت عنوان الإصحاح وفي آخر الإصحاح — الاتنين لازم يفتحوا
-    const openQuiz = async () => {
-      let dq = view.querySelector('.quiz');
-      if (!dq) { try { await mountQuiz(); } catch (e) {} dq = view.querySelector('.quiz'); }
-      if (!dq) { toast('الأسئلة لسه مش جاهزة للإصحاح ده'); return; }
-      dq.hidden = false;
-      dq.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    view.querySelectorAll('.ce-q').forEach(b => { b.onclick = openQuiz; });
+    // الأسئلة بقت جزء من الإصحاح: بتتحمّل وتظهر لوحدها، مفيش زرار بيفتحها
     view.querySelectorAll('.ce-t').forEach(b => { b.onclick = () => {
       const lkEl = view.querySelector('#luka-slot');
       if (lkEl) lkEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
