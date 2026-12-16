@@ -20,12 +20,16 @@ export async function cacheStatus() {
   }
 }
 
-export function onWifi() {
+/* الاتصال مش محدود؟ (مفيش توفير بيانات والسرعة 4G أو أحسن)
+   ملاحظة: كروم بيقول '4g' على الواي فاي وعلى LTE كمان، فده معناه تنزيل تلقائي
+   على بيانات الموبايل لو مش مفعّل توفير البيانات. */
+export function unmetered() {
   try {
     const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
     if (!c) return false;
     if (c.saveData) return false;
-    return c.type === 'wifi';
+    const t = c.effectiveType;
+    return t === '4g' || t === '5g';
   } catch (e) {
     return false;
   }

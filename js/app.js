@@ -1,25 +1,25 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=200';
-import { icon } from './lib/ui.js?v=200';
-import { esc } from './lib/format.js?v=200';
-import { renderHome } from './screens/home.js?v=200';
-import { renderBible, renderChapters } from './screens/bible.js?v=200';
-import { renderReading } from './screens/reading.js?v=200';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=200';
-import { renderRecorder } from './screens/recorder.js?v=200';
-import { renderNotebook } from './screens/notebook.js?v=200';
-import { renderProgress } from './screens/progress.js?v=200';
-import { renderSettings } from './screens/settings.js?v=200';
-import { renderPlan } from './screens/plan.js?v=200';
-import { renderBackfill } from './screens/backfill.js?v=200';
-import { renderNotify } from './screens/notify.js?v=200';
-import { renderBackup } from './screens/backup.js?v=200';
-import { renderPlans } from './screens/plans.js?v=200';
-import { renderShared } from './screens/shared.js?v=200';
-import { bootNotify } from './lib/notify.js?v=200';
-import { bootPush } from './lib/push.js?v=200';
-import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=200';
-import { onWifi, precacheAll } from './lib/offline.js?v=200';
-import { cfg as notifyCfg } from './lib/notify.js?v=200';
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=201';
+import { icon } from './lib/ui.js?v=201';
+import { esc } from './lib/format.js?v=201';
+import { renderHome } from './screens/home.js?v=201';
+import { renderBible, renderChapters } from './screens/bible.js?v=201';
+import { renderReading } from './screens/reading.js?v=201';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=201';
+import { renderRecorder } from './screens/recorder.js?v=201';
+import { renderNotebook } from './screens/notebook.js?v=201';
+import { renderProgress } from './screens/progress.js?v=201';
+import { renderSettings } from './screens/settings.js?v=201';
+import { renderPlan } from './screens/plan.js?v=201';
+import { renderBackfill } from './screens/backfill.js?v=201';
+import { renderNotify } from './screens/notify.js?v=201';
+import { renderBackup } from './screens/backup.js?v=201';
+import { renderPlans } from './screens/plans.js?v=201';
+import { renderShared } from './screens/shared.js?v=201';
+import { bootNotify } from './lib/notify.js?v=201';
+import { bootPush } from './lib/push.js?v=201';
+import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=201';
+import { unmetered, precacheAll } from './lib/offline.js?v=201';
+import { cfg as notifyCfg } from './lib/notify.js?v=201';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -196,7 +196,7 @@ async function boot() {
   syncNative().catch(() => {});
   precachePlanBooks();
   // على الواي فاي بننزّل الكتاب كله مرة واحدة؛ على بيانات الموبايل بنسيبها ليه
-  if (onWifi()) precacheAll();
+  if (unmetered()) precacheAll();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') syncNative().catch(() => {});
   });

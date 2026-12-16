@@ -1,10 +1,10 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=200';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=200';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=200';
-import { lukaFor } from '../lib/luka.js?v=200';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=200';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=200';
-import { shareVerseCard } from '../lib/card.js?v=200';
+import { icon, toast, haptic } from '../lib/ui.js?v=201';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=201';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=201';
+import { lukaFor } from '../lib/luka.js?v=201';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=201';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=201';
+import { shareVerseCard } from '../lib/card.js?v=201';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
