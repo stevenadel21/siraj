@@ -1,0 +1,28 @@
+{
+ "book": "PSA",
+ "name": "المزامير",
+ "chapters": {
+  "1": {
+   "reflections": [
+    {
+     "father": "القديس أغسطينوس",
+     "work": "شرح المزمور ١ — ترجمة إنجليزية: an anonymous scholar (آباء نيقية وما بعد نيقية)، ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://www.newadvent.org/fathers/1801001.htm",
+     "text": "فمن الأمور أن يكون المرء في الناموس، وأمر آخر أن يكون تحت الناموس. فمن كان في الناموس يعمل بحسب الناموس، ومن كان تحت الناموس يُعامَل بحسب الناموس؛ فالأول إذًا حر، والثاني عبد.",
+     "original": "But it is one thing to be in the law, another under the law. Whoever is in the law, acts according to the law; whoever is under the law, is acted upon according to the law: the one therefore is free, the other a slave."
+    },
+    {
+     "father": "القديس أغسطينوس",
+     "work": "شرح المزمور ١ — ترجمة إنجليزية: an anonymous scholar (آباء نيقية وما بعد نيقية)، ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://www.newadvent.org/fathers/1801001.htm",
+     "text": "كما يقال إن الطب يعرف الصحة ولا يعرف المرض، ومع ذلك فإن المرض يُعرَف بصناعة الطب. وهكذا يمكن أن يقال إن الرب يعرف طريق الأبرار، أما طريق الأشرار فلا يعرفه. ليس لأن الرب يجهل شيئًا، ومع ذلك يقول للخطاة: «لم أعرفكم قط».",
+     "original": "As it is said, medicine knows health, but knows not disease, and yet disease is recognised by the art of medicine. In like manner can it be said that the Lord knows the way of the righteous, but the way of the ungodly He knows not. Not that the Lord is ignorant of anything, and yet He says to sinners, I never knew you."
+    }
+   ]
+  }
+ }
+}
