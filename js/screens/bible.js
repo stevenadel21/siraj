@@ -1,10 +1,22 @@
-import { emblem } from '../lib/emblems.js?v=276';
-import { icon, toast, haptic } from '../lib/ui.js?v=276';
-import { ar, esc } from '../lib/format.js?v=276';
-import { booksByTestament, bookInfo } from '../lib/bible.js?v=276';
-import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=276';
-import { lukaFor } from '../lib/luka.js?v=276';
-import { openBulk } from '../lib/bulk.js?v=276';
+import { emblem } from '../lib/emblems.js?v=279';
+import { icon, toast, haptic } from '../lib/ui.js?v=279';
+import { ar, esc } from '../lib/format.js?v=279';
+import { booksByTestament, bookInfo } from '../lib/bible.js?v=279';
+import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=279';
+import { lukaFor } from '../lib/luka.js?v=279';
+import { openBulk } from '../lib/bulk.js?v=279';
+
+/* أيقونات التبديل: منارة للعهد القديم وصليب للعهد الجديد، زي شاشته */
+const MENORAH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M7.4 20.6h9.2"/><path d="M7.6 14V9.6M12 14V7.6M16.4 14V9.6"/><path d="M5.8 9.6a1.8 1.8 0 0 1 3.6 0M10.2 7.6a1.8 1.8 0 0 1 3.6 0M14.6 9.6a1.8 1.8 0 0 1 3.6 0"/></svg>';
+const CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3.4v17.2M6.4 8.6h11.2"/></svg>';
+
+/* عدّ الإصحاحات بصيغة شاشته: (4 إصحاحات) */
+function chapterWord(n) {
+  if (n === 1) return 'إصحاح واحد';
+  if (n === 2) return 'إصحاحان';
+  if (n >= 3 && n <= 10) return `${n} إصحاحات`;
+  return `${n} إصحاحًا`;
+}
 
 export async function renderBible(view) {
   const ot = booksByTestament(1), nt = booksByTestament(2);
@@ -17,17 +29,17 @@ export async function renderBible(view) {
         <a class="ix-hot search" href="#/search" aria-label="بحث"></a>
       </div>
       <div class="ix-toggle">
-        <button data-t="ot" class="${tab === 'ot' ? 'on' : ''}">العهد القديم · ${ot.length}</button>
-        <button data-t="nt" class="${tab === 'nt' ? 'on' : ''}">العهد الجديد · ${nt.length}</button>
+        <button data-t="ot" class="${tab === 'ot' ? 'on' : ''}">${MENORAH}<span>العهد القديم</span></button>
+        <button data-t="nt" class="${tab === 'nt' ? 'on' : ''}">${CROSS}<span>العهد الجديد</span></button>
       </div>
       <div class="ix-list">
         ${list.map(b => {
           const readCount = b.counts ? countRead(b) : 0;
           return `<a class="ix-row" href="#/bible/${b.id}">
-            <span class="ix-art">${emblem(b.id)}</span>
+            <span class="ix-art"><span class="ix-medal">${emblem(b.id)}</span></span>
             <span class="ix-txt">
               <span class="ix-name">${esc(b.name)}</span>
-              <span class="ix-sub">(${b.chapters} إصحاحًا)${readCount ? ` · قريت ${readCount}` : ''}</span>
+              <span class="ix-sub">(${chapterWord(b.chapters)})${readCount ? ` · قريت ${readCount}` : ''}</span>
             </span>
             <span class="ix-chev">${icon('chevronLeft')}</span>
           </a>`;

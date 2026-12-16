@@ -1,30 +1,30 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=276';
-import { icon } from './lib/ui.js?v=276';
-import { esc } from './lib/format.js?v=276';
-import { renderHome } from './screens/home.js?v=276';
-import { renderBible, renderChapters } from './screens/bible.js?v=276';
-import { renderReading } from './screens/reading.js?v=276';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=276';
-import { renderRecorder } from './screens/recorder.js?v=276';
-import { renderNotebook } from './screens/notebook.js?v=276';
-import { renderProgress } from './screens/progress.js?v=276';
-import { renderSettings } from './screens/settings.js?v=276';
-import { renderPlan } from './screens/plan.js?v=276';
-import { renderBackfill } from './screens/backfill.js?v=276';
-import { renderNotify } from './screens/notify.js?v=276';
-import { renderBackup } from './screens/backup.js?v=276';
-import { renderPlans } from './screens/plans.js?v=276';
-import { renderShared } from './screens/shared.js?v=276';
-import { renderExplain } from './screens/explain.js?v=276';
-import { renderSearch, renderFather } from './screens/search.js?v=276';
-import { bootNotify } from './lib/notify.js?v=276';
-import { bootPush } from './lib/push.js?v=276';
-import { syncNative } from './lib/native.js?v=276';
-import { maybeAskNotify } from './lib/notify-ask.js?v=276';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=276';
-import { cfg as notifyCfg } from './lib/notify.js?v=276';
-import { maybeStartTour } from './lib/tour.js?v=276';
-import './lib/stats.js?v=276';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=279';
+import { icon } from './lib/ui.js?v=279';
+import { esc } from './lib/format.js?v=279';
+import { renderHome } from './screens/home.js?v=279';
+import { renderBible, renderChapters } from './screens/bible.js?v=279';
+import { renderReading } from './screens/reading.js?v=279';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=279';
+import { renderRecorder } from './screens/recorder.js?v=279';
+import { renderNotebook } from './screens/notebook.js?v=279';
+import { renderProgress } from './screens/progress.js?v=279';
+import { renderSettings } from './screens/settings.js?v=279';
+import { renderPlan } from './screens/plan.js?v=279';
+import { renderBackfill } from './screens/backfill.js?v=279';
+import { renderNotify } from './screens/notify.js?v=279';
+import { renderBackup } from './screens/backup.js?v=279';
+import { renderPlans } from './screens/plans.js?v=279';
+import { renderShared } from './screens/shared.js?v=279';
+import { renderExplain } from './screens/explain.js?v=279';
+import { renderSearch, renderFather } from './screens/search.js?v=279';
+import { bootNotify } from './lib/notify.js?v=279';
+import { bootPush } from './lib/push.js?v=279';
+import { syncNative } from './lib/native.js?v=279';
+import { maybeAskNotify } from './lib/notify-ask.js?v=279';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=279';
+import { cfg as notifyCfg } from './lib/notify.js?v=279';
+import { maybeStartTour } from './lib/tour.js?v=279';
+import './lib/stats.js?v=279';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -144,6 +144,7 @@ async function route() {
   view.classList.toggle('reader', p[0] === 'read' || p[0] === 'agpeya' && p.length > 1 || p[0] === 'rec' || p[0] === 'settings');
   renderNav(active);
   ensureHomeBtn(p);
+  syncNavUnderOverlay();
   // بعد ما يفتح إصحاح فعليًا (مش أول فتحة) بننزّل الكتاب كله لو الاتصال مش محدود
   if (p[0] === 'read' || p[0] === 'agpeya') maybeAutoPrecache();
   const restore = window.__navTap ? 0 : (Number(map[hashNow]) || 0);
@@ -197,6 +198,16 @@ function ensureHomeBtn(p) {
   if (head && head.parentNode) { head.parentNode.insertBefore(row, head); return; }
   view.insertBefore(row, view.firstChild);
 }
+
+/* الطبقة الأولى (اختيار الاسم/الأسفار) بتغطي الشريط السفلي: نخفي الشريط طول ما هي مفتوحة
+   عشان مايبقاش فيه شريطين مرسومين فوق بعض وضغطاته تروح للطبقة مش للشريط. */
+function syncNavUnderOverlay() {
+  const open = !!document.querySelector('.ob-wrap');
+  document.body.classList.toggle('no-nav', open);
+}
+try {
+  new MutationObserver(syncNavUnderOverlay).observe(document.body, { childList: true });
+} catch (e) {}
 
 window.addEventListener('hashchange', route);
 

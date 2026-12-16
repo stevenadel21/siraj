@@ -1902,17 +1902,27 @@ html[data-theme="light"] .nav a.on{color:#9A6416}
 .homebar:has(+ .ix-hero){display:none}
 .ix-toggle{display:flex;height:42px;margin:12px 0 14px;border-radius:21px;overflow:hidden;
   background:var(--card);border:1px solid var(--ds-line)}
-.ix-toggle button{flex:1;font-size:13.5px;font-weight:700;color:var(--muted)}
+.ix-toggle button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.ix-toggle button svg{width:17px;height:17px}
 .ix-toggle button.on{background:linear-gradient(180deg,#C98A3C,#8A5A2B);color:#1A1206}
 .ix-list{display:grid;gap:10px;padding-bottom:8px}
 .ix-row{display:flex;align-items:center;gap:10px;height:59px;padding:0 10px 0 6px;
   border-radius:26px;background:var(--card);border:1px solid var(--ds-line);text-decoration:none;
   transition:transform .16s var(--ease)}
 .ix-row:active{transform:scale(.985)}
-.ix-art{flex:none;width:96px;height:100%;display:grid;place-items:center;color:var(--gold)}
-.ix-art svg{width:34px;height:34px}
+.ix-art{flex:none;width:96px;height:100%;display:grid;place-items:center}
+.ix-medal{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ds-gold-hi);
+  background:radial-gradient(circle at 50% 36%, #6B4620 0%, #3A2410 46%, #1B1008 78%, #120B05 100%);
+  border:1px solid rgba(213,182,135,.42);
+  box-shadow:inset 0 0 20px rgba(243,217,176,.16), inset 0 1px 0 rgba(243,217,176,.22), 0 6px 14px -8px rgba(0,0,0,.95)}
+.ix-art svg{width:26px;height:26px}
 .ix-txt{flex:1;min-width:0;text-align:right}
 .ix-name{display:block;font-size:17px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ix-sub{display:block;font-size:12px;color:var(--muted);margin-top:3px}
-.ix-chev{flex:none;width:25px;display:grid;place-items:center;color:var(--gold)}
-.ix-chev svg{width:20px;height:20px}
+.ix-chev{flex:none;width:22px;display:grid;place-items:center;color:rgba(213,182,135,.55)}
+.ix-chev svg{width:16px;height:16px;stroke-width:2}
+
+/* أي طبقة أول-فتحة (اختيار الاسم/الأسفار) بتقعد فوق الشريط، فالشريط بيتشال
+   بدل ما يفضل مرسوم وراها ويبلع اللمسات. */
+body.no-nav .nav{display:none}
+.ob-wrap{padding-bottom:calc(16px + var(--sab))}

@@ -8,7 +8,7 @@ const SB = 'https://eszjrjtitrmkbjjkdntg.supabase.co';
 const KEY = 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 
-import { store } from './state.js?v=276';
+import { store } from './state.js?v=279';
 
 const jsonH = { ...H, 'Content-Type': 'application/json' };
 const devH = () => ({ 'x-device-id': deviceId() });
