@@ -1,25 +1,25 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=213';
-import { icon } from './lib/ui.js?v=213';
-import { esc } from './lib/format.js?v=213';
-import { renderHome } from './screens/home.js?v=213';
-import { renderBible, renderChapters } from './screens/bible.js?v=213';
-import { renderReading } from './screens/reading.js?v=213';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=213';
-import { renderRecorder } from './screens/recorder.js?v=213';
-import { renderNotebook } from './screens/notebook.js?v=213';
-import { renderProgress } from './screens/progress.js?v=213';
-import { renderSettings } from './screens/settings.js?v=213';
-import { renderPlan } from './screens/plan.js?v=213';
-import { renderBackfill } from './screens/backfill.js?v=213';
-import { renderNotify } from './screens/notify.js?v=213';
-import { renderBackup } from './screens/backup.js?v=213';
-import { renderPlans } from './screens/plans.js?v=213';
-import { renderShared } from './screens/shared.js?v=213';
-import { bootNotify } from './lib/notify.js?v=213';
-import { bootPush } from './lib/push.js?v=213';
-import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=213';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=213';
-import { cfg as notifyCfg } from './lib/notify.js?v=213';
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=214';
+import { icon } from './lib/ui.js?v=214';
+import { esc } from './lib/format.js?v=214';
+import { renderHome } from './screens/home.js?v=214';
+import { renderBible, renderChapters } from './screens/bible.js?v=214';
+import { renderReading } from './screens/reading.js?v=214';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=214';
+import { renderRecorder } from './screens/recorder.js?v=214';
+import { renderNotebook } from './screens/notebook.js?v=214';
+import { renderProgress } from './screens/progress.js?v=214';
+import { renderSettings } from './screens/settings.js?v=214';
+import { renderPlan } from './screens/plan.js?v=214';
+import { renderBackfill } from './screens/backfill.js?v=214';
+import { renderNotify } from './screens/notify.js?v=214';
+import { renderBackup } from './screens/backup.js?v=214';
+import { renderPlans } from './screens/plans.js?v=214';
+import { renderShared } from './screens/shared.js?v=214';
+import { bootNotify } from './lib/notify.js?v=214';
+import { bootPush } from './lib/push.js?v=214';
+import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=214';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=214';
+import { cfg as notifyCfg } from './lib/notify.js?v=214';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -124,12 +124,22 @@ async function route() {
   if (p[0] === 'read' || p[0] === 'agpeya') maybeAutoPrecache();
   const restore = window.__navTap ? 0 : (Number(map[hashNow]) || 0);
   delete window.__navTap;
+  // شاشة عايزة تنزل على حاجة معيّنة (زي صلاة الوقت في الأجبية) — بس لو مفيش مكان محفوظ
+  const target = window.__scrollTarget || null;
+  delete window.__scrollTarget;
   if (!restore) { map[hashNow] = 0; saveScrollMap(map); }
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   if (restore > 0) {
     const put = () => window.scrollTo({ top: restore, behavior: 'auto' });
     requestAnimationFrame(put);
     setTimeout(put, 200);
+  } else if (target && target.isConnected) {
+    requestAnimationFrame(() => {
+      const box = target.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > window.innerHeight) {
+        try { target.scrollIntoView({ block: 'center' }); } catch (e) {}
+      }
+    });
   }
   lastHash = hashNow;
   routing = false;

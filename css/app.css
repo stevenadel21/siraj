@@ -166,6 +166,12 @@ html[data-theme="light"] .stars{opacity:.28}
 .bookitem .nm{font-size:15px;font-weight:600;text-align:right}
 .bookitem .ct{font-size:11.5px;color:var(--muted);text-align:right}
 .bookitem .now{width:6px;height:6px;border-radius:99px;background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+/* الصلاة اللي دلوقتي في الأجبية: الصف بيتعلّم والشارة بتظهر */
+.bookitem.isnow{border-color:rgba(216,169,79,.5);background:var(--gold-soft)}
+.bookitem .nowtag{display:none;flex:none;padding:3px 9px;border-radius:999px;background:var(--gold-grad);color:#1A1206;
+  font-size:10.5px;font-weight:700;letter-spacing:normal}
+.bookitem.isnow .nowtag{display:inline-flex}
+.bookitem.isnext .ct::after{content:" · الجاية";color:var(--gold)}
 .chgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
 .chcell{position:relative;width:100%;aspect-ratio:1;border-radius:13px;background:var(--card);border:1px solid var(--line);
   display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--text-2);transition:transform .14s var(--ease)}

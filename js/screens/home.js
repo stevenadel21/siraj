@@ -1,12 +1,13 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=213';
-import { openBulk } from '../lib/bulk.js?v=213';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=213';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=213';
-import { dailyLine, homeNameSlot } from '../lib/voice.js?v=213';
-import { verseOfDay } from '../lib/verse.js?v=213';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=213';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=213';
-import { shareVerseCard } from '../lib/card.js?v=213';
+import { watchHour } from '../lib/clock.js?v=214';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=214';
+import { openBulk } from '../lib/bulk.js?v=214';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=214';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=214';
+import { dailyLine, homeNameSlot } from '../lib/voice.js?v=214';
+import { verseOfDay } from '../lib/verse.js?v=214';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=214';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=214';
+import { shareVerseCard } from '../lib/card.js?v=214';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -104,8 +105,8 @@ export async function renderHome(view) {
   const pray = currentHour();
   const prayCard = `<a class="td-pray" href="#/agpeya/${pray.id}">
       <span class="td-pbody">
-        <b>صلاة ${pray.name}</b>
-        <span class="td-pk">${pray.time}</span>
+        <b id="pray-name">صلاة ${pray.name}</b>
+        <span class="td-pk" id="pray-time">${pray.time}</span>
       </span>
       <span class="td-pgo">اقرأ</span>
     </a>`;
@@ -367,4 +368,14 @@ export async function renderHome(view) {
   };
   const instX = view.querySelector('#inst-x');
   if (instX) instX.onclick = () => { dismiss(); const c = view.querySelector('#instcard'); if (c) c.remove(); };
+
+  // كارت الصلاة بيتحرك مع الساعة من غير ما الصفحة تتعاد
+  if (view.querySelector('#pray-name')) window.__screenCleanup = watchHour(now => {
+    const b = view.querySelector('#pray-name');
+    if (b) b.textContent = 'صلاة ' + now.name;
+    const t = view.querySelector('#pray-time');
+    if (t) t.textContent = now.time;
+    const a = view.querySelector('.td-pray');
+    if (a) a.setAttribute('href', '#/agpeya/' + now.id);
+  });
 }

@@ -1,6 +1,7 @@
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=213';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=213';
-import { store, HOURS, prayedToday, markPrayed, nextHour, prayedPct, currentHour } from '../lib/state.js?v=213';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=214';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=214';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=214';
+import { watchHour } from '../lib/clock.js?v=214';
 
 let data = null;
 async function agpeyaData() {
@@ -16,40 +17,37 @@ export function hourMeta(id) {
 export async function renderAgpeya(view) {
   const hours = await agpeyaData();
   const prayed = prayedToday();
-  const next = nextHour();
-  const pct = prayedPct();
-  const now = currentHour();
 
   view.innerHTML = `
     <div class="pagehead">
       <h1>الأجبية</h1>
-      <p>${(() => { const y = ya(store.data.name); return y ? `${greeting()} ${y} · ` : ''; })()}${now ? `صلاة النهاردة: ${now.name} · ${now.time}` : 'اختار صلاة من السبع'}</p>
+      <p id="agp-sub"></p>
     </div>
 
     <section class="card center" style="padding:20px 18px">
       <div class="row" style="justify-content:center;gap:16px">
-        ${ringSvg(now && prayed.includes(now.id) ? 1 : 0, 62)}
+        <span id="agp-ring"></span>
         <div style="text-align:right">
-          <div class="small muted">${now && prayed.includes(now.id) ? 'صلّيتها النهاردة ✓' : 'صلاة واحدة تكفي نهارك'}</div>
-          <div style="font-size:17px;font-weight:700">${now ? now.name : ''}</div>
-          <div class="tiny muted">${now ? now.time : ''}${prayed.length ? ` · صلّيت ${ar(prayed.length)} من ${ar(HOURS.length)} النهاردة` : ''}</div>
+          <div class="small muted" id="agp-state"></div>
+          <div style="font-size:17px;font-weight:700" id="agp-now"></div>
+          <div class="tiny muted" id="agp-next"></div>
         </div>
       </div>
-      <div class="hourchips" style="justify-content:center;margin-top:16px">
-        ${HOURS.map(h => `<span class="chip ${prayed.includes(h.id) ? 'prayed' : ''}" style="cursor:default">${h.name}</span>`).join('')}
+      <div class="hourchips" style="justify-content:center;margin-top:16px" id="agp-chips">
+        ${HOURS.map(h => `<span class="chip" data-h="${h.id}" style="cursor:default">${h.name}</span>`).join('')}
       </div>
     </section>
 
-    <div class="booklist" style="margin-top:16px">
+    <div class="booklist" style="margin-top:16px" id="agp-list">
       ${HOURS.map(h => {
         const d = hours.find(x => x.id === h.id);
-        const isNext = next && next.id === h.id;
-        return `<a class="bookitem" href="#/agpeya/${h.id}" style="${isNext ? 'border-color:rgba(216,169,79,.35)' : ''}">
+        return `<a class="bookitem" href="#/agpeya/${h.id}" data-h="${h.id}">
           <span class="ic" style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);flex:none">${icon('agpeya')}</span>
           <span class="spacer">
             <span class="nm" style="display:block">${esc(d ? d.full : h.name)}</span>
             <span class="ct" style="display:block">${h.time} · ${ar(d ? d.sections.length : 0)} جزء</span>
           </span>
+          <span class="nowtag">دلوقتي</span>
           ${prayed.includes(h.id) ? `<span class="done" style="color:var(--gold);opacity:1">${icon('check')}</span>` : ''}
           ${icon('chevronLeft')}
         </a>`;
@@ -57,6 +55,57 @@ export async function renderAgpeya(view) {
     </div>
     <p class="tiny center" style="color:var(--dim);margin-top:18px">نصوص الأجبية من الصلوات القبطية الأرثوذكسية المتداولة</p>
   `;
+
+  const nameLine = () => { const y = ya(store.data.name); return y ? `${greeting()} ${y}` : ''; };
+  const navTop = () => {
+    const nav = document.querySelector('.nav');
+    const r = nav ? nav.getBoundingClientRect() : null;
+    return r ? Math.min(window.innerHeight, r.top) : window.innerHeight;
+  };
+
+  // الرسم بيتغيّر بالساعة: الصلاة اللي دلوقتي، اللي بعدها، والقايمة
+  const paint = (now, next, move) => {
+    const done = prayedToday();
+    const sub = view.querySelector('#agp-sub');
+    if (sub) sub.textContent = [nameLine(), `صلاة النهاردة: ${now.name} · ${now.time}`].filter(Boolean).join(' · ');
+    const ring = view.querySelector('#agp-ring');
+    if (ring) ring.innerHTML = ringSvg(done.includes(now.id) ? 1 : 0, 62);
+    const state = view.querySelector('#agp-state');
+    if (state) state.textContent = done.includes(now.id) ? 'صلّيتها النهاردة ✓' : 'صلاة واحدة تكفي نهارك';
+    const nowEl = view.querySelector('#agp-now');
+    if (nowEl) nowEl.innerHTML = `${esc(now.name)} <span class="tiny muted" style="font-weight:600">${now.time}</span>`;
+    const nextEl = view.querySelector('#agp-next');
+    if (nextEl) {
+      nextEl.textContent = `بعدها ${next.name} · ${next.time}`
+        + (done.length ? ` · صلّيت ${ar(done.length)} من ${ar(HOURS.length)} النهاردة` : '');
+    }
+    view.querySelectorAll('#agp-chips .chip').forEach(c => {
+      const id = c.dataset.h;
+      c.classList.toggle('on', id === now.id);
+      c.classList.toggle('prayed', done.includes(id));
+    });
+    let row = null;
+    view.querySelectorAll('#agp-list .bookitem').forEach(r => {
+      const id = r.dataset.h;
+      r.classList.toggle('isnow', id === now.id);
+      r.classList.toggle('isnext', id === next.id);
+      if (id === now.id) row = r;
+    });
+    if (row && move) {
+      const box = row.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > navTop()) {
+        try { row.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+      }
+    }
+    return row;
+  };
+
+  const row = paint(currentHour(), nextHour(), false);
+  // الشاشة لسه هي اللي معروضة؟ (لو المستخدم غيّر الصفحة قبل ما الرسم يخلص، مابنعملش مؤقّت)
+  if (!view.querySelector('#agp-list')) return;
+  // الراوتر بينزل على الصلاة الحالية لو مفيش مكان محفوظ للمستخدم
+  if (row) window.__scrollTarget = row;
+  window.__screenCleanup = watchHour((now, next) => paint(now, next, true));
 }
 
 export async function renderHour(view, hourId) {
@@ -84,6 +133,7 @@ export async function renderHour(view, hourId) {
       <div class="crosses">✧ ✝ ✧</div>
       <h1>${esc(h.full)}</h1>
       <div class="t">${meta.time}</div>
+      <div class="t" id="hour-when"></div>
     </div>
 
     ${sections}
@@ -97,6 +147,14 @@ export async function renderHour(view, hourId) {
     </div>
     <p class="tiny center" style="color:var(--dim);margin-top:18px">نص الصلاة من الأجبية القبطية</p>
   `;
+
+  const when = () => {
+    const el = view.querySelector('#hour-when');
+    if (!el) return;
+    el.textContent = currentHour().id === hourId ? 'دلوقتي' : '';
+  };
+  when();
+  if (view.querySelector('#hour-when')) window.__screenCleanup = watchHour(when);
 
   const btn = view.querySelector('#prayed');
   if (btn) btn.onclick = () => {
