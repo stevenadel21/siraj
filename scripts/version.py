@@ -8,11 +8,14 @@ n = sys.argv[1]
 root = pathlib.Path('.')
 imp = re.compile(r"""(from\s*['"])(\.{1,2}/[^'"]+?\.js)(\?v=\d+)?(['"])""")
 dyn = re.compile(r"""(import\(\s*['"])(\.{1,2}/[^'"]+?\.js)(\?v=\d+)?(['"])""")
+# استيراد للمجرد (import './x.js') — من غيره الرقم بيفضل قديم والكاش بيخدم نسخة قديمة
+side = re.compile(r"""(^\s*import\s*['"])(\.{1,2}/[^'"]+?\.js)(\?v=\d+)?(['"])""", re.M)
 changed = 0
 for p in root.glob('js/**/*.js'):
     s = p.read_text(encoding='utf-8'); o = s
     s = imp.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={n}{m.group(4)}", s)
     s = dyn.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={n}{m.group(4)}", s)
+    s = side.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={n}{m.group(4)}", s)
     if s != o:
         p.write_text(s, encoding='utf-8'); changed += 1
 idx = root / 'index.html'

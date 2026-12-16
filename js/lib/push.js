@@ -3,7 +3,7 @@
 export const PUSH = {
   enabled: true,
   supabaseUrl: 'https://eszjrjtitrmkbjjkdntg.supabase.co',
-  anonKey: 'sb_publishable_Fliw91X0sveYlmGNvgVEzwzg_vUNqh_t9',
+  anonKey: 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9',
   table: 'push_subscriptions',
   publicKey: 'BOxf0fQqzDh0_8tKiZT9Qw_OFy04gk4BDqZ_8lpVxpjpQJW1ZBXiROz8d5HLtpJtoewqR0VHyxS84gj-QHuIXx0',
 };
