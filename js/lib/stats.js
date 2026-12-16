@@ -9,11 +9,11 @@ const H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'applic
 const GAP = 30 * 60 * 1000; /* نفس الفتحة لو رجع في أقل من نص ساعة */
 
 /* فتحة من متصفح بيتحكم فيه برنامج (Playwright وPuppeteer وHeadless) مش فتحة حد
-   بيستخدم التطبيق: بنسيبها من غير صف خالص، لا فتحة ولا اسم. ده اللي كان بيحط
-   صفوف أمريكا في الإحصائيات كل مرة بنختبر الموقع الحقيقي. */
+   بيستخدم التطبيق: بتتسجل بعلامة «تجربة» (kind = test)، وبتظهر في صفحة
+   الإحصائيات باسمي ومكتوب جنبها إنها تجربة، ومش بتتحسب في أي رقم هناك. */
 function automated() {
   try {
-    /* أي فحص آلي بيفتح الرابط بـ ?verify=1: بنسيبه من غير صف، حتى لو المتصفح
+    /* أي فحص آلي بيفتح الرابط بـ ?verify=1: بيتسجل كتجربة، حتى لو المتصفح
        مخبّي إنه بيتحكم فيه برنامج */
     if (/(^|[?&])verify=1(&|$)/.test(location.search)) return true;
     if (navigator.webdriver) return true;
@@ -143,10 +143,26 @@ async function syncName(id) {
 
 async function run() {
   try {
-    if (automated()) return;
+    const auto = automated();
     const id = dev();
     if (!id || id.length < 6) return;
     const now = Date.now();
+    if (auto) {
+      /* فتحة تجربة: صف لوحده بعلامة test، من غير اسم ومن غير صف جهاز.
+         عنده عدّاده الخاص علشان كل تحقق يسيب فتحة واحدة بس. */
+      const lastT = Number(localStorage.getItem('siraj-test-at') || 0);
+      if (now - lastT < GAP) return;
+      const pt = plat();
+      localStorage.setItem('siraj-test-at', String(now));
+      await rpc('siraj_open', {
+        p_device: id,
+        p_name: null,
+        p_platform: pt.platform,
+        p_version: pt.version || null,
+        p_verify: true,
+      });
+      return;
+    }
     const nm = await personName();
     const last = Number(localStorage.getItem('siraj-open-at') || 0);
     if (now - last < GAP) {
