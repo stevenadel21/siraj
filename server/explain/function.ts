@@ -52,6 +52,22 @@ Deno.serve(async (req) => {
   const key = rawKey.replace(/[\s,;'"`]+/g, '');
   if (!key) return json({ error: 'not_configured' }, 503);
 
+  // مسار تشخيص: بيقارن بصمة SHA-256 للسر مع بصمة المفتاح المعروف، من غير ما يطبع أي قيمة
+  if (body.probe === 'hash') {
+    const target = '98a1eef3e9de770311a0e75eeb56b5d0bb99bcf051839b44a00ecf75b7527cbe';
+    const sha = async (v: string) => {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    };
+    const raw = String(Deno.env.get('GEMINI_API_KEY') || '');
+    return json({
+      rawLen: raw.length,
+      cleanLen: key.length,
+      matchRaw: (await sha(raw)) === target,
+      matchClean: (await sha(key)) === target,
+    });
+  }
+
   // مسار تشخيص: بيقول الموديلات اللي المفتاح شايفها، من غير أي سر
   if (body.probe === 'models') {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
@@ -100,22 +116,33 @@ Deno.serve(async (req) => {
   let out = '';
   let used = '';
   let usage: unknown = null;
+  const callModel = async (model: string) =>
+    await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: PROMPT(ref, text) }] }],
+          generationConfig: { temperature: 0.6, maxOutputTokens: 500 },
+        }),
+      },
+    );
+
   for (const model of models) {
     let res: Response;
     try {
-      res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-        {
-          method: 'POST',
-          headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: PROMPT(ref, text) }] }],
-            generationConfig: { temperature: 0.6, maxOutputTokens: 500 },
-          }),
-        },
-      );
+      res = await callModel(model);
+      for (let i = 0; i < 2 && res.status === 503; i++) {
+        await new Promise((r) => setTimeout(r, i === 0 ? 700 : 1600));
+        res = await callModel(model);
+      }
     } catch (e) {
       tried.push({ model, status: 0, detail: 'fetch_threw' });
+      continue;
+    }
+    if (res.status === 503) {
+      tried.push({ model, status: 503, detail: 'busy_after_retries' });
       continue;
     }
     if (!res.ok) {
@@ -134,7 +161,11 @@ Deno.serve(async (req) => {
     if (out) break;
     tried.push({ model, status: 200, detail: 'empty_candidate' });
   }
-  if (!out) return json({ error: 'no_model_answered', tried }, 502);
+  if (!out) {
+    const allBusy = tried.length > 0 && tried.every((t) => t.status === 503);
+    if (allBusy) return json({ error: 'busy', tried }, 503);
+    return json({ error: 'no_model_answered', tried }, 502);
+  }
 
   await supa.from('verse_explanations').upsert(
     { book, chapter, verse, body: out, model: used, source: 'gemini' },

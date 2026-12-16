@@ -9,6 +9,9 @@ export const LIVE = {
   key: 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9',
 };
 
+/* جوجل مشغول: الشاشة بتقولها بكلام واضح بدل ما تسكت */
+export const BUSY = '__busy__';
+
 function liveKey(book, ch, v) { return `siraj.explain.${book}.${ch}.${v}`; }
 
 export function cachedLive(book, ch, v) {
@@ -33,6 +36,12 @@ export async function liveExplain(bookId, ch, v, verseText, ref) {
       headers: { 'content-type': 'application/json', apikey: LIVE.key },
       body: JSON.stringify({ book, chapter: Number(ch), verse: Number(v), text: verseText, ref }),
     });
+    if (res.status === 503) {
+      let d = null;
+      try { d = await res.json(); } catch (e) {}
+      if (d && d.error === 'busy') return BUSY;
+      return '';
+    }
     if (!res.ok) return '';
     const data = await res.json();
     const body = data && data.body ? String(data.body).trim() : '';

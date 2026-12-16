@@ -1,4 +1,4 @@
-import { explainFor, liveExplain, cachedLive } from '../lib/explain.js?v=235';
+import { explainFor, liveExplain, cachedLive, BUSY } from '../lib/explain.js?v=235';
 import { icon } from '../lib/ui.js?v=235';
 import { esc, ar } from '../lib/format.js?v=235';
 import { bookInfo, getChapter } from '../lib/bible.js?v=235';
@@ -59,7 +59,13 @@ export async function renderExplain(view, bookId, ch, verseNo) {
     const box = view.querySelector('#ex-live');
     const txt = view.querySelector('#ex-live-body');
     if (!box || !txt || !body) return;
-    txt.textContent = body;
+    if (body === BUSY) {
+      txt.textContent = 'جوجل مشغول دلوقتي، جرّب تاني بعد شوية.';
+      txt.classList.add('muted');
+    } else {
+      txt.textContent = body;
+      txt.classList.remove('muted');
+    }
     box.hidden = false;
   };
   paintLive(cachedLive(bookId, chNum, vNum));
