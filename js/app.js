@@ -1,25 +1,26 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=214';
-import { icon } from './lib/ui.js?v=214';
-import { esc } from './lib/format.js?v=214';
-import { renderHome } from './screens/home.js?v=214';
-import { renderBible, renderChapters } from './screens/bible.js?v=214';
-import { renderReading } from './screens/reading.js?v=214';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=214';
-import { renderRecorder } from './screens/recorder.js?v=214';
-import { renderNotebook } from './screens/notebook.js?v=214';
-import { renderProgress } from './screens/progress.js?v=214';
-import { renderSettings } from './screens/settings.js?v=214';
-import { renderPlan } from './screens/plan.js?v=214';
-import { renderBackfill } from './screens/backfill.js?v=214';
-import { renderNotify } from './screens/notify.js?v=214';
-import { renderBackup } from './screens/backup.js?v=214';
-import { renderPlans } from './screens/plans.js?v=214';
-import { renderShared } from './screens/shared.js?v=214';
-import { bootNotify } from './lib/notify.js?v=214';
-import { bootPush } from './lib/push.js?v=214';
-import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=214';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=214';
-import { cfg as notifyCfg } from './lib/notify.js?v=214';
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=217';
+import { icon } from './lib/ui.js?v=217';
+import { esc } from './lib/format.js?v=217';
+import { renderHome } from './screens/home.js?v=217';
+import { renderBible, renderChapters } from './screens/bible.js?v=217';
+import { renderReading } from './screens/reading.js?v=217';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=217';
+import { renderRecorder } from './screens/recorder.js?v=217';
+import { renderNotebook } from './screens/notebook.js?v=217';
+import { renderProgress } from './screens/progress.js?v=217';
+import { renderSettings } from './screens/settings.js?v=217';
+import { renderPlan } from './screens/plan.js?v=217';
+import { renderBackfill } from './screens/backfill.js?v=217';
+import { renderNotify } from './screens/notify.js?v=217';
+import { renderBackup } from './screens/backup.js?v=217';
+import { renderPlans } from './screens/plans.js?v=217';
+import { renderShared } from './screens/shared.js?v=217';
+import { bootNotify } from './lib/notify.js?v=217';
+import { bootPush } from './lib/push.js?v=217';
+import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=217';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=217';
+import { cfg as notifyCfg } from './lib/notify.js?v=217';
+import { maybeStartTour } from './lib/tour.js?v=217';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -233,7 +234,8 @@ async function boot() {
   bootNotify().catch(e => console.warn('notify', e));
   // أول فتحة في التطبيق: سطر واحد بيقول التذكيرات بتاعت إيه، وبعدها طلب النظام.
   // كده الطلب الوحيد اللي النظام بيسمح بيه بيتصرف على حاجة هو فاهمها.
-  maybeAskNotify();
+  // الجولة بتيجي قبل طلب الإشعارات، ومش الاتنين على الشاشة في نفس الوقت
+  if (!maybeStartTour()) maybeAskNotify();
   // جوه تطبيق أندرويد: التذكيرات بتتجدول على التليفون، فبنبعت المواعيد ونصّها للتطبيق
   syncNative().catch(() => {});
   precachePlanBooks();

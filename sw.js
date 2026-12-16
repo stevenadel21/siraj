@@ -1,8 +1,8 @@
-const VERSION = 'siraj-v214';
+const VERSION = 'siraj-v217';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib/db.js', 'js/lib/format.js', 'js/lib/ui.js', 'js/lib/bible.js',
-  'js/lib/state.js', 'js/lib/clock.js', 'js/lib/verse.js', 'js/lib/pages.js', 'js/lib/bookmarks.js', 'js/lib/luka.js', 'js/lib/notify.js', 'js/lib/church.js', 'js/lib/install.js', 'js/lib/share.js', 'js/lib/push.js', 'js/lib/reflections.js', 'js/lib/native.js', 'js/lib/bulk.js', 'js/lib/offline.js',
+  'js/lib/state.js', 'js/lib/clock.js', 'js/lib/tour.js', 'js/lib/verse.js', 'js/lib/pages.js', 'js/lib/bookmarks.js', 'js/lib/luka.js', 'js/lib/notify.js', 'js/lib/church.js', 'js/lib/install.js', 'js/lib/share.js', 'js/lib/push.js', 'js/lib/reflections.js', 'js/lib/native.js', 'js/lib/bulk.js', 'js/lib/offline.js',
   'js/screens/home.js', 'js/screens/bible.js', 'js/screens/reading.js', 'js/screens/agpeya.js',
   'js/screens/recorder.js', 'js/screens/notebook.js', 'js/screens/progress.js', 'js/screens/settings.js', 'js/screens/plan.js', 'js/screens/backfill.js', 'js/screens/notify.js', 'js/screens/backup.js', 'js/screens/plans.js', 'js/screens/shared.js',
   'data/bible/books.json', 'data/agpeya.json', 'data/verses.json', 'data/luka.json',
