@@ -1,15 +1,15 @@
-import { watchHour } from '../lib/clock.js?v=245';
-import { maybeStartTour } from '../lib/tour.js?v=245';
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=245';
-import { openBulk } from '../lib/bulk.js?v=245';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=245';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=245';
-import { dailyLine, homeNameSlot } from '../lib/voice.js?v=245';
-import { verseOfDay } from '../lib/verse.js?v=245';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=245';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=245';
-import { shareVerseCard } from '../lib/card.js?v=245';
-import { homeNotifyRow, wireHomeNotify } from '../lib/notify-ask.js?v=245';
+import { watchHour } from '../lib/clock.js?v=246';
+import { maybeStartTour } from '../lib/tour.js?v=246';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=246';
+import { openBulk } from '../lib/bulk.js?v=246';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=246';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=246';
+import { dailyLine, homeNameSlot } from '../lib/voice.js?v=246';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=246';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=246';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=246';
+import { shareVerseCard } from '../lib/card.js?v=246';
+import { homeNotifyRow, wireHomeNotify } from '../lib/notify-ask.js?v=246';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -38,7 +38,8 @@ export async function renderHome(view) {
   const myName = (d.name || '').trim();
   const nameSlot = myName ? homeNameSlot() : '';
   const done = todayDone();
-  const v = await verseOfDay();
+  // آية اليوم: المحفوظ بيتعرض على طول، والمجموع (٢٢٣ كيلو) بيتنزّل بعد الرسم
+  const v = storedVerse() || null;
   const next = nextHour();
   const prayed = prayedToday();
   const st = streak();
@@ -163,13 +164,14 @@ export async function renderHome(view) {
       </div>
     </div>
 
-    <div class="h2-verse">
+    <div class="h2-verse" id="verse-slot">
       ${nameSlot === 'verse' ? `<p class="h2-vhello">${esc(dailyLine('verseCard', myName))}</p>` : ''}
-      <a class="h2-vbody" href="#/read/${v.b}/${v.c}">
+      ${v ? `<a class="h2-vbody" href="#/read/${v.b}/${v.c}">
         <p>«${esc(v.t)}»</p>
         <span class="h2-vref">${esc(refName(v.b, v.c, v.v))}</span>
       </a>
-      <button class="h2-card-btn" id="verse-card" type="button">${icon('share')} اعملها كارت</button>
+      <button class="h2-card-btn" id="verse-card" type="button">${icon('share')} اعملها كارت</button>`
+      : `<div class="h2-vbody h2-vpend" aria-busy="true"><p>بنجيب آية النهارده…</p></div>`}
     </div>
 
     ${installRow()}
@@ -262,6 +264,37 @@ export async function renderHome(view) {
     draw();
     document.body.appendChild(wrap);
   };
+  const wireVerseCard = (verse) => {
+    const vc = view.querySelector('#verse-card');
+    if (!vc || !verse) return;
+    vc.onclick = async () => {
+      const ref = refName(verse.b, verse.c, verse.v);
+      toast('بنجهّز الكارت…');
+      try {
+        const res = await shareVerseCard(verse.t, ref, 'square');
+        if (res === 'shared') toast('تمام');
+        else if (res === 'saved') toast('اتحفظ في الصور');
+        else if (res === 'downloaded') toast('اتنزّل في الصور');
+        else if (res === 'failed') toast('مش قادر أحفظ الكارت هنا');
+      } catch (e) { toast('مش قادر أعمل الكارت'); }
+    };
+  };
+  wireVerseCard(v);
+  // المجموع بيتنزّل بعد ما الشاشة تكون ظاهرة، والكارت بيتملى لوحده لما يوصل
+  if (!v) {
+    verseOfDay().then((late) => {
+      const slot = view.querySelector('#verse-slot');
+      if (!slot || !late || !late.t) return;
+      const hello = slot.querySelector('.h2-vhello');
+      slot.innerHTML = (hello ? hello.outerHTML : '')
+        + `<a class="h2-vbody" href="#/read/${late.b}/${late.c}">
+             <p>«${esc(late.t)}»</p>
+             <span class="h2-vref">${esc(refName(late.b, late.c, late.v))}</span>
+           </a>
+           <button class="h2-card-btn" id="verse-card" type="button">${icon('share')} اعملها كارت</button>`;
+      wireVerseCard(late);
+    }).catch(() => {});
+  }
   const vc = view.querySelector('#verse-card');
   if (vc) vc.onclick = async () => {
     const ref = refName(v.b, v.c, v.v);

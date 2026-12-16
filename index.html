@@ -15,8 +15,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-startup-image" href="icons/splash-1080x1920.png">
-<link rel="preload" as="image" href="assets/scenes/steven-night-art.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="assets/scenes/steven-morning-art.jpg" fetchpriority="high">
 <style>
 /* الأرضية الداكنة بترسم قبل ملف الستايل نفسه — مفيش وميض أبيض بين الأيقونة والتطبيق */
 html,body{margin:0;background:#0B0908;color:#F8F0E2}
@@ -26,7 +24,7 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
 @keyframes sp-draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){#splash svg path{animation:none;stroke-dashoffset:0}}
 </style>
-<link rel="stylesheet" href="css/app.css?v=245">
+<link rel="stylesheet" href="css/app.css?v=246">
 <script>
   // بنمسك دعوة التثبيت بدري قبل ما أي حاجة تتنفّذ
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installPrompt = e; });
@@ -57,34 +55,58 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>window.addEventListener("error",e=>console.error("app error",e.message,e.filename,e.lineno));window.addEventListener("unhandledrejection",e=>console.error("app rejection",e.reason));</script>
 <script>
-/* لو التحميل وقف (نت قطع، أو نسخة جديدة نزلت في نص الطريق) الشاشة السوداء
-   ما تفضلش ماسكة الشاشة للأبد: محاولة واحدة تلقائي، وبعدها كلمة واضحة وزرار */
+/* أول فتح على نت ضعيف: الشاشة ما تفشلش بسرعة.
+   بنقيس اللي اتنزّل فعلًا من الشبكة، بنقوله، وبنفضل نستنى.
+   زرار «جرّب تاني» بيظهر بس لو التنزيل وقف خالص. */
 (function () {
-  var KEY = 'siraj-boot-retry';
-  setTimeout(function () {
-    if (document.body.classList.contains('ready')) {
-      try { sessionStorage.removeItem(KEY); } catch (e) {}
-      return;
+  var sp = document.getElementById('splash');
+  if (!sp) return;
+  var started = Date.now();
+  var TOTAL = 1050 * 1024;          // تقدير أول فتح بالبايت (بيتظبط مع كل تصغير)
+  var lastGot = 0, lastMove = Date.now(), reloaded = false;
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function bytes() {
+    var t = 0;
+    try {
+      var rs = performance.getEntriesByType('resource');
+      for (var i = 0; i < rs.length; i++) t += (rs[i].transferSize || rs[i].encodedBodySize || 0);
+      var nav = performance.getEntriesByType('navigation')[0];
+      if (nav) t += (nav.transferSize || nav.encodedBodySize || 0);
+    } catch (e) {}
+    return t;
+  }
+  sp.innerHTML = '<div style="text-align:center;font:600 15px/1.9 system-ui,sans-serif;color:#F8F0E2;width:250px">'
+    + '<div id="sp-line" style="margin-bottom:10px">بنجهّز التطبيق…</div>'
+    + '<div style="height:6px;border-radius:99px;background:#241D16;overflow:hidden">'
+    + '<div id="sp-bar" style="height:100%;width:2%;background:#E2B76D;transition:width .4s"></div></div>'
+    + '<div id="sp-note" style="margin-top:10px;font-weight:500;font-size:12.5px;color:#A8977F"></div>'
+    + '<button id="sp-retry" style="display:none;margin-top:16px;font:700 15px system-ui,sans-serif;color:#0B0908;background:#E2B76D;border:0;border-radius:14px;padding:12px 26px">جرّب تاني</button>'
+    + '</div>';
+  var line = document.getElementById('sp-line'), bar = document.getElementById('sp-bar'),
+      note = document.getElementById('sp-note'), retry = document.getElementById('sp-retry');
+  retry.onclick = function () {
+    try { sessionStorage.removeItem('siraj-boot'); } catch (e) {}
+    location.reload();
+  };
+  var timer = setInterval(function () {
+    if (document.body.classList.contains('ready')) { clearInterval(timer); return; }
+    var got = bytes(), secs = Math.round((Date.now() - started) / 1000);
+    if (got > lastGot + 2048) { lastGot = got; lastMove = Date.now(); }
+    var pct = Math.min(97, Math.round(got / TOTAL * 100));
+    bar.style.width = Math.max(2, pct) + '%';
+    line.textContent = 'بنجهّز التطبيق — ' + ar(Math.round(got / 1024)) + ' من حوالي ' + ar(Math.round(TOTAL / 1024)) + ' كيلو';
+    var stalled = Date.now() - lastMove;
+    if (stalled > 20000) {
+      note.textContent = 'النت واقف شكله — بنحاول تاني لوحده';
+      retry.style.display = 'inline-block';
+      // محاولة تلقائية واحدة بعد سكون طويل، من غير ما نضيّع اللي اتنزّل
+      if (!reloaded && stalled > 60000) { reloaded = true; location.reload(); }
+    } else if (secs > 6) {
+      note.textContent = 'أول مرة بس — بعد كده التطبيق بيفتح من غير نت';
     }
-    var tries = 0;
-    try { tries = Number(sessionStorage.getItem(KEY) || 0); } catch (e) {}
-    if (tries < 1) {
-      try { sessionStorage.setItem(KEY, String(tries + 1)); } catch (e) {}
-      location.reload();
-      return;
-    }
-    var sp = document.getElementById('splash');
-    if (!sp) return;
-    sp.innerHTML = '<div style="text-align:center;font:600 15px/1.7 system-ui,sans-serif;color:#E2B76D">'
-      + '<div style="margin-bottom:14px">التحميل واقف — يمكن النت قطع</div>'
-      + '<button id="sp-retry" style="font:700 15px system-ui,sans-serif;color:#0B0908;background:#E2B76D;border:0;border-radius:14px;padding:12px 26px">جرّب تاني</button></div>';
-    document.getElementById('sp-retry').onclick = function () {
-      try { sessionStorage.removeItem(KEY); } catch (e) {}
-      location.reload();
-    };
-  }, 9000);
+  }, 500);
 })();
 </script>
-<script type="module" src="js/app.js?v=245"></script>
+<script type="module" src="js/app.js?v=246"></script>
 </body>
 </html>
