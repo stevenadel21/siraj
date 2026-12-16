@@ -1,9 +1,9 @@
 /* الجسر مع تطبيق أندرويد. التطبيق المثبّت بيحقن SirajNative، والتذكيرات
    بتتجدول على التليفون نفسه — مش على المتصفح ومش على سيرفر.
    في المتصفح العادي مفيش SirajNative، فكل الدوال بترجع من غير ما تعمل حاجة. */
-import { cfg, buildReminder, readClock, hm } from './notify.js?v=208';
-import { todayDone } from './state.js?v=208';
-import { dayKey } from './format.js?v=208';
+import { cfg, buildReminder, readClock, hm } from './notify.js?v=209';
+import { todayDone } from './state.js?v=209';
+import { dayKey } from './format.js?v=209';
 
 export function shell() {
   try {
@@ -95,4 +95,17 @@ export function testNative(kind) {
 /* أي تعليم «مقروء» أو تراجع عنه بيوصل للتطبيق فورًا */
 if (typeof window !== 'undefined') {
   window.addEventListener('siraj:read', () => markReadToday());
+}
+
+/* القشرة بتبعت مقاسات شريط الحالة وشريط الإيماءات (بالبكسل) عشان الصفحة
+   تبعّد الشرائط بتاعتها عنهم. في المتصفح العادي مفيش حد بيبعتها، فبيفضل
+   env(safe-area-inset-*) اللي في الـCSS. */
+if (typeof window !== 'undefined') {
+  window.__setInsets = (top, bottom) => {
+    const r = document.documentElement.style;
+    const px = v => (typeof v === 'number' && isFinite(v) && v >= 0 ? Math.round(v) + 'px' : null);
+    const a = px(top), b = px(bottom);
+    if (a) r.setProperty('--sat', a);
+    if (b) r.setProperty('--sab', b);
+  };
 }

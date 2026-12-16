@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=208';
-import { dayKey, daysAgoKey } from './format.js?v=208';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=208';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=209';
+import { dayKey, daysAgoKey } from './format.js?v=209';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=209';
 
 export const FS = [0.86, 0.94, 1, 1.18, 1.4];
 
@@ -91,6 +91,11 @@ export function applyPrefs() {
   root.style.setProperty('--fs', String(FS[d.fs] ?? 1));
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', d.theme === 'light' ? '#F6F2E9' : '#070A12');
+  // جوه تطبيق أندرويد: بنقول للقشرة الثيم عشان ألوان شريط الحالة والأيقونات
+  try {
+    const N = window.SirajNative;
+    if (N && typeof N.setTheme === 'function') N.setTheme(root.dataset.theme);
+  } catch (e) {}
 }
 
 /* ---------- الخطة ---------- */
