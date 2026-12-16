@@ -15,3 +15,26 @@
 | row title | glyph h ~30 | font ~18 |
 | row subtitle «(4 إصحاحات)» | glyph h ~20 | font ~12 |
 | chevron ‹ | x 60..110 | 25 wide, gold |
+
+## Art plan for the 66 rows (v271)
+
+His index image shows 8 photographic tiles only. Cropped already in `assets/scenes/books/`
+(150×150 webp): gospel, acts, epistles, romans, ephesus, philippi, colossae, thess.
+
+Mapping used, so sharing is deliberate and nameable:
+- gospel → متى، مرقس، لوقا، يوحنا (4)
+- acts → أعمال الرسل (1)
+- romans → رومية (1)
+- ephesus → أفسس (1)
+- philippi → فيليبي (1)
+- colossae → كولوسي (1)
+- thess → تسالونيكي ١، ٢ (2)
+- epistles (scroll) → كورنثوس ١، ٢ · غلاطية · أفسس? لا · فيليبي? لا · كولوسي? لا · تسالونيكي? لا ·
+  تيموثاوس ١، ٢ · تيطس · فليمون · العبرانيين · يعقوب · بطرس ١، ٢ · يوحنا ١، ٢، ٣ · يهوذا · الرؤيا (19)
+
+That covers the 27 NT books with 8 tiles. The 39 OT books have no art in his image at all.
+Next step is one gold line emblem per OT book drawn in the app's own icon language
+(same stroke weight as `js/lib/ui.js`), grouped by what the book actually is:
+Law 5 (tablets), History 12 (trumpet / crown / wall), Wisdom 5 (harp / scales / ash),
+Major prophets 5 (scroll), Minor prophets 12 (small scroll, one glyph each).
+Until those exist the OT rows must not borrow a photo tile; they get the family emblem.
