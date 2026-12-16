@@ -8,6 +8,20 @@ const KEY = 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
 const GAP = 30 * 60 * 1000; /* نفس الفتحة لو رجع في أقل من نص ساعة */
 
+/* فتحة من متصفح بيتحكم فيه برنامج (Playwright وPuppeteer وHeadless) مش فتحة حد
+   بيستخدم التطبيق: بنسيبها من غير صف خالص، لا فتحة ولا اسم. ده اللي كان بيحط
+   صفوف أمريكا في الإحصائيات كل مرة بنختبر الموقع الحقيقي. */
+function automated() {
+  try {
+    if (navigator.webdriver) return true;
+    const ua = String(navigator.userAgent || '');
+    if (/HeadlessChrome|PhantomJS|Playwright|Puppeteer/i.test(ua)) return true;
+    return false;
+  } catch (e) {
+    return false;
+  }
+}
+
 function dev() {
   try {
     let id = localStorage.getItem('siraj-device');
@@ -106,6 +120,7 @@ function rpc(fn, body) {
    بنشوفه كذا مرة ونبعته لوحده لو اتغيّر — نفس الصف بيتحدّث، مفيش صف جديد. */
 export function pushName(raw) {
   try {
+    if (automated()) return;
     const nm = String(raw || '').trim().slice(0, 40);
     const id = dev();
     if (!nm || !id || id.length < 6) return;
@@ -125,6 +140,7 @@ async function syncName(id) {
 
 async function run() {
   try {
+    if (automated()) return;
     const id = dev();
     if (!id || id.length < 6) return;
     const now = Date.now();
