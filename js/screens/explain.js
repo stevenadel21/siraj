@@ -1,7 +1,7 @@
-import { explainFor } from '../lib/explain.js?v=233';
-import { icon } from '../lib/ui.js?v=233';
-import { esc, ar } from '../lib/format.js?v=233';
-import { bookInfo, getChapter } from '../lib/bible.js?v=233';
+import { explainFor, liveExplain, cachedLive } from '../lib/explain.js?v=234';
+import { icon } from '../lib/ui.js?v=234';
+import { esc, ar } from '../lib/format.js?v=234';
+import { bookInfo, getChapter } from '../lib/bible.js?v=234';
 
 export async function renderExplain(view, bookId, ch, verseNo) {
   const b = bookInfo(bookId);
@@ -10,6 +10,7 @@ export async function renderExplain(view, bookId, ch, verseNo) {
   const verses = await getChapter(bookId, chNum).catch(() => null);
   const verse = verses && verses[vNum - 1] ? String(verses[vNum - 1]) : '';
   const ex = await explainFor(bookId, chNum);
+  const ref = `${b ? b.name : bookId} ${ar(chNum)}:${ar(vNum)}`;
 
   const refl = (ex && Array.isArray(ex.reflections)) ? ex.reflections : [];
   const summary = ex && ex.summary ? String(ex.summary) : '';
@@ -34,6 +35,11 @@ export async function renderExplain(view, bookId, ch, verseNo) {
       <span class="ex-ref">${esc(b ? b.name : bookId)} ${ar(chNum)}:${ar(vNum)}</span>
     </section>
 
+    <section class="ex-block" id="ex-live" hidden>
+      <h2 class="ex-h">شرح مباشر</h2>
+      <p class="ex-sum" id="ex-live-body"></p>
+    </section>
+
     <section class="ex-block">
       <h2 class="ex-h">الشرح</h2>
       ${summary
@@ -48,4 +54,14 @@ export async function renderExplain(view, bookId, ch, verseNo) {
 
     <p class="tiny center" style="color:var(--dim);margin-top:18px">كل اقتباس هنا من مصدر مذكور برابطه. لو مفيش مصدر، مفيش اقتباس.</p>
   `;
+
+  const paintLive = (body) => {
+    const box = view.querySelector('#ex-live');
+    const txt = view.querySelector('#ex-live-body');
+    if (!box || !txt || !body) return;
+    txt.textContent = body;
+    box.hidden = false;
+  };
+  paintLive(cachedLive(bookId, chNum, vNum));
+  liveExplain(bookId, chNum, vNum, verse, ref).then(paintLive).catch(() => {});
 }

@@ -2,6 +2,48 @@
    كل اقتباس لازم يكون من مصدر اتقرا فعلًا، ومعه رابطه — ومفيش اقتباس متألّف. */
 const cache = new Map();
 
+/* شرح مباشر من دالة Supabase. فاضي لحد ما الدالة تتنشر والمفتاح يتظبط،
+   وساعتها الشاشة بتعرض الشرح المباشر فوق اللي عندنا. */
+export const LIVE = {
+  url: '',
+  key: 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9',
+};
+
+function liveKey(book, ch, v) { return `siraj.explain.${book}.${ch}.${v}`; }
+
+export function cachedLive(book, ch, v) {
+  try {
+    const raw = localStorage.getItem(liveKey(book, ch, v));
+    if (!raw) return '';
+    const rec = JSON.parse(raw);
+    return rec && rec.body ? String(rec.body) : '';
+  } catch (e) { return ''; }
+}
+
+/* بيرجع نص الشرح المباشر، أو '' لو الدالة لسه مش متظبطة أو فشلت.
+   الفشل مش بيكسر الشاشة: اللي عندنا بيفضل معروض. */
+export async function liveExplain(bookId, ch, v, verseText, ref) {
+  const book = String(bookId || '').toUpperCase();
+  if (!LIVE.url) return '';
+  const known = cachedLive(book, ch, v);
+  if (known) return known;
+  try {
+    const res = await fetch(LIVE.url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', apikey: LIVE.key },
+      body: JSON.stringify({ book, chapter: Number(ch), verse: Number(v), text: verseText, ref }),
+    });
+    if (!res.ok) return '';
+    const data = await res.json();
+    const body = data && data.body ? String(data.body).trim() : '';
+    if (!body) return '';
+    try { localStorage.setItem(liveKey(book, ch, v), JSON.stringify({ body, at: Date.now() })); } catch (e) {}
+    return body;
+  } catch (e) {
+    return '';
+  }
+}
+
 export async function explainFor(bookId, ch) {
   const book = String(bookId || '').toUpperCase();
   if (!book) return null;
