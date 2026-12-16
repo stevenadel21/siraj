@@ -2,6 +2,19 @@
  "book": "MAT",
  "name": "إنجيل متى",
  "chapters": {
+  "1": {
+   "reflections": [
+    {
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "عظة ٥ على إنجيل متى — ترجمة إنجليزية: George Prevost and revised by M.B. Riddle (آباء نيقية وما بعد نيقية)، ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://www.newadvent.org/fathers/200105.htm",
+     "text": "ألا ترى الطاعة والذهن الخاضع؟ ألا ترى نفسًا مستنيرة حقًا وغير فاسدة في كل شيء؟ فإنه لم يستطع، حين اشتبه في أمر مؤلم أو خطأ، أن يحتفظ بالعذراء عنده؛ ولا بعد أن تحرر من هذا الاشتباه قدر أن يطردها، بل كان يبقيها عنده ويخدم التدبير كله.",
+     "original": "Do you see obedience, and a submissive mind? Do you see a soul truly wakened, and in all things incorruptible? For neither when he suspected something painful or amiss could he endure to keep the Virgin with him; nor yet, after he was freed from this suspicion, could he bear to cast her out, but he rather keeps her with him, and ministers to the whole Dispensation."
+    }
+   ]
+  },
   "2": {
    "reflections": [
     {
@@ -63,6 +76,19 @@
     }
    ]
   },
+  "7": {
+   "reflections": [
+    {
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "عظة ٢٥ على إنجيل متى — ترجمة إنجليزية: George Prevost and revised by M.B. Riddle (آباء نيقية وما بعد نيقية)، ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://www.newadvent.org/fathers/200125.htm",
+     "text": "فلنقتدِ به ونتبعه. وسنتبعه إن طرحنا عنا الأرض وما على الأرض. فإن لا شيء يجعل الإنسان جاهلًا بنفسه مثل التعلق بأمور العالم؛ ولا شيء أيضًا يجعل الناس متعلقين بأمور العالم مثل الجهل بالنفس: فهذان الأمران يعتمد أحدهما على الآخر.",
+     "original": "Him therefore let us emulate and follow. And we shall follow him, if we rid ourselves of earth, and of things on earth. For nothing makes a man to be so ignorant of himself, as the being riveted to worldly concerns: nor does anything again so much cause men to be riveted to worldly concerns, as ignorance of one's self: for these things depend upon each other."
+    }
+   ]
+  },
   "8": {
    "reflections": [
     {
@@ -73,6 +99,32 @@
      "url": "https://www.newadvent.org/fathers/200126.htm",
      "text": "ألا ترى كيف أن شفاء الخادم أعلن قوة المسيح وإيمان قائد المئة وصار أيضًا عربونًا للمستقبل؟ بل كان كله إعلانًا لقوة المسيح. فهو لم يشفِ جسد الخادم فقط، بل جذب بمعجزاته نفس قائد المئة أيضًا إلى الإيمان.",
      "original": "Do you see how the health of the servant proclaimed aloud both Christ's power, and the faith of the centurion, and also became a pledge of the future? Or rather it was all a proclamation of Christ's power. For not only did He quite heal the servant's body, but the soul also of the centurion He did Himself bring over unto the faith by His miracles."
+    }
+   ]
+  },
+  "9": {
+   "reflections": [
+    {
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "عظة ٣٠ على إنجيل متى — ترجمة إنجليزية: George Prevost and revised by M.B. Riddle (آباء نيقية وما بعد نيقية)، ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://www.newadvent.org/fathers/200130.htm",
+     "text": "ألا ترى كيف أن أحدهما فضول والآخر ضروري؟ فإنه لم يقل: «أريد رحمة وذبيحة»، بل «أريد رحمة لا ذبيحة». أي أنه أقرّ الواحد وطرح الآخر، وأثبت أن ما لاموا عليه، بعيدًا عن أن يكون ممنوعًا، كان مأمورًا به في الناموس، وأكثر من الذبيحة.",
+     "original": "Do you see how the one is superfluous, the other necessary? For neither did He say, I will have mercy, and sacrifice, but, I will have mercy, and not sacrifice. That is, the one thing He allowed, the other He cast out; and proved that what they blamed, so far from being forbidden, was even ordained by the law, and more so than sacrifice; and He brings in the Old Testament, speaking words and ordaining laws in harmony with Himself."
+    }
+   ]
+  },
+  "11": {
+   "reflections": [
+    {
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "عظة ٣٨ على إنجيل متى — ترجمة إنجليزية: George Prevost and revised by M.B. Riddle (آباء نيقية وما بعد نيقية)، ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://www.newadvent.org/fathers/200138.htm",
+     "text": "ألا ترى بأي قوة في العبارة يدعو العالم كله ليشاركه فرحه؟ فقد عرف أن خروجه من هنا خير عظيم، حتى إن ذلك الأمر المرعب، الموت، صار مرغوبًا ومحببًا وجديرًا بالصلاة.",
+     "original": "Do you see with what exceeding strength of language he invites the whole world to partake in his gladness? So great a good did he know his departure hence to be, so desirable, and lovely, and worthy of prayer, that formidable thing, death."
     }
    ]
   },
@@ -190,6 +242,19 @@
      "url": "https://www.newadvent.org/fathers/200168.htm",
      "text": "لا تهتم إذًا بمصالحك، بل اتركها لله. فإن اهتممت بها فاهتمامك كإنسان؛ أما إن دبّر الله فهو يدبّر كإله. ولا تهتم بها إلى حد أن تترك الأمور الأعظم، فحينئذ لن يعتني بها كثيرًا.",
      "original": "Be not thoughtful then about your interests, but leave them to God. For if you are thoughtful about them, you are thoughtful as a man; but if God provide, He provides as God. Be not so thoughtful about them as to let go the greater things, since then He will not much provide for them."
+    }
+   ]
+  },
+  "22": {
+   "reflections": [
+    {
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "عظة ٧١ على إنجيل متى — ترجمة إنجليزية: George Prevost and revised by M.B. Riddle (آباء نيقية وما بعد نيقية)، ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://www.newadvent.org/fathers/200171.htm",
+     "text": "فأغلق الأبواب، لئلا يرى أحد ما لا تقوى يسمح بإظهاره. فإن أسرارنا أيضًا، فوق كل شيء، إظهار لرحمة الله ومحبته. فبحسب رحمته العظيمة رحمنا ونحن غير طائعين.",
+     "original": "Shut therefore the doors, that none may see what it is not pious to display. For our mysteries too are above all things, a showing of God's mercy and loving-kindness. According to His great mercy, He had mercy on us being disobedient."
     }
    ]
   },
