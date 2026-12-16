@@ -1,8 +1,8 @@
-import { icon, toast, themeWipe } from '../lib/ui.js?v=196';
-import { esc, ar } from '../lib/format.js?v=196';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=196';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=196';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=196';
+import { icon, toast, themeWipe } from '../lib/ui.js?v=197';
+import { esc, ar } from '../lib/format.js?v=197';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=197';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=197';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=197';
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -167,40 +167,56 @@ export async function renderSettings(view) {
   const offlineRow = view.querySelector('#offline-row');
   const offlineSub = view.querySelector('#offline-sub');
   const offlineBtn = view.querySelector('#offline-dl');
+  let offlinePoll = null;
+  let offlineMsg = null;
+
   const paintOffline = async () => {
     const st = await cacheStatus();
-    if (!offlineRow || !offlineSub) return;
+    if (!offlineRow || !offlineSub) return st;
     if (st.cached >= st.total) {
       offlineRow.style.display = 'none';
-      if (offlineBtn) offlineBtn.style.display = 'none';
-      return;
+      if (offlineBtn) { offlineBtn.style.display = 'none'; offlineBtn.disabled = false; }
+      if (store.data.offlineWanted) { store.data.offlineWanted = false; persist(); }
+      return st;
     }
     offlineRow.style.display = '';
-    offlineSub.textContent = `منزّل ${ar(st.cached)} من ${ar(st.total)} سفر — الباقي محتاج نت`;
-    if (offlineBtn && !offlineBtn.disabled) offlineBtn.style.display = '';
+    if (offlineBtn && !offlineBtn.disabled) {
+      offlineBtn.style.display = '';
+      offlineBtn.textContent = 'نزّل الكتاب كله';
+    }
+    offlineSub.textContent = store.data.offlineWanted
+      ? `بيكمّل التنزيل — ${ar(st.cached)} من ${ar(st.total)} سفر`
+      : `منزّل ${ar(st.cached)} من ${ar(st.total)} سفر — الباقي محتاج نت`;
+    return st;
   };
-  paintOffline();
-  if (offlineBtn) offlineBtn.onclick = () => {
+
+  const startDownload = () => {
     if (!precacheAll()) { toast('افتح التطبيق تاني وجرّب'); return; }
-    offlineBtn.disabled = true;
-    offlineBtn.textContent = 'بيتنزّل…';
-    const poll = setInterval(paintOffline, 1500);
-    const stopPoll = setTimeout(() => clearInterval(poll), 300000);
-    const onMsg = (e) => {
-      const m = e.data || {};
-      if (m.type === 'siraj-precache-progress' && offlineSub) {
-        offlineSub.textContent = `بيتنزّل ${ar(m.done)} من ${ar(m.total)} سفر…`;
-      }
-      if (m.type === 'siraj-precache-done') {
-        clearInterval(poll);
-        clearTimeout(stopPoll);
-        try { navigator.serviceWorker.removeEventListener('message', onMsg); } catch (err) {}
-        offlineBtn.disabled = false;
-        offlineBtn.textContent = 'اتنزّل كله ✓';
-        toast('الكتاب بقى على التليفون');
-        paintOffline();
-      }
-    };
-    try { navigator.serviceWorker.addEventListener('message', onMsg); } catch (err) {}
+    store.data.offlineWanted = true;
+    persist();
+    if (offlineBtn) { offlineBtn.disabled = true; offlineBtn.textContent = 'بيتنزّل…'; }
+    if (offlinePoll) clearInterval(offlinePoll);
+    offlinePoll = setInterval(() => { paintOffline(); }, 1500);
+    if (!offlineMsg) {
+      offlineMsg = (e) => {
+        const m = e.data || {};
+        if (m.type === 'siraj-precache-progress' && offlineSub) {
+          offlineSub.textContent = `بيتنزّل ${ar(m.done)} من ${ar(m.total)} سفر…`;
+        }
+        if (m.type === 'siraj-precache-done') {
+          if (offlinePoll) { clearInterval(offlinePoll); offlinePoll = null; }
+          if (offlineBtn) { offlineBtn.disabled = false; offlineBtn.textContent = 'اتنزّل كله ✓'; }
+          toast('الكتاب بقى على التليفون');
+          paintOffline();
+        }
+      };
+      try { navigator.serviceWorker.addEventListener('message', offlineMsg); } catch (err) {}
+    }
   };
+
+  if (offlineBtn) offlineBtn.onclick = startDownload;
+  // لو التنزيل اتقطع (قفل الصفحة أو النت وقع) بيكمّل لوحده لما يرجعلها
+  paintOffline().then(st => {
+    if (st && st.cached < st.total && store.data.offlineWanted) startDownload();
+  });
 }
