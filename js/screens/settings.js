@@ -1,11 +1,20 @@
-import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=295';
-import { esc, ar } from '../lib/format.js?v=295';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=295';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=295';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=295';
-import { isMemoryOnly } from '../lib/db.js?v=295';
-import { startTour } from '../lib/tour.js?v=295';
-import { pushName } from '../lib/stats.js?v=295';
+import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=300';
+import { esc, ar } from '../lib/format.js?v=300';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=300';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=300';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=300';
+import { isMemoryOnly } from '../lib/db.js?v=300';
+import { startTour } from '../lib/tour.js?v=300';
+import { pushName } from '../lib/stats.js?v=300';
+
+/* رقم البناء من نفس الرقم اللي في وسوم السكربت — عشان يبان على الشاشة أي نسخة شغالة */
+const BUILD = (() => {
+  try {
+    const el = [...document.querySelectorAll('script[src*="app.js"]')][0];
+    const m = /v=(\d+)/.exec(el ? el.getAttribute('src') : '');
+    return m ? 'v' + m[1] : '';
+  } catch (e) { return ''; }
+})();
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -13,7 +22,7 @@ export async function renderSettings(view) {
   view.innerHTML = `
     <div class="rtop" style="background:none">
       <a class="iconbtn" href="#/" aria-label="رجوع">${icon('chevronRight')}</a>
-      <div class="ttl"><b>الإعدادات</b><span>SIRAJ</span></div>
+      <div class="ttl"><b>الإعدادات</b><span>SIRAJ${BUILD ? ' · ' + BUILD : ''}</span></div>
       <span style="width:44px"></span>
     </div>
 
