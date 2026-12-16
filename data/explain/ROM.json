@@ -1,0 +1,32 @@
+{
+ "book": "ROM",
+ "name": "الرسالة إلى رومية",
+ "chapters": {
+  "4": {
+   "reflections": [
+    {
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "عظة ٨ على الرسالة إلى رومية — ترجمة إنجليزية: J. Walker, J. Sheppard and H. Browne, and revised by George B. Stevens (آباء نيقية وما بعد نيقية)، ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://www.newadvent.org/fathers/210208.htm",
+     "text": "فماذا يحدث؟ يأتي الإيمان جاذبًا إليه النعمة، حتى يصير للوعد مفعوله. فحيث توجد النعمة يوجد الغفران، وحيث يوجد الغفران لا يوجد عقاب. وإذ يزول العقاب ويأتي البر من الإيمان، لا يبقى عائق أمام صيرورتنا ورثة الوعد.",
+     "original": "What then happens? faith comes, drawing on it the grace, so that the promise comes into effect. For where grace is, there is a remitting, and where remitting is, there is no punishment. Punishment then being removed, and righteousness succeeding from faith, there is no obstacle to our becoming heirs of the promise."
+    }
+   ]
+  },
+  "5": {
+   "reflections": [
+    {
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "عظة ١٠ على الرسالة إلى رومية — ترجمة إنجليزية: J. Walker, J. Sheppard and H. Browne, and revised by George B. Stevens (آباء نيقية وما بعد نيقية)، ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://www.newadvent.org/fathers/210210.htm",
+     "text": "إن كان للخطية هذا الأثر الواسع، وهي خطية رجل واحد، فكيف لا تكون النعمة، نعمة الله، لا الآب وحده بل الابن أيضًا، أوفر منها؟ فهذا هو الافتراض الأقرب إلى المعقول بكثير. أما أن يُعاقَب إنسان واحد بسبب آخر فلا يبدو موافقًا للعقل كثيرًا.",
+     "original": "If sin had so extensive effects, and the sin of one man too; how can grace, and that the grace of God, not the Father only, but also the Son, do otherwise than be the more abundant of the two? For the latter is far the more reasonable supposition. For that one man should be punished on account of another does not seem to be much in accordance with reason."
+    }
+   ]
+  }
+ }
+}
