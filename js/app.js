@@ -1,25 +1,25 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=201';
-import { icon } from './lib/ui.js?v=201';
-import { esc } from './lib/format.js?v=201';
-import { renderHome } from './screens/home.js?v=201';
-import { renderBible, renderChapters } from './screens/bible.js?v=201';
-import { renderReading } from './screens/reading.js?v=201';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=201';
-import { renderRecorder } from './screens/recorder.js?v=201';
-import { renderNotebook } from './screens/notebook.js?v=201';
-import { renderProgress } from './screens/progress.js?v=201';
-import { renderSettings } from './screens/settings.js?v=201';
-import { renderPlan } from './screens/plan.js?v=201';
-import { renderBackfill } from './screens/backfill.js?v=201';
-import { renderNotify } from './screens/notify.js?v=201';
-import { renderBackup } from './screens/backup.js?v=201';
-import { renderPlans } from './screens/plans.js?v=201';
-import { renderShared } from './screens/shared.js?v=201';
-import { bootNotify } from './lib/notify.js?v=201';
-import { bootPush } from './lib/push.js?v=201';
-import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=201';
-import { unmetered, precacheAll } from './lib/offline.js?v=201';
-import { cfg as notifyCfg } from './lib/notify.js?v=201';
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=202';
+import { icon } from './lib/ui.js?v=202';
+import { esc } from './lib/format.js?v=202';
+import { renderHome } from './screens/home.js?v=202';
+import { renderBible, renderChapters } from './screens/bible.js?v=202';
+import { renderReading } from './screens/reading.js?v=202';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=202';
+import { renderRecorder } from './screens/recorder.js?v=202';
+import { renderNotebook } from './screens/notebook.js?v=202';
+import { renderProgress } from './screens/progress.js?v=202';
+import { renderSettings } from './screens/settings.js?v=202';
+import { renderPlan } from './screens/plan.js?v=202';
+import { renderBackfill } from './screens/backfill.js?v=202';
+import { renderNotify } from './screens/notify.js?v=202';
+import { renderBackup } from './screens/backup.js?v=202';
+import { renderPlans } from './screens/plans.js?v=202';
+import { renderShared } from './screens/shared.js?v=202';
+import { bootNotify } from './lib/notify.js?v=202';
+import { bootPush } from './lib/push.js?v=202';
+import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=202';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=202';
+import { cfg as notifyCfg } from './lib/notify.js?v=202';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -119,6 +119,8 @@ async function route() {
   document.body.classList.toggle('bare', bare);
   view.classList.toggle('reader', p[0] === 'read' || p[0] === 'agpeya' && p.length > 1 || p[0] === 'rec' || p[0] === 'settings');
   renderNav(active);
+  // بعد ما يفتح إصحاح فعليًا (مش أول فتحة) بننزّل الكتاب كله لو الاتصال مش محدود
+  if (p[0] === 'read' || p[0] === 'agpeya') maybeAutoPrecache();
   const restore = window.__navTap ? 0 : (Number(map[hashNow]) || 0);
   delete window.__navTap;
   if (!restore) { map[hashNow] = 0; saveScrollMap(map); }
@@ -196,7 +198,7 @@ async function boot() {
   syncNative().catch(() => {});
   precachePlanBooks();
   // على الواي فاي بننزّل الكتاب كله مرة واحدة؛ على بيانات الموبايل بنسيبها ليه
-  if (unmetered()) precacheAll();
+  maybeAutoPrecache();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') syncNative().catch(() => {});
   });
@@ -282,5 +284,20 @@ function precachePlanBooks() {
     try { navigator.serviceWorker.addEventListener('controllerchange', send); } catch (e) {}
     setTimeout(send, 2500);
     setTimeout(send, 6000);
+  } catch (e) {}
+}
+
+/* تنزيل الكتاب كله تلقائيًا: بس لو الاتصال مش محدود AND فتح إصحاح قبل كده */
+let autoPrecacheSent = false;
+async function maybeAutoPrecache() {
+  try {
+    if (autoPrecacheSent || !unmetered()) return;
+    const d = store.data || {};
+    const opened = Boolean(d.last && d.last.ch) || Object.keys(d.read || {}).length > 0;
+    if (!opened) return;
+    const st = await cacheStatus();
+    if (st.cached >= st.total) return;
+    autoPrecacheSent = true;
+    precacheAll();
   } catch (e) {}
 }
