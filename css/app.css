@@ -1954,3 +1954,14 @@ body.no-nav .nav{display:none}
 .hero-figure .cap b{color:var(--ds-gold-hi)}
 .hero-figure .big{color:var(--ds-gold-hi)}
 .hero-figure svg{color:var(--gold)}
+
+/* إطار الذهب المضيء: حد متدرّج ألمع من فوق وعند الأركان + هالة خفيفة، على كل كارت في التطبيق */
+.ix-row,.ph-row,.card,.covenant-card,.pray-days,.bulk-card{position:relative;isolation:isolate}
+.ix-row::after,.ph-row::after,.card::after,.covenant-card::after,.pray-days::after,.bulk-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(243,217,176,.85) 0%,rgba(213,182,135,.35) 28%,rgba(140,95,40,.18) 62%,rgba(243,217,176,.55) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  filter:drop-shadow(0 0 6px rgba(243,217,176,.18));
+}
+.ix-row,.ph-row{box-shadow:0 10px 22px -18px rgba(0,0,0,.95), inset 0 1px 0 rgba(243,217,176,.10)}

@@ -1,12 +1,12 @@
-import { dailyLine } from '../lib/voice.js?v=281';
-import { icon, toast, haptic } from '../lib/ui.js?v=281';
-import { ar, esc, dateLong } from '../lib/format.js?v=281';
-import { bookInfo, booksByTestament } from '../lib/bible.js?v=281';
+import { dailyLine } from '../lib/voice.js?v=282';
+import { icon, toast, haptic } from '../lib/ui.js?v=282';
+import { ar, esc, dateLong } from '../lib/format.js?v=282';
+import { bookInfo, booksByTestament } from '../lib/bible.js?v=282';
 import {
   store, PLAN_TIMES, WEEK_NAMES, planFor, planTime, planWeek, isPlanDay,
   enabledTestaments, setTestamentOn, toggleWeekDay, setAllWeek, setPlanTime,
   setPlanPos, planEstimate, isRead, bookProgress,
-} from '../lib/state.js?v=281';
+} from '../lib/state.js?v=282';
 
 const tLabel = t => (t === 'ot' ? 'العهد القديم' : 'العهد الجديد');
 

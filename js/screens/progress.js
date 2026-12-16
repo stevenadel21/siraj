@@ -1,8 +1,8 @@
-import { icon, crossFigure, templeFigure } from '../lib/ui.js?v=281';
-import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=281';
-import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=281';
-import { openBulk } from '../lib/bulk.js?v=281';
-import { covenantSection } from '../lib/covenant.js?v=281';
+import { icon } from '../lib/ui.js?v=282';
+import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=282';
+import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=282';
+import { openBulk } from '../lib/bulk.js?v=282';
+import { covenantSection } from '../lib/covenant.js?v=282';
 
 export async function renderProgress(view) {
   const d = store.data;
@@ -46,25 +46,6 @@ export async function renderProgress(view) {
       </div>
     </section>
 
-    <section class="hero-figure">
-      <div class="cap"><b>العهد الجديد — الصليب</b><span>${ar(Math.round(ntPct * 100))}‏٪</span></div>
-      <div style="display:grid;place-items:center;padding:6px 0 2px">
-        ${crossFigure(ntPct, 132)}
-      </div>
-      <div class="big">${ar(read.nt)} من ${ar(260)} إصحاح</div>
-      <div class="sub">${ntPct > 0 ? 'الصليب بيتعبأ مع كل إصحاح تخلصه' : 'لسه مفيش إصحاح من العهد الجديد'}</div>
-    </section>
-
-    <section class="hero-figure" style="margin-top:16px">
-      <div class="cap"><b>العهد القديم — الهيكل</b><span>${ar(Math.round(otPct * 100))}‏٪</span></div>
-      <div style="display:grid;place-items:center;padding:6px 0 2px">
-        ${templeFigure(otPct, 132)}
-      </div>
-      <div class="big">${ar(read.ot)} من ${ar(929)} إصحاح</div>
-      <div class="sub">${otPct > 0 ? 'الهيكل بيتعبأ مع كل إصحاح تخلصه' : 'لسه مفيش إصحاح من العهد القديم'}</div>
-    </section>
-
-
     <section class="card pray-days" style="margin-top:16px">
       <div class="card-head"><span class="card-title">أيام الصلاة · آخر ٧ أيام</span>
         <span class="badge">${ar(prayedCount)} من ${ar(7)}</span></div>
@@ -90,16 +71,6 @@ export async function renderProgress(view) {
       <p class="tiny muted" style="margin:12px 0 0">اليوم اللي قريت فيه إصحاح واحد على الأقل بيتعلّم. مفيش عقاب لو غبت — الشجرة مبتذبلش.</p>
     </section>
 
-    <div class="statbar">
-      <div class="st">
-        <div class="lab"><span>العهد القديم</span><b>${ar(read.ot)} / ${ar(929)}</b></div>
-        <div class="track"><i style="width:${Math.max(2, (read.ot / 929) * 100).toFixed(1)}%"></i></div>
-      </div>
-      <div class="st">
-        <div class="lab"><span>العهد الجديد</span><b>${ar(read.nt)} / ${ar(260)}</b></div>
-        <div class="track"><i style="width:${Math.max(2, (read.nt / 260) * 100).toFixed(1)}%"></i></div>
-      </div>
-    </div>
   `;
 
   const bb = view.querySelector('#bulk-books');
