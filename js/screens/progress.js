@@ -1,8 +1,8 @@
-import { icon } from '../lib/ui.js?v=282';
-import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=282';
-import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=282';
-import { openBulk } from '../lib/bulk.js?v=282';
-import { covenantSection } from '../lib/covenant.js?v=282';
+import { icon } from '../lib/ui.js?v=283';
+import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=283';
+import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=283';
+import { openBulk } from '../lib/bulk.js?v=283';
+import { covenantSection } from '../lib/covenant.js?v=283';
 
 export async function renderProgress(view) {
   const d = store.data;
@@ -60,15 +60,15 @@ export async function renderProgress(view) {
     </section>
 
     <div class="kpis">
-      <div class="kpi"><b>${ar(st)}</b><span>أيام ورا بعض</span></div>
-      <div class="kpi"><b>${ar(read.total)}</b><span>إصحاح قريته</span></div>
-      <div class="kpi"><b>${ar(store.reflections.length)}</b><span>تأمل</span></div>
+      <div class="kpi"><b>${st}</b><span>أيام ورا بعض</span></div>
+      <div class="kpi"><b>${read.total}</b><span>إصحاح قريته</span></div>
+      <div class="kpi"><b>${store.reflections.length}</b><span>تأمل</span></div>
     </div>
 
     <section class="card" style="margin-top:16px">
       <div class="card-head"><span class="card-title">آخر ٣٠ يوم</span><span class="badge ghost">${ar(read.ot + read.nt)} إصحاح</span></div>
       <div class="cal">${cells.join('')}</div>
-      <p class="tiny muted" style="margin:12px 0 0">اليوم اللي قريت فيه إصحاح واحد على الأقل بيتعلّم. مفيش عقاب لو غبت — الشجرة مبتذبلش.</p>
+      <p class="tiny muted" style="margin:12px 0 0">كل مربع يوم. اليوم اللي قريت فيه إصحاح واحد على الأقل بيتلوّن دهبي. مفيش عقاب لو غبت — الشجرة مبتذبلش.</p>
     </section>
 
   `;
