@@ -1,11 +1,11 @@
-import { dailyLine } from '../lib/voice.js?v=232';
-import { icon, toast, haptic } from '../lib/ui.js?v=232';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=232';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=232';
-import { lukaFor } from '../lib/luka.js?v=232';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=232';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=232';
-import { shareVerseCard } from '../lib/card.js?v=232';
+import { dailyLine } from '../lib/voice.js?v=233';
+import { icon, toast, haptic } from '../lib/ui.js?v=233';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=233';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=233';
+import { lukaFor } from '../lib/luka.js?v=233';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=233';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=233';
+import { shareVerseCard } from '../lib/card.js?v=233';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -245,8 +245,9 @@ export async function renderReading(view, bookId, ch) {
           ${COLORS.map(c => `<button class="dot ${c.k}" data-c="${c.k}" aria-label="${c.label}"></button>`).join('')}
         </div>
         <input id="sv-note" placeholder="اكتب سطر جنب الآية (اختياري)" style="width:100%;background:var(--card-2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:13px;outline:none;margin-bottom:12px">
+        <a class="btn btn-gold btn-sm" id="sv-explain" style="width:100%;justify-content:center;margin-bottom:10px">${icon('book')} مش فاهم؟ اشرحهولي</a>
         <div class="acts">
-          <button class="btn btn-gold btn-sm" id="sv-share">${icon('share')} مشاركة كصورة</button>
+          <button class="btn btn-ghost btn-sm" id="sv-share">${icon('share')} مشاركة كصورة</button>
           <button class="btn btn-ghost btn-sm" id="sv-bm">${icon('bookmark')} علامة</button>
         </div>
         <div class="sv-kinds" id="sv-kinds" hidden>
@@ -596,6 +597,10 @@ export async function renderReading(view, bookId, ch) {
     try { await navigator.clipboard.writeText(text); toast('اتنسخت'); }
     catch (e) { toast('مش قادر أنسخ'); }
   };
+  view.querySelector('#sv-explain').onclick = () => {
+    location.hash = `#/explain/${bookId}/${ch}/${cur.v || 1}`;
+  };
+
   view.querySelector('#sv-share').onclick = () => {
     const k = view.querySelector('#sv-kinds');
     k.hidden = !k.hidden;

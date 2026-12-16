@@ -1,28 +1,29 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=232';
-import { icon } from './lib/ui.js?v=232';
-import { esc } from './lib/format.js?v=232';
-import { renderHome } from './screens/home.js?v=232';
-import { renderBible, renderChapters } from './screens/bible.js?v=232';
-import { renderReading } from './screens/reading.js?v=232';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=232';
-import { renderRecorder } from './screens/recorder.js?v=232';
-import { renderNotebook } from './screens/notebook.js?v=232';
-import { renderProgress } from './screens/progress.js?v=232';
-import { renderSettings } from './screens/settings.js?v=232';
-import { renderPlan } from './screens/plan.js?v=232';
-import { renderBackfill } from './screens/backfill.js?v=232';
-import { renderNotify } from './screens/notify.js?v=232';
-import { renderBackup } from './screens/backup.js?v=232';
-import { renderPlans } from './screens/plans.js?v=232';
-import { renderShared } from './screens/shared.js?v=232';
-import { bootNotify } from './lib/notify.js?v=232';
-import { bootPush } from './lib/push.js?v=232';
-import { syncNative } from './lib/native.js?v=232';
-import { maybeAskNotify } from './lib/notify-ask.js?v=232';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=232';
-import { cfg as notifyCfg } from './lib/notify.js?v=232';
-import { maybeStartTour } from './lib/tour.js?v=232';
-import './lib/stats.js?v=232';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=233';
+import { icon } from './lib/ui.js?v=233';
+import { esc } from './lib/format.js?v=233';
+import { renderHome } from './screens/home.js?v=233';
+import { renderBible, renderChapters } from './screens/bible.js?v=233';
+import { renderReading } from './screens/reading.js?v=233';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=233';
+import { renderRecorder } from './screens/recorder.js?v=233';
+import { renderNotebook } from './screens/notebook.js?v=233';
+import { renderProgress } from './screens/progress.js?v=233';
+import { renderSettings } from './screens/settings.js?v=233';
+import { renderPlan } from './screens/plan.js?v=233';
+import { renderBackfill } from './screens/backfill.js?v=233';
+import { renderNotify } from './screens/notify.js?v=233';
+import { renderBackup } from './screens/backup.js?v=233';
+import { renderPlans } from './screens/plans.js?v=233';
+import { renderShared } from './screens/shared.js?v=233';
+import { renderExplain } from './screens/explain.js?v=233';
+import { bootNotify } from './lib/notify.js?v=233';
+import { bootPush } from './lib/push.js?v=233';
+import { syncNative } from './lib/native.js?v=233';
+import { maybeAskNotify } from './lib/notify-ask.js?v=233';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=233';
+import { cfg as notifyCfg } from './lib/notify.js?v=233';
+import { maybeStartTour } from './lib/tour.js?v=233';
+import './lib/stats.js?v=233';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -113,6 +114,7 @@ async function route() {
     else if (p[0] === 'backup') { active = 'home'; bare = true; await renderBackup(view); }
     else if (p[0] === 'plans') { active = 'plans'; await renderPlans(view, p[1] || null, p[2] || null); }
     else if (p[0] === 'r') { active = 'notebook'; bare = true; await renderShared(view, p[1] || null); }
+    else if (p[0] === 'explain') { active = 'bible'; await renderExplain(view, p[1], Number(p[2]), Number(p[3])); }
     else { active = 'home'; await renderHome(view); }
   } catch (err) {
     console.error(err);
