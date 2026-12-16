@@ -1718,3 +1718,33 @@ html[data-font="naskh"]{--read-lh:1.75}
 .h3-bell,.h3-set{display:grid;place-items:center}
 .h3-sec:last-of-type,.h3-total{margin-bottom:0}
 .h3-navpad{height:104px}
+/* كروت العهدين زي تصميمه بالظبط: الصورة مالية الكارت من حد لحد، تدرّج غامق على ناحية النص،
+   العنوان والعدد على اليمين، والخاتم تحته، وزر «متابعة القراءة» عايم تحت الشمال */
+.h3-card{position:relative;display:block;height:178px;padding:0;margin:0 0 14px;border-radius:24px;overflow:hidden;
+  border:1px solid rgba(213,182,135,.22);background:#140d09}
+.h3-art{position:absolute;inset:0;background-size:cover;background-position:center 42%}
+.h3-shade{position:absolute;inset:0;background:
+  linear-gradient(to left, rgba(8,6,4,.94) 0%, rgba(8,6,4,.86) 30%, rgba(8,6,4,.34) 62%, rgba(8,6,4,.06) 100%),
+  linear-gradient(to top, rgba(8,6,4,.72) 0%, rgba(8,6,4,0) 58%)}
+.h3-ct{position:absolute;top:15px;inset-inline-start:18px;font-family:var(--h);font-size:21px;font-weight:700;color:#F3D9B0}
+.h3-cs{position:absolute;top:50px;inset-inline-start:20px;font-size:12px;color:#CBA97B}
+.h3-ring{position:absolute;top:72px;inset-inline-start:14px;width:88px;height:88px;display:grid;place-items:center;margin:0}
+.h3-rn{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#F7E3B8}
+.h3-rn b{font-size:21px;line-height:1}
+.h3-rn i{font-style:normal;font-size:10px;color:#C0A681;margin-top:2px}
+.h3-go{position:absolute;bottom:13px;inset-inline-end:15px;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;
+  border-radius:18px;background:linear-gradient(180deg,#F6DFB4,#DDB273);color:#3A2210;font-weight:700;font-size:12.5px}
+.h3-go svg{width:15px;height:15px}
+.h3-wm{display:block;width:148px;height:auto;margin:8px auto 2px;filter:drop-shadow(0 2px 12px rgba(0,0,0,.45))}
+.h3-wm{width:120px;margin:14px auto 2px}
+.h3-art{background-position:center center}
+.h3-shade{background:
+  linear-gradient(to bottom, rgba(8,6,4,.55) 0%, rgba(8,6,4,0) 20%),
+  linear-gradient(to left, rgba(8,6,4,.95) 0%, rgba(8,6,4,.88) 30%, rgba(8,6,4,.30) 64%, rgba(8,6,4,.04) 100%),
+  linear-gradient(to top, rgba(8,6,4,.78) 0%, rgba(8,6,4,0) 56%)}
+.h3-go{font-size:12px;height:32px;padding:0 13px;gap:6px}
+.h3-art{background-size:cover;background-position:center 58%}
+.h3-shade{background:
+  linear-gradient(to bottom, rgba(8,6,4,.82) 0%, rgba(8,6,4,.35) 12%, rgba(8,6,4,0) 26%),
+  linear-gradient(to left, rgba(8,6,4,.95) 0%, rgba(8,6,4,.88) 30%, rgba(8,6,4,.30) 64%, rgba(8,6,4,.04) 100%),
+  linear-gradient(to top, rgba(8,6,4,.80) 0%, rgba(8,6,4,0) 54%)}
