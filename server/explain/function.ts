@@ -68,6 +68,25 @@ Deno.serve(async (req) => {
     });
   }
 
+  // مسار تشخيص: بيجرب يكتب ويقرا في الجدول ويقول الخطأ، من غير أي موديل
+  if (body.probe === 'db') {
+    const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const w = await sb.from('verse_explanations').upsert(
+      { book: 'ZZZ', chapter: 1, verse: 1, body: 'probe', model: 'probe', source: 'probe' },
+      { onConflict: 'book,chapter,verse' },
+    );
+    const r = await sb.from('verse_explanations').select('body').eq('book', 'ZZZ').eq('chapter', 1).eq('verse', 1).maybeSingle();
+    await sb.from('verse_explanations').delete().eq('book', 'ZZZ');
+    return json({
+      hasUrl: !!Deno.env.get('SUPABASE_URL'),
+      hasServiceKey: !!Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),
+      hasSecretKeys: !!Deno.env.get('SUPABASE_SECRET_KEYS'),
+      writeError: w.error ? String(w.error.message || w.error) : null,
+      readError: r.error ? String(r.error.message || r.error) : null,
+      readBack: r.data ? !!r.data.body : false,
+    });
+  }
+
   // مسار تشخيص: بيقول الموديلات اللي المفتاح شايفها، من غير أي سر
   if (body.probe === 'models') {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
@@ -101,7 +120,7 @@ Deno.serve(async (req) => {
   const supa = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
   // نفس الآية مش بتتسأل مرتين
-  const { data: hit } = await supa
+  const { data: hit, error: readErr } = await supa
     .from('verse_explanations')
     .select('body')
     .eq('book', book).eq('chapter', chapter).eq('verse', verse)
@@ -124,7 +143,7 @@ Deno.serve(async (req) => {
         headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify({
           contents: [{ role: 'user', parts: [{ text: PROMPT(ref, text) }] }],
-          generationConfig: { temperature: 0.6, maxOutputTokens: 500 },
+          generationConfig: { temperature: 0.6, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } },
         }),
       },
     );
@@ -167,9 +186,15 @@ Deno.serve(async (req) => {
     return json({ error: 'no_model_answered', tried }, 502);
   }
 
-  await supa.from('verse_explanations').upsert(
+  const { error: writeErr } = await supa.from('verse_explanations').upsert(
     { book, chapter, verse, body: out, model: used, source: 'gemini' },
     { onConflict: 'book,chapter,verse' },
   );
-  return json({ body: out, cached: false, model: used, usage });
+  return json({
+    body: out,
+    cached: false,
+    model: used,
+    usage,
+    cacheWrite: writeErr ? String(writeErr.message || writeErr) : 'ok',
+  });
 });

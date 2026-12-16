@@ -15,3 +15,8 @@ alter table public.verse_explanations enable row level security;
 -- القراية من التطبيق مسموحة، والكتابة بس من الدالة بمفتاح الخدمة
 create policy "read explanations" on public.verse_explanations
   for select using (true);
+
+-- الصلاحيات: القراية للتطبيق، والكتابة للدالة بمفتاح الخدمة
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.verse_explanations to anon, authenticated;
+grant all on public.verse_explanations to service_role;
