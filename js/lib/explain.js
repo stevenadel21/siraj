@@ -78,6 +78,33 @@ export function warmChapter(bookId, ch) {
   } catch (e) { /* التسخين مش حرج */ }
 }
 
+/* عنوان قاعدة البيانات نفسه، مشروع سيراج */
+const SB = 'https://eszjrjtitrmkbjjkdntg.supabase.co';
+
+/* شرح الأصحاح المحفوظ (صف واحد لكل أصحاح) — القراية مسموحة للجميع عبر RLS */
+const chapterCache = new Map();
+
+export async function chapterExplainFor(bookId, ch) {
+  const book = String(bookId || '').toUpperCase();
+  const chapter = Number(ch);
+  if (!book || !chapter) return '';
+  const tag = `${book}:${chapter}`;
+  if (chapterCache.has(tag)) return chapterCache.get(tag);
+  try {
+    const alias = EXPLAIN_ALIAS[book] || book;
+    const url = `${SB}/rest/v1/chapter_explanations?select=body&book=eq.${encodeURIComponent(alias)}&chapter=eq.${chapter}&limit=1`;
+    const res = await fetch(url, { headers: { apikey: LIVE.key, accept: 'application/json' } });
+    if (!res.ok) { chapterCache.set(tag, ''); return ''; }
+    const rows = await res.json();
+    const body = Array.isArray(rows) && rows[0] && rows[0].body ? String(rows[0].body).trim() : '';
+    chapterCache.set(tag, body);
+    return body;
+  } catch (e) {
+    chapterCache.set(tag, '');
+    return '';
+  }
+}
+
 /* أول اقتباس حرفي بمصدر للأصحاح، من بيانات الاقتباسات الموثقة */
 export async function verbatimFor(bookId, ch) {
   const data = await explainFor(bookId, ch);

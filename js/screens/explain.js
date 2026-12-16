@@ -1,7 +1,8 @@
-import { explainFor, liveExplain, cachedLive, BUSY } from '../lib/explain.js?v=242';
+import { explainFor, liveExplain, cachedLive, chapterExplainFor, BUSY } from '../lib/explain.js?v=242';
 import { icon } from '../lib/ui.js?v=242';
 import { esc, ar } from '../lib/format.js?v=242';
 import { bookInfo, getChapter } from '../lib/bible.js?v=242';
+import { fathersFor } from '../lib/reflections.js?v=242';
 
 export async function renderExplain(view, bookId, ch, verseNo) {
   const b = bookInfo(bookId);
@@ -35,6 +36,11 @@ export async function renderExplain(view, bookId, ch, verseNo) {
       <span class="ex-ref">${esc(b ? b.name : bookId)} ${ar(chNum)}:${ar(vNum)}</span>
     </section>
 
+    <section class="ex-block" id="ex-ch">
+      <h2 class="ex-h">شرح الأصحاح</h2>
+      <p class="ex-sum" id="ex-ch-body"></p>
+    </section>
+
     <section class="ex-block" id="ex-live" hidden>
       <h2 class="ex-h">شرح مباشر</h2>
       <p class="ex-sum" id="ex-live-body"></p>
@@ -44,7 +50,7 @@ export async function renderExplain(view, bookId, ch, verseNo) {
       <h2 class="ex-h">الشرح</h2>
       ${summary
         ? `<p class="ex-sum">${esc(summary)}</p>`
-        : `<p class="ex-sum muted">لسه مفيش شرح مكتوب للآية دي. بنكتب الشرح للأصحاحات اللي بنبدأ بيها، والباقي بييجي ورا.</p>`}
+        : `<p class="ex-sum muted">الشرح اللي فوق هو اللي عندنا للأصحاح دلوقتي، وبيتكمل كل ما نضيف.</p>`}
     </section>
 
     <section class="ex-block">
@@ -68,6 +74,19 @@ export async function renderExplain(view, bookId, ch, verseNo) {
     }
     box.hidden = false;
   };
+  // الأرضية: أي حد يدوس على آية لازم يلاقي شرح. الترتيب:
+  // آية محفوظة ← شرح الأصحاح المحفوظ ← كلام التطبيق نفسه ← نداء مباشر فوقهم
+  const chBody = view.querySelector('#ex-ch-body');
+  const paintChapter = (txt) => { if (chBody && txt) chBody.textContent = txt; };
+  chapterExplainFor(bookId, chNum).then((txt) => {
+    if (txt) { paintChapter(txt); return; }
+    // مفيش شرح أصحاح محفوظ: بنعرض كلام التطبيق على الأصحاح بدل شاشة فاضية
+    fathersFor(bookId, chNum).then((f) => {
+      if (f && f.text) paintChapter(f.text);
+      else if (chBody) chBody.textContent = 'الأصحاح ده لسه مالهوش شرح جاهز، وده اللي عندنا منه دلوقتي: اقرا الآية في سياق اللي حواليها، والمعنى بيبان من الإصحاح كله.';
+    }).catch(() => {});
+  }).catch(() => {});
+
   const known = cachedLive(bookId, chNum, vNum);
   paintLive(known);
   if (!known) {
