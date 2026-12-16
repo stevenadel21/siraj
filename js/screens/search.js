@@ -1,8 +1,8 @@
 /* شاشة البحث: الكتاب المقدس، أقوال الآباء، وقايمة الآباء. */
-import { icon } from '../lib/ui.js?v=244';
-import { esc, ar } from '../lib/format.js?v=244';
-import { bookInfo } from '../lib/bible.js?v=244';
-import { searchBible, searchFathers, fatherIndex, goToVerse } from '../lib/search.js?v=244';
+import { icon } from '../lib/ui.js?v=245';
+import { esc, ar } from '../lib/format.js?v=245';
+import { bookInfo } from '../lib/bible.js?v=245';
+import { searchBible, searchFathers, fatherIndex, goToVerse } from '../lib/search.js?v=245';
 
 const mark = (text, q) => {
   // بنعلّم الكلمة اللي دوّر عليها في النص المعروض
@@ -31,7 +31,7 @@ export async function renderSearch(view, rawQuery) {
       <p>في الكتاب المقدس وفي كلام الآباء — كله على جهازك، من غير إنترنت</p>
     </div>
     <form class="sr-form" id="sr-form">
-      <input id="sr-input" type="search" inputmode="search" autocomplete="off" placeholder="اكتب كلمة أو جملة… المزامير، إيمان، أغسطينوس" value="${esc(q)}" aria-label="بحث">
+      <input id="sr-input" type="search" inputmode="search" autocomplete="off" placeholder="اكتب كلمة أو جملة…" value="${esc(q)}" aria-label="بحث">
       <button class="btn btn-gold btn-sm" type="submit" id="sr-go">${icon('search')} دوّر</button>
     </form>
     <div class="tabs sr-tabs">
@@ -146,7 +146,7 @@ export async function renderSearch(view, rawQuery) {
 
 /* شاشة أب واحد: الأصحاحات اللي فيها كلامه */
 export async function renderFather(view, name) {
-  const { chaptersForFather } = await import('../lib/search.js?v=244');
+  const { chaptersForFather } = await import('../lib/search.js?v=245');
   const rows = await chaptersForFather(name);
   const byBook = new Map();
   for (const r of rows) {
