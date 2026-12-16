@@ -1,9 +1,9 @@
 /* الجسر مع تطبيق أندرويد. التطبيق المثبّت بيحقن SirajNative، والتذكيرات
    بتتجدول على التليفون نفسه — مش على المتصفح ومش على سيرفر.
    في المتصفح العادي مفيش SirajNative، فكل الدوال بترجع من غير ما تعمل حاجة. */
-import { cfg, buildReminder, readClock, hm } from './notify.js?v=225';
-import { todayDone } from './state.js?v=225';
-import { dayKey } from './format.js?v=225';
+import { cfg, buildReminder, readClock, hm } from './notify.js?v=226';
+import { todayDone } from './state.js?v=226';
+import { dayKey } from './format.js?v=226';
 
 export function shell() {
   try {
@@ -46,7 +46,11 @@ export async function syncNative(now = new Date()) {
         items.push({ kind, h: t.h, m: t.mi, title: rec.title, body: rec.body, url: rec.url });
       } catch (e) {}
     }
-    s.setReminders(JSON.stringify({ items }));
+    // القشرة بتحلّ النص بـ new org.json.JSONArray(...) وبعدين بتقرا كل عنصر.
+    // فلو بعتنا {"items":[...]} الحل بيرمي استثناء، وcatch بيرجّع مصفوفة فاضية،
+    // وrescheduleAll بيلغي التلات منبهات ومايجدول ولا واحد — من غير أي رسالة.
+    // فالمصفوفة لازم تتبعت عريانة زي ما القشرة مستنية.
+    s.setReminders(JSON.stringify(items));
     markReadToday();
     return true;
   } catch (e) {
