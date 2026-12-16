@@ -8,7 +8,7 @@ const SB = 'https://eszjrjtitrmkbjjkdntg.supabase.co';
 const KEY = 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 
-import { store } from './state.js?v=237';
+import { store } from './state.js?v=238';
 
 const jsonH = { ...H, 'Content-Type': 'application/json' };
 const devH = () => ({ 'x-device-id': deviceId() });
@@ -54,11 +54,16 @@ async function fathersLocal(book, ch) {
   const text = pick(entry);
   if (!text) return null;
   const src = entry && typeof entry === 'object' ? entry : {};
+  const rawSource = String(src.source || src.title || src.work || src.ref || '').trim();
+  // «بتصرف» معناها إن النص ملخّص بكلامنا، مش كلام الأب الحرفي
+  const paraphrase = /بتصرف/.test(rawSource);
   return {
     text: String(text).trim(),
     kind: String(src.kind || 'patristic').trim(),
     father: String(src.father || src.author || src.by || '').trim(),
-    source: String(src.source || src.title || src.work || src.ref || '').trim(),
+    source: rawSource.replace(/\s*[—–-]?\s*بتصرف\s*$/u, '').trim(),
+    sourceRaw: rawSource,
+    paraphrase,
   };
 }
 

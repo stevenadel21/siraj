@@ -75,6 +75,14 @@ export function warmChapter(bookId, ch) {
   } catch (e) { /* التسخين مش حرج */ }
 }
 
+/* أول اقتباس حرفي بمصدر للأصحاح، من بيانات الاقتباسات الموثقة */
+export async function verbatimFor(bookId, ch) {
+  const data = await explainFor(bookId, ch);
+  const list = (data && data.reflections) || [];
+  const hit = list.find((r) => r && r.url && r.text);
+  return hit || null;
+}
+
 export async function explainFor(bookId, ch) {
   const book = String(bookId || '').toUpperCase();
   if (!book) return null;

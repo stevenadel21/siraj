@@ -1,12 +1,12 @@
-import { dailyLine } from '../lib/voice.js?v=237';
-import { icon, toast, haptic } from '../lib/ui.js?v=237';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=237';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=237';
-import { lukaFor } from '../lib/luka.js?v=237';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=237';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=237';
-import { shareVerseCard } from '../lib/card.js?v=237';
-import { warmChapter } from '../lib/explain.js?v=237';
+import { dailyLine } from '../lib/voice.js?v=238';
+import { icon, toast, haptic } from '../lib/ui.js?v=238';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=238';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=238';
+import { lukaFor } from '../lib/luka.js?v=238';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=238';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=238';
+import { shareVerseCard } from '../lib/card.js?v=238';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=238';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -397,13 +397,17 @@ export async function renderReading(view, bookId, ch) {
         const wrap = document.createElement('div');
         wrap.className = 'fr-sheet-wrap';
         const pat = (f.kind || 'patristic') !== 'original';
+        const isSum = pat && !!f.paraphrase;
+        const title = isSum ? 'ملخّص من فكر الأب' : (pat ? 'من كلام الآباء' : 'تأمل');
         const sheetBy = pat
           ? `${f.father ? `<b>${esc(f.father)}</b>` : ''}${f.father && f.source ? ' · ' : ''}${f.source ? esc(f.source) : ''}`
           : `${f.source ? esc(f.source) : 'من إعداد التطبيق'}`;
+        const note = isSum ? `<p class="fr-note">ده ملخّص بكلامنا لفكر الأب، مش كلامه الحرفي.</p>` : '';
         wrap.innerHTML = `<div class="fr-sheet" role="dialog" aria-modal="true">
-          <header class="fr-sheet-h"><b>${pat ? 'تأمل من الآباء' : 'تأمل'}</b><button class="fr-sheet-x" aria-label="قفل">${icon('close')}</button></header>
+          <header class="fr-sheet-h"><b>${title}</b><button class="fr-sheet-x" aria-label="قفل">${icon('close')}</button></header>
           <div class="fr-sheet-body">
             <p class="fr-sheet-text">${esc(f.text)}</p>
+            ${note}
             <p class="fr-sheet-by">${sheetBy}</p>
           </div>
         </div>`;
@@ -413,20 +417,44 @@ export async function renderReading(view, bookId, ch) {
       };
 
       if (fs) {
-        fathersFor(bookId, ch).then(f => {
-          if (!f || !fs.isConnected) return;
-          const isPatristic = (f.kind || 'patristic') !== 'original';
-          const byLine = isPatristic
-            ? `${f.father ? `<b>${esc(f.father)}</b>` : ''}${f.father && f.source ? ' · ' : ''}${f.source ? esc(f.source) : ''}`
-            : `${f.source ? esc(f.source) : 'من إعداد التطبيق'}`;
-          fs.innerHTML = `<div class="myrefs fathers${isPatristic ? '' : ' appmade'}">
-            <div class="myrefs-h">${isPatristic ? 'تأمل من الآباء' : 'تأمل'}</div>
-            <button class="fr-card" type="button">
-              <span class="fr-text fr-clamp">${esc(f.text)}</span>
-              <span class="fr-by">${byLine}</span>
-            </button>
-          </div>`;
-          const card = fs.querySelector('.fr-card');
+        Promise.all([fathersFor(bookId, ch), verbatimFor(bookId, ch).catch(() => null)]).then(([f, v]) => {
+          if (!fs.isConnected) return;
+          if (!f && !v) return;
+          const parts = [];
+
+          // ١) كلام حرفي بمصدره لو موجود
+          if (v) {
+            parts.push(`<div class="myrefs fathers">
+              <div class="myrefs-h">من كلام الآباء</div>
+              <div class="fr-card fr-verbatim">
+                <span class="fr-text">${esc(v.text)}</span>
+                <span class="fr-by"><b>${esc(v.father || '')}</b>${v.work ? ' · ' + esc(v.work) : ''}</span>
+                ${v.url ? `<a class="fr-src" href="${esc(v.url)}" target="_blank" rel="noopener">المصدر</a>` : ''}
+              </div>
+            </div>`);
+          }
+
+          // ٢) الملخّص دايمًا موسوم إنه ملخّص، مش كلام الأب
+          if (f) {
+            const isPatristic = (f.kind || 'patristic') !== 'original';
+            const isSum = isPatristic && !!f.paraphrase;
+            const head = isSum ? 'ملخّص من فكر الأب' : (isPatristic ? 'من كلام الآباء' : 'تأمل');
+            const byLine = isPatristic
+              ? `${f.father ? `<b>${esc(f.father)}</b>` : ''}${f.father && f.source ? ' · ' : ''}${f.source ? esc(f.source) : ''}`
+              : `${f.source ? esc(f.source) : 'من إعداد التطبيق'}`;
+            const note = isSum ? `<span class="fr-note">ملخّص بكلامنا لفكر الأب، مش كلامه الحرفي.</span>` : '';
+            parts.push(`<div class="myrefs fathers${isPatristic ? '' : ' appmade'}${v ? ' under' : ''}">
+              <div class="myrefs-h">${head}</div>
+              <button class="fr-card" type="button">
+                <span class="fr-text fr-clamp">${esc(f.text)}</span>
+                ${note}
+                <span class="fr-by">${byLine}</span>
+              </button>
+            </div>`);
+          }
+
+          fs.innerHTML = parts.join('');
+          const card = fs.querySelector('button.fr-card');
           if (card) card.onclick = () => openFather(f);
         }).catch(() => {});
       }

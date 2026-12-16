@@ -1202,6 +1202,12 @@ html[data-theme="light"] .tp-tabs button.on{background:var(--gold-grad);color:#2
 .fr-text{display:block;font-family:var(--read-font);font-size:14.5px;line-height:1.8;color:var(--ink)}
 .fr-clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .fr-by{display:block;margin-top:8px;font-size:11px;color:var(--ink-2)}
+/* الملخّص لازم يبان ملخّص: سطر صريح تحت النص، ولون أهدى من الاقتباس الحرفي */
+.fr-note{display:block;margin-top:7px;font-size:11px;line-height:1.7;color:var(--ink-faint)}
+.fr-verbatim .fr-text{color:var(--ink)}
+.fr-src{display:inline-block;margin-top:7px;font-size:11px;color:var(--goldtx);text-decoration:underline}
+.fathers.under{margin-top:10px}
+.fathers.under .myrefs-h{color:var(--ink-faint)}
 .fr-by b{font-weight:700;color:var(--ink)}
 
 /* تأملات الناس: مرتبة باللايكات */
