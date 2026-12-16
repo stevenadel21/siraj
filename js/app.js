@@ -21,6 +21,7 @@ import { syncNative, inShell, nativePermission, askNative } from './lib/native.j
 import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=219';
 import { cfg as notifyCfg } from './lib/notify.js?v=219';
 import { maybeStartTour } from './lib/tour.js?v=219';
+import './lib/stats.js?v=219';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 

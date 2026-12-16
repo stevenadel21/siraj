@@ -1,0 +1,136 @@
+/* عدّاد فتح مجهول: صف واحد لكل فتحة، ومفيش حاجة بتعرّف صاحب الجهاز.
+   بيتبعت: مفتاح عشوائي في المتصفح، والاسم اللي هو كتبه بنفسه (لقب، مش حساب)،
+   والبلد (بيتحدد على السيرفر من الطلب نفسه، مش من هنا)، والمنصة، ونسخة التطبيق.
+   بيتبعت في الخلفية بعد ما التطبيق يفتح: مابيعطّلش أول رسم، ومابيورّيش أي خطأ،
+   ولو الشبكة أو السيرفر واقع بيسكت خلاص. */
+const SB = 'https://eszjrjtitrmkbjjkdntg.supabase.co';
+const KEY = 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9';
+const H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
+const GAP = 30 * 60 * 1000; /* نفس الفتحة لو رجع في أقل من نص ساعة */
+
+function dev() {
+  try {
+    let id = localStorage.getItem('siraj-device');
+    if (!id) {
+      id = 'd-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem('siraj-device', id);
+    }
+    return id;
+  } catch (e) {
+    return '';
+  }
+}
+
+function webVer() {
+  try {
+    const s = document.querySelector('script[src*="js/app.js?v="]');
+    const m = s && /v=(\d+)/.exec(s.getAttribute('src') || '');
+    return m ? m[1] : '';
+  } catch (e) {
+    return '';
+  }
+}
+
+function plat() {
+  try {
+    const n = window.SirajNative;
+    if (!n) return { platform: 'web', version: webVer() };
+    let v = '';
+    try {
+      v = (typeof n.appVersion === 'function' ? n.appVersion() : n.appVersion) || '';
+    } catch (e) {}
+    return { platform: 'android', version: v ? 'apk-' + String(v).slice(0, 18) : 'apk' };
+  } catch (e) {
+    return { platform: 'web', version: webVer() };
+  }
+}
+
+/* الاسم من نفس المكان اللي التطبيق بيحفظ فيه: IndexedDB «siraj» / kv / app.
+   بنتأكد الأول إن القاعدة موجودة علشان مانعملش قاعدة فاضية بالغلط. */
+function personName() {
+  return new Promise(resolve => {
+    let done = false;
+    const fin = v => {
+      if (!done) {
+        done = true;
+        resolve(v);
+      }
+    };
+    setTimeout(() => fin(''), 1500);
+    try {
+      if (!indexedDB || !indexedDB.databases) return fin('');
+      indexedDB.databases().then(list => {
+        if (!list || !list.some(d => d && d.name === 'siraj')) return fin('');
+        const r = indexedDB.open('siraj');
+        r.onerror = () => fin('');
+        r.onsuccess = () => {
+          try {
+            const db = r.result;
+            const g = db.transaction('kv', 'readonly').objectStore('kv').get('app');
+            g.onsuccess = () => {
+              const d = g.result;
+              const nm = d && d.nameSet ? String(d.name || '').trim().slice(0, 40) : '';
+              fin(nm);
+            };
+            g.onerror = () => fin('');
+          } catch (e) {
+            fin('');
+          }
+        };
+      }).catch(() => fin(''));
+    } catch (e) {
+      fin('');
+    }
+  });
+}
+
+function rpc(fn, body) {
+  try {
+    return fetch(SB + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: H,
+      body: JSON.stringify(body),
+      keepalive: true,
+      cache: 'no-store',
+    }).catch(() => null);
+  } catch (e) {
+    return Promise.resolve(null);
+  }
+}
+
+async function run() {
+  try {
+    const id = dev();
+    if (!id || id.length < 6) return;
+    const now = Date.now();
+    const nm = await personName();
+    const last = Number(localStorage.getItem('siraj-open-at') || 0);
+    if (now - last < GAP) {
+      /* نفس الفتحة: بنبعت الاسم لوحده بس لو اتغيّر من الإعدادات */
+      if (nm && nm !== localStorage.getItem('siraj-open-name')) {
+        localStorage.setItem('siraj-open-name', nm);
+        await rpc('siraj_name', { p_device: id, p_name: nm });
+      }
+      return;
+    }
+    const p = plat();
+    localStorage.setItem('siraj-open-at', String(now));
+    localStorage.setItem('siraj-open-name', nm);
+    await rpc('siraj_open', {
+      p_device: id,
+      p_name: nm || null,
+      p_platform: p.platform,
+      p_version: p.version || null,
+    });
+  } catch (e) {}
+}
+
+try {
+  const kick = () => {
+    try {
+      setTimeout(run, 1200);
+    } catch (e) {}
+  };
+  if (document.readyState === 'complete') kick();
+  else window.addEventListener('load', kick, { once: true });
+} catch (e) {}
