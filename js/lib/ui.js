@@ -1,4 +1,4 @@
-import { esc, ar } from './format.js?v=243';
+import { esc, ar } from './format.js?v=244';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
@@ -28,6 +28,7 @@ export const icons = {
   bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5H5s1.5-1.5 1.5-5.5z"/><path d="M10 18.5a2 2 0 0 0 4 0"/></svg>',
   cross: S('<path d="M12 3v18M6.4 8.4h11.2"/>'),
   plus: S('<path d="M12 5.4v13.2M5.4 12h13.2"/>'),
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>',
   bookOpen: S('<path d="M3.6 5.4h5.2a3 3 0 0 1 3 3v10a2.6 2.6 0 0 0-2.6-2.6H3.6z"/><path d="M20.4 5.4h-5.2a3 3 0 0 0-3 3v10a2.6 2.6 0 0 1 2.6-2.6h5.6z"/>'),
 };
 /* العلامة (اللهب والجرن) — ليها viewBox بتاعها، مش ٢٤ */

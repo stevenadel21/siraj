@@ -1,12 +1,13 @@
-import { dailyLine } from '../lib/voice.js?v=243';
-import { icon, toast, haptic } from '../lib/ui.js?v=243';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=243';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=243';
-import { lukaFor } from '../lib/luka.js?v=243';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=243';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=243';
-import { shareVerseCard } from '../lib/card.js?v=243';
-import { warmChapter, verbatimFor } from '../lib/explain.js?v=243';
+import { dailyLine } from '../lib/voice.js?v=244';
+import { icon, toast, haptic } from '../lib/ui.js?v=244';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=244';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=244';
+import { lukaFor } from '../lib/luka.js?v=244';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=244';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=244';
+import { shareVerseCard } from '../lib/card.js?v=244';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=244';
+import { takeFindTarget } from '../lib/search.js?v=244';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -189,6 +190,7 @@ export async function renderReading(view, bookId, ch) {
     <div class="rhead">
       <button class="rdchip rdchip-bk" type="button" id="chip-bk" aria-label="اختيار السفر"><span class="cv">${esc(b.name)}</span><span class="car">${icon('chevronDown')}</span></button>
       <button class="rdchip rdchip-ch" type="button" id="chip-ch" aria-label="اختيار الإصحاح"><span class="cv">${ch}</span><span class="car">${icon('chevronDown')}</span></button>
+      <a class="fschip srchip" href="#/search" aria-label="بحث">${icon('search')}</a>
       <button class="fschip" id="fsbtn" aria-label="حجم الخط"><span style="font-size:20px;line-height:1;white-space:nowrap;font-weight:700;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">أ<span style="font-size:11px;opacity:.85;margin-inline-start:1px">+</span></span></button>
     </div>
     <div id="sizebar" class="sizes" style="display:none">
@@ -267,6 +269,20 @@ export async function renderReading(view, bookId, ch) {
 
     </div>
   `;
+
+  // لو جاي من البحث: بننزل على الآية ونعلّمها
+  try {
+    const find = takeFindTarget();
+    if (find && String(find.book) === String(bookId) && Number(find.chapter) === Number(ch)) {
+      setTimeout(() => {
+        const el = view.querySelector(`.scripture .v[data-v="${Number(find.verse)}"]`);
+        if (el) {
+          el.classList.add('find');
+          el.scrollIntoView({ block: 'center' });
+        }
+      }, 120);
+    }
+  } catch (e) {}
 
   const pscroll = view.querySelector('#pscroll');
   const sheet = view.querySelector('#vsheet');

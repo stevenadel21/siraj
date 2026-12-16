@@ -1,9 +1,9 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=243';
-import { ar, esc } from '../lib/format.js?v=243';
-import { booksByTestament, bookInfo } from '../lib/bible.js?v=243';
-import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=243';
-import { lukaFor } from '../lib/luka.js?v=243';
-import { openBulk } from '../lib/bulk.js?v=243';
+import { icon, toast, haptic } from '../lib/ui.js?v=244';
+import { ar, esc } from '../lib/format.js?v=244';
+import { booksByTestament, bookInfo } from '../lib/bible.js?v=244';
+import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=244';
+import { lukaFor } from '../lib/luka.js?v=244';
+import { openBulk } from '../lib/bulk.js?v=244';
 
 export async function renderBible(view) {
   const ot = booksByTestament(1), nt = booksByTestament(2);
@@ -13,6 +13,7 @@ export async function renderBible(view) {
     const list = tab === 'ot' ? ot : nt;
     view.innerHTML = `
       <div class="pagehead">
+        <a class="srbtn" href="#/search">${icon('search')} بحث في الكتاب والآباء</a>
         <h1>الإنجيل</h1>
         <p>فان دايك ١٨٦٥ · ٦٦ سفر · بالتشكيل</p>
       </div>
