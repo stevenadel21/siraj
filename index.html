@@ -24,7 +24,7 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
 @keyframes sp-draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){#splash svg path{animation:none;stroke-dashoffset:0}}
 </style>
-<link rel="stylesheet" href="css/app.css?v=251">
+<link rel="stylesheet" href="css/app.css?v=252">
 <script>
   // بنمسك دعوة التثبيت بدري قبل ما أي حاجة تتنفّذ
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installPrompt = e; });
@@ -48,6 +48,10 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
     <path d="M14 42 H86" stroke="#E2B76D" stroke-width="6" stroke-linecap="round"/>
   </svg>
 </div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="torn">
+<feTurbulence type="fractalNoise" baseFrequency="0.014 0.028" numOctaves="4" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+</filter></svg>
 <div id="app">
   <main id="view" class="view"></main>
   <nav class="nav" id="nav"></nav>
@@ -107,6 +111,6 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
   }, 500);
 })();
 </script>
-<script type="module" src="js/app.js?v=251"></script>
+<script type="module" src="js/app.js?v=252"></script>
 </body>
 </html>
