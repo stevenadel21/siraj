@@ -11,7 +11,7 @@ const ROUTES = ['#/', '#/bible', '#/bible/PSA', '#/read/PSA/23', '#/agpeya', '#/
     const b = await puppeteer.launch({
       executablePath: '/usr/bin/google-chrome', headless: 'new',
       args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
-      defaultViewport: { width: 360, height: 640 }, userDataDir: '/tmp/pp/s360',
+      defaultViewport: { width: 360, height: 640 }, userDataDir: '/tmp/pp/s360-' + Date.now(),
     });
     const p = await b.newPage();
     const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 90)));

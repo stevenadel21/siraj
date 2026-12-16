@@ -1,25 +1,25 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=212';
-import { icon } from './lib/ui.js?v=212';
-import { esc } from './lib/format.js?v=212';
-import { renderHome } from './screens/home.js?v=212';
-import { renderBible, renderChapters } from './screens/bible.js?v=212';
-import { renderReading } from './screens/reading.js?v=212';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=212';
-import { renderRecorder } from './screens/recorder.js?v=212';
-import { renderNotebook } from './screens/notebook.js?v=212';
-import { renderProgress } from './screens/progress.js?v=212';
-import { renderSettings } from './screens/settings.js?v=212';
-import { renderPlan } from './screens/plan.js?v=212';
-import { renderBackfill } from './screens/backfill.js?v=212';
-import { renderNotify } from './screens/notify.js?v=212';
-import { renderBackup } from './screens/backup.js?v=212';
-import { renderPlans } from './screens/plans.js?v=212';
-import { renderShared } from './screens/shared.js?v=212';
-import { bootNotify } from './lib/notify.js?v=212';
-import { bootPush } from './lib/push.js?v=212';
-import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=212';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=212';
-import { cfg as notifyCfg } from './lib/notify.js?v=212';
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=213';
+import { icon } from './lib/ui.js?v=213';
+import { esc } from './lib/format.js?v=213';
+import { renderHome } from './screens/home.js?v=213';
+import { renderBible, renderChapters } from './screens/bible.js?v=213';
+import { renderReading } from './screens/reading.js?v=213';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=213';
+import { renderRecorder } from './screens/recorder.js?v=213';
+import { renderNotebook } from './screens/notebook.js?v=213';
+import { renderProgress } from './screens/progress.js?v=213';
+import { renderSettings } from './screens/settings.js?v=213';
+import { renderPlan } from './screens/plan.js?v=213';
+import { renderBackfill } from './screens/backfill.js?v=213';
+import { renderNotify } from './screens/notify.js?v=213';
+import { renderBackup } from './screens/backup.js?v=213';
+import { renderPlans } from './screens/plans.js?v=213';
+import { renderShared } from './screens/shared.js?v=213';
+import { bootNotify } from './lib/notify.js?v=213';
+import { bootPush } from './lib/push.js?v=213';
+import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=213';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=213';
+import { cfg as notifyCfg } from './lib/notify.js?v=213';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -136,13 +136,9 @@ async function route() {
 }
 
 
-/* زرار الرئيسية: في كل شاشة مش الرئيسية، جنب زرار الرجوع. */
-function ensureHomeBtn(p) {
-  document.querySelectorAll('.homebtn').forEach(x => x.remove());
-  if (!p || p.length === 0) return;
-  const bar = document.querySelector('#view .rtop') || document.querySelector('#view .rhead')
-    || document.querySelector('#view .appbar');
-  if (!bar) return;
+/* زرار الرئيسية: في كل شاشة مش الرئيسية — في الشريط العلوي لو موجود،
+   وإلا فوق العنوان، وإلا زرار عايم. */
+function homeBtnEl() {
   const a = document.createElement('a');
   a.className = 'iconbtn homebtn';
   a.href = '#/';
@@ -150,7 +146,22 @@ function ensureHomeBtn(p) {
   a.title = 'الرئيسية';
   a.innerHTML = icon('home');
   a.addEventListener('click', e => { e.preventDefault(); window.__navTap = true; location.hash = '#/'; });
-  bar.insertBefore(a, bar.firstChild);
+  return a;
+}
+
+function ensureHomeBtn(p) {
+  document.querySelectorAll('.homebtn, .homebar').forEach(x => x.remove());
+  if (!p || p.length === 0) return;
+  const view = document.querySelector('#view');
+  if (!view) return;
+  const bar = view.querySelector('.rtop') || view.querySelector('.rhead') || view.querySelector('.appbar');
+  if (bar) { bar.insertBefore(homeBtnEl(), bar.firstChild); return; }
+  const row = document.createElement('div');
+  row.className = 'homebar';
+  row.appendChild(homeBtnEl());
+  const head = view.querySelector('.pagehead');
+  if (head && head.parentNode) { head.parentNode.insertBefore(row, head); return; }
+  view.insertBefore(row, view.firstChild);
 }
 
 window.addEventListener('hashchange', route);
@@ -228,24 +239,41 @@ async function boot() {
     // وأول ما النسخة الجديدة تاخد السيطرة بنعمل reload مرة واحدة.
     const hadController = !!navigator.serviceWorker.controller;
     let swapped = false;
-    // مش بنعمل reload والتطبيق في نص حاجة: شيت مفتوح، أو حد بيكتب، أو بيسجل
-    // صوته — النسخة الجديدة تستنى لحد ما يقفل اللي في إيده
-    const busy = () => !!document.querySelector('.bk-wrap, .idx-wrap, .rec-card#take')
-      || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')
-      || !!document.querySelector('#micbtn.rec');
+    let pending = false;
+    // مش بنقطع عليه وهو بيكتب تأمل أو مسجّل صوته أو فاتح شيت
+    const editing = () => {
+      try {
+        if (/^#\/rec/.test(location.hash)) {
+          const box = document.querySelector('#reftxt');
+          if ((box && String(box.value || '').trim()) || document.querySelector('.rec-card#take')
+            || document.querySelector('#micbtn.rec')) return true;
+        }
+        return !!document.querySelector('.bk-wrap, .idx-wrap, .cfx, .fr-sheet-wrap')
+          || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
+      } catch (e) { return false; }
+    };
+    const applyUpdate = () => { if (swapped) return; swapped = true; location.reload(); };
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (swapped || !hadController) return;
-      swapped = true;
-      const go = () => location.reload();
-      if (!busy()) { go(); return; }
-      const tick = setInterval(() => {
-        if (!busy()) { clearInterval(tick); go(); }
-      }, 4000);
-      setTimeout(() => clearInterval(tick), 120000);
+      if (editing()) { pending = true; return; }
+      applyUpdate();
     });
-    // التسجيل مش بنستناه: التطبيق ظاهر خلاص، والـSW بيكمّل في الخلفية
+    // لو أجلناها وهو بيكتب: بننفّذها أول ما يرجع للرئيسية أو يرجع للتطبيق
+    const tryPending = () => {
+      if (!pending || swapped || editing()) return;
+      if (location.hash === '' || location.hash === '#/') { pending = false; applyUpdate(); }
+    };
+    window.addEventListener('hashchange', () => setTimeout(tryPending, 500));
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tryPending(); });
+    // التسجيل مش بنستناه: التطبيق ظاهر خلاص، والـSW بيكمّل في الخلفية.
+    // وكل ما يرجع للتطبيق من الخلفية بنسأل: فيه نسخة جديدة؟
     navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' })
-      .then(reg => reg.update().catch(() => {}))
+      .then(reg => {
+        reg.update().catch(() => {});
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        });
+      })
       .catch(e => console.warn('sw', e));
   }
 }

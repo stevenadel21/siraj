@@ -1316,6 +1316,8 @@ html[data-font="naskh"]{--read-lh:1.75}
 
 /* زرار الرئيسية في الشريط العلوي */
 .homebtn{flex:none;text-decoration:none}
+/* شريط زرار الرئيسية في الشاشات اللي ملهاش بار علوي (الإنجيل، الأجبية، مذكراتي، تقدّمي) */
+.homebar{display:flex;align-items:center;justify-content:flex-start;padding:calc(10px + var(--sat)) 2px 2px}
 .rhead .homebtn{width:46px;height:52px;border-radius:13px}
 
 /* جملة الاسم اليومية */
