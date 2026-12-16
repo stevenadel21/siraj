@@ -228,6 +228,19 @@
     }
    ]
   },
+  "17": {
+   "reflections": [
+    {
+     "father": "ثيوفيلاكتوس",
+     "work": "كاتينا أوريا (السلسلة الذهبية) لتوما الأكويني، إنجيل لوقا ١٧ — النص الإنجليزي كما في صفحة isidore.co، وهي لا تذكر اسم المترجم؛ ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://isidore.co/aquinas/english/CALuke.htm",
+     "text": "كأنه يقول: لا بد أن تأتي العثرات؛ لكن لا يلزم من ذلك أن تهلكوا إن كنتم متحفظين: كما لا يلزم أن تهلك الخراف حين يأتي الذئب إن كان الراعي ساهرًا. ولأن المعثرين أصناف كثيرة (فبعضهم غير قابل للشفاء وبعضهم قابل له)، يضيف: «إن أخطأ إليك أخوك فوبخه».",
+     "original": "As if He says, Offenses must needs come; but it does not follow that you must perish, if only you be on your guard: as it need not that the sheep should perish when the wolf comes, if the shepherd is watching. And since there are great varieties of offenders, (for some are incurable, some are curable,) He therefore adds, If your brother trespass against you, rebuke him."
+    }
+   ]
+  },
   "18": {
    "reflections": [
     {
@@ -251,6 +264,19 @@
      "url": "https://isidore.co/aquinas/english/CALuke.htm",
      "text": "زكا في الجميزة، والأعمى على جانب الطريق: على أحدهما ينتظر ربنا ليرحم، وعلى الآخر يمنح مجد أن يسكن في بيته. ورئيس العشارين يُقدَّم هنا بحق. فمن ييأس بعدُ من نفسه، وقد بلغ النعمة من كان يعيش من الغش.",
      "original": "Zacchaeus in the sycamore, the blind man by the way side: upon the one our Lord waits to show mercy, upon the other He confers the great glory of abiding in his house. The chief among the Publicans is here fitly introduced. For who will hereafter despair of himself, now that he attains to grace who gained his living by fraud."
+    }
+   ]
+  },
+  "20": {
+   "reflections": [
+    {
+     "father": "ثيوفيلاكتوس",
+     "work": "كاتينا أوريا (السلسلة الذهبية) لتوما الأكويني، إنجيل لوقا ٢٠ — النص الإنجليزي كما في صفحة isidore.co، وهي لا تذكر اسم المترجم؛ ونقلها سراج إلى العربية",
+     "lang": "ar",
+     "translated": true,
+     "url": "https://isidore.co/aquinas/english/CALuke.htm",
+     "text": "يقول عن ثمر الكرم، لأنه لم يرد أن يأخذ الكل بل جزءًا فقط. فماذا يربح الله منا سوى معرفته هو، وهي أيضًا ربحنا؟",
+     "original": "He says of the fruit of the vineyard, because not the whole fruit, but part only, He wished to receive. For what does God gain from us, but His own knowledge, which is also, our profit."
     }
    ]
   },
