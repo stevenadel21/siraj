@@ -1340,6 +1340,9 @@ html[data-font="naskh"]{--read-lh:1.75}
 .ob-input::placeholder{color:var(--dim);font-weight:500}
 .ob-input:focus{outline:none;border-color:var(--gold)}
 .ob-name .btn{width:100%;height:52px;font-size:16px}
+.ob-confirm .ob-q{font-size:22px;margin:6px 0 2px}
+.ob-confirm .ob-qs{margin:0 0 8px}
+.ob-confirm .btn-ghost{height:48px;font-size:14.5px}
 
 /* زرار الرئيسية في الشريط العلوي */
 .homebtn{flex:none;text-decoration:none}

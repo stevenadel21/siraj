@@ -1,14 +1,14 @@
-import { watchHour } from '../lib/clock.js?v=222';
-import { maybeStartTour } from '../lib/tour.js?v=222';
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=222';
-import { openBulk } from '../lib/bulk.js?v=222';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=222';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=222';
-import { dailyLine, homeNameSlot } from '../lib/voice.js?v=222';
-import { verseOfDay } from '../lib/verse.js?v=222';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=222';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=222';
-import { shareVerseCard } from '../lib/card.js?v=222';
+import { watchHour } from '../lib/clock.js?v=223';
+import { maybeStartTour } from '../lib/tour.js?v=223';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=223';
+import { openBulk } from '../lib/bulk.js?v=223';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=223';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=223';
+import { dailyLine, homeNameSlot } from '../lib/voice.js?v=223';
+import { verseOfDay } from '../lib/verse.js?v=223';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=223';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=223';
+import { shareVerseCard } from '../lib/card.js?v=223';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -282,6 +282,9 @@ export async function renderHome(view) {
       // أول حاجة: الاسم وبس. اختيار الأسفار بقى خطوة تانية ينفع يتخطاها.
       let step = store.data.nameSet ? (store.data.onboardStep === 2 ? 2 : 1) : 0;
       const chosen = {};
+      // الاسم بيتسمّع عليه قبل ما يتسجّل: خطوة تأكيد بس، مفيش أي حقل زيادة
+      let typedName = '';
+      let pendingName = '';
       if (step === 2) {
         const otBook = planFor('ot').book;
         chosen.otId = otBook;
@@ -289,6 +292,29 @@ export async function renderHome(view) {
       }
       const draw = () => {
         if (step === 0) {
+          // الاسم اتكتب؟ بنسمّع عليه وبنستنى «تمام» أو «غيّر الاسم»
+          if (pendingName) {
+            wrap.innerHTML = `<div class="ob-card ob-name ob-confirm">
+              <b class="ob-q">أهلاً يا ${esc(pendingName)}</b>
+              <span class="ob-qs">كده صح؟</span>
+              <button class="btn btn-gold" id="ob-yes">تمام</button>
+              <button class="btn btn-ghost" id="ob-change">غيّر الاسم</button>
+            </div>`;
+            wrap.querySelector('#ob-yes').onclick = () => {
+              store.data.name = pendingName;
+              store.data.nameSet = true;
+              store.data.onboardStep = 1;
+              persist();
+              step = 1;
+              draw();
+            };
+            wrap.querySelector('#ob-change').onclick = () => {
+              typedName = pendingName;
+              pendingName = '';
+              draw();
+            };
+            return;
+          }
           wrap.innerHTML = `<div class="ob-card ob-name">
             <b class="ob-q">اسمك إيه؟</b>
             <span class="ob-qs">عشان نكلّمك باسمك في التطبيق</span>
@@ -297,18 +323,17 @@ export async function renderHome(view) {
             <button class="btn btn-gold" id="ob-name-go">يلا بينا</button>
           </div>`;
           const inp = wrap.querySelector('#ob-name');
+          if (typedName) inp.value = typedName;
           const go = () => {
             const v = String(inp.value || '').trim();
-            if (v) store.data.name = v;
-            store.data.nameSet = true;
-            store.data.onboardStep = 1;
-            persist();
-            step = 1;
-            draw();
+            if (!v) { try { inp.focus(); } catch (e) {} return; }
+            typedName = v;
+            pendingName = v;
+            draw();          // شاشة التأكيد
           };
           wrap.querySelector('#ob-name-go').onclick = go;
           inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
-          setTimeout(() => { try { inp.focus(); } catch (e) {} }, 150);
+          setTimeout(() => { try { inp.focus(); if (typedName) inp.select(); } catch (e) {} }, 150);
           return;
         }
         const t = step === 1 ? 1 : 2;
