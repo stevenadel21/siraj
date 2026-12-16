@@ -202,7 +202,7 @@ html[data-theme="light"] .rdchip .car{background:rgba(216,169,79,.20);color:#8A6
 .rdchip .car svg{width:12px;height:12px;stroke-width:2.6}
 .rdchip:active{transform:scale(.985)}
 .rdchip-bk{flex:1.7}
-.rdchip-ch{flex:1}
+.rdchip-ch{flex:0 0 auto;min-width:64px}
 .rdchip-ch .cv{font-size:24px}
 .rhead .fschip{height:52px;border-radius:13px;flex:none;padding:0 15px;color:var(--gold);white-space:nowrap;background:var(--card);border:1px solid var(--line-2)}
 html[data-theme="light"] .rhead .fschip{background:#fff;border-color:rgba(90,60,20,.22);color:#3A2710}

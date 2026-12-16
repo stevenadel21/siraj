@@ -1,12 +1,12 @@
-import { dailyLine } from '../lib/voice.js?v=236';
-import { icon, toast, haptic } from '../lib/ui.js?v=236';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=236';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=236';
-import { lukaFor } from '../lib/luka.js?v=236';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=236';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=236';
-import { shareVerseCard } from '../lib/card.js?v=236';
-import { warmChapter } from '../lib/explain.js?v=236';
+import { dailyLine } from '../lib/voice.js?v=237';
+import { icon, toast, haptic } from '../lib/ui.js?v=237';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=237';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=237';
+import { lukaFor } from '../lib/luka.js?v=237';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=237';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=237';
+import { shareVerseCard } from '../lib/card.js?v=237';
+import { warmChapter } from '../lib/explain.js?v=237';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -748,7 +748,22 @@ export async function renderReading(view, bookId, ch) {
   mkFloat('prev', prev);
   mkFloat('next', next);
 
+  // اسم السفر الطويل (أخبار الأيام الأول، تسالونيكي الثانية) كان بيتقطع بنقط
+  // في شريط القراية على الموبايل — بنصغّر خط الاسم شوية لحد ما يدخل كامل
+  const fitBookChip = () => {
+    const cv = view.querySelector('#chip-bk .cv');
+    if (!cv) return;
+    cv.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(cv).fontSize) || 19;
+    let guard = 0;
+    while (size > 15 && cv.scrollWidth > cv.clientWidth + 1 && guard++ < 12) {
+      size -= 0.5;
+      cv.style.fontSize = size + 'px';
+    }
+  };
+
   window.__screenCleanup = () => {
+    window.removeEventListener('resize', fitBookChip);
     document.querySelectorAll('.chfloat').forEach(x => x.remove());
     document.body.classList.remove('paged');
     document.body.classList.remove('bare');
@@ -784,5 +799,7 @@ export async function renderReading(view, bookId, ch) {
   decorate();
   mountQuiz();
   await document.fonts.ready;
+  fitBookChip();
+  window.addEventListener('resize', fitBookChip);
   restorePos();
 }
