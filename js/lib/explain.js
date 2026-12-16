@@ -2,6 +2,9 @@
    كل اقتباس لازم يكون من مصدر اتقرا فعلًا، ومعه رابطه — ومفيش اقتباس متألّف. */
 const cache = new Map();
 
+/* معرّفات الملفات اللي بتختلف عن معرّف السفر في التطبيق */
+const EXPLAIN_ALIAS = { PRO: 'PROV' };
+
 /* شرح مباشر من دالة Supabase. فاضي لحد ما الدالة تتنشر والمفتاح يتظبط،
    وساعتها الشاشة بتعرض الشرح المباشر فوق اللي عندنا. */
 export const LIVE = {
@@ -91,7 +94,12 @@ export async function explainFor(bookId, ch) {
     return (d && d.chapters && d.chapters[String(Number(ch))]) || null;
   }
   try {
-    const res = await fetch(`data/explain/${book}.json`, { cache: 'force-cache' });
+    let res = await fetch(`data/explain/${book}.json`, { cache: 'force-cache' });
+    // بعض ملفات الاقتباسات بتتسمّى بمعرّف مختلف عن معرّف السفر في التطبيق
+    // (الأمثال: معرّف السفر عندنا PRO والملف اسمه PROV)
+    if ((!res || !res.ok) && EXPLAIN_ALIAS[book]) {
+      res = await fetch(`data/explain/${EXPLAIN_ALIAS[book]}.json`, { cache: 'force-cache' });
+    }
     const data = res && res.ok ? await res.json() : null;
     cache.set(book, data);
     return (data && data.chapters && data.chapters[String(Number(ch))]) || null;
