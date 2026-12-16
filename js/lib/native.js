@@ -1,9 +1,9 @@
 /* الجسر مع تطبيق أندرويد. التطبيق المثبّت بيحقن SirajNative، والتذكيرات
    بتتجدول على التليفون نفسه — مش على المتصفح ومش على سيرفر.
    في المتصفح العادي مفيش SirajNative، فكل الدوال بترجع من غير ما تعمل حاجة. */
-import { cfg, buildReminder, readClock, hm } from './notify.js?v=226';
-import { todayDone } from './state.js?v=226';
-import { dayKey } from './format.js?v=226';
+import { cfg, buildReminder, readClock, hm } from './notify.js?v=228';
+import { todayDone } from './state.js?v=228';
+import { dayKey } from './format.js?v=228';
 
 export function shell() {
   try {
@@ -25,6 +25,44 @@ function nextAt(h, mi, now = new Date()) {
   return d;
 }
 
+/* لو بناء نص التذكير وقع لأي سبب، المنبه بيتسجل بسطر بسيط بدل ما يتلغى */
+const FALLBACK = {
+  verse: { title: 'آية النهاردة', body: 'اقرا آية النهاردة — دقيقتين وتخلص.', url: './#/' },
+  prayer: { title: 'تعالى نصلي شوية', body: 'صلاة الساعة اللي جاية جاهزة.', url: './#/agpeya' },
+  read: { title: 'لسه فاضل قراية النهاردة', body: 'إصحاح واحد صغير وتخلص.', url: './#/' },
+};
+
+/* تذكير حقيقي بعد دقايق قليلة، من نفس المسار بالظبط: نفس الحفظ ونفس المنبه.
+   بيدخل آخر واحد في القايمة عشان ياخد كود المنبه بتاع الآية، وبعد ما يضرب
+   القشرة بترجع تجدول من القايمة المحفوظة (يعني مواعيده الحقيقية ترجع لوحدها). */
+export async function scheduleTest(minutes = 2, now = new Date()) {
+  const s = shell();
+  if (!s) return { ok: false, reason: 'no-shell' };
+  // لو النسخة المثبتة مابتعرّضش setReminders، مفيش منبه بيتسجل أصلًا
+  if (typeof s.setReminders !== 'function') return { ok: false, reason: 'no-bridge' };
+  const at = new Date(now.getTime() + Math.max(1, minutes) * 60000);
+  const h = at.getHours(), mi = at.getMinutes();
+  const base = await syncNative(now).catch(() => false);
+  try {
+    const c = cfg();
+    const items = [];
+    for (const [kind, t] of [
+      ['prayer', c.prayer && c.prayer.on ? hm(c.prayer.at) : null],
+      ['read', c.read && c.read.on ? readClock() : null],
+    ]) {
+      if (!t) continue;
+      let rec = FALLBACK[kind];
+      try { const built = await buildReminder(kind, nextAt(t.h, t.mi, now)); if (built && built.title) rec = built; } catch (e) {}
+      items.push({ kind, h: t.h, m: t.mi, title: rec.title, body: rec.body, url: rec.url || './#/' });
+    }
+    items.push({ kind: 'verse', h, m: mi, title: 'تذكير تجريبي', body: 'لو وصلت الرسالة دي، المنبهات شغالة على تليفونك.', url: './#/notify' });
+    s.setReminders(JSON.stringify(items));
+    return { ok: true, h, mi, base };
+  } catch (e) {
+    return { ok: false, reason: 'threw' };
+  }
+}
+
 /* بيبعت للتطبيق كل التذكيرات المفعّلة مع نصّها ووقتها */
 export async function syncNative(now = new Date()) {
   const s = shell();
@@ -40,11 +78,14 @@ export async function syncNative(now = new Date()) {
     for (const [kind, t] of plan) {
       if (!t) continue;
       const when = nextAt(t.h, t.mi, now);
-      // تذكير واحد بيقع مايوقّعش الباقي: كل واحد لوحده
+      // تذكير واحد بيقع مايوقّعش الباقي: كل واحد لوحده، ولو النص ماجاش
+      // بنبعت تذكير بسطر بسيط بدل ما نلغي المنبه من أصله
+      let rec = FALLBACK[kind];
       try {
-        const rec = await buildReminder(kind, when);
-        items.push({ kind, h: t.h, m: t.mi, title: rec.title, body: rec.body, url: rec.url });
+        const built = await buildReminder(kind, when);
+        if (built && built.title) rec = built;
       } catch (e) {}
+      items.push({ kind, h: t.h, m: t.mi, title: rec.title, body: rec.body, url: rec.url || './#/' });
     }
     // القشرة بتحلّ النص بـ new org.json.JSONArray(...) وبعدين بتقرا كل عنصر.
     // فلو بعتنا {"items":[...]} الحل بيرمي استثناء، وcatch بيرجّع مصفوفة فاضية،

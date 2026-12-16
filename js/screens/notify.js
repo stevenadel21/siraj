@@ -1,10 +1,10 @@
-import { icon, toast } from '../lib/ui.js?v=226';
-import { store } from '../lib/state.js?v=226';
-import { ar } from '../lib/format.js?v=226';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=226';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=226';
-import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings } from '../lib/native.js?v=226';
-import { askNow } from '../lib/notify-ask.js?v=226';
+import { icon, toast } from '../lib/ui.js?v=228';
+import { store } from '../lib/state.js?v=228';
+import { ar } from '../lib/format.js?v=228';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=228';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=228';
+import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings, scheduleTest } from '../lib/native.js?v=228';
+import { askNow } from '../lib/notify-ask.js?v=228';
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
@@ -45,7 +45,8 @@ export async function renderNotify(view) {
       ? (nperm === 'granted'
         ? `<div class="ncard ok"><b>${icon('check')} التذكيرات متسجلة على التليفون</b>
              <p>هتوصل من التطبيق نفسه — مش من كروم.</p>
-             <button class="btn btn-ghost btn-sm" id="test" style="margin-top:10px">${icon('play')} جرّب إشعار</button></div>`
+             <button class="btn btn-ghost btn-sm" id="test" style="margin-top:10px">${icon('play')} جرّب إشعار</button>
+             <button class="btn btn-ghost btn-sm" id="test2" style="margin-top:8px">${icon('bell')} جرّب بعد دقيقتين — والمنبه شغال</button></div>`
         : `<div class="ncard"><b>لسه مسمحتش بالإشعارات</b>
              <p>سماح واحد من التطبيق، وبعدها التذكيرات توصلك في وقتها. ولو مسحت بيانات التطبيق قبل كده، الصلاحية بترجع مقفولة لوحدها.</p>
              <button class="btn btn-gold btn-sm" id="allow" style="margin-top:10px">${icon('check')} اسمح بالإشعارات</button>
@@ -56,7 +57,8 @@ export async function renderNotify(view) {
       : perm === 'granted'
         ? `<div class="ncard ok"><b>${icon('check')} الإشعارات مسموحة</b>
              <p>هتوصل على التليفون زي أي تطبيق تاني.</p>
-             <button class="btn btn-ghost btn-sm" id="test" style="margin-top:10px">${icon('play')} جرّب إشعار</button></div>`
+             <button class="btn btn-ghost btn-sm" id="test" style="margin-top:10px">${icon('play')} جرّب إشعار</button>
+             <button class="btn btn-ghost btn-sm" id="test2" style="margin-top:8px">${icon('bell')} جرّب بعد دقيقتين — والمنبه شغال</button></div>`
         : perm === 'denied'
           ? `<div class="ncard warn"><b>الإشعارات مقفولة</b>
                <p>قفلتها من إعدادات المتصفح. افتح إعدادات الموقع في كروم، وخلي «الإشعارات» مسموحة، وبعدين ارجع هنا.</p></div>`
@@ -130,6 +132,18 @@ export async function renderNotify(view) {
     };
     const openset = view.querySelector('#openset');
     if (openset) openset.onclick = () => { openNativeSettings(); toast('افتح الإشعارات من هناك وارجع'); };
+    const test2 = view.querySelector('#test2');
+    if (test2) test2.onclick = async () => {
+      const r = await scheduleTest(2);
+      if (!r || !r.ok) {
+        const why = r && r.reason === 'no-bridge'
+          ? 'النسخة المثبتة من التطبيق مابتعرفش تسجّل منبه — لازم نسخة جديدة'
+          : 'مش قادر أجدول — اقفل التطبيق وافتحه وجرّب تاني';
+        toast(why);
+        return;
+      }
+      toast(`المنبه اتسجل الساعة ${fmtHM(String(r.h).padStart(2, '0') + ':' + String(r.mi).padStart(2, '0'))} — اقفل التطبيق واستنى`);
+    };
     const test = view.querySelector('#test');
     if (test) test.onclick = async () => {
       if (inApp) {
