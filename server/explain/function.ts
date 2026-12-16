@@ -45,7 +45,11 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
 
   // المفتاح بيتنضف من أي مسافة أو علامات حواليه قبل الاستخدام
-  const key = String(Deno.env.get('GEMINI_API_KEY') || '').trim().replace(/^["'`]+|["'`]+$/g, '').trim();
+  // المفتاح بيتنضف من أي مسافة أو علامات حواليه، ولو فيه أكتر من حاجة بناخد مفتاح Gemini نفسه
+  // المفتاح بيتنضف من كل المسافات والعلامات: المفتاح الحقيقي مفيهوش مسافات،
+  // ولو اتلزق في اللوحة على أكتر من سطر المسافة اللي في النص هي اللي بتكسره
+  const rawKey = String(Deno.env.get('GEMINI_API_KEY') || '');
+  const key = rawKey.replace(/[\s,;'"`]+/g, '');
   if (!key) return json({ error: 'not_configured' }, 503);
 
   // مسار تشخيص: بيقول الموديلات اللي المفتاح شايفها، من غير أي سر
@@ -60,7 +64,16 @@ Deno.serve(async (req) => {
     }));
     let detail = '';
     try { detail = String((d?.error?.message || '')).slice(0, 220); } catch { /* ignore */ }
-    return json({ status: r.status, count: names.length, detail, models: names.filter((m: { gen: boolean }) => m.gen) });
+    return json({
+      status: r.status,
+      count: names.length,
+      detail,
+      // تشخيص شكل المفتاح من غير ما يظهر: الطول وهل بيبدأ بالبادئة المعروفة
+      keyLen: key.length,
+      keyLooksGemini: key.startsWith('AIza'),
+      keyHasSpace: /\s/.test(key),
+      models: names.filter((m: { gen: boolean }) => m.gen),
+    });
   }
 
   const book = String(body.book || '').toUpperCase().slice(0, 4);
@@ -86,6 +99,7 @@ Deno.serve(async (req) => {
   const ref = String(body.ref || `${book} ${chapter}:${verse}`);
   let out = '';
   let used = '';
+  let usage: unknown = null;
   for (const model of models) {
     let res: Response;
     try {
@@ -116,6 +130,7 @@ Deno.serve(async (req) => {
     const data = await res.json();
     out = (data?.candidates?.[0]?.content?.parts || []).map((p: { text?: string }) => p.text || '').join('').trim();
     used = model;
+    usage = data?.usageMetadata || null;
     if (out) break;
     tried.push({ model, status: 200, detail: 'empty_candidate' });
   }
@@ -125,5 +140,5 @@ Deno.serve(async (req) => {
     { book, chapter, verse, body: out, model: used, source: 'gemini' },
     { onConflict: 'book,chapter,verse' },
   );
-  return json({ body: out, cached: false, model: used });
+  return json({ body: out, cached: false, model: used, usage });
 });
