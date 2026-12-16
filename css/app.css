@@ -25,6 +25,9 @@
 }
 html[data-font="naskh"]{--read-font:'Noto Naskh Arabic',Amiri,serif;--read-lh:1.75;--read-size:19px;--read-weight:700}
 html[data-font="sans"]{--read-font:Cairo,Plex,system-ui,-apple-system,"Segoe UI",sans-serif;--read-lh:1.8;--read-size:18px;--read-weight:400}
+html[data-font="amiri"]{--read-font:Amiri,serif;--read-lh:1.9;--read-size:19px;--read-weight:400}
+html[data-font="scheherazade"]{--read-font:'Scheherazade New',Amiri,serif;--read-lh:1.95;--read-size:19px;--read-weight:700}
+html[data-font="lateef"]{--read-font:Lateef,Amiri,serif;--read-lh:1.9;--read-size:19px;--read-weight:700}
 html[data-theme="dark"]{
   --bg:#1A1611; --bg-2:#201A14; --bg-3:#241E17;
   --card:#241E17; --card-2:#2C251C; --card-3:#332A20;
@@ -454,6 +457,24 @@ a.badge{padding:7px 12px}
 .fonts button b{font-size:14px;font-weight:700}
 .fonts button i{font-style:normal;font-size:10.5px;opacity:.8}
 .fonts button.on{background:var(--gold-soft);border-color:rgba(216,169,79,.4);color:var(--gold)}
+/* اختيار شكل الخط: كل خيار معروض بخطه هو، بسطر من نص القراية */
+.fontpick{display:grid;gap:8px}
+.fontpick button{display:flex;align-items:center;gap:12px;min-height:60px;padding:9px 13px;border-radius:14px;
+  background:var(--card-2);border:1px solid var(--line);color:var(--text);text-align:right;transition:all .2s var(--ease)}
+.fontpick .fp-prev{flex:1;min-width:0;font-size:19px;line-height:1.7;color:var(--text);text-align:right;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fontpick .fp-lab{flex:none;text-align:left;min-width:64px}
+.fontpick .fp-lab b{display:block;font-size:14px;font-weight:700;color:var(--muted)}
+.fontpick .fp-lab i{display:block;font-style:normal;font-size:10.5px;color:var(--dim);margin-top:2px}
+.fontpick button.on{background:var(--gold-soft);border-color:rgba(216,169,79,.45)}
+.fontpick button.on .fp-lab b{color:var(--gold)}
+.sizes.faces{flex-wrap:wrap}
+.sizes.faces button{flex:1 0 28%;height:40px;font-size:15px}
+/* غيّر الخطة: صف في نفس إيقاع الكروت، تحت القراءات وفوق «كمّل من حيث وقفت» */
+.ph-plan{min-height:56px;padding:0 12px}
+.ph-plan .ph-txt b{font-size:16px}
+.ph-plan .ph-go{background:none;padding:0;color:#E6BC7C}
+.ph-plan .ph-go svg{width:18px;height:18px}
 
 .fschip.on{background:var(--gold-soft);border-color:rgba(216,169,79,.4);color:var(--gold)}
 .chcell.marking{border-style:dashed}
@@ -1972,27 +1993,44 @@ body.no-nav .nav{display:none}
 .ix-medal{position:relative;z-index:1}
 
 /* ===== القداس: على مقاسات شاشته ===== */
-.lt-hero{position:relative;margin:0 -20px;height:168px;background:url("../assets/scenes/liturgy/hero.webp") center top/cover no-repeat}
-.lt-list{display:grid;gap:12px;margin-top:14px;padding-bottom:8px}
-.lt-row{display:flex;align-items:center;gap:12px;height:74px;padding:0 0 0 10px;border-radius:26px;
+.lt-hero{position:relative;margin:0 -20px;height:248px;background:url("../assets/scenes/liturgy/hero.webp") center top/cover no-repeat}
+.lt-list{display:grid;gap:14px;margin-top:18px;padding-bottom:8px}
+.lt-row{display:flex;align-items:center;gap:14px;height:110px;padding:0 0 0 10px;border-radius:26px;
   background:rgba(24,15,10,.46);border:1px solid rgba(213,182,135,.22);text-decoration:none;
   backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);position:relative;overflow:hidden}
 .lt-row::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
   background:linear-gradient(160deg,rgba(243,217,176,.85),rgba(213,182,135,.30) 30%,rgba(140,95,40,.16) 62%,rgba(243,217,176,.55));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 6px rgba(243,217,176,.18))}
-.lt-art{flex:none;width:108px;height:100%;border-radius:0 26px 26px 0;background-size:cover;background-position:center}
+.lt-art{flex:none;width:132px;height:100%;border-radius:0 26px 26px 0;background-size:cover;background-position:center}
 .lt-txt{flex:1;min-width:0;text-align:right}
-.lt-txt b{display:block;font-size:19px;font-weight:700;color:var(--ds-gold-hi)}
+.lt-txt b{display:block;font-size:20px;font-weight:700;color:var(--ds-gold-hi)}
 .lt-txt span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
-.lt-chev{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+.lt-chev{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
   border:1px solid rgba(213,182,135,.55);color:var(--gold);background:rgba(40,25,14,.5)}
 .lt-chev svg{width:16px;height:16px;stroke-width:2.2}
-.lt-info{height:66px}
+.lt-info{height:96px}
 .lt-pending{margin:16px 2px;padding:18px;border-radius:20px;background:rgba(24,15,10,.5);
   border:1px solid rgba(213,182,135,.28);font-size:14.5px;line-height:1.9;color:var(--text-2)}
 .lt-pending .tiny{margin-top:10px}
 
 /* الآية تحت كلمة القداس: نص حي مش صورة */
-.lt-sub{position:absolute;right:24px;bottom:10px;font-size:13.5px;font-weight:600;color:var(--ds-gold-hi);
-  text-shadow:0 2px 10px rgba(0,0,0,.85)}
+/* الكلمة والآية نص حي فوق الهيرو، في مكانهم زي شاشته */
+.lt-home{position:absolute;right:4.8%;top:5.4%;width:10.3%;height:16.1%;border-radius:50%}
+.lt-sub{position:absolute;right:4.4%;top:82.5%;font-size:13px;font-weight:600;line-height:1;
+  color:#D0BA9C;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+
+/* تابات القداس الأفقية */
+.lt-tabs{display:flex;gap:6px;overflow:hidden;margin:14px -20px 0;padding:2px 16px 8px}
+.lt-tabs::-webkit-scrollbar{display:none}
+.lt-tabs button{flex:1 1 0;min-width:0;height:38px;padding:0 6px;border-radius:19px;font-size:12.5px;font-weight:700;
+  color:var(--muted);background:rgba(24,15,10,.55);border:1px solid rgba(213,182,135,.28);white-space:nowrap}
+.lt-tabs button.on{background:linear-gradient(180deg,#C98A3C,#8A5A2B);color:#1A1206;border-color:transparent}
+.lt-body{margin-top:12px}
+.lt-part{font-size:20px;font-weight:700;color:var(--ds-gold-hi);margin:6px 2px 12px}
+.lt-legend{display:flex;gap:10px;margin-top:14px;font-size:12px;font-weight:700}
+.lt-legend span{padding:5px 11px;border-radius:999px;background:rgba(24,15,10,.55)}
+/* ألوان المتكلمين: تلات ألوان واضحة على الأرضية الغامقة، وثابتة في كل طقس */
+.sp-priest{color:#F3D9B0;border-left:3px solid #E0B36A}
+.sp-deacon{color:#A9C6D8;border-left:3px solid #7FA6BE}
+.sp-people{color:#D9B0C4;border-left:3px solid #B98AA4}

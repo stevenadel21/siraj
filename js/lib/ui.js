@@ -1,4 +1,4 @@
-import { esc, ar } from './format.js?v=285';
+import { esc, ar } from './format.js?v=294';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
@@ -31,6 +31,12 @@ export const icons = {
   church: S('<path d="M12 2.6v3.4M10.6 4.2h2.8"/><path d="M12 6 6.6 9.6h10.8z"/><path d="M8.2 9.6v3.2h7.6V9.6"/><path d="M4.6 20.6v-6.2a2.6 2.6 0 0 1 5.2 0v6.2M14.2 20.6v-6.2a2.6 2.6 0 0 1 5.2 0v6.2"/><path d="M2.6 20.6h18.8"/>'),
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>',
   bookOpen: S('<path d="M3.6 5.4h5.2a3 3 0 0 1 3 3v10a2.6 2.6 0 0 0-2.6-2.6H3.6z"/><path d="M20.4 5.4h-5.2a3 3 0 0 0-3 3v10a2.6 2.6 0 0 1 2.6-2.6h5.6z"/>'),
+  hourPrime: S('<path d="M3 19.6h18"/><path d="M7.6 19.6a4.4 4.4 0 0 1 8.8 0"/><path d="M12 4.2v4.4M9.6 6.6 12 4.2l2.4 2.4"/><path d="M4.4 12.4 6 13.8M19.6 12.4 18 13.8"/>'),
+  hourTerce: S('<circle cx="12" cy="14" r="3.8"/><path d="M12 3.4v2.6M5.6 6.8 7.4 8.6M18.4 6.8 16.6 8.6"/><path d="M3 20.4h18"/>'),
+  hourSext: S('<circle cx="12" cy="10.8" r="4.1"/><path d="M12 2.6v2.4M12 16.6v2.4M3.6 10.8h2.4M18 10.8h2.4M6 4.8 7.8 6.6M18 4.8 16.2 6.6M6 16.8 7.8 15M18 16.8 16.2 15"/><path d="M3 20.4h18"/>'),
+  hourNone: S('<circle cx="12" cy="11.2" r="3.9"/><path d="M12 3.8v2.2M4.8 11.2H7M17 11.2h2.2M6.6 6 8.2 7.6M17.4 6 15.8 7.6"/><path d="M9.4 16.2 12 18.8l2.6-2.6"/><path d="M3 20.6h18"/>'),
+  hourVespers: S('<path d="M3 17.4h18"/><path d="M7.6 17.4a4.4 4.4 0 0 1 8.8 0"/><path d="M12 12.8V9.4M9.6 11.4 12 13.8l2.4-2.4"/><path d="M5 20.6h14"/>'),
+  hourMidnight: S('<circle cx="11.4" cy="12.4" r="5"/><path d="M6 5.4l.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4z" fill="currentColor" stroke="none"/><path d="M17.6 16.4l.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4z" fill="currentColor" stroke="none"/><circle cx="18.2" cy="7" r=".9" fill="currentColor" stroke="none"/>'),
   crescent: S('<path d="M20.2 15.6A8.3 8.3 0 0 1 9.6 4.4 8.5 8.5 0 1 0 20.2 15.6z" fill="currentColor" stroke="none"/><path d="M16 5.2l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z" fill="currentColor" stroke="none"/><path d="M19.4 10.4l.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4z" fill="currentColor" stroke="none"/>'),
   scroll: S('<path d="M7.6 4.6h9a2.4 2.4 0 0 1 0 4.8H8.8"/><path d="M8.8 9.4h7.6a2.4 2.4 0 0 1 2.4 2.4v5.2a2 2 0 0 1-2 2H6.6a2 2 0 0 1-2-2V7a2.4 2.4 0 0 1 3-2.4"/><path d="M10.2 13.4h4.4M10.2 16.2h3.2"/>'),
   route: S('<path d="M3.2 18.6c2.8 0 3.4-4.8 6.4-4.8s3.4 4.4 6.4 4.4" stroke-dasharray="2 2.6"/><path d="M18.4 5.2a2.8 2.8 0 0 1 2.8 2.8c0 2.2-2.8 4.6-2.8 4.6s-2.8-2.4-2.8-4.6a2.8 2.8 0 0 1 2.8-2.8z"/>'),

@@ -1,10 +1,10 @@
-import { watchHour } from '../lib/clock.js?v=285';
-import { maybeStartTour } from '../lib/tour.js?v=285';
-import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=285';
-import { icon, toast, haptic, themeWipe } from '../lib/ui.js?v=285';
-import { ar, esc, dayKey } from '../lib/format.js?v=285';
-import { verseOfDay, storedVerse } from '../lib/verse.js?v=285';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=285';
+import { watchHour } from '../lib/clock.js?v=294';
+import { maybeStartTour } from '../lib/tour.js?v=294';
+import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=294';
+import { icon, toast, haptic, themeWipe } from '../lib/ui.js?v=294';
+import { ar, esc, dayKey } from '../lib/format.js?v=294';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=294';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=294';
 
 /* الرئيسية = شاشة «الصلاة» اللي المستخدم بعتها بالظبط.
    مفيش حاجة زيادة عليها: صورة فوق، شريط الآية، «صلاتك دلوقتي»، سطر الصلاة،
@@ -110,6 +110,12 @@ export async function renderHome(view) {
         </span>
       </div>`;
     }).join('')}
+
+    <a class="ph-row ph-plan" href="#/plan">
+      <span class="ph-ic">${icon('book')}</span>
+      <span class="ph-txt"><b>غيّر الخطة</b><span>اختار السفر اللي تقراه كل يوم وابدأ منين</span></span>
+      <span class="ph-go">${icon('chevronLeft')}</span>
+    </a>
 
     ${cont ? `<a class="ph-row ph-cont" href="#/read/${cont.book}/${cont.ch}">
       <span class="ph-play">${icon('play')}</span>

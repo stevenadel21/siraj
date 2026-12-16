@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=285';
-import { dayKey, daysAgoKey } from './format.js?v=285';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=285';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=294';
+import { dayKey, daysAgoKey } from './format.js?v=294';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=294';
 
 export const FS = [0.86, 0.94, 1, 1.18, 1.4];
 
@@ -23,8 +23,11 @@ export const PLAN_TIMES = [
 export const WEEK_NAMES = ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
 export const FONTS = [
-  { id: 'sans', label: 'واضح', sub: 'زي خط التليفون' },
-  { id: 'naskh', label: 'نسخ', sub: 'خط تقليدي' },
+  { id: 'naskh', label: 'نسخ', sub: 'الافتراضي', css: "'Noto Naskh Arabic',Amiri,serif" },
+  { id: 'amiri', label: 'أميري', sub: 'أهدى في القراية', css: "Amiri,serif" },
+  { id: 'scheherazade', label: 'شهرزاد', sub: 'واسع وواضح', css: "'Scheherazade New',Amiri,serif" },
+  { id: 'lateef', label: 'لطيف', sub: 'خفيف وسريع', css: "Lateef,Amiri,serif" },
+  { id: 'sans', label: 'واضح', sub: 'زي خط التليفون', css: "Cairo,Plex,system-ui,-apple-system,'Segoe UI',sans-serif" },
 ];
 
 const DEFAULTS = {
@@ -93,7 +96,7 @@ export function applyPrefs() {
   const d = store.data;
   const root = document.documentElement;
   root.dataset.theme = d.theme === 'light' ? 'light' : 'dark';
-  root.dataset.font = d.font === 'naskh' ? 'naskh' : 'sans';
+  root.dataset.font = FONTS.some(f => f.id === d.font) ? d.font : 'naskh';
   root.style.setProperty('--fs', String(FS[d.fs] ?? 1));
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', d.theme === 'light' ? '#F6F2E9' : '#070A12');

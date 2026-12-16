@@ -1,11 +1,11 @@
-import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=285';
-import { esc, ar } from '../lib/format.js?v=285';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=285';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=285';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=285';
-import { isMemoryOnly } from '../lib/db.js?v=285';
-import { startTour } from '../lib/tour.js?v=285';
-import { pushName } from '../lib/stats.js?v=285';
+import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=294';
+import { esc, ar } from '../lib/format.js?v=294';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=294';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=294';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=294';
+import { isMemoryOnly } from '../lib/db.js?v=294';
+import { startTour } from '../lib/tour.js?v=294';
+import { pushName } from '../lib/stats.js?v=294';
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -31,19 +31,20 @@ export async function renderSettings(view) {
     </div>
 
     <div class="field">
+      <label>شكل خط القراية</label>
+      <div class="fontpick">
+        ${FONTS.map(f => `<button data-font="${f.id}" class="${(d.font || 'naskh') === f.id ? 'on' : ''}">
+          <span class="fp-prev" style="font-family:${f.css}">في البدء كان الكلمة</span>
+          <span class="fp-lab"><b>${f.label}</b><i>${f.sub}</i></span></button>`).join('')}
+      </div>
+      <p class="tiny muted" style="margin:9px 0 0">كل سطر فوق مكتوب بخطه. «نسخ» هو الافتراضي، واللي تختاره بيمشي على نص القراية في كل الشاشات.</p>
+    </div>
+
+    <div class="field">
       <label>حجم خط القراية</label>
       <div class="sizes">
         ${[0, 1, 2, 3, 4].map(i => `<button data-fs="${i}" class="${d.fs === i ? 'on' : ''}">${['ص', 'ص+', 'م', 'م+', 'ك'][i]}</button>`).join('')}
       </div>
-    </div>
-
-    <div class="field">
-      <label>شكل خط القراية</label>
-      <div class="fonts">
-        ${FONTS.map(f => `<button data-font="${f.id}" class="${(d.font || 'sans') === f.id ? 'on' : ''}">
-          <b>${f.label}</b><i>${f.sub}</i></button>`).join('')}
-      </div>
-      <p class="tiny muted" style="margin:9px 0 0">«نسخ» هو الافتراضي — خط المصاحف، تقيل وواضح. «واضح» أبسط وأخف لو بتحبه.</p>
     </div>
 
     <div class="switch">

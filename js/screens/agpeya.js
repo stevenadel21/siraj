@@ -1,7 +1,13 @@
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=285';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=285';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=285';
-import { watchHour } from '../lib/clock.js?v=285';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=294';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=294';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=294';
+import { watchHour } from '../lib/clock.js?v=294';
+
+/* كل ساعة ليها علامتها: فجر شمس طالعة، الضهر شمس عالية، الغروب شمس غايبة، نص الليل قمر كامل، النوم هلال */
+const HOUR_EMBLEM = {
+  prime: 'hourPrime', terce: 'hourTerce', sext: 'hourSext', none: 'hourNone',
+  vespers: 'hourVespers', compline: 'crescent', midnight: 'hourMidnight',
+};
 
 let data = null;
 async function agpeyaData() {
@@ -42,7 +48,7 @@ export async function renderAgpeya(view) {
       ${HOURS.map(h => {
         const d = hours.find(x => x.id === h.id);
         return `<a class="bookitem" href="#/agpeya/${h.id}" data-h="${h.id}">
-          <span class="ic" style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);flex:none">${icon('agpeya')}</span>
+          <span class="ic" style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);flex:none">${icon(HOUR_EMBLEM[h.id] || 'agpeya')}</span>
           <span class="spacer">
             <span class="nm" style="display:block">${esc(d ? d.full : h.name)}</span>
             <span class="ct" style="display:block">${h.time} · ${ar(d ? d.sections.length : 0)} جزء</span>

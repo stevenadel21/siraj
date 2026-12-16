@@ -1,13 +1,13 @@
-import { dailyLine } from '../lib/voice.js?v=285';
-import { icon, toast, haptic } from '../lib/ui.js?v=285';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=285';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=285';
-import { lukaFor } from '../lib/luka.js?v=285';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=285';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=285';
-import { shareVerseCard } from '../lib/card.js?v=285';
-import { warmChapter, verbatimFor } from '../lib/explain.js?v=285';
-import { takeFindTarget } from '../lib/search.js?v=285';
+import { dailyLine } from '../lib/voice.js?v=294';
+import { icon, toast, haptic } from '../lib/ui.js?v=294';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=294';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=294';
+import { lukaFor } from '../lib/luka.js?v=294';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=294';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS } from '../lib/state.js?v=294';
+import { shareVerseCard } from '../lib/card.js?v=294';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=294';
+import { takeFindTarget } from '../lib/search.js?v=294';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -197,6 +197,9 @@ export async function renderReading(view, bookId, ch) {
     </div>
     <div id="sizebar" class="sizes" style="display:none">
       ${[0, 1, 2, 3, 4].map(i => `<button data-s="${i}" class="${d.fs === i ? 'on' : ''}">${['ص', 'ص+', 'م', 'م+', 'ك'][i]}</button>`).join('')}
+    </div>
+    <div id="facebar" class="sizes faces" style="display:none">
+      ${FONTS.map(f => `<button data-face="${f.id}" class="${(d.font || 'naskh') === f.id ? 'on' : ''}" style="font-family:${f.css}">${f.label}</button>`).join('')}
     </div>
 
     <div class="desk">
@@ -404,16 +407,17 @@ export async function renderReading(view, bookId, ch) {
       if (a) idxWrap.hidden = true;
     };
 
-    // الأسئلة: بيفتح بلوك الأسئلة اللي تحت الإصحاح ويروح له
-    pscroll.querySelectorAll('.ce-q').forEach(ceQ => { ceQ.onclick = () => {
-      const dq = pscroll.querySelector('.quiz');
-      // البلوك موجود مخفي لحد ما يتطلب — لو مش موجود خالص يبقى الإصحاح ده مفيش له أسئلة
+    // الأسئلة: نفس التلات أزرار موجودة تحت عنوان الإصحاح وفي آخر الإصحاح — الاتنين لازم يفتحوا
+    const openQuiz = async () => {
+      let dq = view.querySelector('.quiz');
+      if (!dq) { try { await mountQuiz(); } catch (e) {} dq = view.querySelector('.quiz'); }
       if (!dq) { toast('الأسئلة لسه مش جاهزة للإصحاح ده'); return; }
       dq.hidden = false;
       dq.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }; });
-    pscroll.querySelectorAll('.ce-t').forEach(ceT => { ceT.onclick = () => {
-      const lkEl = pscroll.querySelector('#luka-slot');
+    };
+    view.querySelectorAll('.ce-q').forEach(b => { b.onclick = openQuiz; });
+    view.querySelectorAll('.ce-t').forEach(b => { b.onclick = () => {
+      const lkEl = view.querySelector('#luka-slot');
       if (lkEl) lkEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }; });
 
@@ -780,9 +784,19 @@ export async function renderReading(view, bookId, ch) {
 
   const fsbtn = view.querySelector('#fsbtn');
   const sizebar = view.querySelector('#sizebar');
+  const facebar = view.querySelector('#facebar');
   fsbtn.onclick = () => {
-    sizebar.style.display = sizebar.style.display === 'none' ? 'flex' : 'none';
+    const show = sizebar.style.display === 'none';
+    sizebar.style.display = show ? 'flex' : 'none';
+    if (facebar) facebar.style.display = show ? 'flex' : 'none';
   };
+  if (facebar) facebar.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      store.data.font = btn.dataset.face;
+      persist(); applyPrefs();
+      facebar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+    };
+  });
   sizebar.querySelectorAll('button').forEach(btn => {
     btn.onclick = () => {
       d.fs = Number(btn.dataset.s);
