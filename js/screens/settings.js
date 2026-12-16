@@ -1,11 +1,11 @@
-import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=253';
-import { esc, ar } from '../lib/format.js?v=253';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=253';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=253';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=253';
-import { isMemoryOnly } from '../lib/db.js?v=253';
-import { startTour } from '../lib/tour.js?v=253';
-import { pushName } from '../lib/stats.js?v=253';
+import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=254';
+import { esc, ar } from '../lib/format.js?v=254';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=254';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=254';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=254';
+import { isMemoryOnly } from '../lib/db.js?v=254';
+import { startTour } from '../lib/tour.js?v=254';
+import { pushName } from '../lib/stats.js?v=254';
 
 export async function renderSettings(view) {
   const d = store.data;

@@ -1587,3 +1587,4 @@ html[data-font="naskh"]{--read-lh:1.75}
 .view.paged .rd-hero .chapter-head::before{height:116px;inset:0 18px auto}
 .view.paged .rd-hero .chapend{margin-top:12px}
 .view.paged .rd-hero .chapend .ce{height:44px;padding:0 14px;font-size:12.5px}
+.view.paged .endnote .chapend{display:none}
