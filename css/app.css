@@ -1893,3 +1893,26 @@ html[data-theme="light"] .ph-read.done .ph-txt b{color:#5C4426}
 html[data-theme="light"] .nav{background:linear-gradient(180deg,#FFFCF5,#F2E6D0);border-color:rgba(150,105,35,.3)}
 html[data-theme="light"] .nav a{color:#7A6440}
 html[data-theme="light"] .nav a.on{color:#9A6416}
+
+/* ===== الإنجيل: الفهرس على مقاسات شاشته (docs/index-geometry.md) ===== */
+.ix-hero{position:relative;margin:0 -20px;height:198px;background:url("../assets/scenes/index-hero.webp") center top/cover no-repeat}
+.ix-hot{position:absolute;display:block;text-decoration:none}
+.ix-hot.home{top:12px;right:20px;width:30px;height:30px;border-radius:9px}
+.ix-hot.search{top:49px;right:21px;width:137px;height:51px;border-radius:26px}
+.homebar:has(+ .ix-hero){display:none}
+.ix-toggle{display:flex;height:42px;margin:12px 0 14px;border-radius:21px;overflow:hidden;
+  background:var(--card);border:1px solid var(--ds-line)}
+.ix-toggle button{flex:1;font-size:13.5px;font-weight:700;color:var(--muted)}
+.ix-toggle button.on{background:linear-gradient(180deg,#C98A3C,#8A5A2B);color:#1A1206}
+.ix-list{display:grid;gap:10px;padding-bottom:8px}
+.ix-row{display:flex;align-items:center;gap:10px;height:59px;padding:0 10px 0 6px;
+  border-radius:26px;background:var(--card);border:1px solid var(--ds-line);text-decoration:none;
+  transition:transform .16s var(--ease)}
+.ix-row:active{transform:scale(.985)}
+.ix-art{flex:none;width:96px;height:100%;display:grid;place-items:center;color:var(--gold)}
+.ix-art svg{width:34px;height:34px}
+.ix-txt{flex:1;min-width:0;text-align:right}
+.ix-name{display:block;font-size:17px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ix-sub{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.ix-chev{flex:none;width:25px;display:grid;place-items:center;color:var(--gold)}
+.ix-chev svg{width:20px;height:20px}

@@ -1,41 +1,39 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=273';
-import { ar, esc } from '../lib/format.js?v=273';
-import { booksByTestament, bookInfo } from '../lib/bible.js?v=273';
-import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=273';
-import { lukaFor } from '../lib/luka.js?v=273';
-import { openBulk } from '../lib/bulk.js?v=273';
+import { emblem } from '../lib/emblems.js?v=276';
+import { icon, toast, haptic } from '../lib/ui.js?v=276';
+import { ar, esc } from '../lib/format.js?v=276';
+import { booksByTestament, bookInfo } from '../lib/bible.js?v=276';
+import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=276';
+import { lukaFor } from '../lib/luka.js?v=276';
+import { openBulk } from '../lib/bulk.js?v=276';
 
 export async function renderBible(view) {
   const ot = booksByTestament(1), nt = booksByTestament(2);
-  const pos = store.data.pos;
   let tab = sessionStorage.getItem('siraj.tab') || 'ot';
   const draw = () => {
     const list = tab === 'ot' ? ot : nt;
     view.innerHTML = `
-      <div class="pagehead">
-        <a class="srbtn" href="#/search">${icon('search')} بحث في الكتاب والآباء</a>
-        <h1>الإنجيل</h1>
-        <p>فان دايك ١٨٦٥ · ٦٦ سفر · بالتشكيل</p>
+      <div class="ix-hero">
+        <a class="ix-hot home" href="#/" aria-label="الرئيسية"></a>
+        <a class="ix-hot search" href="#/search" aria-label="بحث"></a>
       </div>
-      <div class="tabs">
-        <button data-t="ot" class="${tab === 'ot' ? 'on' : ''}">العهد القديم · ${ar(ot.length)}</button>
-        <button data-t="nt" class="${tab === 'nt' ? 'on' : ''}">العهد الجديد · ${ar(nt.length)}</button>
+      <div class="ix-toggle">
+        <button data-t="ot" class="${tab === 'ot' ? 'on' : ''}">العهد القديم · ${ot.length}</button>
+        <button data-t="nt" class="${tab === 'nt' ? 'on' : ''}">العهد الجديد · ${nt.length}</button>
       </div>
-      <div class="booklist">
+      <div class="ix-list">
         ${list.map(b => {
-          const here = (pos.ot.book === b.id) || (pos.nt.book === b.id);
           const readCount = b.counts ? countRead(b) : 0;
-          return `<a class="bookitem" href="#/bible/${b.id}">
-            <span class="spacer">
-              <span class="nm" style="display:block">${esc(b.name)}</span>
-              <span class="ct" style="display:block">${ar(b.chapters)} إصحاح${readCount ? ` · قريت ${ar(readCount)}` : ''}</span>
+          return `<a class="ix-row" href="#/bible/${b.id}">
+            <span class="ix-art">${emblem(b.id)}</span>
+            <span class="ix-txt">
+              <span class="ix-name">${esc(b.name)}</span>
+              <span class="ix-sub">(${b.chapters} إصحاحًا)${readCount ? ` · قريت ${readCount}` : ''}</span>
             </span>
-            ${here ? '<span class="now"></span>' : ''}
-            ${icon('chevronLeft')}
+            <span class="ix-chev">${icon('chevronLeft')}</span>
           </a>`;
         }).join('')}
       </div>`;
-    view.querySelectorAll('.tabs button').forEach(btn => {
+    view.querySelectorAll('.ix-toggle button').forEach(btn => {
       btn.onclick = () => { tab = btn.dataset.t; sessionStorage.setItem('siraj.tab', tab); draw(); };
     });
   };
