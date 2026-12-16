@@ -1647,3 +1647,74 @@ html[data-font="naskh"]{--read-lh:1.75}
 .view.paged #paper,.view.paged #paper *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .view.paged #paper .paper-scroll{overflow:visible!important;height:auto!important;max-height:none!important}
 .view.paged #paper{overflow:visible!important}
+
+/* ===== الرئيسية زي تصميمه ===== */
+.h3-hero{position:relative;margin:0 -16px 14px;padding:calc(10px + var(--sat)) 18px 10px;text-align:center;
+  background-image:linear-gradient(180deg,rgba(11,7,5,.55),rgba(11,7,5,.25) 45%,rgba(11,7,5,.92)),
+    url("../assets/scenes/home-sky.webp");
+  background-size:cover;background-position:50% 30%;border-bottom-left-radius:22px;border-bottom-right-radius:22px}
+.h3-round{position:absolute;top:calc(12px + var(--sat));width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;color:#F0DDBE;background:rgba(20,12,7,.55);
+  border:1px solid rgba(213,182,135,.35)}
+.h3-round svg{width:20px;height:20px}
+.h3-round:first-of-type{inset-inline-start:16px}
+.h3-round:nth-of-type(2){inset-inline-end:16px}
+.h3-mark{margin:26px 0 6px;font-size:40px;line-height:1;letter-spacing:2px;font-weight:700;
+  background:linear-gradient(180deg,#F7E3B8,#D9B071 55%,#B8823A);
+  -webkit-background-clip:text;background-clip:text;color:transparent;font-family:Plex,system-ui,sans-serif}
+.h3-verse{margin:0 auto;max-width:300px}
+.h3-verse p{margin:0;font-size:15px;line-height:1.9;color:#F3E3C7;font-family:Amiri,serif}
+.h3-verse span{display:block;margin-top:6px;font-size:11.5px;color:#C9AE85}
+.h3-vpend p{opacity:.7}
+.h3-rule{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 4px;color:#E3C48E}
+.h3-rule i{height:1px;width:52px;background:linear-gradient(90deg,transparent,#E3C48E)}
+.h3-rule i:last-child{background:linear-gradient(90deg,#E3C48E,transparent)}
+.h3-rule span{font-size:12px;opacity:.9}
+.h3-cards{display:grid;gap:12px;margin:0 0 14px}
+.h3-card{position:relative;display:grid;grid-template-columns:1fr 128px;gap:10px;align-items:stretch;
+  padding:12px;border-radius:20px;text-decoration:none;overflow:hidden;
+  background:linear-gradient(160deg,rgba(38,24,16,.92),rgba(18,11,7,.96));
+  border:1px solid rgba(213,182,135,.35);
+  box-shadow:0 18px 34px -22px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,235,205,.06)}
+.h3-panel{border-radius:14px;background-size:cover;background-position:50% 45%;min-height:128px;
+  box-shadow:inset 0 0 0 1px rgba(213,182,135,.25)}
+.h3-body{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start}
+.h3-ct{font-size:19px;color:#F3D9B0;font-weight:700}
+.h3-cs{font-size:11.5px;color:#C0A681}
+.h3-ring{position:relative;display:grid;place-items:center;margin-top:2px}
+.h3-ring svg{display:block}
+.h3-rn{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#F7E3B8}
+.h3-rn b{font-size:19px;line-height:1}
+.h3-rn i{font-style:normal;font-size:9.5px;color:#C0A681;margin-top:2px}
+.h3-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  color:#2A1B06;background:linear-gradient(180deg,#F3D79E,#D2A04A);border-radius:999px;padding:7px 12px}
+.h3-go svg{width:14px;height:14px}
+.h3-total{text-align:center;margin:6px 0 18px;padding:14px 10px 10px;border-radius:20px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(56,34,18,.55),rgba(14,9,6,.9));
+  border:1px solid rgba(213,182,135,.28)}
+.h3-tt{font-size:13px;color:#E3C48E;margin-bottom:8px}
+.h3-trow{display:flex;align-items:center;justify-content:center;gap:6px}
+.h3-tring{position:relative;display:grid;place-items:center}
+.h3-tn{position:absolute;inset:0;display:grid;place-content:center;color:#F7E3B8;font-size:22px;font-weight:700}
+.h3-laurel{opacity:.9}
+.h3-laurel.end{transform:scaleX(-1)}
+.h3-note{margin:8px 0 0;font-size:11.5px;color:#C0A681}
+.h3-heart{margin:10px 0 0;font-size:12.5px;color:#EBD6B4;display:flex;align-items:center;justify-content:center;gap:6px}
+.h3-heart svg{width:14px;height:14px;color:#D8A94F}
+.h3-card{grid-template-columns:1fr 132px;padding-bottom:44px}
+.h3-ring{position:absolute;inset-inline-end:14px;bottom:42px;margin:0}
+.h3-rn b{font-size:20px;color:#F7E3B8;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.h3-rn i{font-size:10px;color:#D3B98F}
+.h3-round{background:rgba(12,8,5,.72);border-color:rgba(213,182,135,.5)}
+.h3-round svg{color:#F0DDBE}
+.h3-ring{position:static;inset-inline-end:auto;bottom:auto;margin:8px 0 12px}
+.h3-card{padding-bottom:16px}
+.h3-rn b{font-size:17px}
+.myrefs-h,.fathers .myrefs-h,.fathers.under .myrefs-h,.fathers.appmade .myrefs-h{color:#7A4A22}
+.h3-ring{position:relative;display:grid;place-items:center;margin:6px 0 12px;justify-self:start;inset-inline-end:auto;bottom:auto}
+.h3-round:first-of-type{inset-inline-start:16px;inset-inline-end:auto}
+.h3-round.h3-bell{inset-inline-start:16px;inset-inline-end:auto;left:auto;right:auto;inset-inline-start:16px}
+.h3-round.h3-set{inset-inline-end:16px;inset-inline-start:auto;right:auto;left:auto;inset-inline-end:16px}
+.h3-bell,.h3-set{display:grid;place-items:center}
+.h3-sec:last-of-type,.h3-total{margin-bottom:0}
+.h3-navpad{height:104px}
