@@ -1,15 +1,15 @@
-import { watchHour } from '../lib/clock.js?v=238';
-import { maybeStartTour } from '../lib/tour.js?v=238';
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=238';
-import { openBulk } from '../lib/bulk.js?v=238';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=238';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=238';
-import { dailyLine, homeNameSlot } from '../lib/voice.js?v=238';
-import { verseOfDay } from '../lib/verse.js?v=238';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=238';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=238';
-import { shareVerseCard } from '../lib/card.js?v=238';
-import { homeNotifyRow, wireHomeNotify } from '../lib/notify-ask.js?v=238';
+import { watchHour } from '../lib/clock.js?v=239';
+import { maybeStartTour } from '../lib/tour.js?v=239';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=239';
+import { openBulk } from '../lib/bulk.js?v=239';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=239';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=239';
+import { dailyLine, homeNameSlot } from '../lib/voice.js?v=239';
+import { verseOfDay } from '../lib/verse.js?v=239';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=239';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=239';
+import { shareVerseCard } from '../lib/card.js?v=239';
+import { homeNotifyRow, wireHomeNotify } from '../lib/notify-ask.js?v=239';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
