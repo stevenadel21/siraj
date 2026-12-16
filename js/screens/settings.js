@@ -1,9 +1,9 @@
-import { icon, toast, themeWipe } from '../lib/ui.js?v=207';
-import { esc, ar } from '../lib/format.js?v=207';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=207';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=207';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=207';
-import { isMemoryOnly } from '../lib/db.js?v=207';
+import { icon, toast, themeWipe } from '../lib/ui.js?v=208';
+import { esc, ar } from '../lib/format.js?v=208';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=208';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=208';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=208';
+import { isMemoryOnly } from '../lib/db.js?v=208';
 
 export async function renderSettings(view) {
   const d = store.data;
@@ -88,8 +88,8 @@ export async function renderSettings(view) {
       الأجبية: نصوص الصلوات القبطية الأرثوذكسية المتداولة.<br>
       الخطوط: Amiri و IBM Plex Sans Arabic — رخصة SIL OFL.<br>
       فيديوهات التفسير: قناة أبونا لوقا ماهر على يوتيوب.<br>
-      النسخة دي محلية بالكامل: مفيش حساب، ومفيش حاجة بتطلع من موبايلك.<br>
-      تقدمك متخزن على التليفون، وبيتمسح بس لو مسحت بيانات الموقع أو شلت التطبيق أو غيّرت التليفون.
+      تقدمك ودفترك على تليفونك، وبيتمسحوا بس لو مسحت بيانات الموقع أو شلت التطبيق أو غيّرت التليفون.<br>
+      التأملات اللي بتنشرها بتظهر لكل اللي بيستخدموا التطبيق، وباسمك.
     </p>
   `;
 

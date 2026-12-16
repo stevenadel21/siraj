@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=207';
-import { store } from '../lib/state.js?v=207';
-import { ar } from '../lib/format.js?v=207';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=207';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=207';
-import { inShell, nativePermission, askNative, testNative, syncNative } from '../lib/native.js?v=207';
+import { icon, toast } from '../lib/ui.js?v=208';
+import { store } from '../lib/state.js?v=208';
+import { ar } from '../lib/format.js?v=208';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=208';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=208';
+import { inShell, nativePermission, askNative, testNative, syncNative } from '../lib/native.js?v=208';
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
@@ -95,7 +95,7 @@ export async function renderNotify(view) {
           : 'الإشعار بييجي في وقته بالظبط والتطبيق مفتوح أو في الخلفية. ولو التطبيق مقفول، أندرويد بيصحّي التطبيق أقرب فرصة يسمح بيها، فممكن يتأخر شوية — ولو فات وقته مش هيوصلك متأخر.'}
       </p>
 
-      <p class="tiny" style="margin:14px 2px 0;color:var(--dim)">مفيش حساب ومفيش بيانات شخصية.${inApp ? ' كل حاجة بتتحسب على تليفونك.' : ' الآية اليومية بس هي اللي بتيجي من السيرفر في وقتها؛ تذكيرات الصلاة والقراية بتتحسب على تليفونك.'}</p>
+      <p class="tiny" style="margin:14px 2px 0;color:var(--dim)">مفيش حساب ومفيش رقم تليفون.${inApp ? ' التذكيرات بتتحسب على تليفونك.' : ' الآية اليومية بس هي اللي بتيجي من السيرفر في وقتها؛ تذكيرات الصلاة والقراية بتتحسب على تليفونك.'}</p>
     `;
 
     // راجع من إعدادات النظام؟ نعيد الرسم بالحالة الحقيقية
