@@ -6,11 +6,12 @@
    - التطبيق مقفول: بنسيب للمتصفح موعد جاهز، وPeriodic Background Sync
      بيصحّي الـSW أقرب فرصة يسمح بيها (مرة أو مرتين في اليوم)، فبيوصل
      لو لسه في وقته. لو فات وقته، مابنبعتهوش متأخر. */
-import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=209';
-import { verseOfDay } from './verse.js?v=209';
-import { ar, dayKey, ya, withYa } from './format.js?v=209';
-import { bookInfo } from './bible.js?v=209';
-import { kvGet, kvSet } from './db.js?v=209';
+import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=211';
+import { verseOfDay } from './verse.js?v=211';
+import { dailyLine } from './voice.js?v=211';
+import { ar, dayKey, ya, withYa } from './format.js?v=211';
+import { bookInfo } from './bible.js?v=211';
+import { kvGet, kvSet } from './db.js?v=211';
 
 export const DEFAULTS = {
   verse: { on: true, at: '07:00' },
@@ -68,7 +69,7 @@ export async function buildReminder(kind, when = new Date()) {
     const hello = when.getHours() < 12 ? 'صباح الخير' : 'مساء الخير';
     return {
       kind,
-      title: who ? `${hello} يا ${who}` : hello,
+      title: who ? (dailyLine('verseNotify', who, when) || hello) : hello,
       body: `«${clip(v.t, 150)}» — ${b ? b.name : v.b} ${ar(v.c)}:${ar(v.v)}`,
       url: `./#/read/${v.b}/${v.c}`,
       tag: 'siraj-verse',
@@ -79,7 +80,7 @@ export async function buildReminder(kind, when = new Date()) {
     const h = nextHour(when);
     return {
       kind,
-      title: withYa('تعالى نصلي شوية', who),
+      title: who ? (dailyLine('prayerNotify', who, when) || withYa('تعالى نصلي شوية', who)) : 'تعالى نصلي شوية',
       body: `صلاة ${h.name} جاهزة — خمس دقايق وترجع.`,
       url: `./#/agpeya/${h.id}`,
       tag: 'siraj-prayer',
@@ -89,7 +90,7 @@ export async function buildReminder(kind, when = new Date()) {
   const p = planFor(t);
   return {
     kind: 'read',
-    title: withYa('لسه فاضل قراية النهاردة', who),
+    title: who ? (dailyLine('readReminder', who, when) || withYa('لسه فاضل قراية النهاردة', who)) : 'لسه فاضل قراية النهاردة',
     body: p && p.info ? `${p.info.name} ${ar(p.ch)} مستنياك. دقيقتين وتخلص.` : 'إصحاح واحد صغير وتخلص.',
     url: './#/',
     tag: 'siraj-read',

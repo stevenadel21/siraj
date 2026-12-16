@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=209';
-import { dayKey, daysAgoKey } from './format.js?v=209';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=209';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=211';
+import { dayKey, daysAgoKey } from './format.js?v=211';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=211';
 
 export const FS = [0.86, 0.94, 1, 1.18, 1.4];
 
@@ -29,6 +29,7 @@ export const FONTS = [
 
 const DEFAULTS = {
   name: 'ستيفن',
+  nameSet: false,
   theme: 'dark',
   fs: 2,
   font: 'naskh',

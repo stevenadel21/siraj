@@ -1,25 +1,25 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=209';
-import { icon } from './lib/ui.js?v=209';
-import { esc } from './lib/format.js?v=209';
-import { renderHome } from './screens/home.js?v=209';
-import { renderBible, renderChapters } from './screens/bible.js?v=209';
-import { renderReading } from './screens/reading.js?v=209';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=209';
-import { renderRecorder } from './screens/recorder.js?v=209';
-import { renderNotebook } from './screens/notebook.js?v=209';
-import { renderProgress } from './screens/progress.js?v=209';
-import { renderSettings } from './screens/settings.js?v=209';
-import { renderPlan } from './screens/plan.js?v=209';
-import { renderBackfill } from './screens/backfill.js?v=209';
-import { renderNotify } from './screens/notify.js?v=209';
-import { renderBackup } from './screens/backup.js?v=209';
-import { renderPlans } from './screens/plans.js?v=209';
-import { renderShared } from './screens/shared.js?v=209';
-import { bootNotify } from './lib/notify.js?v=209';
-import { bootPush } from './lib/push.js?v=209';
-import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=209';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=209';
-import { cfg as notifyCfg } from './lib/notify.js?v=209';
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=211';
+import { icon } from './lib/ui.js?v=211';
+import { esc } from './lib/format.js?v=211';
+import { renderHome } from './screens/home.js?v=211';
+import { renderBible, renderChapters } from './screens/bible.js?v=211';
+import { renderReading } from './screens/reading.js?v=211';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=211';
+import { renderRecorder } from './screens/recorder.js?v=211';
+import { renderNotebook } from './screens/notebook.js?v=211';
+import { renderProgress } from './screens/progress.js?v=211';
+import { renderSettings } from './screens/settings.js?v=211';
+import { renderPlan } from './screens/plan.js?v=211';
+import { renderBackfill } from './screens/backfill.js?v=211';
+import { renderNotify } from './screens/notify.js?v=211';
+import { renderBackup } from './screens/backup.js?v=211';
+import { renderPlans } from './screens/plans.js?v=211';
+import { renderShared } from './screens/shared.js?v=211';
+import { bootNotify } from './lib/notify.js?v=211';
+import { bootPush } from './lib/push.js?v=211';
+import { syncNative, inShell, nativePermission, askNative } from './lib/native.js?v=211';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=211';
+import { cfg as notifyCfg } from './lib/notify.js?v=211';
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -119,6 +119,7 @@ async function route() {
   document.body.classList.toggle('bare', bare);
   view.classList.toggle('reader', p[0] === 'read' || p[0] === 'agpeya' && p.length > 1 || p[0] === 'rec' || p[0] === 'settings');
   renderNav(active);
+  ensureHomeBtn(p);
   // بعد ما يفتح إصحاح فعليًا (مش أول فتحة) بننزّل الكتاب كله لو الاتصال مش محدود
   if (p[0] === 'read' || p[0] === 'agpeya') maybeAutoPrecache();
   const restore = window.__navTap ? 0 : (Number(map[hashNow]) || 0);
@@ -132,6 +133,24 @@ async function route() {
   }
   lastHash = hashNow;
   routing = false;
+}
+
+
+/* زرار الرئيسية: في كل شاشة مش الرئيسية، جنب زرار الرجوع. */
+function ensureHomeBtn(p) {
+  document.querySelectorAll('.homebtn').forEach(x => x.remove());
+  if (!p || p.length === 0) return;
+  const bar = document.querySelector('#view .rtop') || document.querySelector('#view .rhead')
+    || document.querySelector('#view .appbar');
+  if (!bar) return;
+  const a = document.createElement('a');
+  a.className = 'iconbtn homebtn';
+  a.href = '#/';
+  a.setAttribute('aria-label', 'الرئيسية');
+  a.title = 'الرئيسية';
+  a.innerHTML = icon('home');
+  a.addEventListener('click', e => { e.preventDefault(); window.__navTap = true; location.hash = '#/'; });
+  bar.insertBefore(a, bar.firstChild);
 }
 
 window.addEventListener('hashchange', route);

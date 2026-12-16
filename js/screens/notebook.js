@@ -1,9 +1,10 @@
-import { icon, toast, emptyState } from '../lib/ui.js?v=209';
-import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=209';
-import { store, removeSave, removeReflection, hideRemoteReflection } from '../lib/state.js?v=209';
-import { deleteRemoteReflection } from '../lib/reflections.js?v=209';
-import { bookInfo, refName } from '../lib/bible.js?v=209';
-import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=209';
+import { dailyLine } from '../lib/voice.js?v=211';
+import { icon, toast, emptyState } from '../lib/ui.js?v=211';
+import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=211';
+import { store, removeSave, removeReflection, hideRemoteReflection } from '../lib/state.js?v=211';
+import { deleteRemoteReflection } from '../lib/reflections.js?v=211';
+import { bookInfo, refName } from '../lib/bible.js?v=211';
+import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=211';
 
 const COLORS = { g: '#C89A3E', gr: '#4E7A57', b: '#3E6486', w: '#8A7A63' };
 
@@ -92,6 +93,7 @@ export async function renderNotebook(view) {
       <div class="pagehead">
         <h1>مذكراتي</h1>
         <p>${ar(saves.length)} آية محفوظة · ${ar(refs.length)} تأمل</p>
+        ${(() => { const l = dailyLine('notebook', store.data.name); return l ? `<p class="name-line">${esc(l)}</p>` : ''; })()}
       </div>
       <div class="tabs">
         <button data-t="verses" class="${tab === 'verses' ? 'on' : ''}">الآيات</button>

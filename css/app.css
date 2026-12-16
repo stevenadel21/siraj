@@ -1304,3 +1304,20 @@ html[data-font="naskh"]{--read-lh:1.75}
 .hero-figure{padding:18px 16px 14px}
 .kpis{gap:12px}
 .bulk-card{padding:18px}
+
+/* أول فتحة: خانة الاسم لوحدها */
+.ob-name{padding:22px 18px 20px;display:grid;gap:14px}
+.ob-input{width:100%;height:56px;border-radius:16px;background:var(--card-2);border:1px solid var(--line-2);
+  color:var(--text);font-family:inherit;font-size:19px;font-weight:600;text-align:center;padding:0 16px}
+.ob-input::placeholder{color:var(--dim);font-weight:500}
+.ob-input:focus{outline:none;border-color:var(--gold)}
+.ob-name .btn{width:100%;height:52px;font-size:16px}
+
+/* زرار الرئيسية في الشريط العلوي */
+.homebtn{flex:none;text-decoration:none}
+.rhead .homebtn{width:46px;height:52px;border-radius:13px}
+
+/* جملة الاسم اليومية */
+.name-line{margin:6px 0 0;font-size:12.5px;font-weight:600;color:var(--gold)}
+.h2-vhello{margin:0 0 7px;font-size:12.5px;font-weight:700;color:var(--gold-2)}
+.rd-hello{margin:9px 0 0;font-size:12.5px;font-weight:600;color:var(--muted)}

@@ -1,10 +1,11 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=209';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=209';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=209';
-import { lukaFor } from '../lib/luka.js?v=209';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=209';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=209';
-import { shareVerseCard } from '../lib/card.js?v=209';
+import { dailyLine } from '../lib/voice.js?v=211';
+import { icon, toast, haptic } from '../lib/ui.js?v=211';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=211';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=211';
+import { lukaFor } from '../lib/luka.js?v=211';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=211';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist } from '../lib/state.js?v=211';
+import { shareVerseCard } from '../lib/card.js?v=211';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -148,6 +149,7 @@ export async function renderReading(view, bookId, ch) {
         <a class="ce" href="#/rec/${bookId}/${ch}">قل تأملك</a>
         <button class="ce ce-t" type="button">التفسير</button>
       </div>
+      ${(() => { const l = dailyLine('chapter', store.data.name); return l ? `<p class="rd-hello">${esc(l)}</p>` : ''; })()}
     </div>`;
 
   const endnote = `<div class="endnote">

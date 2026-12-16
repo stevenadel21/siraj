@@ -1,11 +1,12 @@
-import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=209';
-import { openBulk } from '../lib/bulk.js?v=209';
-import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=209';
-import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=209';
-import { verseOfDay } from '../lib/verse.js?v=209';
-import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=209';
-import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=209';
-import { shareVerseCard } from '../lib/card.js?v=209';
+import { store, planFor, todayDone, streak, prayedPct, prayedToday, nextHour, currentHour, HOURS, saveVerse, findSave, isPlanDay, planTime, enabledTestaments, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, setPlanPos, chaptersRead } from '../lib/state.js?v=211';
+import { openBulk } from '../lib/bulk.js?v=211';
+import { icon, markIcon, toast, haptic, crossFigure } from '../lib/ui.js?v=211';
+import { ar, esc, greeting, dateLine, dayKey, ya, personName } from '../lib/format.js?v=211';
+import { dailyLine, homeNameSlot } from '../lib/voice.js?v=211';
+import { verseOfDay } from '../lib/verse.js?v=211';
+import { refName, bookInfo, nextBookId, booksByTestament } from '../lib/bible.js?v=211';
+import { shouldOffer, canPrompt, install, dismiss } from '../lib/install.js?v=211';
+import { shareVerseCard } from '../lib/card.js?v=211';
 
 function agpMins(h) {
   const [hh, mm] = String(h.time || '0:0').replace(/[^0-9:]/g, '').split(':').map(Number);
@@ -31,6 +32,8 @@ function installRow() {
 
 export async function renderHome(view) {
   const d = store.data;
+  const myName = (d.name || '').trim();
+  const nameSlot = myName ? homeNameSlot() : '';
   const done = todayDone();
   const v = await verseOfDay();
   const next = nextHour();
@@ -133,7 +136,7 @@ export async function renderHome(view) {
       </a>`;
     })()}
 
-    <h2 class="td-h">صلاتك دلوقتي${(() => { const y = ya(store.data.name); return y ? ` ${y}` : ''; })()}</h2>
+    <h2 class="td-h">${nameSlot === 'prayer' ? esc(dailyLine('prayerCard', myName)) : 'صلاتك دلوقتي'}</h2>
     ${prayCard}
 
     <h2 class="td-h">قرايتك النهاردة</h2>
@@ -156,6 +159,7 @@ export async function renderHome(view) {
     </div>
 
     <div class="h2-verse">
+      ${nameSlot === 'verse' ? `<p class="h2-vhello">${esc(dailyLine('verseCard', myName))}</p>` : ''}
       <a class="h2-vbody" href="#/read/${v.b}/${v.c}">
         <p>«${esc(v.t)}»</p>
         <span class="h2-vref">${esc(refName(v.b, v.c, v.v))}</span>
@@ -273,7 +277,8 @@ export async function renderHome(view) {
       wrap.className = 'ob-wrap';
       // الخطوة الأولى بتتحفظ على طول: أي إعادة رسم للرئيسية كانت بترجّعه لأول خطوة
       // وتضيّع اختياره، فكان ممكن يفضل يدور في نفس الشاشة.
-      let step = store.data.onboardStep === 2 ? 2 : 1;
+      // أول حاجة: الاسم وبس. اختيار الأسفار بقى خطوة تانية ينفع يتخطاها.
+      let step = store.data.nameSet ? (store.data.onboardStep === 2 ? 2 : 1) : 0;
       const chosen = {};
       if (step === 2) {
         const otBook = planFor('ot').book;
@@ -281,6 +286,27 @@ export async function renderHome(view) {
         chosen.ot = bookInfo(otBook) ? bookInfo(otBook).name : '';
       }
       const draw = () => {
+        if (step === 0) {
+          wrap.innerHTML = `<div class="ob-card ob-name">
+            <input id="ob-name" class="ob-input" placeholder="اسمك" maxlength="24"
+                   autocomplete="off" autocapitalize="words" enterkeyhint="done">
+            <button class="btn btn-gold" id="ob-name-go">يلا بينا</button>
+          </div>`;
+          const inp = wrap.querySelector('#ob-name');
+          const go = () => {
+            const v = String(inp.value || '').trim();
+            if (v) store.data.name = v;
+            store.data.nameSet = true;
+            store.data.onboardStep = 1;
+            persist();
+            step = 1;
+            draw();
+          };
+          wrap.querySelector('#ob-name-go').onclick = go;
+          inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+          setTimeout(() => { try { inp.focus(); } catch (e) {} }, 150);
+          return;
+        }
         const t = step === 1 ? 1 : 2;
         const list = booksByTestament(t);
         wrap.innerHTML = `<div class="ob-card">

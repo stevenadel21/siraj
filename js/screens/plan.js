@@ -1,11 +1,12 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=209';
-import { ar, esc, dateLong } from '../lib/format.js?v=209';
-import { bookInfo, booksByTestament } from '../lib/bible.js?v=209';
+import { dailyLine } from '../lib/voice.js?v=211';
+import { icon, toast, haptic } from '../lib/ui.js?v=211';
+import { ar, esc, dateLong } from '../lib/format.js?v=211';
+import { bookInfo, booksByTestament } from '../lib/bible.js?v=211';
 import {
   store, PLAN_TIMES, WEEK_NAMES, planFor, planTime, planWeek, isPlanDay,
   enabledTestaments, setTestamentOn, toggleWeekDay, setAllWeek, setPlanTime,
   setPlanPos, planEstimate, isRead, bookProgress,
-} from '../lib/state.js?v=209';
+} from '../lib/state.js?v=211';
 
 const tLabel = t => (t === 'ot' ? 'العهد القديم' : 'العهد الجديد');
 
@@ -85,6 +86,7 @@ export async function renderPlan(view, editT) {
         <div class="ttl"><b>خطتي</b><span>${isPlanDay() ? 'النهاردة يوم قراية' : 'النهاردة يوم راحة'}</span></div>
         <span style="width:44px"></span>
       </div>
+      ${(() => { const l = dailyLine('plan', store.data.name); return l ? `<p class="name-line" style="text-align:center;margin:0 0 10px">${l}</p>` : ''; })()}
 
       <section class="card">
         <div class="card-head"><span class="card-title">اللي بتقراه</span>

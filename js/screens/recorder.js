@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=209';
-import { ar, esc, duration, withYa } from '../lib/format.js?v=209';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=209';
-import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=209';
-import { publishReflection } from '../lib/reflections.js?v=209';
+import { icon, toast, haptic } from '../lib/ui.js?v=211';
+import { ar, esc, duration, withYa } from '../lib/format.js?v=211';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=211';
+import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=211';
+import { publishReflection } from '../lib/reflections.js?v=211';
 
 export async function renderRecorder(view, bookId, ch, verse = null) {
   const b = bookInfo(bookId);
@@ -228,7 +228,9 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
     }).catch(() => ({ ok: false }));
     // بنربط صف الدفتر بصف السيرفر عشان لو مسح التأمل يلاقي نسخته المنشورة
     if (item && pub && pub.id) await setReflectionRemote(item.id, pub.id, pub.audioUrl).catch(() => {});
-    toast(pub && pub.ok ? 'اتحفظ في دفترك واتنشر في تأملات الإصحاح' : 'اتحفظ في دفترك — النشر ماحصلش');
+    const who = (store.data.name || '').trim();
+    const thanks = who ? `شكرًا يا ${who} على تأملك، ومستنيين منك تاني` : 'شكرًا على تأملك، ومستنيين منك تاني';
+    toast(pub && pub.ok ? thanks : 'اتحفظ في دفترك — النشر ماحصلش');
     cleanup();
     window.__screenCleanup = null;
     location.hash = `#/read/${bookId}/${ch}`;
