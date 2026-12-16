@@ -119,7 +119,7 @@ export async function renderHome(view) {
       <a class="h2-round" href="#/notify" aria-label="الإشعارات">${icon('bell')}<i class="h2-dot"></i></a>
       <div class="h2-title">
         <h1>الصلاة</h1>
-        <p>القوة في الإيمان</p>
+        <p>القوة في الإيمان${st > 0 ? ` · ${ar(st)} ${st === 1 ? 'يوم' : 'أيام'} ورا بعض` : ''}</p>
       </div>
       <button class="h2-round" id="go-settings" aria-label="الإعدادات">${icon('settings')}</button>
     </header>
@@ -154,7 +154,7 @@ export async function renderHome(view) {
       ${d.last && d.last.book && bookInfo(d.last.book)
         ? `<a class="td-cont" href="#/read/${d.last.book}/${d.last.ch}">
              <span class="td-cont-ic">${icon('play')}</span>
-             <span class="td-cont-t"><b>كمّل من حيث وقفت</b><span>${esc(bookInfo(d.last.book).name)} ${ar(d.last.ch)}</span></span>
+             <span class="td-cont-t"><b>كمّل من حيث وقفت</b><span>${esc(bookInfo(d.last.book).name)} ${ar(d.last.ch)}${d.last.v ? ` · آية ${ar(d.last.v)}` : ''}</span></span>
            </a>`
         : ''}
       <div class="td-mini">

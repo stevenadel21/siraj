@@ -1,7 +1,7 @@
 import { dailyLine } from '../lib/voice.js?v=231';
 import { icon, toast, emptyState } from '../lib/ui.js?v=231';
 import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=231';
-import { store, removeSave, removeReflection, hideRemoteReflection } from '../lib/state.js?v=231';
+import { store, removeSave, removeReflection, hideRemoteReflection, planFor, enabledTestaments } from '../lib/state.js?v=231';
 import { deleteRemoteReflection } from '../lib/reflections.js?v=231';
 import { bookInfo, refName } from '../lib/bible.js?v=231';
 import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=231';
@@ -73,7 +73,11 @@ export async function renderNotebook(view) {
         ${s.note ? `<div class="mynote">${esc(s.note)}</div>` : ''}
         <div class="foot"><span>${esc(info ? info.name : '')}</span></div>
       </div>`;
-    }).join('') : emptyState('bookmark', withYa('الدفتر لسه فاضي', store.data.name), 'دوس على أي آية في القراية واحفظها هنا');
+    }).join('') : (() => {
+      const pt = planFor(enabledTestaments()[0] || 'ot');
+      const href = pt && pt.book ? `#/read/${pt.book}/${pt.ch}` : '#/bible';
+      return emptyState('bookmark', withYa('الدفتر لسه فاضي', store.data.name), 'دوس على أي آية في القراية واحفظها هنا', { href, label: 'افتح القراية' });
+    })();
 
     const refsHtml = refs.length ? refs.map(r => `<div class="note-item" data-id="${esc(r.id)}">
         <div class="top">

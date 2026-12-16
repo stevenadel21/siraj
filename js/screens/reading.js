@@ -557,6 +557,8 @@ export async function renderReading(view, bookId, ch) {
     const v = verseAtTop();
     if (!d.pagePos) d.pagePos = {};
     if (d.pagePos[key] !== v) { d.pagePos[key] = v; persist(); }
+    // آخر آية كان عندها، عشان كارت «كمّل من حيث وقفت» يقولها بالظبط
+    if (v && d.last && d.last.book === bookId && d.last.ch === ch && d.last.v !== v) { d.last.v = v; persist(); }
   };
 
   const restorePos = () => {

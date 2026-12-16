@@ -139,8 +139,11 @@ export function templeFigure(pct, size = 150) {
   </svg>`;
 }
 
-export function emptyState(iconName, title, sub) {
-  return `<div class="emptystate">${icon(iconName)}<b>${esc(title)}</b><span class="small">${esc(sub)}</span></div>`;
+export function emptyState(iconName, title, sub, action) {
+  const act = action && action.href
+    ? `<a class="btn btn-gold btn-sm" href="${esc(action.href)}" style="margin-top:14px">${esc(action.label || '')}</a>`
+    : '';
+  return `<div class="emptystate">${icon(iconName)}<b>${esc(title)}</b><span class="small">${esc(sub)}</span>${act}</div>`;
 }
 
 // تبديل الثيم: بلاك بيمشي على الشاشة حتت حتت، وبعدها الثيم بيتغيّر، وبعدها بيرجع.
