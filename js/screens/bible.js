@@ -1,10 +1,10 @@
-import { emblem } from '../lib/emblems.js?v=324';
-import { icon, toast, haptic } from '../lib/ui.js?v=324';
-import { ar, esc } from '../lib/format.js?v=324';
-import { booksByTestament, bookInfo } from '../lib/bible.js?v=324';
-import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=324';
-import { lukaFor } from '../lib/luka.js?v=324';
-import { openBulk } from '../lib/bulk.js?v=324';
+import { emblem } from '../lib/emblems.js?v=325';
+import { icon, toast, haptic } from '../lib/ui.js?v=325';
+import { ar, esc } from '../lib/format.js?v=325';
+import { booksByTestament, bookInfo } from '../lib/bible.js?v=325';
+import { store, isRead, markRead, unmarkRead, advancePlan, markWholeBook, clearWholeBook, markChapters, unmarkChapters } from '../lib/state.js?v=325';
+import { lukaFor } from '../lib/luka.js?v=325';
+import { openBulk } from '../lib/bulk.js?v=325';
 
 /* أيقونات التبديل: منارة للعهد القديم وصليب للعهد الجديد، زي شاشته */
 const MENORAH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M7.4 20.6h9.2"/><path d="M7.6 14V9.6M12 14V7.6M16.4 14V9.6"/><path d="M5.8 9.6a1.8 1.8 0 0 1 3.6 0M10.2 7.6a1.8 1.8 0 0 1 3.6 0M14.6 9.6a1.8 1.8 0 0 1 3.6 0"/></svg>';
@@ -14,8 +14,8 @@ const CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function chapterWord(n) {
   if (n === 1) return 'إصحاح واحد';
   if (n === 2) return 'إصحاحان';
-  if (n >= 3 && n <= 10) return `${n} إصحاحات`;
-  return `${n} إصحاحًا`;
+  if (n >= 3 && n <= 10) return `${ar(n)} إصحاحات`;
+  return `${ar(n)} إصحاحًا`;
 }
 
 export async function renderBible(view) {
