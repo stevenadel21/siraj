@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=347';
-import { esc, ar } from '../lib/format.js?v=347';
-import { tocButton, openToc } from '../lib/toc.js?v=347';
-import { mountReadingsBar } from '../lib/readings.js?v=347';
-import { versePool, dayOfYear } from '../lib/verse.js?v=347';
-import { mountPartsNav } from '../lib/partsnav.js?v=347';
+import { icon, toast } from '../lib/ui.js?v=351';
+import { esc, ar } from '../lib/format.js?v=351';
+import { tocButton, openToc } from '../lib/toc.js?v=351';
+import { mountReadingsBar } from '../lib/readings.js?v=351';
+import { versePool, dayOfYear } from '../lib/verse.js?v=351';
+import { mountPartsNav } from '../lib/partsnav.js?v=351';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -124,7 +124,6 @@ export function renderLiturgyInfo(view) {
     </div>
     <section class="lt-pending" style="margin-top:18px">
       <p class="tiny" style="margin:0">بنعرض النصوص زي ما هي من كتب الطقس القبطي الأرثوذكسي المتداولة، من غير شرح من عندنا.</p>
-      <p class="tiny muted" style="margin:8px 0 0">القداس الغريغوري: النص الكامل لسه مش مبني عندنا لأن المصدر اللي اتحققنا منه مش بيديه كامل.</p>
     </section>`;
 }
 
@@ -204,8 +203,13 @@ export async function renderRite(view, id) {
     const t = (pt.title_ar || '').trim();
     if (!t) continue;
     const last = groups[groups.length - 1];
-    if (last && last.label === t) last.count += 1;
-    else groups.push({ id: pt.id, label: t, count: 1 });
+    if (last && last.raw === t) last.count += 1;
+    else {
+      /* عناوين المصدر ساعات بتبقى إشارة متكلم («يقول الشماس») مش اسم جزء،
+         فبنسمّي الجزء بأول كلماته هو — من غير أي صياغة من عندنا. */
+      const cue = /^(و?ثم\s*)?(يقول|ويقول|وتقول|ثم يقول)/.test(t);
+      groups.push({ id: pt.id, raw: t, label: cue ? partLabel(pt) : t, count: 1 });
+    }
   }
   // شريط التنقل جوه القداس: مجموعات الأجزاء الحقيقية بترتيب المصدر، والضغط بينقلك للجزء
   const firstPart = view.querySelector('.lp');

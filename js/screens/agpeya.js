@@ -1,9 +1,9 @@
-import { mountPartsNav } from '../lib/partsnav.js?v=347';
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=347';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=347';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=347';
-import { watchHour } from '../lib/clock.js?v=347';
-import { tocButton, openToc } from '../lib/toc.js?v=347';
+import { mountPartsNav } from '../lib/partsnav.js?v=351';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=351';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=351';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=351';
+import { watchHour } from '../lib/clock.js?v=351';
+import { tocButton, openToc } from '../lib/toc.js?v=351';
 
 /* التسجيلات: شباب الأنبا رويس، من tasbeha.org — ملفات على Release في نفس المستودع */
 const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';
