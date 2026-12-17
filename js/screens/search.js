@@ -1,8 +1,8 @@
 /* شاشة البحث: الكتاب المقدس، أقوال الآباء، وقايمة الآباء. */
-import { icon } from '../lib/ui.js?v=352';
-import { esc, ar } from '../lib/format.js?v=352';
-import { bookInfo } from '../lib/bible.js?v=352';
-import { searchBible, searchFathers, fatherIndex, goToVerse } from '../lib/search.js?v=352';
+import { icon } from '../lib/ui.js?v=353';
+import { esc, ar } from '../lib/format.js?v=353';
+import { bookInfo } from '../lib/bible.js?v=353';
+import { searchBible, searchFathers, fatherIndex, goToVerse } from '../lib/search.js?v=353';
 
 const mark = (text, q) => {
   // بنعلّم الكلمة اللي دوّر عليها في النص المعروض
@@ -157,7 +157,7 @@ export async function renderSearch(view, rawQuery) {
 
 /* شاشة أب واحد: الأصحاحات اللي فيها كلامه */
 export async function renderFather(view, name) {
-  const { chaptersForFather } = await import('../lib/search.js?v=352');
+  const { chaptersForFather } = await import('../lib/search.js?v=353');
   const rows = await chaptersForFather(name);
   const byBook = new Map();
   for (const r of rows) {
