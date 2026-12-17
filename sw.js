@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v355';
+const VERSION = 'siraj-v358';
 const SHELL = [
   './',
   'index.html',
@@ -97,20 +97,16 @@ self.addEventListener('fetch', e => {
         throw err;
       }
     }
-    // الملفات الثابتة والنصوص: كاش فورًا + تحديث في الخلفية
-    const hit = await cache.match(req, { ignoreSearch: true });
-    if (hit) {
-      // cache:'reload' هنا كمان — من غيرها التحديث بيستنى كاش المتصفح (١٠ دقايق على Pages)
-      fetch(new Request(req, { cache: 'reload' })).then(res => { if (res && res.ok) cache.put(req, res.clone()); }).catch(() => {});
-      return hit;
-    }
+    // الملفات الثابتة والنصوص: الشبكة الأول برضه، والكاش لما مفيش نت
     try {
-      const res = await fetch(req);
-      if (res && res.ok && (isData || url.pathname.endsWith('.woff2') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css'))) {
+      const res = await fetch(new Request(req, { cache: 'reload' }));
+      if (res && res.ok && (isData || /\.(woff2|webp|png|jpg|jpeg|svg|json)$/.test(url.pathname))) {
         cache.put(req, res.clone());
       }
       return res;
     } catch (err) {
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
       const fallback = await cache.match('index.html');
       if (fallback) return fallback;
       throw err;
