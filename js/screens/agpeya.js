@@ -1,8 +1,9 @@
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=334';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=334';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=334';
-import { watchHour } from '../lib/clock.js?v=334';
-import { tocButton, openToc } from '../lib/toc.js?v=334';
+import { mountPartsNav } from '../lib/partsnav.js?v=336';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=336';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=336';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=336';
+import { watchHour } from '../lib/clock.js?v=336';
+import { tocButton, openToc } from '../lib/toc.js?v=336';
 
 /* التسجيلات: شباب الأنبا رويس، من tasbeha.org — ملفات على Release في نفس المستودع */
 const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';
@@ -200,6 +201,8 @@ export async function renderHour(view, hourId) {
       </div>` : ''}
     </div>
 
+    <div id="pnav-host"></div>
+
     ${sections}
 
     <div class="endnote" style="margin-top:26px">
@@ -211,6 +214,14 @@ export async function renderHour(view, hourId) {
     </div>
     <p class="tiny center" style="color:var(--dim);margin-top:18px">نص الصلاة من الأجبية القبطية</p>
   `;
+
+  // شريط تنقل داخلي بأسماء أجزاء الصلاة الحقيقية (المزامير بأسمائها، والقراءات بمراجعها)
+  const pnavHost = view.querySelector('#pnav-host');
+  const firstSec = view.querySelector('.hcard');
+  if (pnavHost && firstSec) {
+    const nav = mountPartsNav(view, tocItems.map(x => ({ id: x.id, label: x.label })), { ariaLabel: 'أجزاء الصلاة', before: firstSec });
+    if (nav) { const prev = window.__screenCleanup; window.__screenCleanup = () => { try { nav.destroy(); } catch (e) {} if (prev) prev(); }; }
+  }
 
   const hlBtn = view.querySelector('#hl-play');
   const hlAudio = view.querySelector('#hl-audio');
