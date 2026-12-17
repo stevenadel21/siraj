@@ -119,7 +119,7 @@ export async function renderHome(view) {
       <span class="ph-go">${icon('chevronLeft')}</span>
     </a>
 
-    ${cont ? `<a class="ph-row ph-cont" href="#/read/${cont.book}/${cont.ch}">
+    ${cont && contInfo ? `<a class="ph-row ph-cont" href="#/read/${cont.book}/${cont.ch}">
       <span class="ph-play">${icon('play')}</span>
       <span class="ph-txt"><b>كمّل من حيث وقفت</b><span>${esc(contInfo.name)} ${ar(cont.ch)}</span></span>
       <span class="ph-route" aria-hidden="true"><img src="assets/scenes/ic-route.webp" alt="" width="64" height="32"></span>
