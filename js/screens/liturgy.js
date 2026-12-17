@@ -1,8 +1,8 @@
-import { icon, toast } from '../lib/ui.js?v=331';
-import { esc, ar } from '../lib/format.js?v=331';
-import { tocButton, openToc } from '../lib/toc.js?v=331';
-import { mountReadingsBar } from '../lib/readings.js?v=331';
-import { versePool, dayOfYear } from '../lib/verse.js?v=331';
+import { icon, toast } from '../lib/ui.js?v=334';
+import { esc, ar } from '../lib/format.js?v=334';
+import { tocButton, openToc } from '../lib/toc.js?v=334';
+import { mountReadingsBar } from '../lib/readings.js?v=334';
+import { versePool, dayOfYear } from '../lib/verse.js?v=334';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [

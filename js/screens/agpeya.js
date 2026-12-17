@@ -1,8 +1,8 @@
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=331';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=331';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=331';
-import { watchHour } from '../lib/clock.js?v=331';
-import { tocButton, openToc } from '../lib/toc.js?v=331';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=334';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=334';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=334';
+import { watchHour } from '../lib/clock.js?v=334';
+import { tocButton, openToc } from '../lib/toc.js?v=334';
 
 /* التسجيلات: شباب الأنبا رويس، من tasbeha.org — ملفات على Release في نفس المستودع */
 const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';
@@ -67,8 +67,8 @@ export async function renderAgpeya(view) {
     <div class="booklist" style="margin-top:16px" id="agp-list">
       ${HOURS.map(h => {
         const d = hours.find(x => x.id === h.id);
-        return `<a class="bookitem" href="#/agpeya/${h.id}" data-h="${h.id}">
-          <span class="ic" style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);flex:none">${icon(HOUR_EMBLEM[h.id] || 'agpeya')}</span>
+        return `<a class="bookitem agp-row" href="#/agpeya/${h.id}" data-h="${h.id}">
+          <span class="agp-art"><img class="agp-art-img" loading="lazy" decoding="async" alt="" src="assets/scenes/agpeya/${h.id}.webp"></span>
           <span class="spacer">
             <span class="nm" style="display:block">${esc(d ? d.full : h.name)}</span>
             <span class="ct" style="display:block">${h.time} · ${ar(d ? d.sections.length : 0)} جزء</span>
