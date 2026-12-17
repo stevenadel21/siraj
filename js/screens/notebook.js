@@ -95,7 +95,8 @@ export async function renderNotebook(view) {
       </div>`).join('') : emptyState('pen', withYa('مفيش تأملات لسه', store.data.name), 'من أي إصحاح اضغط «قل تأملك» وسجّل صوتك');
 
     view.innerHTML = `
-      <div class="pagehead">
+      <div class="nb-top" aria-hidden="true"></div>
+      <div class="pagehead nb-head">
         <h1>مذكراتي</h1>
         <p>${ar(saves.length)} آية محفوظة · ${ar(refs.length)} تأمل</p>
         ${(() => { const l = dailyLine('notebook', store.data.name); return l ? `<p class="name-line">${esc(l)}</p>` : ''; })()}
