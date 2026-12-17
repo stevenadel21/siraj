@@ -15,11 +15,18 @@ export async function todayReadings(date = new Date()) {
   };
 }
 
+
+/* المراجع فيها مدى أرقام زي ٨-١٦؛ في العربي بيتقلب، فبنعزل المدى نفسه باتجاه LTR */
+function refHTML(display) {
+  return esc(ar(display || '')).replace(/([\u0660-\u0669]+)\s*-\s*([\u0660-\u0669]+)/g,
+    '<bdi dir="ltr">$1-$2</bdi>');
+}
+
 const SVC_ORDER = ['العشية', 'باكر', 'قداس', 'الساعة'];
 
 function chip(item) {
   const lab = esc(item.label);
-  const dis = item.display ? ` · <bdi>${esc(ar(item.display))}</bdi>` : '';
+  const dis = item.display ? ` · ${refHTML(item.display)}` : '';
   return `<button class="rd-chip" data-rd="${esc(item.key)}">${lab}${dis}</button>`;
 }
 
@@ -34,7 +41,7 @@ function openAllSheet(items, title) {
   const rows = order.map(s => `<div class="rd-grp">
       <div class="rd-gh">${esc(s)}</div>
       ${groups[s].map(it => `<button class="rd-row" data-rd="${esc(it.key)}">
-        <b>${esc(it.label)}</b><span><bdi>${esc(ar(it.display))}</bdi></span>
+        <b>${esc(it.label)}</b><span>${refHTML(it.display)}</span>
       </button>`).join('')}
     </div>`).join('');
   const wrap = document.createElement('div');
