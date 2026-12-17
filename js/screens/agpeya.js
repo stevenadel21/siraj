@@ -1,9 +1,9 @@
-import { mountPartsNav } from '../lib/partsnav.js?v=340';
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=340';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=340';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=340';
-import { watchHour } from '../lib/clock.js?v=340';
-import { tocButton, openToc } from '../lib/toc.js?v=340';
+import { mountPartsNav } from '../lib/partsnav.js?v=346';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=346';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=346';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=346';
+import { watchHour } from '../lib/clock.js?v=346';
+import { tocButton, openToc } from '../lib/toc.js?v=346';
 
 /* التسجيلات: شباب الأنبا رويس، من tasbeha.org — ملفات على Release في نفس المستودع */
 const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';
@@ -164,12 +164,31 @@ export async function renderHour(view, hourId) {
       : '';
     return `<section class="hcard" id="${sid || ''}">${pill}${body}</section>`;
   };
-  const sections = h.sections.map((s, i) => {
+  /* تقسيم المحتوى لأقسام حقيقية: القسم بيفضل قسم، ولو جوّه نصوص معروفة
+     (أبانا الذي) بنطلّعها قسم مستقل باسمها — من غير أي تغيير في النص نفسه. */
+  const SPLITS = [
+    { re: /^\s*أبانا الذي/, label: 'أبانا الذي' },
+    { re: /^\s*التحليل/, label: 'التحليل' },
+    { re: /^\s*الختام/, label: 'الختام' },
+  ];
+  const blocks = [];
+  h.sections.forEach((s) => {
+    let cur = { title: (s.title || '').trim(), items: [] };
+    s.items.forEach((it) => {
+      const txt = String(it.t || '');
+      const hit = SPLITS.find(x => x.re.test(txt));
+      if (hit && cur.items.length) { blocks.push(cur); cur = { title: hit.label, items: [] }; }
+      else if (hit && !cur.items.length && !cur.title) cur.title = hit.label;
+      cur.items.push(it);
+    });
+    blocks.push(cur);
+  });
+  const sections = blocks.map((s, i) => {
     const body = s.items.map(it => `<p class="prayer ${it.k === 'psalm' ? 'psalm' : ''}">${bodyText(it.t)}</p>`).join('');
     return sec(s.title, body, 'hsec-' + i);
   }).join('<div class="hsep"><i></i><b>✝</b><i></i></div>');
   /* الأقسام اللي مالهاش عنوان مش بتتحط في الفهرس — مكانها فاصل، مش قسم */
-  const tocItems = h.sections.map((s, i) => ({ id: 'hsec-' + i, label: (s.title || '').trim() })).filter(x => x.label);
+  const tocItems = blocks.map((s, i) => ({ id: 'hsec-' + i, label: (s.title || '').trim() })).filter(x => x.label);
 
   view.innerHTML = `
     <div class="hour-top">

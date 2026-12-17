@@ -1,13 +1,14 @@
-import { dailyLine } from '../lib/voice.js?v=340';
-import { icon, toast, haptic } from '../lib/ui.js?v=340';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=340';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=340';
-import { lukaFor } from '../lib/luka.js?v=340';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=340';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS } from '../lib/state.js?v=340';
-import { shareVerseCard } from '../lib/card.js?v=340';
-import { warmChapter, verbatimFor } from '../lib/explain.js?v=340';
-import { takeFindTarget } from '../lib/search.js?v=340';
+import { dailyLine } from '../lib/voice.js?v=346';
+import { icon, toast, haptic } from '../lib/ui.js?v=346';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=346';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=346';
+import { lukaFor } from '../lib/luka.js?v=346';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=346';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS } from '../lib/state.js?v=346';
+import { shareVerseCard } from '../lib/card.js?v=346';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=346';
+import { takeFindTarget } from '../lib/search.js?v=346';
+import { mountPartsNav } from '../lib/partsnav.js?v=346';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -209,7 +210,7 @@ export async function renderReading(view, bookId, ch) {
     </div>
 
     <div class="desk">
-      <div class="rd-hero">${headHtml}</div>
+      <div class="rd-hero" id="rd-head">${headHtml}</div>
       <div class="paper" id="paper">
         <div class="paper-under" aria-hidden="true"></div>
         <div class="paper-scroll" id="pscroll">
@@ -221,10 +222,10 @@ export async function renderReading(view, bookId, ch) {
               <button class="ce ce-t" type="button">التفسير</button>
             </div>
             <span id="endstate" style="display:contents">${endStateHtml(done)}</span>
-            <div id="luka-slot">${lk ? lukaHtml(lk, b, ch) : LUKA_NONE}</div>
+            <div id="luka-slot" data-nav="التفسير">${lk ? lukaHtml(lk, b, ch) : LUKA_NONE}</div>
             <div id="fathers-slot"></div>
             <div id="feed-slot"></div>
-            <div class="myrefs feed">
+            <div class="myrefs feed" id="rd-refs">
               <div class="myrefs-h" id="feed-h">تأملاتك وتأملات الناس${chapterRefs.length ? ` · ${ar(chapterRefs.length)}` : ''}</div>
               ${chapterRefs.map(r => `<a class="myref own" href="#/rec/${bookId}/${ch}${r.verse ? '/' + r.verse : ''}">
                 <span class="fr-item-t">${r.kind === 'voice' ? 'تسجيل صوتي' + (r.dur ? ` · ${Math.round(r.dur)} ث` : '') : esc((r.text || '').slice(0, 220))}</span>
@@ -236,7 +237,7 @@ export async function renderReading(view, bookId, ch) {
             <div class="chapend chapend-quiz">
               <button class="ce ce-q" type="button" id="quiz-btn">${icon('book')} الأسئلة</button>
             </div>
-            <div id="quiz-slot"></div>
+            <div id="quiz-slot" data-nav="الأسئلة"></div>
 
             <div class="chnav">
               ${prev ? `<a class="btn btn-ghost btn-sm" href="#/read/${prev.book}/${prev.ch}">${icon('chevronRight')} السابق</a>` : ''}
@@ -294,6 +295,26 @@ export async function renderReading(view, bookId, ch) {
       }, 120);
     }
   } catch (e) {}
+
+  /* شريط تنقل داخل الإصحاح: الأجزاء الحقيقية اللي الإصحاح فيها فعلاً —
+     العنوان، النص، التفسير، تأملاتك، الأسئلة — واللي مش موجود مابيتحطش. */
+  (() => {
+    const desk = view.querySelector('.desk');
+    if (!desk) return;
+    const items = [];
+    // بنحط الجزء بس لو فيه محتوى فعلي على الشاشة — قسم فاضي مش هدف للضغط
+    const add = (id, label) => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().height > 24) items.push({ id, label });
+    };
+    add('paper', 'النص');
+    add('luka-slot', 'التفسير');
+    add('rd-refs', 'تأملاتك');
+    if (items.length > 1) {
+      const nav = mountPartsNav(view, items, { ariaLabel: 'أجزاء الإصحاح', before: desk, scroller: desk });
+      if (nav) { const prev = window.__screenCleanup; window.__screenCleanup = () => { try { nav.destroy(); } catch (e) {} if (prev) prev(); }; }
+    }
+  })();
 
   const pscroll = view.querySelector('#pscroll');
 
