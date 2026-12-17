@@ -33,6 +33,7 @@ const STEPS = [
 
 let wrap = null;
 let target = null;
+let targetSel = null;   // بنحتفظ بالمُحدِّد ونعيد إيجاد العنصر كل مرة — الناف بار بيتبني من جديد مع كل تنقّل
 let idx = 0;
 let running = false;   // الجولة شغالة دلوقتي
 let started = false;   // محاولة واحدة في كل فتحة للتطبيق
@@ -105,7 +106,14 @@ function onScroll() {
 }
 
 function reposition(force) {
-  if (!wrap || !target || wrap.classList.contains('pill')) return;
+  if (!wrap || wrap.classList.contains('pill')) return;
+  // العنصر اللي بنشاور عليه بيتبني من جديد مع كل رسم للشاشة، فبنعيد إيجاده
+  // بالمُحدِّد بدل ما نمسك عقدة قديمة مقطوعة (كانت بترجّع مستطيل 0×0)
+  if (targetSel) {
+    const live = document.querySelector(targetSel);
+    if (live) target = live;
+  }
+  if (!target || !target.isConnected) return;
   const r = target.getBoundingClientRect();
   const sf = safe();
   const sig = `${Math.round(r.top)}|${Math.round(r.left)}|${Math.round(r.width)}|${Math.round(r.height)}|${window.innerWidth}|${window.innerHeight}|${sf.sat}|${sf.sab}`;
@@ -170,7 +178,20 @@ function paint(el, st) {
   wrap.classList.remove('pill');
   wrap.querySelector('.tour-txt').textContent = st.line;
   target = el;
+  targetSel = st.tapSel || st.sel || null;
   lastSig = '';
+  // العنصر ممكن يكون موجود بس مخفي لحظة الرسم (الناف بار بيتخفي في شاشات معيّنة)
+  // فبنستنى لحد ما يبقى له مقاس حقيقي قبل ما نرسم النور عليه
+  let tries = 0;
+  const waitBox = () => {
+    const cur = targetSel ? (document.querySelector(targetSel) || el) : el;
+    if (cur && cur.isConnected) target = cur;
+    const b = target ? target.getBoundingClientRect() : null;
+    if (b && b.width > 1 && b.height > 1) { reposition(true); return; }
+    if (++tries > 15) return;
+    setTimeout(waitBox, 200);
+  };
+  waitBox();
   const r = el.getBoundingClientRect();
   // لو الحاجة بره الشاشة: ننزّلها الأول وبعدين نشاور عليها
   if (r.top < 0 || r.bottom > window.innerHeight) {
@@ -226,7 +247,12 @@ document.addEventListener('click', e => {
 // هو اللي بيتنقّل. لو راح شاشة تانية، الجولة بتستناه من غير ما تعطّله.
 window.addEventListener('hashchange', () => sync());
 
-export function maybeStartTour() {
+/* الجولة اتشالت عن قصد: مكانتش حاجة هو طلبها، وكانت بتفشل بصمت
+   (بتدور على عنصر الناف بار بعد ما الشاشة تتبني من جديد، فيطلع النور 14×14 في الركن).
+   لو رجعت يوم، تتبني على إنها تعيد إيجاد عناصرها كل مرة. */
+export function maybeStartTour() { return false; }
+
+function maybeStartTourOld() {
   if (started) return false;
   if (!store.data.onboarded) return false;
   if (store.data.tourDone) return false;
@@ -239,7 +265,9 @@ export function maybeStartTour() {
 }
 
 /* من الإعدادات: يتفرّج عليها تاني وقت ما يحب */
-export function startTour() {
+export function startTour() { return false; }
+
+function startTourOld() {
   started = true;
   running = true;
   open(0);
