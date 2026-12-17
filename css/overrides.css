@@ -1,0 +1,7 @@
+/* تعديلات صغيرة بتتحمّل بعد app.css — ملف صغير عشان يتنشر من غير ما نلمس الملف الكبير */
+/* الفراغ الزيادة في الرئيسية بيتوزّع بالتساوي على السطور، مش بيتكدّس في مكان واحد */
+.view:has(.ph-hero){row-gap:12px}
+.view:has(.ph-hero) > .ph-row{margin:0 8px;margin-top:auto}
+.view:has(.ph-hero) .ph-cont{margin-top:auto;margin-bottom:10px}
+/* عنوان صغير فوق أسئلة الإصحاح */
+.qz-h{font-family:Cairo,Plex,sans-serif;font-size:13.5px;font-weight:700;color:#8A5A18;margin:0 0 10px;letter-spacing:.2px}
