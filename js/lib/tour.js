@@ -4,9 +4,9 @@
    - «تخطي» ظاهر دايمًا، ومفيش أي زرار تاني غير الحاجة نفسها.
    - خلصها أو خطاها = tourDone، ومش بترجع لوحدها تاني أبدًا.
    - اتقفل التطبيق في نصها = tourAt محفوظ، فبتكمّل من نفس الخطوة المرة الجاية. */
-import { store, persist } from './state.js?v=360';
-import { inShell, nativePermission } from './native.js?v=360';
-import { maybeAskNotify } from './notify-ask.js?v=360';
+import { store, persist } from './state.js?v=361';
+import { inShell, nativePermission } from './native.js?v=361';
+import { maybeAskNotify } from './notify-ask.js?v=361';
 
 /* screen: الشاشة اللي الخطوة بتاعتها · sel: الحاجة اللي النور عليها
    tapSel: اللي بيكمّل الخطوة لما يدوس عليه · away: السطر اللي بيقوله يروح فين */
