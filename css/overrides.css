@@ -285,7 +285,7 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
   background-size:cover,cover,cover;
   background-repeat:no-repeat;
   box-shadow:0 20px 42px -30px rgba(0,0,0,.95)}
-#view .ix-hero{--hero-img:url("../assets/scenes/index-hero.webp")}
+#view .ix-hero{--hero-img:url("../assets/scenes/index-hero-clean.webp")}
 #view .ph-hero{--hero-img:url("../assets/scenes/home-bg-clean.webp")}
 #view .lt-hero{--hero-img:url("../assets/scenes/liturgy/hero.webp")}
 #view .nb-top{--hero-img:url("../assets/scenes/notebook-hero.webp")}
@@ -306,3 +306,21 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .ph-hero{margin:-10px 0 0}
 /* الشاشتين اللي ليهم هيرو فاضي: زرار البيت بقى جوه الهيرو */
 .homebar:has(+ .agp-hero),.homebar:has(+ .pg-hero){display:none}
+
+
+/* ── توحيد الهيرو: زر بيت واحد، عنوان واحد، شريط بحث حقيقي، ومن غير صورة خلف الصفحة ── */
+#view .hero-btn.hero-home{width:46px;height:46px;border-radius:50%;background:#1A1206;border:1px solid rgba(213,182,135,.65);
+  color:var(--s-gold-bright);box-shadow:0 6px 16px -8px rgba(0,0,0,.8)}
+#view .hero-btn.hero-home svg{width:20px;height:20px}
+#view .hero-txt h1{color:var(--s-gold-bright)}
+#view .lt-hero::before{content:none}
+#view .lt-sub{display:none}
+#view .hour-top{margin-inline:-22px}
+#view .hour-head{margin-top:-52px}
+#view .hour-head h1{display:none}
+#view .hero-search{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:14px;z-index:4;
+  display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;
+  border:1px solid rgba(213,182,135,.55);background:rgba(18,12,8,.55);color:var(--s-cream);font-size:13px;text-decoration:none}
+#view .hero-search svg{width:17px;height:17px;color:var(--s-gold)}
+body:has(.ph-hero)::after{display:none}
+.view:has(.ph-hero){background:none!important}
