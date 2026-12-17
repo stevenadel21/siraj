@@ -1,7 +1,7 @@
-import { icon, toast } from '../lib/ui.js?v=322';
-import { esc, ar } from '../lib/format.js?v=322';
-import { tocButton, openToc } from '../lib/toc.js?v=322';
-import { mountReadingsBar } from '../lib/readings.js?v=322';
+import { icon, toast } from '../lib/ui.js?v=323';
+import { esc, ar } from '../lib/format.js?v=323';
+import { tocButton, openToc } from '../lib/toc.js?v=323';
+import { mountReadingsBar } from '../lib/readings.js?v=323';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
