@@ -1,0 +1,29 @@
+{
+ "id": "ghirighori",
+ "title_ar": "القداس الغريغوري",
+ "order_in_app": 4,
+ "subtitle_ar": "افعلوا هذا لذكري",
+ "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/Arab-Copts-Mass-Book-003-index-Al-Koddas-Al-Ghreghory.html",
+ "source_note": "لم يُبنَ: لا يوجد بين المصادر التي تحققتُ منها مصدر يعطي القداس الغريغوري بعربي وقبطي معرّب. صفحاته على موقع الأنبا تكلا إرشادات متصلة وأغلبها ناقص (32 صفًا ثنائي العمود في القسم كله مقابل 201 جزءًا في الباسيلي)، وخولاجي دير كروفلباخ يعطي القبطي بالحرف القبطي وبحروف لاتينية وألماني وعربي، ولا يعطي القبطي بالحروف العربية.",
+ "status": "not_built",
+ "speaker_labels": {
+  "priest": "أبونا",
+  "deacon": "الشماس",
+  "congregation": "الشعب"
+ },
+ "parts": [],
+ "missing_parts": [
+  {
+   "title_ar": "القداس الغريغوري بالكامل",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/Arab-Copts-Mass-Book-003-index-Al-Koddas-Al-Ghreghory.html",
+   "reason": "لا مصدر يعطي القسم بعربي + قبطي معرّب"
+  }
+ ],
+ "unresolved_blocks": [],
+ "proofing_note": {
+  "summary_ar": "لم يُبنَ هذا القسم لأن المصدر لا يعطيه بالتنسيق نفسه.",
+  "inferred_speaker_blocks": [],
+  "source_disagreements": [],
+  "not_verified_ar": ""
+ }
+}

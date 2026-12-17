@@ -1,0 +1,157 @@
+{
+ "id": "haml",
+ "title_ar": "الحمل",
+ "order_in_app": 2,
+ "subtitle_ar": "افعلوا هذا لذكري",
+ "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/Arab-Copts-Mass-Book-002-index-El-Kodas-El-Basily.html",
+ "source_note": "تقديم الحمل من فهرس القداس الباسيلي في خولاجي موقع الأنبا تكلاهيمانوت؛ وهو نفس الطقس الذي يسبق القداسات الثلاثة.",
+ "speaker_labels": {
+  "priest": "أبونا",
+  "deacon": "الشماس",
+  "congregation": "الشعب"
+ },
+ "coverage": {
+  "parts": 8,
+  "with_coptic_arabic": 8,
+  "arabic_only": 0,
+  "speaker_explicit": 7,
+  "speaker_inferred": 1,
+  "by_speaker": {
+   "أبونا": 4,
+   "الشماس": 3,
+   "الشعب": 1
+  }
+ },
+ "parts": [
+  {
+   "id": "haml-001",
+   "order": 1,
+   "title_ar": "تقديم الحمل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": null,
+   "text_ar": "مجدًا وإكرامًا إكرامًا ومجدًا للثالوث الأقدس الآب والإبن والروح القدس سلامًا وبنيانًا لكنيسة الله الواحدة الوحيدة المقدسة الجامعة الرسولية آمين أذكر يا رب الذين قدموا لك هذه القرابين والذين قدمت عنهم والذين قدمت بواسطتهم اعطهم كلهم الجر السمائي",
+   "text_coptic_arabic": "أوأو أو نيم أو طايو أوطايو نيم أوأو أو إنتى بان آجيا إترياس إفيوت نيم إبشيرى نيم بى إبنيفما إثؤواب أو هيرينى نيم او كوت إيجين تى اوى إممافاتس إثؤواب إن كاثوليكى إن أبوسطوليكى إن إككليسيا إنتى إفنوتى آمين. آرى إفميفئى إبشويس إن نى إيطاف إينى ناك إيخون إن ناى ذورون. نيم نى إيطاف إينو إيجوؤو نيم نى إيطاف إينو إيفول هيطوطو. موى نؤو تيرو إمبى فيكى بى إيفول خين نى فيئوى.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-002-Takdim-El-Hamal.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "haml-002",
+   "order": 2,
+   "title_ar": "مرد تقديم الحمل",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": null,
+   "text_ar": "صلوا من أجل هذه القرابين المقدسة الكريمة وتقدماتنا والذين قدموها يا رب ارحم",
+   "text_coptic_arabic": "إبروس إفئكساستى إيبيرتون آجيون تيميون ذورون توطون كى ثيسيون إيمون كى إبروس فيرون طون. كيريى إليسون.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-003-Marad-Takdeem-Al-7amal.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "haml-003",
+   "order": 3,
+   "title_ar": "رشومات الحمل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": null,
+   "text_ar": "باسم الآب والابن والروح القدس إله واحد مبارك الله الآب ضابط الكل آمين",
+   "text_coptic_arabic": "خين إفران إم إفيوت نيم إبشيرى نيم بى إبنيفما إثؤواب أونوتى إن أوأوت إف إزماروؤوت إنجى إفنوتى إفيوت بي بانطوكرارطور آمين.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-004-Reshomat-Al-Hamal.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "haml-004",
+   "order": 4,
+   "title_ar": "رشومات الحمل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشماس (آمين) ويرشم الكاهن ثانيًا ويقول",
+   "text_ar": "مبارك إبنه الوحيد يسوع المسيح ربنا آمين",
+   "text_coptic_arabic": "إف إزماروؤت إنجى بيف مونوجينيس إنشيرى إيسوس بى إخرستوس بين شويس آمين.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-004-Reshomat-Al-Hamal.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "haml-005",
+   "order": 5,
+   "title_ar": "رشومات الحمل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشماس (آمين) ويرشم الكاهن ثالثًا ويقول",
+   "text_ar": "مبارك الروح القدس المعزي آمين مجدًا وإكرامًا.. إلخ. الكاهن: باسم الآب والابن والروح القدس إله واحد. آمين. مبارك الله الآب الضابط الكل. آمين. مبارك ابنه الوحيد يسوع المسيح ربنا. آمين. مبارك الروح القدس المعزي. آمين. مجدًا وإكرامًا، إكرامًا ومجدًا للثالوث القدوس الآب والابن والروح القدس. الآن وكل أوان إلى دهر الدهور كلها. آمين.",
+   "text_coptic_arabic": "إف إزماروؤت إنجى بي إبنيفما إثؤواب إمباراكليتون. آمين. أوأو او نيم أوطايو.. إلخ.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-004-Reshomat-Al-Hamal.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "haml-006",
+   "order": 6,
+   "title_ar": "مردات الشماس في التقديم",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "وهنا يقول الشماس هذا المرد",
+   "text_ar": "واحد هو الآب القدوس واحد هو الابن القدوس واحد هو الروح القدس آمين مبارك الرب الإله إلى الأبد يا جميع الأمم باركوا الرب ولتباركه جميع الشعوب لأن رحمته ثبتت علينا و حق الرب يدوم إلى الآبد آمين هلليلويا",
+   "text_coptic_arabic": "إسباتير آجيوس إس إيوس آجيوس. إن إبنيفما آجيون آمين. إيفلوجيطوس كيريوس أوثيئوس إسطوس إيئوناس آمين. نيئثنوس تيرو إزمو إبشويس. مارو إزمو إيروف إنجى نيلاؤس تيرو. جى آبيف ناى تاجرو إى إهرى إيجون اووه تى ميثمى إنتى إبشويس شوب إينيه آمين الليلويا.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-005-Marad-El-Shammas.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "haml-007",
+   "order": 7,
+   "title_ar": "مردات الشماس في التقديم",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "inherited",
+   "rubric_ar": "أو يقول \"آمين إسباتير الكبيرة\"",
+   "text_ar": "آمين آمين آمين واحد هو الأب القدوس واحد هو الابن القدوس واحد هو الروح القدس معك الرئاسة فييوم قوتك في بهاء القديسين من البطن قبل كوكب الصبح ولدتك أقسم الرب ولن يندم إنك أنت الكاهن إلى الأبد على طقس ملكي الكاهن إلى الأبد على طقس ملكي صادق الرب عن يمينك يا أبانا القديس يا أبانا القديس يا أبانا القديس رئيس الكهنة البابا أنبا (...) إله السماء يثبته على كرسيه سنين عديدة وأزمنة سالمة ويخضع أعداءه جميعًا تحت قدميه سريعًا أطلب من المسيح عنا ليغفر لنا خطايانا بسلام كعظيم رحمته",
+   "text_coptic_arabic": "آمين. آمين. آمين. إسباتير آجيوس إس إيوس آجيوس إن إبنيفما آجيون آمين إس شوب نيماك إنجى تى أرشى خين إب إيهو أو إنتى تيك جوم خين إف أو أوينى إنتى نى إثؤواب إيفول خين إثنيجى خاجوف إمبى سيو إنتى هان أتو أويى آنوك آى جفوك آف أورك إنجى إبشويس أووه إن نيف أو أوم إن إهثيف جى إنثوك بى إف أويب جى إنثوك بى إف أويب شا إينيه كاتا إتتاكسيس إم ميلشيساديك. إبشويس سا أووى نام إمموك بنيوت إثؤواب بنيوت إثؤواب بنيوت إثؤواب إن أرشى إرفس بابا آفا (...) أفنوتى إنتى إتفى إيف إى تاجروف هيجين بيف إثرونوس إن هان ميش إنرومبى نيم هان سيو إن هيرينى كون إنتيف ثيفيو إن نيف جاجى تيرو سابيسيت إن نيف إتشالفج إنكوليم طفه إى بي إخرستوس إى إهرى إيجون إنتيف كانين نوفى نان إيفول خين أو هيرينى كاتا بيف نيشتى إنناى.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-005-Marad-El-Shammas.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "haml-008",
+   "order": 8,
+   "title_ar": "مردات الشماس في التقديم",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب:",
+   "text_ar": "المجد للآب والإبن والروح القدس الآن وكل أوان وإلى دهر الدهور آمين هلليلويا آمين واحد هو الآب القدوس، واحد هو الابن القدوس، واحد هو الروح القدس آمين. مبارك الرب الإله إلى الأبد آمين. يا جميع الأمم* باركوا الرب، ولتباركه جميع الشعوب لأن رحمته ثبت علينا، وحق الرب يدوم إلى الأبد، آمين هلليلويا. أمين واحد هو الآب القدوس واحد هو الابن القدوس واحد هو الروح القدوس، آمين. معك الرئاسة* في يوم قوتك في بهاء القديسين، من البطن قبل كوكب الصبح ولدتك. أقسم الرب ولن يندم أنك انت الكاهن على طقس ملكي صادق يا أبانا القديس رئيس*الكهنة البابا أنبا...** إله السماء يثبته على كرسيه سنين عديدة وأزمنة سالمة ويخضع أعداءه جميعا تحت قديمه سريعا اطلب من المسيح عنا، ليغفر لنا خطايانا بسلام كعظيم رحمتك مبارك الرب الإله...... يا جميع الأمم.",
+   "text_coptic_arabic": "ذوكسابترى كى إيو كى آجيو إبنيفماتى. كى نين كى آإى كى إسطوس إى أوناس طون إى أونون آمين الليلويا. افلوجيتوس كيريوس اوثيه أوس إس طوس إيه أوناس آمين. نى اثنوس تيرو أزمو ايه أبشويس مارو ازمو ايروف انجيه نى لاؤس تيرو جيه أبيف ناى تاجروا ايه اهرى ايجون أووه تى ميثمى انتيه ابشويس شوب شا ايه نيه آمين الليلويا آمين إس باتير اجيوس إس إيوس اجيوس ان ابنفما اجيون امين إس شوب نيماك انجيه تى أرشى خين إب إهوؤ انتيه تيك جوم خين اف أوؤينى انتيه نى اثؤواب: ايفول خين اثنيه جى خا جوف امبى سيو انتيه هان اطو اوى. انوك اى اجفوك اف أورك انجيه ابشويس أووه إن نيف أوؤم ان إهثيف جيه انثوك بيه اف اوويب شا إيه نيه. كاطا اتطاكسيس ام ميلشى سيه ديك بنيوت اثؤواب ان آرشى إى ريفس (3) بابا أفا........ أفنوتى انتى اتفى اف إى طاجروف هى جين بيف اثرونوس ان هانميش انرومبى نيم هان سيو ان هيريني كون انتيف ثى فيو إن نيف جاجى تيرو صابى سيت ان نيف اتشالفج إن كوليم طوفه ايه بى اخرستوس اى إهرى ايجون انتيف كا نين نوفى نان إيفول. خين أو هيرينى كاطا بيف نيشتى ان ناى افلوجى طوس كيريوس اوثى اوس... نى اثنوس تيرو.....",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-005-Marad-El-Shammas.html",
+   "speaker_confidence": "explicit"
+  }
+ ],
+ "missing_parts": [
+  {
+   "title_ar": "الاستعداد وصلاة المزامير",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-001.html",
+   "reason": "لا تنسيق ثنائي العمود (إنجليزي/قبطي بحروف لاتينية فقط)"
+  }
+ ],
+ "unresolved_blocks": [],
+ "proofing_note": {
+  "summary_ar": "يحتاج النص مراجعة بشرية قبل الاعتماد عليه: المصدر تفريغ تطوعي لموقع غير رسمي، ولا يذكر طبعة مطبوعة معتمدة. أسماء المتحدثين مبنية على تسمية صريحة في المصدر في 7 جزءًا، ومُستنتجة من تسلسل الإرشادات في 1 جزءًا (مسرودة هنا).",
+  "inferred_speaker_blocks": [
+   {
+    "id": "haml-007",
+    "title_ar": "مردات الشماس في التقديم",
+    "text_ar_head": "آمين آمين آمين واحد هو الأب القدوس واحد هو الابن القدوس واحد"
+   }
+  ],
+  "source_disagreements": [
+   {
+    "where_ar": "صلاة المزامير",
+    "what_ar": "صفحة «الاستعداد وصلاة المزامير» في المصدر تعرض النص الإنجليزي والقبطي بحروف لاتينية فقط، فلم يُبنَ منها جزء عربي/قبطي معرّب.",
+    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-001.html"
+   }
+  ],
+  "not_verified_ar": "لم تُقارن الصياغة العربية كلمة بكلمة مع طبعة مطبوعة؛ المقارنة التي تمت كانت على الترتيب وأسماء المتحدثين فقط."
+ }
+}

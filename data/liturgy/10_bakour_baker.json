@@ -1,0 +1,2401 @@
+{
+ "id": "bakour_baker",
+ "title_ar": "رفع بخور باكر",
+ "order_in_app": 1,
+ "subtitle_ar": "افعلوا هذا لذكري",
+ "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/Arab-Copts-Mass-Book-001-index-Raising-Incense.html",
+ "source_note": "موقع الأنبا تكلاهيمانوت (St-Takla.org) - كتاب الخولاجي، فهرس صلاة رفع البخور في العشية وباكر. موقع قبطي أرثوذكسي (كنيسة الأنبا تكلاهيمانوت بالإبراهيمية، الإسكندرية) لا يذكر طبعة مطبوعة معتمدة ولا اعتماد أسقف، ويطلب من الزوار تصحيح الأخطاء. مواضع الأواشي في العشية وباكر من خولاجي دير الأنبا أنطونيوس بكروفلباخ.",
+ "speaker_labels": {
+  "priest": "أبونا",
+  "deacon": "الشماس",
+  "congregation": "الشعب"
+ },
+ "coverage": {
+  "parts": 126,
+  "with_coptic_arabic": 111,
+  "arabic_only": 15,
+  "speaker_explicit": 92,
+  "speaker_inferred": 34,
+  "by_speaker": {
+   "أبونا": 49,
+   "الشماس": 20,
+   "الشعب": 57
+  }
+ },
+ "outline": [
+  {
+   "name_ar": "اليسون إيماس",
+   "first_part_id": "bakour-001",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "صلاة الشكر",
+   "first_part_id": "bakour-002",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "بالنعمة والرأفات/خين بي إهموت",
+   "first_part_id": "bakour-018",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "ارباع الناقوس",
+   "first_part_id": "bakour-019",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "الصلاة السرية",
+   "first_part_id": "bakour-020",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "أوشية الراقدين",
+   "first_part_id": "bakour-021",
+   "condition_ar": "تُقال في رفع بخور عشية على مدار السنة، وتُقال أيضًا في رفع بخور باكر أيام السبوت"
+  },
+  {
+   "name_ar": "أوشية المرضي",
+   "first_part_id": "bakour-031",
+   "condition_ar": "تُقال في رفع بخور باكر على مدار السنة، فيما عدا باكر السبوت"
+  },
+  {
+   "name_ar": "أوشية المسافرين",
+   "first_part_id": "bakour-037",
+   "condition_ar": "تُقال بعد أوشية المرضى في رفع بخور باكر، فيما عدا أيام السبوت"
+  },
+  {
+   "name_ar": "أوشية القرابين",
+   "first_part_id": "bakour-043",
+   "condition_ar": "تُقال في رفع بخور باكر بدلًا من أوشية المسافرين في الآحاد والأعياد السيدية بعد أوشية المرضى، وفي أيام الأسبوع إذا كان الحمل حاضرًا ويُقام القداس بعد رفع البخور مباشرة"
+  },
+  {
+   "name_ar": "الذكصولوجيات",
+   "first_part_id": "bakour-048",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "مقدمه الدكصولوجيات",
+   "first_part_id": "bakour-051",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "ذكصولوجيه القديسه مريم",
+   "first_part_id": "bakour-053",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "ذكصولوجية السمائيين كلهم",
+   "first_part_id": "bakour-055",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "ذكصولوجيه الشهيد يوحنا المعمدان",
+   "first_part_id": "bakour-056",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "ذكصولوجية الأباء الرسل",
+   "first_part_id": "bakour-058",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "ذكصولوجيه الشهيد مار مرقس",
+   "first_part_id": "bakour-060",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "ذكصولوجية الشماس استفانوس",
+   "first_part_id": "bakour-062",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "ذكصولوجية مار جرجس الروماني",
+   "first_part_id": "bakour-064",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "ذكصولوجية انبا ابرام",
+   "first_part_id": "bakour-066",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "ذكصولوجية أنبا تكلا هيمانوت",
+   "first_part_id": "bakour-067",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "ذكصولوجية الأربعة والعشرين قسيسًا",
+   "first_part_id": "bakour-068",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "الصلوات أثناء وبعد ختام الذكسولوجيات",
+   "first_part_id": "bakour-069",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "اللهم ارحمنا",
+   "first_part_id": "bakour-070",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "أوشية الإنجيل",
+   "first_part_id": "bakour-072",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "مقدمة الإنجيل",
+   "first_part_id": "bakour-080",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "أوشيه السلامة",
+   "first_part_id": "bakour-084",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "أوشية الآباء",
+   "first_part_id": "bakour-092",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "أوشية الموضع",
+   "first_part_id": "bakour-096",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "أوشية المياه",
+   "first_part_id": "bakour-101",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "أوشية الأهوية والثمار",
+   "first_part_id": "bakour-102",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "أوشية الاجتماعات",
+   "first_part_id": "bakour-112",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "التحليل",
+   "first_part_id": "bakour-118",
+   "condition_ar": null
+  },
+  {
+   "name_ar": "صلاة الختام والبركة والانصراف",
+   "first_part_id": "bakour-127",
+   "condition_ar": null
+  }
+ ],
+ "parts": [
+  {
+   "id": "bakour-001",
+   "order": 1,
+   "title_ar": "اليسون إيماس",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": null,
+   "text_ar": "إرحمنا يا الله الآب ضابط الكل. أيها الثالوث المقدس إرحمنا. أيها الرب إله القوات كن معنا. لأنه ليس لنا معين في شدائدنا وضيقاتنا سواك إجعلنا مستحقين أن نقول بشكر: أبانا الذي في السموات ليتقدس إسمك. ليأت ملكوتك. لتكن مشئتك. كما في السماء كذلك على الأرض. خبزنا الذي للغد أعطنا اليوم وإغفر لنا ذنوبنا كما نغفر نحن أيضًا للمذنبين إلينا ولا تدخلنا في تجربة لكن نجنا من الشرير \"بالمسيح يسوع ربنا\"(1) نسجدلك أيها المسيح مع أبيك الصالح والروح القدس لأنك أتيت وخلصتنا(2). باركوا على ها المطانية إغفروا لي. *ارحمنا يا الله الأب ضابط الكل: أيها الثالوث القدوس ارحمنا: أيها الرب إله القوات كن معنا: لأنه ليس لنا معين في شدائدنا وضيقاتنا سواك. ارحمنا يا الله الآب ضابط الكل أيها الثالوث القدوس ارحمنا أيها الرب إله القوات کن معنا لأنه ليس لنا معين في شدائدنا وضيقاتنا سواك. صلاة رفع بخور عشية وباكر الخولاجي",
+   "text_coptic_arabic": "إليسون إيماس أوثيؤس أو باتير أو بانطو كراطور. بان أجيا إترياس إيليسون إيماس. إبشويس إفنوتي إنتي نيجوم شوبي نيمان. جي إممون إنتان إنؤفوئيثوس خين نين إثليبسيس نيم نين جهيج إيقيل إيروك. آريتين إن أم إبشا إنجوس خين أو شبئهمون جي. بينيوت إتخين نيفيئوي ماريفطوفو أنجي بيكران. ماريسئي إنجي تيكميتؤرو. بيتهيناك ماريف شوبي إم إفريتي خين أتفي نيم هيجين بي كاهي. بين أويك إنتي راستي ميف نان إمفوؤو أووه كانيئتيرون نان إيفول إم إفريتي هون إنتين كو إيفول إن نيئتي أوؤن إنتان إيرؤو. أووه إمبير إنتين إيخون إى بي راموس. أللا ناهمين إيفول هابي بيتهوؤو \"خين بي إخرستوس إيسوس بين شويس\" تين أوأوشت إمموك أو بي إخرستوس نيم بيك يوت إن أغاثوس نيم بي إبنيفما إثؤواب جي \"أكئي أكسوتي إممون\". إزمو إيروي إس تي ميطانيا كوني إيفول. *إليسون إيماس أو ثيئوس أو باتير أو بانطوكراتور: بان أجيا إترياس اليسون إيماس: إبشويس إفنوتي إنتى ني جوم شوبي نيمان: جي إممون إنتان إن أوأأو إيسوس خين نين إثليسيس نيم نين هو هيج إيفول إيروك. صلاة الشكر / مارين شيبئهموت",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-001-Eleison-Imas.html",
+   "speaker_confidence": "explicit",
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+  },
+  {
+   "id": "bakour-002",
+   "order": 2,
+   "title_ar": "صلاة الشكر",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "صل",
+   "text_coptic_arabic": "إشليل",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-003",
+   "order": 3,
+   "title_ar": "صلاة الشكر",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يجاوبه الشماس",
+   "text_ar": "للصلاة قفوا",
+   "text_coptic_arabic": "إيبى إبروس إفكى إستاثيتى",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-004",
+   "order": 4,
+   "title_ar": "صلاة الشكر",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "السلام للكل",
+   "text_coptic_arabic": "إيرينى باسى",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-005",
+   "order": 5,
+   "title_ar": "صلاة الشكر",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يجاوبه الشعب",
+   "text_ar": "ولروحك أيضًا فنشكر صانع الخيرات الرحوم الله أبا ربنا وإلهنا ومخلصنا يسوع المسيح لأنه سترنا وأعننا وحفظنا وقبلنا إليه وأشفق علينا وعضدنا وأتي بنا إلى هذه الساعة هو أيضًا فلنسأله أن يحفظنا في هذا اليوم المقدس وكل أيام حياتنا بكل سلام ضابط الكل الرب إلهنا",
+   "text_coptic_arabic": "كيطو إبنيفماتى سو مارين شيبئهموت إنططف إم بيريف إير بيثنا نيف أووه إن نائيت إفنوتي إفيوت إم بين شويس أووه بيننوتي أووه بنسوتير إيسوس بي إخريستوس جي أفئير. إسكيبازين إيجون آفئير قويثين إيرون أفأريه إيرون آف شوبتين إيروف آف تي آسو إيرون آف تيتوتين آف إينتين شا إى إهري إيطاي أو نوثاي. إنثوف أون مارين تيهوإيروف هوبوس إنتيف آريه إيرون خين باي إيهوؤو إثؤواب فاى نيم ني إيهوؤوتيرو أنتي بين أونخ خين هيريني نيفين إنجي بي بانطوكراطور إبشويس بيننوتي.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-006",
+   "order": 6,
+   "title_ar": "صلاة الشكر",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس:",
+   "text_ar": "صلوا",
+   "text_coptic_arabic": "إبروس إيف إكساستي.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-007",
+   "order": 7,
+   "title_ar": "صلاة الشكر",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب:",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-008",
+   "order": 8,
+   "title_ar": "صلاة الشكر",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الكاهن:",
+   "text_ar": "أيها السيد الرب الإله ضابط الكل أبا ربنا وإلهنا ومخلصنا يسوع المسيح نشكرك على كل حال ومن أجل كل حال وفي كل حال لأنك سترتنا واعنتنا وحفظتنا وقبلتنا إليك أشفقت علينا و عضدتنا وأتيت بنا إلى هذه الساعة",
+   "text_coptic_arabic": "إفنيب إبشويس إفنوتي بي بانطوكراطور إفيوت إمبين شويس أووه بيننوتي أووه بين سوتير إيسوس بي إخرستوس تين شيبئهموت إن توتك كاطا هوب نيفين نيم إثفي هوب نيفين نيم خين هوب نيفين. جي آك إير إسكيبازين إجون آك إيرفويثين إيرون أك أريه إيرون أك شوبتين إيروك أك تى آسو إيرون أكتى توتين أك إين تين شا إى إهرى إيطاى أو نو ثاى.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-009",
+   "order": 9,
+   "title_ar": "صلاة الشكر",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "إطلبوا لكي يرحمنا الله ويتراءف علينا ويسمعنا ويعيننا ويقبل سؤالات وطلبات قديسيه منهم بالصلاح عنا في كل حين ويغفر لنا خطايانا",
+   "text_coptic_arabic": "طف هينا إنتى إفنوتي ناى نان إنتيف شينهيت خارون إنتيف سوتيم إيرون إنتيف إيرفويثين إيرون إنتيف تشى إن نى تيهو نيم نى طفه إنتى نى إثؤواب إنتاف إنطوطو إى إهرى إيجون إبي آغاثون إنسيو نيفين إنتيف كانين نوفي نان إيفول.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-010",
+   "order": 10,
+   "title_ar": "صلاة الشكر",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "وأثناء رفع الحمل يكمل الشماس",
+   "text_ar": "ويجعنا مستحقين أن ننال من شركة أسراره المقدسة المباركة لمغفرة خطايانا",
+   "text_coptic_arabic": "إنتيف آى تين إن إم إبشا إثرين تشى إيفول خين تى كونونيا إنتى نيف مستريون إثؤواب إت إزماروؤت إى بى كو إيفول إنتى نين نوفى.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-011",
+   "order": 11,
+   "title_ar": "صلاة الشكر",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-012",
+   "order": 12,
+   "title_ar": "صلاة الشكر",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "من اجل هذا نسأل ونطلب من صلاحك يا محب البشر إمنحنا أن نكمل هذا اليوم المقدس وكل أيام حياتنا بكل سلام مع خوفك كل حسد وكل تجربة وكل فعل الشيطان ومؤامرة الناس الأشرار وقيام الأعداء الخفيين والظاهرين",
+   "text_coptic_arabic": "إثفى فاى تين تيهو أووه تين طفه إن تيك ميت آغاثوس بى ما رومى ميس نان إثرين جوك إيفول إم باى كى إيهوؤو إثؤواب فاى نيم نى إيهوؤو تيرو إنتى بين أونخ خين هيريني نيفين نيم تيك هوتى. إفثونوس نيفين بى راسموس نيفين إن إرجيا نيفين إنتى إبساطاناس إبسوتشنى إنتى هان رومى إف هوؤو نيم إبطونف إى إبشوى إنتى هان جاجي نى إتهيب نيم ني إثئوأونه إيفول",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-013",
+   "order": 13,
+   "title_ar": "صلاة الشكر",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يرشم الكاهن ذاته قائلًا:",
+   "text_ar": "إنزعها عنا",
+   "text_coptic_arabic": "آليتو إيفول هارن",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-014",
+   "order": 14,
+   "title_ar": "صلاة الشكر",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "ثم يلتفت إلى الغرب عن يمينه ويرشم الشعب قائلًا",
+   "text_ar": "وعن سائر شعبك",
+   "text_coptic_arabic": "نيم إيفول ها بيك لاؤس تيرف",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-015",
+   "order": 15,
+   "title_ar": "صلاة الشكر",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "ثم يرشم جوانب الهيكل شمالًا ويمينًا ويقول",
+   "text_ar": "وعن موضعك المقدس هذا",
+   "text_coptic_arabic": "نيم إيفول ها باى ما إثؤواب إنتاك فاي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-016",
+   "order": 16,
+   "title_ar": "صلاة الشكر",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "inherited",
+   "rubric_ar": "وفي الأديرة (بدلًا من السابقة)",
+   "text_ar": "وعن ديرنا هذا",
+   "text_coptic_arabic": "نيم كى تومونا ستريو إيمون طوطو",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-017",
+   "order": 17,
+   "title_ar": "صلاة الشكر",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "ثم يكمل قائلًا",
+   "text_ar": "أما الصالحات والنافعات فإرزقنا إياها لأنك أنت الذي أعطيتنا السلطان أن ندوس الحيات والعقارب وعلي كل قوة العدو ولا تدخلنا في تجربة لكن نجنا من الشرير بالنعمة والرأفات ومحبة البشر اللواتي لإبنك الوحيد الجنس ربنا وإلهنا ومخلصنا يسوع المسيح هذا الذي من قبلة المجد والكرامة والعزة والسجود تليق بك معه ومع الروح القدس المحيي المساوي لكل الآن وكل اوان وإلى دهر الدهور آمين",
+   "text_coptic_arabic": "نى ذى إثنانيف نيم نى إتئر نوفرى ساهنى إموؤو نان جي إثنوك بى إتاكثى إم بى إير شيشى نان إيهومى إيجين نى هوف نيم نى إتشيلى نيم إيجين تى جوم تيرس إنتى بى جاجى. أووه إمبير إنتين إيخون إى بى راسموس أللا ناهمين إيفول هابي بيت هوؤو خين بي إهموت نيم ني ميت شنهيت نيم تى ميت ماى رومى إنتى بيك مونو جينيس إنشيرى بين شويس أووه بيننوتى أووه بنسوتير إيسوس بي إخرستوس فاى إيتى إيفول هيطوطف إيرى بى أوؤو نيم بى طايو نيم بى آماهى نيم تى إبروس كينيسيس إير إبريبى ناك نيماف نيم بى إبنيفما إثؤواب إثريف تانخو أووه إن أوموسيوس نيماك تينو نيم إن سيو نيفين نيم شا إينيه إنتى نى إينيه تيرو آمين.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-006-Salat-Thanksgiving.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-018",
+   "order": 18,
+   "title_ar": "بالنعمة والرأفات/خين بي إهموت",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "بالنعمةِ والرأفاتِ ومحبةِ البشرِ اللواتي لابنِكَ الوحيد، ربِّنا وإلهِنا ومخلصِنا يسوعَ المسيحِ. هذا الذي من قبلِه، المجدُ والكرامةُ والعزُّ والسجودُ، تليقُ بكَ معه، ومع الروحِ القدس المحيي المساوي لكَ. الآن وكلَّ أوانٍ وإلى دهرِ الدهورِ كلِّها. آمين. بالنعمة الرأفات ومحبة البشر اللواتي الابن الوحيد ربنا وإلهنا ومخلصنا يسوع المسيح. هذا الذي من قبله المجد والكرامة والعز والسجود تليق بك معه مع الروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الداهرين كلها آمين. بالنعمة والرأفات ومحبة البشر اللواتي لإبنك الوحيد الجنس ربنا وإلهنا ومخلصنا يسوع المسيح هذا الذي من قبلة المجد والكرامة والعزة والسجود تليق بك معه ومع الروح القدس المحيي المساوي لكل الآن وكل اوان وإلى دهر الدهور آمين",
+   "text_coptic_arabic": "خين بي إهموت نيم ني ميت شنهيت نيم تى ميت ماى رومى إنتى بيك مونو جينيس إنشيرى بين شويس أووه بيننوتى أووه بنسوتير إيسوس بي إخرستوس فاى إيتى إيفول هيطوطف إيرى بى أوؤو نيم بى طايو نيم بى آماهى نيم تى إبروس كينيسيس إير إبريبى ناك نيماف نيم بى إبنيفما إثؤواب إثريف تانخو أووه إن أوموسيوس نيماك تينو نيم إن سيو نيفين نيم شا إينيه إنتى نى إينيه تيرو آمين.",
+   "source_url": "https://st-takla.org/lyrics/ar/rituals/liturgy/belne3ma-grace.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-019",
+   "order": 19,
+   "title_ar": "ارباع الناقوس",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "تعالوا فلنسجد للثالوث القدوس الذي هو الآب والابن والروح القدس نحن الشعوب المسيحيين لأن هذا هو إلهنا الحقيقي.لنا رجاء في القديسة مريم الله يرحمنا بشفاعتها نسجد للآب والابن: والروح القدس الثالوث القدوس المساوى في الجوهر. السلام للكنيسة بيت الملائكة. السلام للعذراء التي ولدت مخلصنا. السلام لك يا مريم الحمامة الحسنة التي ولدت لنا الله الكلمة. السلام لك يا مريم سلام مقدس. السلام لك يا مريم أم القدوس. السلام لميخائيل رئيس الملائكة العظيم. السلام لغبريال المبشر المختار. السلام للشاروبيم السلام للسيرافيم. السلام لجميع الطغمات السمائية. السلام ليوحنا السابق العظيم السلام للكاهن نسيب عمانوئيل السلام لسادتي الآباء الرسل، السلام لتلاميذ ربنا يسوع المسيح. السلام لإسطفانوس أول الشهداء السلام لرئيس الشمامسة المبارك. السلام لك أيها الشهيد، السلام للإنجيلي، السلام للرسول أنبا مرقس ناظر الإله. السلام لإستيفانوس أول الشهداء السلام لرئيس الشمامسة المبارك. السلام لك أيها الشهيد السلام للشجاع البطل السلام للابس الجهاد سيدي الملك جاورجيوس السلام لك أيها الشهيد السلام للشجاع البطل. السلام لللابس الجهاد فيلوباتير مارقوريوس السلام لك أيها الشهيد السلام للشجاع البطل. السلام لللابس الجهاد أبا مينا العجائبي العذراء الصبية الحكيمة السيدة المختارة الحقيقية عروس المسيح القديسة دميانة بشفاعات والدة الإله القديسة مريم. يا رب أنعم لنا بمغفرة خطايانا. لكي نسبحك مع أبيك الصالح والروح القدس. لأنك أتيت وخلصتنا. أدام: تعالوا فلنسجد للثالوث القدوس الذي هو الأب و الابن والروح القدس. نحن الشعوب المسيحيين لأن هذا هو الهنا الحقيقي. لنا رجاء في القديسة مريم. الله يرحمنا بشفاعاتها. كل هدوء في العالم من قبل صلاة القديسة مريم العذراء. واطس: نسجد للآب والإبن والروح القدس الثالوث القدوس المساوى فى الجوهر. السلام للكنيسة بيت الملائكة السلام للعذراء التى ولدت مخلصنا. ويكمل: السلام لك يا مريم الحمامة الحسنة التي ولدت لنا الله الكلمة. السلام لك يا مريم. سلاماً مقدساً. السلام لك يا مريم أم القدوس. السلام لسادتى الآباء الرسل. السلام لتلاميذ ربنا يسوع المسيح. يسو ع المسيح هو هو أمس واليوم وإلي الأبد باقنوم واحد نسجد له ونمجده. ثم لحن إبؤورو يا ملك السلام أعطنا سلامك قرر لنا سلامك واغفر لنا خطايانا. فرق أعداء الكنيسة وحصنها فلا تتزعزع إلى الابد. عمانوئيل إلهنا فى وسطنا الآن بمجد أبية والروح القدس. ليباركنا كلنا ويطهر قلوبنا ويشفى أمراض نفوسنا وأجسادنا. نسجد لك ايها المسيح مع ابيك الصالح والروح القدس لأنك (أتيت) وخلصتنا.",
+   "text_coptic_arabic": "أمويني مارين أوؤشت إنتى إترياس إثؤواب: إيتى إفيوت نيم إبشيرى نيم بى إبنيفما إثؤواب. أنون خانى لاؤس إن إخرستيانوس فاى غار بيه نوتى إن أليثينوس أوؤن أو هيلبيس إنتان خين ثى أثؤواب ماريا. إيريه إفنوتى ناى نان هيتين نيس إبريسفيا تين أوؤشت إم إفيوت نيم إبشيرى نيم بى إبنفما إثؤواب. تى إترياس إثؤواب إن أموؤسيوس. شيرى تى إكليسيا إبئى إنتيه نى أنجيليوس. شيرى تى بارثينوس إياطسميس بين سوتير. شيرى نيه ماريا تى إتشرومبى إثنيوس ثي إيطاس ميسى نان إم إفنوتى بى لوغوس شيرى نيه ماريا: خين أو شيرى إثؤواب. شيرى نيه ماريا: اثماف إمفى إثؤواب. شيرى ميخائيل بى نيشتى إن أرشى إنجليوس. شيرى جبريئيل بى سوتب إم فاى شيننوفى. شيرى نى شيرفيم: شيرى نى سيرافيم شيرى نى طاغما تيرو إن إيبورانيون. شيري بي أوويب : إب سينجينيس إن إممانوئيل شيريى ناشويس إنيوتى. إن أبوسطولوس. شيرى نى ماثيتيس إنتى بين شويس إيسوس بى إخرستوس شيرى إسطفانوس ى شورب إممارتيروس. شيرى بى أرشى ذياكون أويوه إت إز مارؤوت شيرى ناك أو بى مارتيروس. شيرى بى إفانجيليستيس. شيرى بى أبوسطولوس. أفا ماركوس بى ثيؤريموس شيرى ناك أو بى مارتيروس شيري بي شويج إنجين نيؤس. شيرى بى أيثلوفوروس (باشويس إبؤرو جيؤرجيوس)(1) ثيؤدوروس بى سترانيلاتيس فيلوباتير ميركوربوس آبا مينا إنتى نى فايات تى آلو إنسافى إمبارثينوس. تى سوتب إن كيريا إممى تى شيليت إنتى بى إخريستوس تى آجيا ديميانى(2) تى آجيا فارفارا تى آجيا يوليانى تى آجيا مارينى أوؤنياتك خين أوميثمى بين يوت إثؤواب إن ذيكيئوس. آفا (....)(3) بى ميزيت إنتى بى إخريستوس. هيتين نى إبريسفيا إنتى تى ثيؤطوكوس إثؤواب ماريا إبشويس أرى إهموت نان إمبى كو إيفول إنتى نين نوفى إثريك هوس إيروك. نيم بيك يوت إن آغاثوس. نيم بى إبنفما إثؤواب. جيه آك إى آكسوتى إممون ناى نان.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-003-Arba3-El-Nakoos.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-020",
+   "order": 20,
+   "title_ar": "الصلاة السرية",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "يا لله الذي قبل إليه قرابين هابيل الصديق وذبيحة نوح وإبراهيم وبخور هرون وزكريا صلوا من اجل ذبيحتنا والذين قدموها اقبل إليك هذا البخور من أيدينا نحن الخطاة رائحة بخور غفرانًا لخطايانا مع بقية شعبك لأنه مبارك ومملوء مجدًا اسمك القدوس أيها الأب والابن والروح القدس، الآن وكل أوان إلخ.. اوشية الراقدين",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-004-Al-Salah-Al-Serreya.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-021",
+   "order": 21,
+   "title_ar": "أوشية الراقدين",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "صل",
+   "text_coptic_arabic": "إشليل",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور عشية على مدار السنة، وتُقال أيضًا في رفع بخور باكر أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-022",
+   "order": 22,
+   "title_ar": "أوشية الراقدين",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "للصلاة قفوا",
+   "text_coptic_arabic": "إبى إبروس إفكى إسطاثيتى",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور عشية على مدار السنة، وتُقال أيضًا في رفع بخور باكر أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-023",
+   "order": 23,
+   "title_ar": "أوشية الراقدين",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "ويرشم الكاهن الشعب غربا قائلا",
+   "text_ar": "السلام للكل",
+   "text_coptic_arabic": "إيريني باسى",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور عشية على مدار السنة، وتُقال أيضًا في رفع بخور باكر أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-024",
+   "order": 24,
+   "title_ar": "أوشية الراقدين",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يجاوبه الشعب قائلين",
+   "text_ar": "ولروحك أيضًا",
+   "text_coptic_arabic": "كيطو إبنيفما تى سو",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور عشية على مدار السنة، وتُقال أيضًا في رفع بخور باكر أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-025",
+   "order": 25,
+   "title_ar": "أوشية الراقدين",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "وأيضًا فلنسأل الله ضابط الكل أبا ربنا وإلهنا ومخلصنا يسوع المسيح نسأل ونطلب من صلاحك يا محب البشر أذكر يا رب نفوس عبيدك الذين رقدوا آبائنا وإخوتنا",
+   "text_coptic_arabic": "بالين أون مارين تيهو إى إفنوتى بى بانطوكراطور إفيوت إم بين شويس أووه بيننوتى أووه بين سوتير إيسوس بى إخرستوس تين تيهو أووه تين طفه إنتيك ميت آغاثوس بى ماى رومى أرى إفميفئى إبشويس إن نى إبسيشى إنتى نيك إيفى أيك إيطاف إنكوت نينوتى نيم نين إسنيو.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور عشية على مدار السنة، وتُقال أيضًا في رفع بخور باكر أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-026",
+   "order": 26,
+   "title_ar": "أوشية الراقدين",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "أطلبوا عن آباءنا وأخوتنا الذين رقدوا وتنيحوا في الإيمان بالمسيح منذ البدء آباءنا القديسين رؤساء الأساقفة وآباءنا الأساقفة آبائنا القمامصة وآبائنا القسوس وإخوتنا الشمامسة آبائنا الرهبان وآباءنا العلمانيين وعن نياح كل المسيحيين لكي المسيح إلهنا ينيح نفسوهم أجمعين في فردوس النعيم ونحن أيضًا يصنع معنا رحمة ويغفر لنا خطايانا",
+   "text_coptic_arabic": "طفه إيجين نينيوتى نيم نيم إسنيو إيتاف إنكوت أف إمطون إم موؤو خين إفناهتى إم بى إخرستوس ميس جين إب إينيه نينيوتى إثؤواب إن ارشى إبيسكوبوس كى نينيوتى إن إبيكسوبوس نينيوتى إنهيغومينوس كى نينوتى إم إبريسفيتيروس نيم نين إسنيو إنذياكون نينيوتى إم موناخوس كي نينيوتى إنلايكوس نيم إى إهرى إيجين تى آنابافسيس تيرس إنتى نى إخرستوس بيننوتى تى إمطون إن نو إبسيشى تيرو خين بى باراذيسوس إنتى إبؤونوف أنون ذى هون إنتيف إير بيناى نيمان إنتيف كانين نوفى نان إيفول.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور عشية على مدار السنة، وتُقال أيضًا في رفع بخور باكر أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-027",
+   "order": 27,
+   "title_ar": "أوشية الراقدين",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يجاوبه الشعب",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور عشية على مدار السنة، وتُقال أيضًا في رفع بخور باكر أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-028",
+   "order": 28,
+   "title_ar": "أوشية الراقدين",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "ثم يكمل الكاهن",
+   "text_ar": "تفضل يا رب نيح نفوسهم جميعًا في أحضان آبائنا القديسين إبراهيم وإسحق و يعقوب علهم في موضع خضرة على ماء الراحة في فردوس النعيم الموضع الذي هرب منه الحزن والكآبة والتنهد في نور قديسيك أقم أجسادهم في اليوم الذي رسمته كمواعيدك الحقيقية غير الكاذبة هب لهم خيرات مواعيدك ما لم تره عين ولم تسمع به أذن ولم يخطر علي قلب بشر ما أعددته يا الله لمحبي اسمك القدوس لأنه لا يكون موت لعبيدك بل هو انتقال وإن كان لحقهم توان أو تفريط كبشر وقد لبسوا جسدًا وسكنوا في هذا العالم فأنت كصالح و محب البشر اللهم إغفر لهم عبيدك المسيحيين الأرثوذكسيين الذي في المسكونة كلها من مشارق الشمس إلى مغاربها ومن الشمال إلى الجنوب كل واحد بإسمه وكل واحدة بإسمها لأنه ليس أحد طاهرًا من دنس ولو كانت حياته يومًا واحدًا على ال{ض اما هم يا رب الذين أخذت نفوسهم نيحهم وليستحقوا ملكوت السموات وأما نحن كلنا فهب لنا كمالًا مسيحيًا يرضيك أمامك وأعطهم وإيانا نصيبًا وميراثًا مع كافة قديسيك",
+   "text_coptic_arabic": "أريكاتاكسين إبشويس ما امطون إن نو إبسيشى تيرو. خين كنف إن نينيوتى إثؤواب أفراآم نيم إيسآك نيم ياكوب. شانو شو خين أوما إن إخلو إي هيجين إفموؤو إنتى إب إمطون خين بى باراذيسوس إنتى إبؤونوف بى ما إتاف فوت إيفول إنخيتف إنجى بى إمكاه إنهيت نيم تى ليبى نيم بى فياهوم خين إفئو أوينى إنتى نبى إثؤواب إنتاك. إكئيطونوس إنتو كيساركس خين بى إيهوؤو إيتاك شاشف كاطا نيك إب إنجيليا إممى أووه إن أتمثينوج. إكئى إرخاريزستى نؤو إن نى آغاثون إنتى نيك إب أنجيليا نى إيتى إمبى فال ناف إيروؤواوذى إمبىماشج سوثمو أوذى إمبو إى إهرى إيجين إبهيت إن رومى.نى إيتاك سيفطوطو إفنوتى إن نيئثمى إم بيكران إثوواب. جى إممون موشوب إن نيك إيفى إيك أللا أو أو أوتيب إيفول بى يسجى ذى أؤون أوميتاميليس إتشى إيرؤوو بى أوميت أتتى إهثيف هوس رومى إى أفئيرفورين إن أو ساركس أووه أفشوبى خين باى كوزموس. إنثوك ذىهوس أغاثوس أووه إم ماى رومى إفنوتى أريكاتاكسين كونؤ إيفول إن نيك إيفى أيك إن أخرستيانوس إن أورثوذكسوس إتخين تى إيكومينى تيرس يسجين نى ما إتشاى إنتى إفرى شانيف ما إنهوتب نيم يسجين بيمهيت شا إفريس بى أواى بى أواى كاطابيف ران نيم تى أوىتى أوى كاطابيسران كيريى ما إمطون نوؤوكونوؤوإيفول جىإممون إهلى إفؤوآب إيثوليب أوؤى كان او إيهوؤو إنئو أوت بى بى أونخ هيجين بى كاهى إيفول جى إممون إهلى إفؤوآب إيثوليب أوؤى كان أو إيهوؤو إنئو أوت بى بى أونخ هيجين بى كاهى تشى إن نو إبسيشى ما إمطون نؤو أووه مارو إر إبئميبشا إنتى ميتئورو إنتى نيفيؤوى. آنون ذى تيرين آرى خاريزستى نان إمبين جوك إن إخرستيانوس إفراناك إم بيك إمثو. أووه موى نؤو نيمان إن أو ميروس نيم أو إكليروس نيم نى إثؤواب تيرو إنتاك.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور عشية على مدار السنة، وتُقال أيضًا في رفع بخور باكر أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-029",
+   "order": 29,
+   "title_ar": "أوشية الراقدين",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور عشية على مدار السنة، وتُقال أيضًا في رفع بخور باكر أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-030",
+   "order": 30,
+   "title_ar": "أوشية الراقدين",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ثم يكمل الكاهن",
+   "text_ar": "بالنعمة والرأفات.. إلخ. للصلاة قفوا السلام للكل وأيضا فلنسألُ الله الضابط الكل، أبا ربنا وإلهنا ومخلصنا يسوع المسيح. اذكر يا رب أنفس عبيدك الذين رقدوا، آبائنا وإخوتنا. اطلبوا عن آبائنا وإخوتنا الذين رقدوا، وتنيحوا في الإيمان بالمسيح منذ البدء. آبائنا القديسين رؤساء الأساقفة، وآبائنا الأساقفة، وآبائنا القمامصة، وآبائنا القسوس وإخوتنا الشمامسة، وآبائنا الرهبان، وآبائنا العلمانيين، وعن نياح كل المسيحيين. لكي المسيح إلهنا ينيح نفوسهم أجمعين في فردوس النعيم، ونحن أيضًا يصنع معنا رحمةً، ويغفر لنا خطايانا. تفضل يا ربُ نيح نفوسَهم جميعًا في حضن آبائنا القديسين، إبراهيمَ واسحقَ ويعقوبَ. عُلهُم في موضعِ خضرة علي ماءِ الراحةِ في فردوسِ النعيمِ. الموضع الذي هرب منه الحزنُ والكآبةُ والتنهدُ في نوِر قديسيك. أقم أجسادهم في اليوم الذي رسمته كمواعيدِكَ الحقيقية غير الكاذبة. هب لهم خيرات مواعيدك، ما لم تره عينٌ ولم تسمع به أذنٌ، ولم يخطر علي قلبِ بشرٍ. ما أعددته يا الله لمحبي اسمِكَ القدوسِ. لأنه لا يكون موتٌ لعبيدك، بل هو انتقالٌ. وان كان لحقهم توانٍ، أو تفريطٌ كبشرٍ، وقد لبسوا جسدًا. وسكنوا في هذا العالم. فأنت كصالح ومحب البشر، اللهم تفضل عبيدك المسيحيين الأرثوذكسيين الذين في المسكونة كلها، من مشارق الشمس إلي مغارِبها، ومن الشمال إلي الجنوب. كلَّ واحدٍ باسمِه وكلَّ واحدةٍ باسمها، يا ربُ نيحهم، واغفر لهم. فانه ليس أحدٌ طاهرًا من دنس، ولو كانت حياتُه يومًا واحدًا علي الأرض. أما هم يا ربُ الذين أخذت نفوسَهم، نيحهم وليستحقوا ملكوت السمواتِ. وأما نحنُ كلُّنا فهب لنا كماَلنا المسيحي الذي يرضيك أمامك. وأعطهم وإيانا نصيبًا وميراثًا مع كافة قديسيكَ. أوشية المرضي",
+   "text_coptic_arabic": "خين بى إهموت... إلخ.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور عشية على مدار السنة، وتُقال أيضًا في رفع بخور باكر أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-031",
+   "order": 31,
+   "title_ar": "أوشية المرضي",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "أوشية المرضى",
+   "text_ar": "وأيضًا فلنسأل الله ضابط الكل أبا ربنا وإلهنا و مخلصنا يسوع المسيح نسأل ونطلب من صلاحك يا محب البشر أذكر يا رب مرضي شعبك",
+   "text_coptic_arabic": "بالين اون مارين تيهو إى إفنوتى بى بانطوكراطور إفيوت إم بين شويس أووه بيننوتى أووه بين سوتير إيسوس بى إخرستوس تين تيهو أووه تين طفه إنتيك ميت آغاثوس بى ماى رومى آرى إفميفئى إبشويس إن نيئتشونى إنتى بيك لاؤس.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور باكر على مدار السنة، فيما عدا باكر السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-032",
+   "order": 32,
+   "title_ar": "أوشية المرضي",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "أطلبوا عن آباءنا و أخوتنا المرضي بكل مرض إن كان في هذا المسكن أو بكل موضع لكي المسيح إلهنا ينعم علينا و عليهم بالعافية والشفاء و يغفر لنا خطايانا.",
+   "text_coptic_arabic": "طفه إيجين نينوتى نيم نين إسنيو إتشونى خين جنشونى نيفين إيتى خين باى توبوس إيتى خين ماى نيفين هينا إنتى بى خرستوس بيننوتى إرإهموت نان نيمؤو إمبى أوجاى نيم بى طالتشو إنتيف كانين نوفى نان إيفول.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور باكر على مدار السنة، فيما عدا باكر السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-033",
+   "order": 33,
+   "title_ar": "أوشية المرضي",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور باكر على مدار السنة، فيما عدا باكر السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-034",
+   "order": 34,
+   "title_ar": "أوشية المرضي",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "ثم يكمل الكاهن",
+   "text_ar": "تعهدهم بالمراحم والرأفات إشفهم إنزع عنهم وعنا كل مرض و كل سقم وروح الأمراض أطرده والذين أبطأوا مطروحين في الأمراض أقمهم وعزهم والمعذبون من الأرواح النجسة أعتقهم جميعًا الذينت في السجون أو المطابق أو الذين في النفي أو السبي أو المقبوض عليهم في عبودية مرة يا رب إعتقهم جميعًا وإرحمهم أنك أنت الذي تحل المربوطين و تقيم الساقطين رجاء من ليس له معين من ليس له معين عزاء صغيري القلوب ميناء الذين في العاصف كل الأنفس المتضايقة أو المقبوض عليها أعطها يا رب رحمة أعطها راحة أعطها برودة أعطها نعمة أعطها معونة أعطها خلاصًا أعطها غفران خطاياها وآثامها ونحن أيضًا يا رب أمراض نفوسنا إشفها والتي لأجسادنا عافها أيها الطبيب الحقيقي الذي أنفسنا و أجسادنا يا مدبر كل جسد تعهدنا بخلاصك.",
+   "text_coptic_arabic": "إى أكجيم بوشينى خين هان. ناى نيم هان متشينهيت ماطالتشو أليئوى إيفول هارؤونيم إيفول هارون إنشونى نيفين نيم يافى نيفين بى إبنيفما إنتى نى شونى إتشوجى إنسوف نيئتاف أوسك إيفئشتيوت خين نى يافى ماطونوسو أووه ما نومتى نؤو نيئت إتهمكيوت إنطوطو إن نى إبنيفما إن أكاثارطون أريتو تيرو إنريمهى.نيئت خين نى إشتيكؤو بى نى ميت آلوس يى نيئتكى خين نى أكسوريستيا يى نيخمالوسيا بى نيئيتو أمونى امؤو خين أو ميتفوك إيسى إنشاشى إبشويس أريتو تيرو إنريمهى أووه ناى نؤو. جى إنثوك بيتفول إن نيؤتسونه إيفول أووه إتكاهو إيراتو إن نيئتافراختوى إى إخرى. تى هيلبيس إنتى نيئتى إممون تو هيلبيس تى فوئيثيا إنتى نيئتى إممون توفوئيثوس إثنومتى إنتى نيتؤوى إنكوجى إنهيت بى ليمين إنتينى إتكى خين بى شيمون. إبسيشى نيفين إتهيجهوج أووه إيطو أمونى إيجؤو موى نوؤو إبشويس إن أوناى، موى نوؤو إن أو إمطون موى نوؤوإن أو إكفوف موى نوؤ إن أوإهموت موى نوؤوإن أوسوتيريا موى نوؤو إن أومتريفكوإيفول إنتى نونوفى نيم نو آنوميا انون ذى هون إبشويس نى شونى إنتى نين إبسيشى ماطالتشو أووه نان إن كى سوما أريف إخرىإيروؤو بى سينى إممى إنتى نين إبسيشى نيم نين سوما بى إبيكوبوس إنتى ساركس نيفين، جيمبينشينى خين بيك اوجاى.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور باكر على مدار السنة، فيما عدا باكر السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-035",
+   "order": 35,
+   "title_ar": "أوشية المرضي",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور باكر على مدار السنة، فيما عدا باكر السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-036",
+   "order": 36,
+   "title_ar": "أوشية المرضي",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "للصلاة قفوا السلام للكل وأيضا فلنسأل الله ضابط الكل أبا ربنا وإلهنا ومخلصنا يسوع المسيح اذكر يا رب مرضى شعبك اطلبوا عن آبائنا وأخوتنا المرضى بكل مرض إن كانفي هذا المسكن أو بكل موضع لكي المسيح إلهنا ينعم لنا ولهم بالعافية والشفاء ويغفر لنا خطايانا. تعهدهم بالمراحم والرأفات اشفهم انزع عنهم وعنا كل مرض وكل سقم وروح الأمراض اطرده والذين أبطئوا مطروحين في الأمراض أقمهم وعزهم والمعذبين من الأرواح النجسة أعتقهم جميعًا الذين في السجون أو المطابق أو الذين في النفي أو السبي أو المقبوض عليهم في عبودية مرة يا رب اعتقهم جميعهم وارحمهم لأنك أنت الذي تَحِل المربوطين وتقيم الساقطين، رجاء مَنْ ليس لهُ رجاء، ومعين مَنْ ليس له معين عزاء صغيري القلوب ميناء الذين في العاصف كل الأنفس المتضايقة والمقبوض عليها أعطها يا رب رحمة، أعطها نياحًا، أعطها برودة، أعطها نعمة، أعطها معونة، أعطها خلاصًا، أعطها غفران خطاياها وآثامها. ونحن أيضًا يا رب أمراض نفوسنا اشفها والتي لأجسادنا عافها أيها الطبيب الحقيقي الذي لأنفسنا وأجسادنا يا مدبر كل جسد تعهدنا بخلاصك صلاة رفع بخور عشية وباكر الخولاجي",
+   "text_coptic_arabic": "آوشية المسافرين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "speaker_confidence": "inferred",
+   "condition_ar": "تُقال في رفع بخور باكر على مدار السنة، فيما عدا باكر السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf",
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+  },
+  {
+   "id": "bakour-037",
+   "order": 37,
+   "title_ar": "أوشية المسافرين",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يكمل الكاهن بالنعمة والرأفات ثم يقول أوشية المسافرين",
+   "text_ar": "وأيضًا فلنسأل الله ضابط الكل أبا ربنا وإلهنا ومخلصنا يسوع المسيح نسأل ونطلب من صلاحك يا محب البشر أذكر يا رب آباءنا وإخوتنا المسافرين.",
+   "text_coptic_arabic": "بالين أو مارين تيهو إى إفنوتى بى بانطوكراطور إفيوت إم بين شويس أووه بيننوتى اووه بين سوتير إيسوس بى إخرستوس تين تيهو أووه تين طفه إنتيك ميت آغاثوس بى ماى رومى، آرى إفميفئى إبشويس إن نينوتى نيم نين إسنيو إيطاف شى إى إبشيممو",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال بعد أوشية المرضى في رفع بخور باكر، فيما عدا أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-038",
+   "order": 38,
+   "title_ar": "أوشية المسافرين",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "أطلبوا عن آباءنا وأخوتنا المسافرين الذين يضمرون السفر في كل موضع لكي يسهل طرقهم أجمعين إن كان في البحر أو الأنهار أو البحيرات او الرطق المسلوكة أو المسافرين بكل نوع لكي المسيح إلهنا يردهم إي مساكنهم سالمين ويغفر لنا خطايانا",
+   "text_coptic_arabic": "طفه إيجين نينيوتى نيم نين إسنيو إيطاف شى إى إبشيممويى نى إيثميفئى إيشى خين ماى نيفين سوتون نومويت تيرو إيتى إيفول هيتين إفيوم يى نى ياروؤو يى نيليمنى يى نيمويت إمموش بى إفئيرى إمبو جنموشى إن ريتى نيفين هينا إنتى بى إخرستوس بيننوتى تاسطوؤو إى نيئتى نؤو إم ما إن شوبى خين أو هيرينى إنتيف كانين نوفى نان إيفول.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال بعد أوشية المرضى في رفع بخور باكر، فيما عدا أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-039",
+   "order": 39,
+   "title_ar": "أوشية المسافرين",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال بعد أوشية المرضى في رفع بخور باكر، فيما عدا أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-040",
+   "order": 40,
+   "title_ar": "أوشية المسافرين",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يكمل الكاهن",
+   "text_ar": "والذين يضمرون السفر في كل مكان سهل طرقهم أجمعين إن كان في البحر أو الأنهار أو البحيرات أو الطرق المسلوكة او السالكين بكل نوع كل أحد بكل موضع ردهم إلى ميناء هادئة ميناء الخلاص تفضل إصحبهم في الإقلاع وإصحبهم في المسير ردهم إلى منازلهم بالفرح فرحين وبالعافية معافين إشترك في العمل مع عبيدك في كل عمل صالح ونحن أيضًا يا رب غربتنا في هذا العمر إحفظها بغير مضرة ولا عاصف ولا قلق إلى الانقضاء",
+   "text_coptic_arabic": "يى نيئثميفئى إيشى خين ماى نيفين سوطون نومويت تيرو إيتى إيفول هيتين إفيوم بى نى ياروؤو يى نيليمنى يى نى مويت إمموشى يى إفئيرى إمبو جنموش. إنريتى نيفين أؤون نيفين إتخين ماى نيفين ما إتفوؤو إيخون إى أوليمين إنجامى إى أوليمين إنتى بى أوجاى أريكاطكسين أريئشفير إن إشتير نيم إشفير إم موشى نيموؤوميتو إنى إتى نوؤ خين أوراشى إفراشى خين أوتوجو إفتوجيوت. أرى إشفير إن إرهوب نيم نيك إيفيئيك خين هوب نيفين إن أغاثون أنون ذي هون إبشويس تين ميتريم إنجويلى إتخين باى فيوس فاى آريه إيروس إن أتفلافى إن أتشيمون إن أت إشتورتير شا إيفول",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال بعد أوشية المرضى في رفع بخور باكر، فيما عدا أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-041",
+   "order": 41,
+   "title_ar": "أوشية المسافرين",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال بعد أوشية المرضى في رفع بخور باكر، فيما عدا أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-042",
+   "order": 42,
+   "title_ar": "أوشية المسافرين",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "صلاة رفع بخور عشية وباكر الخولاجي",
+   "text_coptic_arabic": "إوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "speaker_confidence": "inferred",
+   "condition_ar": "تُقال بعد أوشية المرضى في رفع بخور باكر، فيما عدا أيام السبوت",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf",
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+  },
+  {
+   "id": "bakour-043",
+   "order": 43,
+   "title_ar": "أوشية القرابين",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "وأيضًا فلنسأل الله ضابط الكل أبا ربنا وإلهنا ومخلصنا يسوع المسيح نسأل ونطلب من صلاحك يا محب البشر أذكر يا رب صعائد وقرابين وشكر الذين يقربون",
+   "text_coptic_arabic": "بالين أون مارين تيهو إى إفنوتى بى بانطوكراطور إفيوت إم بين شويس أووه ببيننوتى أووه بين سوتير إيسوس بى إخرستوس تين تيهو أووه تين طفه إنتيك ميت آغاثوس بى ماى رومى آرى إفميفئى إبشويس إن نى ثيسيا نى إبروسفورا نى شيبئهموت إنتى نى إيتاف إر إبروسفيرين.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "speaker_confidence": "inferred",
+   "condition_ar": "تُقال في رفع بخور باكر بدلًا من أوشية المسافرين في الآحاد والأعياد السيدية بعد أوشية المرضى، وفي أيام الأسبوع إذا كان الحمل حاضرًا ويُقام القداس بعد رفع البخور مباشرة",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf",
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+  },
+  {
+   "id": "bakour-044",
+   "order": 44,
+   "title_ar": "أوشية القرابين",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "هنا يضع يد بخور في المجمرة بدون رشم ويقول",
+   "text_ar": "كرامة ومجدًا لإسمك القدوس",
+   "text_coptic_arabic": "إى أوطايو نيم او أوؤو إمبيك ران إثؤواب.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور باكر بدلًا من أوشية المسافرين في الآحاد والأعياد السيدية بعد أوشية المرضى، وفي أيام الأسبوع إذا كان الحمل حاضرًا ويُقام القداس بعد رفع البخور مباشرة",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-045",
+   "order": 45,
+   "title_ar": "أوشية القرابين",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "اطلبوا عن المهتمين بالصعائد والقرابين و البكور والزيت والبخور و الستور وكتب القراءة وأواني المذبح لكي المسيح إلهنا يكافئهم في أورشليم السمائية ويغفر لنا خطايانا",
+   "text_coptic_arabic": "طفه إيجين نى إتفى إم إفروؤش إن نىثيسيانى إبروسفورا نى آبارشى نى نيه نى إستوى نوفى ني إس كيبازمانى جوم إن أوش نى كيميلليون إنتى بى ما إن إيرشؤوشى هينا إنتى بى إخرستوس بيننوتى تى شيفيو نوؤو خين يروساليم إنتى إتفى إنتيف كانين نوفى نان إيفول.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور باكر بدلًا من أوشية المسافرين في الآحاد والأعياد السيدية بعد أوشية المرضى، وفي أيام الأسبوع إذا كان الحمل حاضرًا ويُقام القداس بعد رفع البخور مباشرة",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-046",
+   "order": 46,
+   "title_ar": "أوشية القرابين",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم إقبلها إليك على مذبحك المقدس الناطق السمائي رائحة بخور تدخل إلى عظمتك التي في السموات بواسطة خدمة ملائكتك ورؤساء ملائكتك المقدسين وكما قبلت إليك قرابين هابيل الصديق وذبيحة أبينا إبراهيم وفلسي الأرملة هكذا أيضا نذور عبيدك إقبلها إليك أصحاب الكثير وأصحاب القليل الخفيات و الظاهرات والذين يريدون أن يقدموا لك و ليس لهم والذين قدموا لك في هذا اليوم هذه القرابين أعطهم الباقيات عوض الفانيات السمائيات عوض الأرضيات الأبديات عوض الزمنيات بيوتهم ومخازنهم إملأها من كل الخيرات أحطهم يا رب بقوة ملائكتك و رؤساء ملائكتك الأطهار و كما ذكروا إسمك القدوس على الأرض أذكرهم هم أيضًا يا رب في ملكوتك وفي هذا الدهر لا تتركهم عنك",
+   "text_coptic_arabic": "كيريى إليسون شوبو إيروك إيجين بيك ثيسيا إستيريون إثؤواب عن إيللو جيمون إنتى إتفى إى اوإستوىإن إستوى نوفى إيخون إى تيك ميت نيشتى إتخين نى فيؤوى هيتين إبشيمشى إنتى نيك إنجيلوس نيم نيكأرشى أنجيلوس إثؤواب إم إفريتى إيتاك شوب إيروك إن نيذورون إنتى بى إثمى آفيل نيم تى ثيسيا إنتى بينوت آقراآم نيم تي تيقي إسنوتي إنتيتي شيرا باى ريتى أون نى كى إفخار يستيريون إنتى نيك إيفى أيك شوبو إيروك نابى هوؤو نيم نابى كوجى نيئتهيب نيم نى إثؤؤنه إيفول نيئثوؤوش إى إينى ناك إيخون أووه إممون انطوؤو نيم نى إيتاف إينى ناك إيخون خين باى إيهوؤو إنتى فوؤو إن ناى ذورون ناى. موى نوؤو إن نى أتتاكو إن إتشفيو إن نيئثناتاكو نانيفيئوى إن إتشفيو إن نا إبكاهى نى شائينيه إن إتشيفيو إن نى إبوسوسيو. نو إيو نو تاميون ما هو إيفول. خين آغاثون نيفين. ماتا كتو إيرؤو إبشويس إتجوم إنتى نيك انجيلوس نيم نيك أرشى أنجيلوس إثؤواب. إم إفريتى إيتاف إيرى إفميفئى إم بيك ران إثؤواب هيجين بى كاهى أريبو ميفئى هوؤو إبشويس خين تيك ميت أورو أووه خين باى كى إى أون فاى إمبير كاف إنسوك.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "speaker_confidence": "explicit",
+   "condition_ar": "تُقال في رفع بخور باكر بدلًا من أوشية المسافرين في الآحاد والأعياد السيدية بعد أوشية المرضى، وفي أيام الأسبوع إذا كان الحمل حاضرًا ويُقام القداس بعد رفع البخور مباشرة",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+  },
+  {
+   "id": "bakour-047",
+   "order": 47,
+   "title_ar": "أوشية القرابين",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "الذكصولوجيات",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "speaker_confidence": "inferred",
+   "condition_ar": "تُقال في رفع بخور باكر بدلًا من أوشية المسافرين في الآحاد والأعياد السيدية بعد أوشية المرضى، وفي أيام الأسبوع إذا كان الحمل حاضرًا ويُقام القداس بعد رفع البخور مباشرة",
+   "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf",
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+  },
+  {
+   "id": "bakour-048",
+   "order": 48,
+   "title_ar": "الذكصولوجيات",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-009-The-Doxologies.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-049",
+   "order": 49,
+   "title_ar": "الذكصولوجيات",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": "الذكصولوجيات تقال هذه الأرباع دمجًا",
+   "text_ar": "السلام لك نسألك: أيتها القديسة الممتلئة مجدًا العذراء كل حين والدة الإله أم المسيح أصعدي صلواتنا: إلى إبنك الحبيب ليغفر لنا خطايانا السلام للتي ولدت لنا: النور الحقيقي المسيح إلهنا العذراء القديسة إسألي الرب عنا ليصنع رحمة مع نفوسنا ويغفر لنا خطايانا أيتها العذراء مريم والدة الإله القديسة الشفيعة الأمينة لجنس البشر إشفعي فينا أمام المسيح الذي ولدتيه لكي ينعم لنا بمغفرة خطايانا",
+   "text_coptic_arabic": "شيرى نى تين تى هو إرو: أوتى إثؤواب إثميه إن أواو: إتؤى إم بارثينوس إن سيو نيفين: تى ماسنوتى إثماف إم بى إخرستوس. آنيؤوى إنتين إبروس إفكى اإبشوى هابى شيرى. إم مينريت: إنتيف كانين نوفى نان إيفول. شيرى تى إيطاسميسى نان: إم بى أوينى إنتا إفمى: بى إخرستوس بين نوتى تى بارثينوس إثؤواب. ماتى هو إم إبشويس: إإرى إيجون: إنتيف إيرأو ناى نيم نين إبسيشى: إنتيف كانين نوفى نان إيفول. تى بارثينوس ماريام: تى ثيئو توكوس. إثؤواب:تى إبروستاتيس إنتين هوت:إنتى إبجينوس إنتى تى ميت رومى. أرى إبريس فيفين إاهرى إيجون: ناهرين بخرستوس فيئيت ارى إجفوف:هوبوس إنتيف إرأهموت نان:إم بى كو إيفول إنتى نين نوفى.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-009-The-Doxologies.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-050",
+   "order": 50,
+   "title_ar": "الذكصولوجيات",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "مقدمه الدكصولوجيات",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-009-The-Doxologies.html",
+   "speaker_confidence": "inferred",
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+  },
+  {
+   "id": "bakour-051",
+   "order": 51,
+   "title_ar": "مقدمه الدكصولوجيات",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": "مقدمة الذوكصولوجيات",
+   "text_ar": "السلام لك أيتها العذراء الملكة الحقيقية الحقانية السلام لفخر جنسنا ولدت لنا عمانوئيل نسألك أن تذكرينا أيتها الشفيعة المؤتمنة أمام ربنا يسوع المسيح ليغفر لنا خطايانا",
+   "text_coptic_arabic": "شيرى نى أوتى بارثينوس: تى أورو إممى إن آليثينى: شيرى إبشوشو إنتى بين جينئوس: آرى إجفونان إن إممانوئيل. تينتى هو آرى بين ميفئى: أوتى إبروس تاتيس إيتين هوت: ناهرين بين شويس إيسوس بخرستوس: إنتيف كانين نوفى نان إيفول.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-010-Doxology-Introduction.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-053",
+   "order": 52,
+   "title_ar": "ذكصولوجيه القديسه مريم",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "* طوباك أنت يا مريم الحكيمة العفيفة القبة الثانية الكنز الروحي * اليمامة النقية و التي نادت في أرضنا وأينعت لنا ثمرة الروح * الروح المعزي الذي حل على إبنك في مياه الأردن كمثال نوح * لأن تلك الحمامة هي بشرتنا بسلام الله الذي صار للبشر * وأنت أيضًا يا رجائنا اليمامة العقلية أتيت لنا بالرحمة وحملته في بطنك * إى يسوع المولود من الآب ولد لنا منك وحرر جنسنا * فلنقل هذا من قلبنا اولًا وبعد ذلك بلساننا أيضًا صارخين قائلين * يا ربنا يسوع المسيح إجعل لنا فينا هيكلًا لروحك القدوس يعطيك تمجيدًا * السلام لك أيتها العذراء * نسألك أذكرينا",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-152-Doxologies-Mary-_O-Oniaty-Entho.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-054",
+   "order": 53,
+   "title_ar": "ذكصولوجيه القديسه مريم",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": "للسيدة العذراء في رفع بخور باكر",
+   "text_ar": "طوباك أنت يا مريم الحكيمة العفيفة القبة الثانية الكنز الروحي اليمامة النقية و التي نادت في أرضنا وأينعت لنا ثمرة الروح الروح المعزي الذي حل على إبنك في مياه الأردن كمثال نوح لأن تلك الحمامة هي بشرتنا بسلام الله الذي صار للبشر وأنت أيضًا يا رجائنا اليمامة العقلية أتيت لنا بالرحمة وحملته في بطنك إى يسوع المولود من الآب ولد لنا منك وحرر جنسنا فلنقل هذا من قلبنا اولًا وبعد ذلك بلساننا أيضًا صارخين قائلين يا ربنا يسوع المسيح إجعل لنا فينا هيكلًا لروحك القدوس يعطيك تمجيدًا السلام لك أيتها العذراء نسألك أذكرينا",
+   "text_coptic_arabic": "أوؤنياتى إنثوماريا: تى سافى أووه إنسيمنى: تى ماه إسنوتى إن إسكيني: بى آهو إم إبنفما تيكون. تى إتشروم إبشال إنكاثاروس: تى إيطاس موتى خين بين كاهى: أووه أسفيرى نان إيفول: إنؤكاربوس إنتى بى إبنفما. بى إبنيفما إمباراكليتون: فى إيطافئى إيجين بيشيرى: هيجين نى موؤ إنتى بى يورذانيس: كاطا إبتيبوس إن نوئى. تى إتشرومبى غار إيتى إمماف إنثوس أسهى شين نوفى نان إنتى هيرينى إنتى إفنوتى نى إيطاس شوبى شانى رومى. إنثو هوى أوتين هيل بيس تى إتشروم إبشال إن نو إيتى آرى إينى إمبىى ناى نان آرى فاى خاروف خين تى نيجي. إيتى فاى بى إيسوس بى ميسى إيفول خين إفيوت أفماسف نان إيفول إنخيتى إفئير بين جينوس إنريمهى. فاى غار مارين طا أوؤف إيفول خين بين هيت إنشورب مين إنسوس أون خين بين كيلاس إنؤش إيفول إنجو إمموس. جى بينشوس إيسوس بخرستوس ماثا ميوناك إن إخرى إنخيتين إنؤ إرفى نتى بيك إبنيفما إثؤواب إفتى ذوكصولوجيا ناك. شيرى نى أوتى بارثينوس. تين تيهو..",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-152-Doxologies-Mary-_O-Oniaty-Entho.html",
+   "variant_note": "للسيدة العذراء في رفع بخور باكر",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-055",
+   "order": 54,
+   "title_ar": "ذكصولوجية السمائيين كلهم",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "* سبعة رؤساء ملائكة وقوف يسبحون أمام الضابط الكل يخدمون السر الخفي . * ميخائيل هو الأول غبريال هو الثاني رافائيل هو الثالث كمثال الثالوث. * سوريال سداكيال سراتيال وأنانيال هؤلاء المنيرون العظماء الأطهار يطلبون منه عن الخليقة. * الشاروبيم والسارافيم الكراسى والربوبيات والقوات والأربعة الحيوانات والقوات المتجسدين الحاملون مركبة الله. * ال 24 قسيًا في كنيسة الأبكار يسبحونه بلا فتور صارخين قائلين. * قدوس الله المرضى اشفهم قدوس القوى الراقدين يارب نيحهم. * قدوس الذى لا يموت بارك ميراثك ولتكن رحمتك وسلامك حصنًا لشعبك. * قدوس قدوس قدوس رب الصاباؤت السماء والأرض مملوءتان من مجدك وكرامتك. * إذا ما قالوا هليلويا يتبعهم السمائيون قائلين قدوس أمين هليلويا المجد هو لإلهنا. * اشفعوا. أيها العساكر الملائكية والطغمات السمائية ليغفر. *سبعة رؤساء الملائكة وقوف يسبحون أمام الضابط الكل يخدمون السر الخفي *ميخائيل هو الاول غبريال هو الثاني رؤفائيل هو الثالث كمثال الثالوث *سوريال سداكيال سراثييال وأنانيال هؤلاء المنيرون العظماء الأطهار يطلبون منه عن الخليقة *الشاروبيم والسارافيم الكراسي والارباب والقوات والأربعة الحيوانات الغير متجسدين الحاملون مركبة الله * الأربعه والعشرين قسيسًا في كنيسة الأبكار يسبحونه بلا فتور صارخين قائلين * قدوس الله المرضي أشفهم قدوس القوي الراكضين يا رب نيحهم * قدوس الذي لا يموت بارك ميراثك ولتكن رحمتك وسلامك حصنًا لشعبك * قدوس قدوس قدوس رب الصباؤوت السماء والأرض مملوئتان من مجدك وكرامتك *إذا ما قالوا هللويا يتبعهم السمائيون قائلين قدوس آمين هللويا المجد هو لإلاهنا * أشفعوا.... أيها العساكر الملائكية والطغمات السمائية ليغفر لنا خطايانا سبعة رؤساء ملائكة وقوف يسبحون أمام الضابط الكل يخدمون السر الخفي ميخائيل هو الأول غبريال هو الثاني رافائيل هو الثالث كمثال الثالوث سوريال سداكيال سراثيال و أنانيال هؤلاء المنيرون العظماء الأطهار يطلبون منه عن الخليقة الشاروبيم والسرافيم الكراسي الربوبيات والقوات والأربعة الحيوانات الغير المتجسدين الحاملون مركبة الله ال 24 قسيسًا في كنيسة الأبكار يسبحونه بلا فتور صارخين قائلين.قدوس الله المرضي إشفهم قدوس القوي الراقدين يا رب نيحهم قدوس الذي لا يموت بارك مسراثك ولتكن رحمتك و سلامك حصنًا لشعبك قدوس قدوس قدوس رب الصباؤت السماء والأرض مملوءتان من مجدك وكرامتك إذا ما قالوا هلليلويا يتبعهم السمائيون قائلين قدوس آمين هلليلويا المجد هو لإلهنا إشفعوا.. أيها العساكر الملائكية والطغمات السمائية ليغفر",
+   "text_coptic_arabic": "*شاشف إن آرشي آنجيلوس: سي أوهي إيراتو إف إرهيمنوس: إمبي إمثو إمبي بانتوكراطور: إف شيمشي إم ميستيريون إتهيب. *ميخائييل بي بي هويت: غابرييل بي بي ماه إسناف.رافائييل بي بي ماه شومت: كاتا إبتيبوس إن تي ترياس. *سورييل سداكييل: سارثييل نيم أنانييل: ناي نيشتي إنريف إر أوأو يني إثؤواب: ني إت طوبه إمموف إي إهري إي جين بي سونت. *ني شيروبيم نيم ني سيرلفيم: ني أثرونوس ني ميتشويس ني جوم: بي إفتو إنزو أون إن آساموتاس: إتفاي خابي هارما إنتى أوس. *بي جوت إفتو إم إبريسفي تيروس: خين تي إككليسيا إنتي ني شورب إمميسي: إف هوس إيروف خين أوميت أتمونك: إف أوش إيفول إفجو إمموس. *جي آجيوس أوثيؤس: ني إتشوني ماتا لتشوأوو: أجيوس إيس شيروس: ني إيتاف إنكوت إبتشويس ما إمتون نوأوو. *أجيوس آثاناتوس: إسمو إيتيك إكليرونوميا: ماري بيك ناي نيم تيك هيريني: أوي إنسوفت إمبيك لاؤس. *جي إكؤاب أووه إكؤواب:إكؤواب إبشويس سافاؤوت: إتفى نيم إبكاهي ميه إيفول: خين بيك أو أو نيم بيك طايو. *أفشان جوس إمبي الليلويا: شاري نا نيفي أوي أووه إمموؤ: جي أجيوس أمين الليلويا: بي أو أو فا بين نووتي بي. *أري..:ني ستراتيا إن أنجيليكون: نيم ني طاغما إن إيبورانيون: إنتيف... شاشف إن إرشى أنجيلوس سيؤهى إيراطو إف إرهيمنوس إمبى إمثو إمبى بانطوكراطور إف شيمشى إم ميستيريون إتهبب. ميخائيل بى بى هويت غابرييل بى بى ماه إسناف رافائيل بى بى ماه شومت كاطا اإبتيبوس إن تى إترياس. سورييل سيداكييل ساراثييل نيم آنانييل ناى نيشتى إنريف إر أوؤينى إثؤواب نى إت طوفه إمموف إى إهرى إيجين بيسونت نى شيروفيم نيم نى سيرافيم نى إثرونوس نى ميتشويس نى جوم بى إفتو إنزوؤن إن آسوماطوس إطفاى خابي هارما إنثيؤس. بى جوت إفتوإم إبريسفى تيروس: خين تى إك إكليسيا إنتى نيشورب إم ميسى: إف هوس إيروف خين أوميت أتمونك: إفؤش إيفول إفجو إموس جى آجيوس أوثيؤس: نى إتشونى ماطا لتشوؤ: آجيوس يسشيروس: نى إيطاف إكوت إبشويس ما إمطون نوؤ. آجيوس آثانا توس: إزمو إيتيك إكليرونوميا: مارى بيك ناى نيم تيك. هيرينى: أوى إنسوفت إمبيك لاؤس. جى إكؤواب أووه إكؤواب: إكؤواب إبشويس سافاؤت: إتفى نيم إبكاهى ميه إيفول: خين بيك أوؤنيم بيك طايو. أفشان جوس إمبى آلليلويا: شارى نانى فيؤوى أووه إمموؤ: جى آجيوس آمين الليلويا: بى أوؤفا بين نوتى بى. آريب.. نى ستراتيا إن أنجيليكون نيم نى طاغما إن إيبورانيون إنتيف.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-155-Doxology-Samaeieen_Shashf-En-Arshi.html",
+   "speaker_confidence": "inferred",
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+  },
+  {
+   "id": "bakour-056",
+   "order": 55,
+   "title_ar": "ذكصولوجيه الشهيد يوحنا المعمدان",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "* شهد يوحنا في الأناجيل الأربع إنى عمدت مخلصى في مياه الأردن. * ونظرت الروح القدس إذ هبط من السماء وسمعت صوت الأب صارخًا قائلًا * هذا هو ابنى حبيبي الذى به سرت نفسى وضع مشيئتى. اسمعوا له لأنه هو الحى. * اشفع فينا أيها السابق الصابغ يوحنا المعمدان ليغفر ...",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-156-Doxology-St-Youhanna_Ef-Ermethry.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-057",
+   "order": 56,
+   "title_ar": "ذكصولوجيه الشهيد يوحنا المعمدان",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": "يوحنا المعمدان",
+   "text_ar": "شهد يوحنا في الأناجيل الأربع أني عمدت مخلصي في مياه الأردن ونظرت الروح القدس: إذ هط من السماء وسمعت صوت الآب صارخًا قائلًا هذا هو إبني حبيبي: الذي سرت به نفسي وصنع مشيئتي إسمعو له لأنه هو المحي إشفع فينا أيها السابق الصابغ يوحنا المعمدان ليغفر لنا خطايانا",
+   "text_coptic_arabic": "إف إيرميثرى انجى يؤانس: خين بى أفتو. إن إف أنجيليون: جى إبتى ومس أم باسوتير: خين نى مؤو بى يورذانيس. آيناف إبنيفما إثؤواب: إيتاف إإبسيت إيفول خين إتفى: إيسوتيم إت إزمى إنتى إفيوت إس اوش إيفول إسجو امموس جى فاى بى باشيرى بامنيريت:إيتا تا إبسيشى تى ماتى إنخيتس: أف إإير باؤوش سوتيم إنسوف: جى إنسوف بى بيريف تانخو أرى إبريسفافين إى إهرى إيجون: أوبى إبروذروموس ام فابتيس تيس يؤانس بى ريف تى أيمس: انتيف كانين نوفى نان إيفول.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-156-Doxology-St-Youhanna_Ef-Ermethry.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-058",
+   "order": 57,
+   "title_ar": "ذكصولوجية الأباء الرسل",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "* الرب يسوع المسيح اختار رسله وهم بطرس وأندراوس ويوحنا ويعقوب. * وفيلبس ومتى وبرثولماوس وتوما ويعقوب بن حلفى وسمعان القاني. * وتداوس ومتياس وبولس ومرقس و لوقا وبقية التلاميذ الذين تبعوا مخلصنا. * متياس الذى صار عوضا عن يهوذا وكامل بقيه التلاميذ الذين تبعوا مخلصنا. * خرجت أصواتهم إلى وجه الأرض كلها وبلغ كلامهم إلى أقطار المسكونة. * اطلبوا ... يا سادتى الآباء الرسل والأثنان والسبعون تلميذًا ليغفر.",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-157-Doxology-Rusul-1_Kireious-Esos.html",
+   "speaker_confidence": "inferred",
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+  },
+  {
+   "id": "bakour-059",
+   "order": 58,
+   "title_ar": "ذكصولوجية الأباء الرسل",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": "الآباء الرسل",
+   "text_ar": "الرب يسوع المسيح اختار رسله وهم بطرس وأندراوس و يوحنا ويعقوب وقيلبس ومتى وبرثولماوس وتوما ويعقوب بني حلفي و سمعان القاناني وتداوس ومتياس وبولس ومرقس ولوقا وبقية التلاميذ الذين تبعوا مخلصنا متياس الذي صار عوضًا عن يهوذا وكامل بقية التلاميذ الذين تبعوا السيد خرجت أصواتهم إلى وجه الأرض كلها وبلغ كلامهم إلى أقطار المسكونة أطلبوا.. يا سادتي الآباء الرسل الإثنان والسبعون تلميذًا ليغفر *الرب يسوع المسيح أختار رسله وهم بطرس وأندراوس ويوحنا ويعقوب *وفي لبس وبرثولماوس وتوما ويعقوب أبن حلفي وسمعان القانوي *وتداوس ومتيال وبولس ومرقس ولوقا وبقية التلاميذ الذين تبعوا مخلصنا *متياس الذي سار عوضًا عن يهوذا وكامل بقية التلاميذ الذين أتبعوا السيد *خرجت أصواتهم إلي وجه الأرض كلها وبلغ كلامهم إلي أقطار المسكونة * أطلبوا..... يا سادتي الآباء الرسل والأثنان والسبعون تلميذًا ليغفر.....",
+   "text_coptic_arabic": "كيريوس إيسوس بخرستوس أف سوتب إن نيف آبوسطولوس: إيتى بيتروس نيم أنذرياس: يؤانس نيم ياكو بوس. ليبون فيليبوس نيم ماتثيؤس: بارثولوميؤس نيم توماس: ياكوبوس إنتى ألفيؤس: نيم سيمون بى كانانيؤس. تاديؤس نيم ماتثياس: بافلوس نيم ماركوس نيم لوكاس: نيم إبسيبى إنتى نى ماثيتيس: نى إيطاف موشى إنسابين سوتير. ماتثياس في إيطاف شوبى: إن إتشيفيو إن يوداس: نيم إيجوك إيفول نيم إبسيبى نى إيطاف موشى إنساذيس بوطا. آبو إخروؤ شيناف إيفول: هيجين إبهو إم إبكاهى تيرف: أووه نوساجى أف فوه: شا أفريجس إنتى إيكومينى. طوفه.. أوناشويس إنيوتى عن آبوسطولوس: نيم بى إشقى إسناف إمماثيتيس: إنتيف.. *كيريوس أيسوس بخرستوس: أف سوتب إن نيف أبوسطولوس: إي تي بيتروس نيم أندرياس: يؤانس نيم يلكوبوس. *ليبون فيلبييوس نيم ماتثيؤس: بارثولوميئوس نيم توماس:ياكوبوس إنتى ألفي أوس: نيم سيمون بي كانا ني أوس. *تاديؤس نيم ماثياس: بافلوس نيم ماركوس نيم لوكاس: نيم إبسيبي إنتى ني ماثيتيس: ني إيطاف موشي إنسابين سوتير. *ماتثياس في إيطاف شوبي: إن إتشي فيو إن يوداس: نيم إيجوك إيفول نيم إبسيبي: ني إيطاف موشي إنصا ذيس بوتا. *آبو إخروؤ شيناف إيفول: هيجين إيهو إم بكاهي تيرف: أووه نو ساجي أف فوه: شا آف ريجيس إنتى إكوميني. *طوبه..أوناشويس إنيوتي إن أبوسطولوس: نيم بي إشفي إسناف إمماثيتيس: إنتيف..",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-157-Doxology-Rusul-1_Kireious-Esos.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-060",
+   "order": 59,
+   "title_ar": "ذكصولوجيه الشهيد مار مرقس",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "* ماركوس بى آبوسطولوس: أووه بى غيف أنجيليستيس: بى ميثرى خا نى إمكافه: إنتى بى مونوجينيس إن نوتى. * أكئى أكئير أوؤينى إيرون: هيتين بيك إيف أنجيليون: أك إتسافون إم إفيوت نيم إبشيرى: نيم بى إبنفما إثؤاب. * أك إينتين إيفول خين إبكاكى إيخون إيبى أوؤينى إممى: أكتيمون إمبى أويك إنتى إبؤنخ: إيطافئى إيبيسيت إيفول خين إتفى. * إفتشى إسمو إن إخرى إنخيتك: إنجى نى فيلى تيرو إنتى إبكاهى: أووه نيك ساجى أف فوه شا أفريجس إنتى إيكومينى. * شيرى ناك أوبي مارتيروس: شيرى بى إيف أنجليستيس: شيرى بى آبوسطولوس: ماركوس بى ثيؤريموس. * طوفه..: أوبى ثيؤريموس إن إيف أنجيليستيس: ماركوس بى آبوسطولوس : إنتيف كانين.",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-159-Doxology-Mari-Morkos_Markos-Pi.html",
+   "speaker_confidence": "inferred",
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+  },
+  {
+   "id": "bakour-061",
+   "order": 60,
+   "title_ar": "ذكصولوجيه الشهيد مار مرقس",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": "للقديس مرقس الرسول",
+   "text_ar": "يا مرقس الرسول و الإنجيلي الشاهد لآلام الإله الوحيد أتيت وأنرت لنا بإنجيلك وعلمتنا الآب والإبن والروح القدوس وأخرجتنا من الظملة إلى النور الحقيقي وأطعمتنا خبز الحياة الذي نزل من السماء تباركت بك كل قبائل الأرض وأقوالك بلغت إلى أقطار المسكونة السلام لك أيها الشهيد السلام للإنجيلي السلام للرسول مرقس ناظر الإله أطلب يا ناظر الإله الإنجيلي مرقس الرسول ليغفر *يا مرقس الرسول:الأنجيلي الشاهد لآلام: الأله الوحيد *أتيت وأنوت لنا: لأنجيلك:وعلمتنا الآب والأبن والروح القدس *وأخرجتنا من الظلمة إلي النور الحقيقي وأطعمتنا خبز الحياة الذي نزل من السماء *تباركت بك كل قبائل الأرض وأقوالك بلغت إلي أقطارك المسكونة *السلام لك أيها الشهيد السلام للإنجيلي السلام للرسول مرقس ناظر الاله *أطلب:...أيها الناظر الاله الأنجيلي مرقس الرسول ليغفر لنا خطايانا",
+   "text_coptic_arabic": "ماركوس بى آبوسولوس أووه بى إيف أنجيليستيس: بى ميثرى خانى إمكافه: إنتى بى مةونوجينيس إن نوتى. أكئى أكئير أوؤينى إيرون: هيتين بيك إيف إنجيليون: أك إتسافون إم إفيوت. نيم إبشيرى: نيم بى إبنفما إثؤواب. أك إينتين إيفول خين إبكاكي: إيخون إيبى أوؤينى إممى: أكتيمون إمبى أويك إنتى أبؤنخ: إيطافئى إيبيسيت إيفول خين إتفى. أفتشى إزمو إن إخرى إنخيتك: إنجى نى فيلى تيرو إنتى إبكاهى: أووه نيك ساجى أف فوه شا أفريجس إنتى إيكومينى. شيرى ناك أوبى مارتيروس: شيرى بى إيف آنجيليستيس: شيرى بى آبوسطولوس: ماركوس بى ثيؤريموس. طوفه.. اوبى ثيؤريموس إن إيف آنجيليستيس: ماركوس بى آبوسطولوس: إنتيف كانين نوفى نان إيفول. *أفا ماركوس بي أبو سطولوس: أووه بي إيف إنجيليستيس: بي ميث ري خاني إمكافه: إنتى بي مونوجنيس إن نووتي. *آكئي آكئير أوو أويني إيرون: هيتين بيك إيف أن جيليون: أك إتسافون إم إفيوت نيم إبشيري: إم إفيوت نيم إبشيري: نيم بي إبنيفيما إثؤواب. *أك إينتين إيفول خين إيكاكي: إيخون إي بي أوو أويني لإممي: أكتيمون إمبي أويك إنتى إبؤنخ: إي طافئي إي بي سيت إيفول خين إتفي. *أفتشي إسمو إن إخري إنخيتيك: إنجي ني فيلي تيرو إنتى إبكاهي: أووه نيك ساجي أف فوه شا أفريجس إنتى إيكوميني. *شيري ناك أوبي مارتيروس: شيري بي إيف إنجيليستيس: شيري بي أبوسطولوس: آفا ماركوس بي ثيؤريموس. *طوبه..: أوبي ثيؤريموس إن إف أنجيلستيس: أفا ماركوس بي أبوسطولوس: إنتيف..",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-159-Doxology-Mari-Morkos_Markos-Pi.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-062",
+   "order": 61,
+   "title_ar": "ذكصولوجية الشماس استفانوس",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "* الشهيد المكرم الذى لربنا يسوع المسيح القديس استفانوس الذى تأويله الإكليل. * الذى كشف له الله أسرار عظيمة واستار وجهه مثل وجه ملاك. * الذى رأى السموات مفتوحة وربنا يسوع عن يمين أبيه والذين يرجمونه كان يطلب عن خلاصهم. * صارخًا قائلًا يا ربي يسوع المسيح اقبل روحى إليك ولا تحسب هذه الخطية على هؤلاء الناس. * لأنهم لا يدرون ماذا يصنعون من أجل عمى قلوبهم يا رب لا تبكتهم. * أكمل سعيه ومات على الحق ولبس إكليل الشهادة غير المضمحل. * السلام لك أيها المجاهد الذى لربنا يسوع المسيح القديس استفانوس الذى تأويله الإكليل * أطلب ... يا رئيس الشمامسة المبارك استفانوس الشهيد الأول ليغفر.",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-162-Doxology-St-Estifanos_Fi-Ettaiot.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-063",
+   "order": 62,
+   "title_ar": "ذكصولوجية الشماس استفانوس",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": "للقديس العظيم استفانوس رئيس الشمامسة وأول الشهداء",
+   "text_ar": "الشهيد المكرم الذي لربنا يسوع المسيح القديس إسطفانوس الذي تأويله الأكليل الذي كشف له الله أسرار عظيمة وإستنار وجهه مثل وجه ملاك الذي رأي السموات مفتوح و ربنا يسوع عن يمين أبيه والذين يرجمونه كان يطلب عن خلاصهم صارخًا قائلًا يا ربي يسوع المسيح إقبل روحي إليك ولا تحسب هذه الخطية على هؤلاء الناس لأنهم لا يدرون ماذا يصنعون من أجل عمي قلوبهم يا رب لا تبكتهم أكمل سعيه ومات على الحق ولبس إكليل الشهادة غير المضمحل السلام لك أيها المجاهد الذي لربنا يسوع المسيح القديس إسطفانوس الذي تأويله الإكليل أطلب.. يا رئيس الشمامسة المبارك إسطفانوس الشهيد الأول ليغفر",
+   "text_coptic_arabic": "في إتطايوت إم مارتيروس: إنتى بين شويس إيسوس بخرستوس: في إثؤواب استيفانوس:إيتى بيف أوؤهيم بى بى إكلوم. في إيطا إفنوتى تشورب إيروف: إنهان نيشتى إم ميستيريون: آفتشييؤ أوينى إنجى بيفهو: إم إف ريتى إم إبهو إنؤ آنجيلوس. في إيطاف ناف إى نيفيؤوى إفؤين:أووه باشويس ايسوس سا أوينام إم بيف يوت: نى إيطاف هيؤنى إيجوف:ناف طوفه إن سا إبوؤجاى. إفؤش إيفول إفجو إمموس: جى باشويس إيسوس بخرستوس: شيب با إبنيفما إيروك: إمبيريب باى فوفى إيناى رومى. جى إنسيسؤون إن إهلى آن: خين نى إيتو إيرى إمموؤ: إتفى بى ثوم إنتى بوهيت: آإبشويس أمبير سوهى إمموؤ. بيف إذرموس أفجو كف إيفول: أووه أفمو إيجين تى ميثمى: أفئيس فورين إمبى إكلوم إن آتلوم: إنتى تى ميت مارتيروس. شيرى ناك أوبى آثليتيس: إنتى بين شويس. إيسوس بخرستوس: في إثؤواب إستيفانوس:إيتى بيف أوؤهيم بى بى إكلوم. طوفه.: أوبى أرشى ذياكون إت إزماروؤت: إستيفانوس بى شورب إممارتيروس: إنتيف.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-162-Doxology-St-Estifanos_Fi-Ettaiot.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-064",
+   "order": 63,
+   "title_ar": "ذكصولوجية مار جرجس الروماني",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "* سبع سنين أكملها القديس جؤرجيوس وال 70 ملكًا منافقين يحكمون عليه كل يوم. * ولم يقدروا أن يصلبوا أفكاره ولا إيمانه المستقيم ولا عظم محبته في الملك المسيح. * وكان يرتل مع داود قائلًا أحاط بى جميع الأمم ولكن باسم يسوع إلهى انتقمت منهم . * عظيمة هى كرامتك يا سيدى الملك جؤرجيوس المسيح يفرح معك في أورشليم السمائية. * السلام لك أيها الشهيد السلام للشجاع المجاهد السلام للابس الجهاد سيدى الملك جؤرجيوس. * أطلب أيها الشهيد المجاهد سيد الملك جؤرجيوس ليغفر ...",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-163-Doxology-St-Gerges_Chachf_Enromy.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-065",
+   "order": 64,
+   "title_ar": "ذكصولوجية مار جرجس الروماني",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": "للشهيد مار جرجس",
+   "text_ar": "سبع سنين أكملها القديس جاورجيوس وال 70 ملكًا منافقين يحكمون عليه كل يوم ولم يقدروا أن يميلوا أفكاره ولا إيمانخ المستقيم ولا عظم محبته في الملك المسيح وكان يرتل مع داود قائلًا: أحاط بي جميع الأمم لكن بإسم يسوع إلهي أنتقمت منهم عظيمة هي كرامتك يا سيدي الملك جاورجيوس المسيح يفرح معك في أورشليم السمائية السلام لك أيها الشهيد السلام للشجاع المجاهد السلام للابس الجهاد سيدي الملك جاورجيوس أطلب أيها الشهيد المجاهد سيدي الملك جاورجيوس ليغفر *سبع سنين أكملها القديس جيؤرجيوس وال 70 ملكًا منافقين يحكمون عليه كل يوم *ولم يقدروا أن يميلوا أفكارهم ولا إيمانه المستقيم ولا عظم محبته في الملك المسيح *وكان يرتل مع داود قائلًا أحاط بي جميع الأمم لكن بأسم يسوع إلهي أنتقمت منهم *عظيمة هي كرامتك يا سيدي الملك جيؤرجيوس المسيح يفرح معك في أورشليم السمائية *السلام لك أيها الشهيد السلام للشجاع المجاهد السلام للابس الجهاد سيدي الملك جيؤرجيوس *أطلب... ايها الشهيد المجاهد جيؤرجيوس ليغفر لنا خطايانا",
+   "text_coptic_arabic": "شاشف إنرومبى أفجوكو إيفول: إنجى في إثؤواب جيؤرجيوس: إيرى بى إشقى إنؤرو إن آنومس: إفتى هاب إيروف إممينى. إمبو إشفونه إمبيف لوجيسموس: اوذى بيف ناهتى إتسوتون: أوذى تيف نيشتى إن آغابى: إيخون إبؤروبى إخرستوس. ناف إيربسالين نيم دافيد: جى آفكوتى إيروى إنجى نى إثنوس تيرو: اللاخين إفران إن إيسوس بانوتى: آيتشى إمباتشى إم إبشيش نيموؤ. أونيشتى غاربي بيك طايو: أوباشويس إبؤرو جيؤرجيوس: إيرى بخرستوس راشى نيماك: خين ييروساليم إنتى إتفى. شيرى ناك اوبى مارتيروس: شيرى بى تشويج إن جينؤس: شيرى بى أثلوفوروس: باشويس إبؤرو جيؤرجيوس. طوفه..: أوبى أثلوفوروس إممارتيروس: باشويس إبؤرو جيؤرجيوس: إنتيف.. *شاشف إنرومبي أفجو كو إيفول: إنجي في إثؤواب جيؤرجيوس: إيري بي إشفي إنؤرو إن آنوموس: إفتي هاب إيروف إمميني. *إمبو إشفونه إمبيف لوجيسموس: أوذي بيف نلهتي إتسوتون: أو ذي تيف نيشتي إن آغابي:إيخوون إيرؤو بي إخرستوس. *ناف إيربسالين نيم دافيد: جي أفكوتي إيروي إنجي تيرو: اللآخين إفران إن إيسوس بانوتي: أي إيتشي إمباتشي إم إبشيش نيمؤو. *اونيشتي غار بي بيك تايو: أو باشويس إبؤرو جيؤرجيوس: إيري بخرستوس راشي ني ماك: خين بيروساليم إنتى إتفى. *شيري ناك أوبي مارتيروس: شيري بي تشويج إن جينئوس: شيري بي أثلوفوروس: باشويس إبؤرو جيؤرجيوس. *طوبه..: أوبي أثلوفوروس إممارتيروس: باشويس إبؤرو جيئورجيوس: إنتيف..",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-163-Doxology-St-Gerges_Chachf_Enromy.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-066",
+   "order": 65,
+   "title_ar": "ذكصولوجية انبا ابرام",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": "للقديس الأنبا إبرام (أسقف الفيوم والجيزة)",
+   "text_ar": "المصباح المنر في الفيوم وكل مصر من أجل عجائبه وآياته ومحبته للمسيح ذو الإكليل الجوهر صديق السواح والأبرار والأنبياء الذي تبع سيدنا المسيح هو الأنبا إبرام أسقف الفيوم الراعي الحقيقي معلم الفضائل داود أعلمنا بالحقيقة أنه طوبي للذي يتفهم في أمر المسكين والفقير والله يخلصه مثل أبونا إبراهيم أبو إسحق ويعقوب أحببت الرحمة وأكملت الوصايا تعودت الشهادة للحق وتعودت الأكل مع الفقراء باتضاع عظيم أحببت رعيتك محبوا الأرضيات بحثوا عن أبنية جديدة لكنك بنيت في السماء أبنية سمائية كم هي عجائبك شفيت المرضي وتنبأت بالعظائم وأخرجت الشياطين صرت لنا قدوة بسيرتك الطاهرة بالمحبة والرحمة والشهادة للحق أطلب من الرب عنا يا أبانا القديس الأنبا إبرام أسقف الفيوم ليغفر لنا خطايانا ذكصولوجية أنبا تكلا هيمانوت",
+   "text_coptic_arabic": "بي خيبس إت إر أى أوينى: خين إفيوم نيم كيمى تيرس: إثفى نيف إشفيرى نيم نيف مينى: نيم بيف مى إم بخرستوس. فابى إكلوم إممار غاريتيس: بى إشفير إن نى أنا خوريتيس: نيم نى إثمى نيم نى إبروفيتيس: فيئيتاف موشى إنسا بين ريسبوتيس. إنثوف بى آفا آبرآم: بى إبيسكوبوس إنتى إفيوم: بى مان إسوؤ إنتا إفمى: بى ساخ إنتى نى أريتى. دافيد أفتامون خين أو ميثمى: جى أوؤنى أتف إم في إثناكاتى: إجين أوجوب نيم اوهيكى: أووه أفى تاهميف إنجى إفنوتى. إم إفريتى إم بينيوت أفرآم: إفيوت إن إيسآك نيم ياكوب: أك مينرى تى ميثنائيت: أووه أكجوك إيفول إن نى إنتولى. شك إرميثرى إنتى ميثمى: شاك أو أوم نيم نى هيكى: خين أونيشتى إن ثيفيوأك مينرىإن نيك إسوؤنىإثمىإن ناإبكاهى: أفكوتىإنساهان جين كوت إم فيرى: اللا أكوت خين نيفيؤوى:إن نى جين كوت إن انيفيوؤي. أؤ إرنى نيك إشفيرى: أك طالتشو إن نى إتشونى: أك إر إبروفيتيفين إن نى إشفيرى: نى ريمون أك هيتؤ إيفول. أكشوبى نان إن أوتيبوس: خين بيك جين موشى إتوميثنا إيت: نيم تى ميت ميثرى إن تى ميثمى. طوفه إم إبشويس إإهرى إيجون: بينيوت إثؤواب آفا ابرآم: بى إبيسكوبوس إنتى إفيوم: إنتيف كانين نوفى نان إيفول.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-018-St-Abraam-Doxologi.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-067",
+   "order": 66,
+   "title_ar": "ذكصولوجية أنبا تكلا هيمانوت",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "1- الروح المعزي: لما نزل من السماء: على الطوباوي: القديس تكلا هيمانوت 2- في اليوم الثالث: لميلاده المبارك: صرخ قائلًا: واحد هو الآب والإبن والروح القدس 3- ومنذ طفوليته إمتلأ: من الروح القدس: وملائكة السماء: كانت تظلل عليه 4- ميخائيل رئيس السمائيين: كائن معه كل حين: كما قال: داود في المزمور 5- والمسيح ظهر لك: وأعطاك سلطان: الربط والحل: كمثل رُسُله 6- وصرت رسولًا: مُختارًا ليسوع المسيح: رئيس كهنة للأحباش: وأبتً للرهبان 7- صار إسمك حلوٌ: في أفواهنا وأفواه الأحباش: بقولنا يا إله القديس: تكلا هيمانوت ترأف علينا 8- إطلب من الرب عن: يا رسول الأحباش: القديس تكلا هيمانوت: ويغفر لنا خطايانا 1- الروح المعزي على الطوباوي 2- في اليوم الثالث صرخ قائلًا 3- ومنذ طفوليته إمتلأ وملائكة السماء 4- ميخائيل رئيس السمائيين كما قال 5- والمسيح ظهر لك الربط والحل 6- وصرت رسولًا رئيس كهنة للأحباش 7- صار إسمك حلوٌ بقولنا يا إله القديس 8- إطلب من الرب عن القديس تكلا هيمانوت 1- بي إبنفما إم باراكليتون: إيتاف إي إبيسيت إفولخين إتفيه: إي جين إفيوت بيماكاريوس: بي آجيوس تكلا هيمانوت 2- خين بي إهووف إم ماه شومت: إنتى بيف جين ميسي إت إسمارووت: ايف أوش إيفول جي أوواي بي: إف أوت نيم إبشيري نيم بي إبنفما إف أوواب 3- أوويب إيجين بيف ميت آلو: آفموه إفول خين بى ابنفما إفؤوواب: أوه ني آنجيلوس إنتيه إتفيه: ناف إرخيفي إيه إهري إجوف 4- ميخائيل إب أرخون إن نا نيفيئوي: إيفكي نيماف إنسيو نيفين: كاتا إفريتي إتافجوس: إنجي دافيد خين بي إبسالموس 5- آبيخريستوس أوونه ناك ايفول: أووه أفتيناك إم بيرشيشي: بيسونه نيم بي فول إفول: إمفريتي إن نيف آبوستولوس 6- آكشوبي إنوو ابوستولوس: إفسوتب إن إيسوس بيخريستوس: آرشي إريوس إن ني إيثا أوش: إفيوت إنتيه نيموناخوس 7- إفهولج إنجي بيكران آفشوبي: خين نينرون نيم بيريم إفافش: جى فتي إمببي آجيوس: تكلا هيمانوت شين خيت خارون 8- توفه إم ابشويس إي إهري إيجون: بي أبوستولوس إيف افش: بي آجيوس تكلا هيمانوت: إنتيفكي نين نوفي نان إيفول. الصلوات أثناء وبعد ختام الذكسولوجيات",
+   "text_coptic_arabic": "1- بي إبنفما إم باراكليتون: إيتاف إي إبيسيت إفولخين إتفيه: إي جين إفيوت بيماكاريوس: بي آجيوس تكلا هيمانوت 2- خين بي إهووف إم ماه شومت: إنتى بيف جين ميسي إت إسمارووت: ايف أوش إيفول جي أوواي بي: إف أوت نيم إبشيري نيم بي إبنفما إف أوواب 3- أوويب إيجين بيف ميت آلو: آفموه إفول خين بى ابنفما إفؤوواب: أوه ني آنجيلوس إنتيه إتفيه: ناف إرخيفي إيه إهري إجوف 4- ميخائيل إب أرخون إن نا نيفيئوي: إيفكي نيماف إنسيو نيفين: كاتا إفريتي إتافجوس: إنجي دافيد خين بي إبسالموس 5- آبيخريستوس أوونه ناك ايفول: أووه أفتيناك إم بيرشيشي: بيسونه نيم بي فول إفول: إمفريتي إن نيف آبوستولوس 6- آكشوبي إنوو ابوستولوس: إفسوتب إن إيسوس بيخريستوس: آرشي إريوس إن ني إيثا أوش: إفيوت إنتيه نيموناخوس 7- إفهولج إنجي بيكران آفشوبي: خين نينرون نيم بيريم إفافش: جى فتي إمببي آجيوس: تكلا هيمانوت شين خيت خارون 8- توفه إم ابشويس إي إهري إيجون: بي أبوستولوس إيف افش: بي آجيوس تكلا هيمانوت: إنتيفكي نين نوفي نان إيفول.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-019-St-Thekla-Himanoc-Doxology.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-068",
+   "order": 67,
+   "title_ar": "ذكصولوجية الأربعة والعشرين قسيسًا",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "+ عظيمة هي كرامة القديسين الغير المتجسدين كهنة الحق الاربعة و العشرين قسيساً . + من اجل انهم قريبون من الله وكائنون امام كرسيه يسبحونه بلا فتور النهار والليل . + جالسين على اربعة و عشرين كرسياً واكاليل على رؤوسهم . وجامات ذهب بأيديهم مملوءةً بخوراً مختاراً . + الذي هو صلوات القديسين الذين على الأرض . يقدمونها الى الحمل الحقيقي . + الذين يُظهِرون أسمائهم وهم كائنون على الأرض يطلبون من الرب عنهم من أجل أنهم قريبون من الله . + إشفعوا فينا يا كهنة الحق ال24 قسيساً . ليغفر لنا خطايانا . ذكصولوجيه القديسه مريم",
+   "text_coptic_arabic": "+ اونيشتي غار بي بي تايو : انتي ني اثؤواب ان لسوماتوس : ني اوييب انتي تي ميثمي : بي جوت افتو امبريسفيتيروس . + اثفي جي سي خونت ايخون اي افنوتي : اووه افشي ناهرين بيف ثرونوس: افهوس ايروف خين اوميت اثمونك : امبي ايهوؤو نيم بي ايجوره . + افهيمسي هيجين جوت افتو ان اثرونوس : ايري هان اكلوم هيجين نو افيؤوي :ايري هان في الي انوب خين نوجيج : افميه ان استوي نوفي افسوتب . + ايتي ناي ني نيبروسيفشي : انتي ني اجيوس ايت هيجين بي كاهي كاف ايربروسكينين امؤو : ايخون شا بي هييب اممي . + ني اثنا اوؤونه ان اوران ايفول : ايتي ايفشوب هيجين بي كاهي :سينا توبه ام ابشويس اي اهري ايجؤواي افنوتي . + اريب ريسفافين : ني اوييب انتي تي ميثمي : بي جوت افتو امبريسفيتروس: انتيف . . .",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/doxology-24-priests.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-069",
+   "order": 68,
+   "title_ar": "الصلوات أثناء وبعد ختام الذكسولوجيات",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "اللهم إرحمنا / افنوتى ناينان",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-020-Doxologies-Conclusion.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-070",
+   "order": 69,
+   "title_ar": "اللهم ارحمنا",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "وننتظر قيامة الأموات وحياة الدهر الآتي آمين اللهم إرحمنا قرر لنا رحمة تراءف علينا و اسمعنا وباركنا وإحفظنا وأعنا وإرفع غضبك عنا وإفتقدنا بخلاصك وإغفر لنا خطايانا",
+   "text_coptic_arabic": "تين جوشت إيقول خا إتهي إن تي آناسطاسيس إنتي ني إيريقموؤوت نيم بي اونخ إنتي بي إيئون إسنيو آمين افنوتى ناى نان. ثى شو ناى إيرون إزمو إيرون آريه إيرون آريفوئثين إيرون. أولى إمبيك جونت إيفول هارون. جيمبين شينى خين بيك أوجاى أووه كانين نوفى نان إيفول.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-021-Efnooty-Nainan.html",
+   "speaker_confidence": "inferred",
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+  },
+  {
+   "id": "bakour-071",
+   "order": 70,
+   "title_ar": "اللهم ارحمنا",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "آمين يا رب إرحم 3 مرات اللهم ارحمنا، قرر لنا رحمة تراءف علينا. واسمعنا. وباركنا واحفظنا وأعنا. وارفع غضبك عنا، وافتقدنا بخلاصكَ، واغفر لنا خطايانا. طلبه الصوم الكبير و صوم يونان",
+   "text_coptic_arabic": "آمين كيريى إليسون 3 مرات",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-021-Efnooty-Nainan.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-072",
+   "order": 71,
+   "title_ar": "أوشية الإنجيل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "وبعد ذلك يقول الكاهن",
+   "text_ar": "صل",
+   "text_coptic_arabic": "إشليل",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-023-Oushiat-Al-Engeel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-073",
+   "order": 72,
+   "title_ar": "أوشية الإنجيل",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "للصلاة قفوا",
+   "text_coptic_arabic": "إيبى إبروس إفكى إستاثيتى",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-023-Oushiat-Al-Engeel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-074",
+   "order": 73,
+   "title_ar": "أوشية الإنجيل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يرشم الكاهن الشعب ويقول",
+   "text_ar": "السلام للكل",
+   "text_coptic_arabic": "إيرينى باسي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-023-Oushiat-Al-Engeel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-075",
+   "order": 74,
+   "title_ar": "أوشية الإنجيل",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "ولروحك أيضًا",
+   "text_coptic_arabic": "كى تو إبنيفما تى سو",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-023-Oushiat-Al-Engeel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-076",
+   "order": 75,
+   "title_ar": "أوشية الإنجيل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن ووجهه للشرق ممسكا بالمجمرة في يمينه",
+   "text_ar": "أيها السيد الرب يسوع المسيح إلهنا الذي قال لتلاميذه القديسين المكرمين و رسله الطهار إن أنبياء وأبرارًا كثيرين إشتهوا أن يروا ما أنتم ترون ولم يروا و أن يسمعوا ما أنتم تسمعون و لم يسمعوا أما أنتم فطوبي لأعينكم لأنها تبصر ولآذانكم لأنها تسمع فلنستحق أن نسمع و نعمل باناجيلك المقدسة بطلبات قديسيك",
+   "text_coptic_arabic": "إفنيب إبشويس إيسوس بى إخرستوس بيننوتى فيئيتاف جوس إننيف آجيوس إتطايوت إم ماثيتيس أووه إن أبوسطولوس إثؤواب جى هان ميش إم إبروفيتيس نيم هان إثمى أفئير ابيثيمين إيناف إينيئيتيتين ناف إيروؤو أووه إمبو ناف أووه إيسوتيم إينيئتيتين سوتيم إيروؤو أووه إمبو سوتيم إنثوتين ذى أؤو نياتو إننيتين فال جي سيناف نيم نيتين ماشج جي سيسوتيم مارين إيرإب إم إبشا إن سوتيم أووه إى إيرى إن نيك إف أنجيليون إثؤواب خين طفه إنتى نى إثؤواب إنتاك.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-023-Oushiat-Al-Engeel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-077",
+   "order": 76,
+   "title_ar": "أوشية الإنجيل",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "صلوا من أجل الإنجيل المقدس",
+   "text_coptic_arabic": "إبروس إف إكساستى إيبرتو أجيو إف أنجيليو.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-023-Oushiat-Al-Engeel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-078",
+   "order": 77,
+   "title_ar": "أوشية الإنجيل",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-023-Oushiat-Al-Engeel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-079",
+   "order": 78,
+   "title_ar": "أوشية الإنجيل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "أذكر أيضًا يا سيدنا كل الذين أمرونا أن نذكرهم في تضرعاتنا وطلباتنا التي نرفعها إليك أيها الرب إلهنا الذين سبقوا فرقدوا نيحهم المرضي إشفيهم لأنك انت هو حياتنا كلنا و خلاصنا كلنا ورجاؤنا كلنا وشفاؤنا كلنا وقيامتنا كلنا وانت الذي نرسل لك إلى فوق المجد والإكرام والسجود مع أبيك الصالح و الروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور آمين أيها السيد الرب يسوع المسيح إلهنا الذي خاطب تلاميذه القديسين المكرمين ورسله الأطهار قائلًا: \"إن أنبياء وأبرارًا كثيرين اشتهوا أن يروا ما أنتم ترون ولم يروا ويسمعوا ما أنتم تسمعون ولم يسمعوا، فأما انتم فطوبى لأعينكم لأنها تبصر، ولآذانكم لأنها تسمع\". فلنستحق أن نسمع ونعمل بأناجيلك المقدسة بِطلبات قديسيك صلوا من أجل الإنجيل المقدس اذكر أيضًا يا سيدنا كل الذين أمرونا أن نذكرهم في تضرعاتنا وطلباتنا التي نصعدها إليك أيها الرب إلهنا الذين سبقوا فرقدوا نيحهم المرضى اشفهم لأنك أنت حياتنا كلنا وخلاصنا كلنا ورجاؤنا كلنا وشفاؤنا كلنا وقيامتنا كلنا وأنت الذي نرسل لك إلى فوق المجد والإكرام والسجود مع أبيك الصالح والروح القدس المحيي المساوي لك الآن وكل أوان إلخ. مقدمة الإنجيل",
+   "text_coptic_arabic": "آرى إفمفيئى ذى اون بين نيب ان أؤون نيفين إيتاف هو نهين نان ائر بوميفئى خين نين تيهو نيم نين طفه إيتين إيرى إمموؤو إى إبشوى هازوك إبشويس بيننوتى. نيئتاف إير شورب إن إنكوت ما إمطون نؤو نى إتشونى ما تالتشوؤ. جى إنثوك غار بي بين أونخ تيرو نيم بين أوجاى تيرو نيم تين هلبيس تيرو نيم بين طالتشو تيرو نيم تين أناستاسيس تيرين. أووه إنثوك بى تين أو أورب ناك إى إبشوى إمبى أؤو نيم بى تايو نيم تى إبروس كينسيس نيم بيك يوت إن أغاثوس نيم بى إبنيفما إثؤواب إنريف تانخو أووه إن أوموسيوس نيماك تينو نيم إن سيو نيفين نى شا إينيه إنتى بى إينيه آمين.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-023-Oushiat-Al-Engeel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-080",
+   "order": 79,
+   "title_ar": "مقدمة الإنجيل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "قفوا بخوف الله لسماع الإنجيل المقدس",
+   "text_coptic_arabic": "إسطاثيتى ميتا فوفو ثيئو آكو سومين طو اجيو إيف آنجيليو",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-024-Mokademat-Al-Enjeel.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-081",
+   "order": 80,
+   "title_ar": "مقدمة الإنجيل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ويقول الكاهن",
+   "text_ar": "مبارك الآتي باسم رب القوات يا رب بارك الفصل من الإنجيل المقدس من ( ...... )",
+   "text_coptic_arabic": "إف إزمارؤوت إنجى فيئثنيو خين إفران إم إبشويس إنتى نى جوم كيريى إفلو جيصون إك طو كاطا (...)آجيو إيف آنجيليون طوآناغوسما.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-024-Mokademat-Al-Enjeel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-082",
+   "order": 81,
+   "title_ar": "مقدمة الإنجيل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ثم يعطى الكاهن الشريك البخور للإنجيل وهو يقول سرًا مع قارئ الإنجيل:",
+   "text_ar": "بدء الإنجيل المقدس من (متى) او من (مرقس) او (من لوقا) أو من (يوحنا) فصل من الإنجيل المقدس",
+   "text_coptic_arabic": "تي أرشي إم بي إيف آنجيليون إثؤواب (كاطا ماتثيئون) يي (كاطا ماركون) يي (كاطا لوكان) يي (كاطا يوأنن) آجيو إف آنجيليو طوآناغنوسما",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-024-Mokademat-Al-Enjeel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-083",
+   "order": 82,
+   "title_ar": "مقدمة الإنجيل",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "المجد لك يا رب الشماس: مبارك الآتى باسم الرب. ربنا والهنا ومخلصنا كلنا. ربنا يسوع المسيح ابن الله الحي. الذي له المجد الدائم...إلى الأبد. أمين. مرد الانجيل",
+   "text_coptic_arabic": "ذوكساسي كيريى",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-024-Mokademat-Al-Enjeel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-084",
+   "order": 83,
+   "title_ar": "أوشيه السلامة",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "صل",
+   "text_coptic_arabic": "إشليل",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
+   "speaker_confidence": "inferred",
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+  },
+  {
+   "id": "bakour-085",
+   "order": 84,
+   "title_ar": "أوشيه السلامة",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "للصلاة قفوا",
+   "text_coptic_arabic": "إيبى إبروس إفكى إسطاثيتى",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-086",
+   "order": 85,
+   "title_ar": "أوشيه السلامة",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "السلام للكل",
+   "text_coptic_arabic": "إيرينى باسى",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-087",
+   "order": 86,
+   "title_ar": "أوشيه السلامة",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "ولروحك أيضًا",
+   "text_coptic_arabic": "كيطو إبنيفماتى سو",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-088",
+   "order": 87,
+   "title_ar": "أوشيه السلامة",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "وأيضًا فلنسأل الله ضابط الكل أبا ربنا وإلهنا ومخلصنا يسوع المسيح نسأل ونطلب من صلاحك يا محب البشر أذكر يا رب سلام كنيستك الواحدة الوحيدة المقدسة الجامعة الرسولية",
+   "text_coptic_arabic": "بالين أون مارين تيهو إى إفنوتى بى بانطوكراطور إفيوت إم بين شويس أووه بيننوتى أووه بين سوتير إيسوس بى إخرستوس تين تيهو أووه تين طفه إنتيك ميت آغاثوس بى ماى رومى أرى أفميفئى إبشويس إنتى هيرينى إنتى تيك أوى إمما فتس إثؤواب إنكاثوليكى إن أبسطوليكي إن إككليسيا.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-089",
+   "order": 88,
+   "title_ar": "أوشيه السلامة",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "صلوا من أجل سلامة كنيسة الله الواحدة المقدسة الجامعة الرسولية الأرثوذكسية",
+   "text_coptic_arabic": "إبروس إف إكساستى إيبرتيس إيرينس تيس أجياس مونيس كاثوليكيس كى أبو سطو ليكيس أرثوذوكسو توثيئو إككليسياس.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-090",
+   "order": 89,
+   "title_ar": "أوشيه السلامة",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب ارحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-091",
+   "order": 90,
+   "title_ar": "أوشيه السلامة",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "هذه الكائنة من أقاصي المسكونة إلى أقصاها وأيضًا فلنسأل الله ضابط الكل أبا ربنا وإلهنا ومخلصنا يسوع المسيح. اذكر يا رب سلامة كنيستك الواحدة الوحيدة المقدسة الجامعة الرسولية. صلوا من أجل سلامة الواحدة المقدسة الجامعة الرسولية الأرثوذكسية كنيسة الله هذه الكائنة من أقاصي المسكونة إلى أقاصيها. كل الشعوب وكل القطعان. باركهم. السلامة التي من السموات انزلها على قلوبنا جميعًا. بل وسلامة هذا العمر أنعم بها علينا إنعامًا. الملك (الرئيس) والجند والرؤساء الوزراء والجموع وجيراننا ومداخلنا ومخارجنا، زَيِّنْهُم بكل سلام. يا ملك السلام، أعطنا سلامك، لان كل شيء قد أعطيتنا. اقتننا لك يا الله مخلصنا لأننا لا نعرفُ آخرَ سواك اسمُك القدوس هو الذي نقوله ولا يقوى علينا نحن عبيدك موت الخطية، ولا على كلِّ شعِبك. إوشيه الأباء",
+   "text_coptic_arabic": "ثاى إتشوب يسجين أفريجس إنتى إيكومينى شا أفريجس",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-092",
+   "order": 91,
+   "title_ar": "أوشية الآباء",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "أوشيه الآباء",
+   "text_ar": "أذكر يا رب بطريركنا الآب المركم رئيس الكهنة البابا الأنبا (..)",
+   "text_coptic_arabic": "أرى أفميفئى إبشويس إم بين بطريارشيس إنيوت إتطايوت إن أرشى إيرفس بابا آفا (.....)",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-093",
+   "order": 92,
+   "title_ar": "أوشية الآباء",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "صلوا من أجل رئيس كهنتنا البابا الأنبا (...) بابا وبطريرك ورئيس أساقفة المدينة العظمي الأسكندرية وسائر أساقفتنا الأرثوذكسيين",
+   "text_coptic_arabic": "إبروس إفغ إكساستى إيبيرتو أرشى إيريئوس إيمون باب آفا (.....) بابا كى باتريارخو كى أرشى إبيسكبو تيس ميغالو بوليئوسكى تون أرثوذكسون إيمون إبيسكوبون.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-094",
+   "order": 93,
+   "title_ar": "أوشية الآباء",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب ارحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-095",
+   "order": 94,
+   "title_ar": "أوشية الآباء",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "حفظًا إحفظه لنا سنين كثيرة وأزمنة سالمة وأيضا فلنسأل الله ضابط الكل، أبا ربنا وإلهنا ومخلصنا يسوع المسيح. اذكر يا رب بطريركنا الأب المكرم رئيس الكهنة البابا المعظم أنبا (فلانًا). صلوا من أجل رئيس كهنتنا البابا أنبا (فلانًا) بابا وبطريرك ورئيس أساقفة مدينة الإسكندرية العُظمي وشريكه في الخدمة الرسولية أبينا الأسقف المكرم أنبا (فلان)، وسائر أساقفتنا الأرثوذكسيين. حفظًا احفظهم لنا سنين كثيرة وأزمنة سلامية. مكملين رئاسة الكهنوت المقدسة التي ائتمنتهم عليها من قبلك، كإرادتك المقدسة الطوباوية. مفصلا كلمة الحق باستقامة، راعيا شعبك بطهارة وبر. وجميع الأساقفة الأرثوذكسيين، والقمامصة والقسوس والشمامسة، وكل امتلاء كنيستك الواحدة الوحيدة المقدسة الجامعة الرسولية. أنعم عليهم وعلينا بالسلام والعافية في كل موضع. وصلواتهم التي يقدمونها عنا، وعن كل شعبك وصلواتنا نحن أيضًا عنهم. اقبلها إليك علي مذبحك المقدس الناطق السمائي رائحة بخور. فسائر أعدائهم الذين يرون والذين لا يرون، اسحقهم وأذلهم تحت أرجلهم سريعا. وأما هم فاحفظهم في سلام وعدل في كنيستك المقدسة. آوشيه الموضع",
+   "text_coptic_arabic": "خين أو آريه إيروف نان إن هان ميش إنرومبى نيم هانسيو إنهرينى كون.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-096",
+   "order": 95,
+   "title_ar": "أوشية الموضع",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "inherited",
+   "rubric_ar": "أوشيه الموضع",
+   "text_ar": "أذكر يارب خلاص هذا الموضع المقدس الذي لك وكل المواضع وكل أديرة آبائنا الأرثوذكسيين",
+   "text_coptic_arabic": "أرى إفميفئى إبشويس إن إتسوتيريا إمباى توبوس إثؤواب إنتاك فاى نيم توبوس نيفين نيم مونا ستيريون نيفين إنتى نين يوتى إن أورثوذكسوس",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-022-Khalas-Al-Mawde3.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-097",
+   "order": 96,
+   "title_ar": "أوشية الموضع",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "صلوا من اجل خلاص العالم ومدينتنا (1) هذه وسائر المدن والأقاليم و الجزائر والأديرة",
+   "text_coptic_arabic": "إبروس إف إكساستى إيبرتيس سوتيرياس طو كوزمو كى تيس بوليئوس إيمون طافتيس كى باسون بوليئون كى طون خورون كى نيسون كى موناستيريون.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-022-Khalas-Al-Mawde3.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-098",
+   "order": 97,
+   "title_ar": "أوشية الموضع",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب أرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-022-Khalas-Al-Mawde3.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-099",
+   "order": 98,
+   "title_ar": "أوشية الموضع",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يكمل الكاهن",
+   "text_ar": "وكل مدينة وكل كورة والقري وكل زينتها ونجنا كلنا من الغلاء والوباء والزلازل والغرق والحريق و سبي البربر ومن سيف الغريب ومن قيام الهراطقة",
+   "text_coptic_arabic": "نيم بولس نيفين نيم خورا نيفين نيم نى تيمى نيم بو سولسيل تيرف أووه ناهمين تيرين إيفول ها أو إهفون نيم او مونيم أو منمين نيم أو كاطا بونتسموس نيم او إكروم نيم أو إخمالوسيا إنتى هان فرفاروس نيم إيفول ها إتسيفى إنتى بى شيممو نيم إيفول ها إيجين طنف إى إبشوى إنتى هان هيريتيكوس.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-022-Khalas-Al-Mawde3.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-100",
+   "order": 99,
+   "title_ar": "أوشية الموضع",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم مجمع القديسين",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-022-Khalas-Al-Mawde3.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-101",
+   "order": 100,
+   "title_ar": "أوشية المياه",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "اطلبوا عن صعود مياه الأنهار في هذه السنة لكي يباركها المسيح إلهنا ويصعدها كمقدارها ويفرح وجه الأرض ويعولنا نحن البشر ويعطي النجاة للبهائم، ويغفر لنا خطايانا. يا رب ارحم(3) أوشية الزروع",
+   "text_coptic_arabic": "طوفه ايجين اب جين موشى أى ابشوى انتى نى يارؤو أم موؤو خين تاى رومبى ثاى هينا انتى بى اخرستوس بيننوتى ازمو ايروؤو انتيف اينو ائبشوى كاطانوشى انتيفتى أم إبؤونوف ام ابهو ام ابكاهى انتيف شانو شتين خانيشيرى انتى نى رومى انتيفتى ام افنوهيم ان نيتيفنوؤوى، انتيف كانين نوفى نان إيفول كيريه إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-029-Oosheat-Al-Meiah.html",
+   "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-102",
+   "order": 101,
+   "title_ar": "أوشية الأهوية والثمار",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "ومن 11 بابه إلى 11 طوبه تقال اوشية الأهوية والثمار:",
+   "text_ar": "تفضل يا رب أهوية السماء وثمرات الأرض في هذه السنة باركها",
+   "text_coptic_arabic": "آري كاطاسكين إبشويس ني آإيرإنتي إتفي نيم ني كاربوس إنتي إبكاهي خين تاي رومبي ثاي إزمو إيروؤو.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-103",
+   "order": 102,
+   "title_ar": "أوشية الأهوية والثمار",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشماس:",
+   "text_ar": "أطلبوا عن أهوية السماء وثمرات الأرض والشجر والكروم وكل شجرة مثمرة في كل المسكونة لكي يباركها المسيح إلهنا و يكملها سالمة بغير آفة و يغفر لنا خطايانا",
+   "text_coptic_arabic": "طقه إيجين ني آإيرإنتي إتفي نيم ني كاربوس إنتي إبكاهي نيم فاي إششين نيم فاني ما إن ألولي نيم إششين نيقين إنريفتي كاربوس إيتخين تي أى كومبني تيرس هينا إنتي بي إخرستوس بين نوتي إزمو إيروؤو إنتيف جوك إيقول خين أو هيريني أتشني إمكاه إنتيف كانين نوفي نان إيقول",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-104",
+   "order": 103,
+   "title_ar": "أوشية الأهوية والثمار",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب:",
+   "text_ar": "يا رب إرحم (3 مرات)",
+   "text_coptic_arabic": "كيريي إليسون (3 مرات)",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-105",
+   "order": 104,
+   "title_ar": "أوشية الأهوية والثمار",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "وفي كل أوشية من هذه الثلاث يكمل الكاهن قائلًا:",
+   "text_ar": "أصعدها كمقدارها كنعمتك فرح وجه الأرض ليرو حرثها ولتكثر أثمارها أعدها للزرع والحصاد ودبر حياتنا كما يليق بارك أكليل السنة بصلاحك من أجل فقراء شعبك من أجل الأرملة واليتيم و الغريب والضيق ومن أجل كلنا نحن الذين نرجوك ونطلب إسمك القدوس لن أعين الكل تترجاك لأنك انت الذي تعطيهم طعامهم في حين حسن إصنع معنا حسب صلاحك يا معطيًا طعامًا لكل جسد إملأ قلوبنا فرحًا و نعيمًا لكي نحن أيضًا إذ يكون لنا الكفاف في كل شيء كل حين نزداد في كل عمل صالح",
+   "text_coptic_arabic": "أنيتو إإبشوى كاطانوشي كاطافي إيتي فوك إتئهموتز ما إبؤونوف إم إبهو إم إبكاهي ماروثيخي إنجي نيف إثلوم مارو آشاي إنجي نيف اوطاه. سيف ططف إي او إجروج نيم أو أوسخ أووه إريئيكومومين إم بين جين أونخ كاطابيتير نوفري إزمو إي بي إكلوم إنتي تي رومبي هيتين تيك ميت إخرستوس إثقي ني هيكي إنتي بيك لاؤس إتقي تيشيرا نيم بي اورفانوس نيم بي شيممونيم بي ريم إنجويلي نيم إثقيتين تيرين خانئيت إيرهيلبيس إيروك اووه اتطقه إم بيكران إثؤواب جي نين قال إن اؤون نيقين سي إيرهيلبيس إيروك جي إنثوك إت تي إنطو إخري نوؤوخين أوسيو إينانيف. إريئوي نيمان كاطاتيك ميت آغاثوس. في إتتي إخري إن ساركس نيقين. موه إن نينهيت إن راشي نيم أوأونوف هينا أنون هون إري إفروشي إنتو تين خين هوف نيقين إنسيو نيقين إنتين إير هوؤوخين هوف نيقين إن آغاثون.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-106",
+   "order": 105,
+   "title_ar": "أوشية الأهوية والثمار",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب:",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريي إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-107",
+   "order": 106,
+   "title_ar": "أوشية الأهوية والثمار",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "ومن 11 طوبه إلى 11 بؤونه تقال أوشية الأهوية والثمار",
+   "text_ar": "تفضل يا رب أهوية السماء وثمرات الأرض في هذه السنة باركها",
+   "text_coptic_arabic": "أرى كاطاكسين إبشويس ني آإير إنتى إتفى نيم كربوس إنتى إبكاهى خين تاى رومبى ثاى زمو إيروؤو.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-108",
+   "order": 107,
+   "title_ar": "أوشية الأهوية والثمار",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "أطلبوا عن أهوية السماء وثمرات الأرض والشجر والكروم وكل شجرة مثمرة في كل المسكونة لكي يباركها المسيح إلهنا و يكملها سالمة بغير آفة و يغفر لنا خطايانا",
+   "text_coptic_arabic": "طفه إيجين آإير إنتى إتفى نيم كربوس إنتى إبكاهى نيم فانى إششين نيم فانى ما إن ألوى نيم إششين نيفين إنريفتى كاربوس إيتخين تى إى كومينى تيرس. هينا إنتى بى إخرستوس بننوتى إزمو إيروؤو إنتيف جوكو إيفول خين او هيريني آتشنى إمكاه إنتيف كانين نوفى نان إيفول.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-109",
+   "order": 108,
+   "title_ar": "أوشية الأهوية والثمار",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم (3 مرات)",
+   "text_coptic_arabic": "كيريى إليسون (3 مرات)",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-110",
+   "order": 109,
+   "title_ar": "أوشية الأهوية والثمار",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "وفي كل اوشية من هذه الثلاث يكمل الكاهن قائلًا:",
+   "text_ar": "أصعدها كمقدارها كنعمتك فرح وجه الأرض ليرو حرثها ولتكثر أثمارها أعدها للزرع والحصاد ودبر حياتنا كما يليق بارك أكليل السنة بصلاحك من أجل فقراء شعبك من أجل الأرملة واليتيم و الغريب والضيق ومن أجل كلنا نحن الذين نرجوك ونطلب إسمك القدوس لأن أعين الكل تترجاك لأنك انت الذي تعطيهم طعامهم في حين حسن إصنع معنا حسب صلاحك يا معطيًا طعامًا لكل جسد إملأ قلوبنا فرحًا و نعيمًا لكي نحن أيضًا إذ يكون لنا الكفاف في كل شيء كل حين نزداد في كل عمل صالح",
+   "text_coptic_arabic": "أنيتوى إى إبشوى كاطا نوشى كاطا في إيتى فوك إنئهموت ما إبؤونوف إم إبهو إم إبكاهى مارو ثيخى إنجى نيف إثلوم مارو آشاى إنجى نيف أوطاه. سيف طوطف إى أو إجروج نيم أو أوسخ أووه أريئكو نومين إم بين جين أونخ كاطابيتر نوفرى. إزمو إى بى إكلوم إنتى تى رومبى هيتين تيك ميت إخرستوس إثفى نى هيكى إنتى بيك لاؤس إثفى تى شيرا نيم بى أورفانوس نيم بى شيممو نيم بى ريم إنجويلى نيم إثفيتين تيرين خانيئيت إير هيلبيس إيروك أووه إتطفه إم بيكران إثؤواب. جى نين فال إن أؤون نيفين سى إير هيليبس إيروك جى إنثوك إت تى إنطو إخرى نوؤوخين أوسيو إينانيف. إريئوى نيمان كاطاتيك ميت أغاثوس. فيئيت تى إخرى إن ساركس نيفين. موه إن نينهيت إن راشى نيم أوأو نوف هينا آنون هون إرى إفروشى إنتوتين خين هوب نيفين إنسيو نيفين إنتين إيرو هوؤو هين هوب نيفين إن أغاثون.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-111",
+   "order": 110,
+   "title_ar": "أوشية الأهوية والثمار",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب ارحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-112",
+   "order": 111,
+   "title_ar": "أوشية الاجتماعات",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "ثم يقول الكاهن أوشية الاجتماعات",
+   "text_ar": "وأيضًا فلنسأل الله ضابط الكل أبا ربنا وإلهنا ومخلصنا يسوع المسيح نسأل ونطلب من صلاحك يا محب البشر أذكر يا رب اجتماعاتنا",
+   "text_coptic_arabic": "بالين أونم مارين تيهو إى إفنوتى بى بانطوكرارطور إفيوت إم بين شويس أووه بيننوتى أووه بين سوتير إيسوس بى إخرستوس تين تيهو أووه تين طفه إنتيك ميت آغاثوس بى ماى رومى آرى إفميفئى إبشويس إن نين جين ثؤوتى.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-032-Usheiat-Al-Egtema3at.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-113",
+   "order": 112,
+   "title_ar": "أوشية الاجتماعات",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ثم يلتفت إلى الغرب ويرشم الشعب بمثال الصليب بدرج البخور ويقول:",
+   "text_ar": "باركها",
+   "text_coptic_arabic": "إزمو إيروؤو",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-032-Usheiat-Al-Egtema3at.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-114",
+   "order": 113,
+   "title_ar": "أوشية الاجتماعات",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "صلوا من أجل هذه الكنيسة المقدسة وإجتماعتنا",
+   "text_coptic_arabic": "إبروس إفئكساستى إيبيرتيس آجياس إككليسياس تافتيس كى تون ثين إليفسيون إيمون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-032-Usheiat-Al-Egtema3at.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-115",
+   "order": 114,
+   "title_ar": "أوشية الاجتماعات",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "يا رب إرحم",
+   "text_coptic_arabic": "كيريى إليسون",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-032-Usheiat-Al-Egtema3at.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-116",
+   "order": 115,
+   "title_ar": "أوشية الاجتماعات",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يقول الكاهن وهو يبخر فوق المذبح",
+   "text_ar": "أعط ان تكون لنا بغير مانع ولا عائق لنصنعها كمشيئتك المقدسة الطوباوية بيوت صلاة بيوت طهارة بيوت بركة أنعم يها يا رب علينا وعلى عبيدك الآتيين بعدنا إلى الأبد قم أيها الرب الإله وليتفرق جميع أعدائك وليهرب من قدام وجهك كل مبغض إسمك القدوس",
+   "text_coptic_arabic": "ميس إثروشوبى نان إن آتئير كولين إن أت طاهنو إثرين إيطو كاطا بيك أؤوش إثؤواب أووه إمما كاريون هانئى إن إفكى. هانئى إنطوفو. هانئى إن إزمو. آريخاريذيستى إيمموؤو نان إبشويس تيم نيك إيفى أيك إثنيو مينينسون شا إينيه. طونك إبشويس إفنوتى ماروجور إيفول إنجى نيك جاجي تيرو. ماروفوت إيفول خا إتهى إم بيكهو إنجى أؤون نيفين إثموستى إم بيكران إثؤواب.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-032-Usheiat-Al-Egtema3at.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-117",
+   "order": 116,
+   "title_ar": "أوشية الاجتماعات",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": "يلتفت إلى الغرب ويعطى البخور للكهنة والشمامسة والشعب قائلًا:",
+   "text_ar": "وأما شعبك فليكن بالبركة ألوف ألوف وربوات ربوات يصنعون إرادتك بالنعمة إلخ. وأيضًا فلنسأل الله ضابط الكل أبا ربنا وإلهنا ومخلصنا يسوع المسيح. صلوا من أجل هذه الكنيسة المقدسة واجتماعاتنا. أعط أن تكون لنا بغير مانع ولا عائق لنصنعها كمشيئتك المقدسة الطوباوية. بيوت صلاة، بيوت طهارة، بيوت بركة. أنعم بها يا رب علينا وعلى عبيدك الآتين بعدنا إلى الأبد. عبادة الأوثان بالكمال أقلعها من العالم. الشيطان وكل قواته الشريرة اسحقهم وأذلهم تحت أقدامنا سريعًا. الشكوك وفاعلوها أبطلهم. ولينقض افتراق فساد البدع. أعداء كنيستك المقدسة يا رب مثل كل زمان والآن أذلهم. أبطل حسدهم وسعايتهم وجنونهم وشرهم ونميمتهم التي يصنعونها فينا. يا رب اجعلهم كلهم كلا شيء. وبدد مشورتهم يا الله الذي بدد مشورة أخيتوفل. قم أيها الرب الإله وليتفرق جميع أعدائك وليهرب من قدام وجهك كل مبغضي اسمك القدوس. وأما شعبك فليكن بالبركة ألوف ألوف وربوات ربوات يصنعون إرادتك. التحليل",
+   "text_coptic_arabic": "بيك لاؤس ذى ماريف شوبى خين بى إزمو إى هان أنشو إنشونيم هان إثفا إن إثفا إف إيرى إم بيك أؤوش. خين بى إهموت. إلخ. بالنعمة والرأفات",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-032-Usheiat-Al-Egtema3at.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-118",
+   "order": 117,
+   "title_ar": "التحليل",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "أنصتوا بخوف الله آمين",
+   "text_coptic_arabic": "إبروس خومين ثيئو ميتا فوفو آمين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-119",
+   "order": 118,
+   "title_ar": "التحليل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ثم يلتفت الكاهن إلى الغرب ويرشم الشعب بالصليب وهو يقول..",
+   "text_ar": "السلام للكل",
+   "text_coptic_arabic": "إيرينى باسى",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-120",
+   "order": 119,
+   "title_ar": "التحليل",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يجاوبه الشعب",
+   "text_ar": "ولروحك أيضًا",
+   "text_coptic_arabic": "كيطو إبنيفما تى سو",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-121",
+   "order": 120,
+   "title_ar": "التحليل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ثم يقول الكاهن",
+   "text_ar": "أيها المسيح إلهنا",
+   "text_coptic_arabic": "بى إخرستوس بين نوتى",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-122",
+   "order": 121,
+   "title_ar": "التحليل",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "آمين يكون نعم يا رب الذي إعطانا السلطان أن ندوس الحيات والعقارب وكل قوة العدو اسحق رؤوسه تحت أقدامنا سريعًا وبدد عنا كل معقولاته الشريرة المقاومة لنا لأنك أنت هو ملكنا أيها المسيح إلهنا وأنت الذي نرسل لك إلى فوق... أنت يا رب الذي طأطات السموات ونزلت وتأنست من أجل خلاص جنس البشر أنت هو الجالس على الشاروبيم والسيرافيم والناظر إلى المتواضعين أنت أيضًا الآن يا سيدنا الذي نرفع أعين قلوبنا إليك أيها الرب الغافر آثامنا ومخلص نفوسنا من الفساد نسجد لتعطفك الذي لا ينطق به ونسألك أن تعطينا سلامك لأنك أعطيتنا كل شيء اقتننا لك يا الله مخلصنا لأننا لا نعرف أحدًا سواك اسمك القدوس هو الذي تقوله ردنا يا الله إلى خوفك وشوقك مر أن نتمتع بخيراتك والذين أحنوا رؤوسهم تحت يدك ارفعهم في السيرة زينهم بالفضائل ولنستحق كلنا ملكوتك الذي في السموات بمسرة أبيك الصالح هذا الذي أنت مبارك معه مع الروح القدس المحيي المساوي لك. الآن وكل أوان. إلخ. أنصتوا بخوف الله السلام للكل أيها السيد الرب يسوع المسيح ابن الله الوحيد وكلمة الآب الذي قطع كل رباطات خطايانا من قبل آلامه المخلصة المحيية الذي نفخ في وجه تلاميذه القديسين ورسله الأطهار وقال لهم اقبلوا الروح القدس من غفرتم لهم خطاياهم غفرت ومن أمسكتموها عليهم أمسكت أنت الآن أيضًا يا سيدنا من قبل رسلك الأطهار أنعمت على الذين يعملون في الكهنوت كل زمان في كنيستك المقدسة أن يغفروا الخطايا على الأرض ويربطوا ويحلوا كل رباطات الظلم الآن أيضًا نسأل ونطلب من صلاحك يا محب البشر عن عبيدك",
+   "text_coptic_arabic": "آمين إس إيشوبى احنوا رؤوسكم للرب.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-123",
+   "order": 122,
+   "title_ar": "التحليل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يرشم ذاته قائلًا:",
+   "text_ar": "وضعفي. هؤلاء المنحنين برؤوسهم أمام مجدك المقدس أرزقنا رحمتك وأقطع كل رباطات خطايانا وإن كنا أخطأنا إليك في شيء بعلم أو بغير علم أو بجزع القلب أو بالفعل أو بالقول أو بصغر القلب أنت يا السيد العارف بضعف البشر كصالح ومحب البشر اللهم أنعم علينا بغفران خطايانا",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-124",
+   "order": 123,
+   "title_ar": "التحليل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ههنا يرشم ذاته قائلًا:",
+   "text_ar": "باركنا",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-125",
+   "order": 124,
+   "title_ar": "التحليل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يرشم الخدام:",
+   "text_ar": "طهرنا حاللنا",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-126",
+   "order": 125,
+   "title_ar": "التحليل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يرشم الشعب:",
+   "text_ar": "وحالل سائر شعبك. أملأنا من خوفك وقومنا إلى إرادتك المقدسة الصالحة لأنك أنت إلهنا ويليق بك المجد والكرامة والعز والسجود مع أبيك الصالح والروح القدس المحيي المساوي لك الآن وكل اوان وإلى دهر الدهور آمين. صلاة الختام والبركة والانصراف",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "bakour-127",
+   "order": 126,
+   "title_ar": "صلاة الختام والبركة والانصراف",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "inherited",
+   "rubric_ar": null,
+   "text_ar": "+آمين هلليلويا . المجد للآب والإبن والروح القدس، الآن وكل أوان وإلي دهر الدهور . آمين . نصرخ قائلين: يا ربنا يسوع المسيح . +ملك المجد، قام من الأموات في اليوم الثالث . +خلصنا وإرحمنا . يا رب إرحم، يا رب إرحم، يا رب بارك آمين . باركوا عليّ، باركوا عليّ، ها مطانية، إغفروا لي، قُل البركة . آمين هلليلويا: المجد للآب والإبن والروح القدس الآن وكل أوان و الى دهر الدهور آمين نصرخ قائلين : ربنا يسوع المسيح بارك (ايام النيل من 12 بؤونه الى 9 بابة) - مياه الأنهار (ايام الزراعة 10 بابه الى 10 طوبه) - الزروع والعشب (ايام الأثمار 11 طوبه الى 11 بؤونه) - أهوية السماء فلتكن رحمتك وسلامك حصناً لشعبك خلصنا وإرحمنا، يارب أرحم يارب ارحم يارب بارك آمين باركوا على باركوا على، ها المطانية، إغفروا لي، قل البركة فهرس صلوات رفع البخور",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-034-Khetam-Baraka-Enseraf.html",
+   "speaker_confidence": "inferred"
+  }
+ ],
+ "evening_only_parts": [
+  {
+   "id": "bakour-052",
+   "order": 52,
+   "title_ar": "مقدمه الدكصولوجيات",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "inherited",
+   "rubric_ar": "ما يُقال للسيدة العذراء في رفع بخور عشية: زينة مريم في السموات | إيرى إبسول سيل إمماريام",
+   "text_ar": "ذكصولوجيه القديسه مريم",
+   "text_coptic_arabic": null,
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-010-Doxology-Introduction.html",
+   "variant_note": "ما يُقال للسيدة العذراء في رفع بخور عشية: زينة مريم في السموات | إيرى إبسول سيل إمماريام",
+   "speaker_confidence": "inferred"
+  }
+ ],
+ "missing_parts": [
+  {
+   "title_ar": "ذكصولوجية الشهيد الأنبا ونس",
+   "source_url": "https://st-takla.org/lyrics/ar/rituals/doxologies/wannas.html",
+   "reason": "لا يوجد في المصدر تنسيق ثنائي العمود لهذه الصفحة؛ النص معروض كإرشادات طقسية متصلة غير مقسمة"
+  },
+  {
+   "title_ar": "طلبه الصوم الكبير و صوم يونان",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-022-Telbat-Al-Soum-El-Kebir.html",
+   "reason": "لا يوجد في المصدر تنسيق ثنائي العمود لهذه الصفحة؛ النص معروض كإرشادات طقسية متصلة غير مقسمة"
+  },
+  {
+   "title_ar": "مرد الإنجيل",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-025-Marad-Al-Enjil.html",
+   "reason": "لا يوجد في المصدر تنسيق ثنائي العمود لهذه الصفحة؛ النص معروض كإرشادات طقسية متصلة غير مقسمة"
+  },
+  {
+   "title_ar": "أوشية الزروع",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-043-Ochiet-Al-Zorooa.html",
+   "reason": "لا يوجد في المصدر تنسيق ثنائي العمود لهذه الصفحة؛ النص معروض كإرشادات طقسية متصلة غير مقسمة"
+  }
+ ],
+ "unresolved_blocks": [
+  {
+   "title_ar": "اليسون إيماس / أرحمنا",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-001-Eleison-Imas.html",
+   "rubric": "Raising of Insense"
+  },
+  {
+   "title_ar": "أوشية الراقدين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية الراقدين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "rubric": "Deacon"
+  },
+  {
+   "title_ar": "أوشية الراقدين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية الراقدين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية الراقدين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية الراقدين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية المرضي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "rubric": ""
+  },
+  {
+   "title_ar": "أوشية المرضي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "rubric": "The priest stands in front of the sanctuary facing the east while holding the ce"
+  },
+  {
+   "title_ar": "أوشية المرضي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "rubric": "Deacon"
+  },
+  {
+   "title_ar": "أوشية المرضي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "rubric": "The priest looks towards the congregation and says"
+  },
+  {
+   "title_ar": "أوشية المرضي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية المرضي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "rubric": "The priest stands before the sanctuary, looks towards the east and says"
+  },
+  {
+   "title_ar": "أوشية المرضي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "rubric": "Deacon"
+  },
+  {
+   "title_ar": "أوشية المرضي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية المرضي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية المرضي",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية المسافرين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "rubric": ""
+  },
+  {
+   "title_ar": "أوشية المسافرين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية المسافرين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "rubric": "Deacon"
+  },
+  {
+   "title_ar": "أوشية المسافرين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية المسافرين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية المسافرين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "Deacon"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "The prayer of the oblations is said in the Matins Incense instead of that of the"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "Deacon"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية القرابين",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "ذكصولوجيه القديسه مريم",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-152-Doxologies-Mary-_O-Oniaty-Entho.html",
+   "rubric": "Matins Doxology for the Virgin"
+  },
+  {
+   "title_ar": "اللهم ارحمنا / افنوتى ناينان",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-021-Efnooty-Nainan.html",
+   "rubric": "The priest signs the congregation with the sign of the cross three times. Then h"
+  },
+  {
+   "title_ar": "أوشية الإنجيل",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-023-Oushiat-Al-Engeel.html",
+   "rubric": ""
+  },
+  {
+   "title_ar": "أوشيه السلامة",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشيه السلامة",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
+   "rubric": "Deacon"
+  },
+  {
+   "title_ar": "أوشيه السلامة",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية الآباء",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية الآباء",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
+   "rubric": "Deacon"
+  },
+  {
+   "title_ar": "أوشية الآباء",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية الآباء",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية الآباء",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
+   "rubric": "The deacon holds up the censer, and the priest adds a scoop of incense and says"
+  },
+  {
+   "title_ar": "أوشية الآباء",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية الموضع",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-022-Khalas-Al-Mawde3.html",
+   "rubric": ""
+  },
+  {
+   "title_ar": "أوشية الأهوية والثمار",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "rubric": ""
+  },
+  {
+   "title_ar": "أوشية الأهوية والثمار",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية الأهوية والثمار",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "rubric": "Deacon"
+  },
+  {
+   "title_ar": "أوشية الأهوية والثمار",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "أوشية الأهوية والثمار",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "rubric": "Priest"
+  },
+  {
+   "title_ar": "أوشية الأهوية والثمار",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
+   "rubric": "Congregation"
+  },
+  {
+   "title_ar": "التحليل",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
+   "rubric": ""
+  },
+  {
+   "title_ar": "التحليل",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
+   "rubric": "يرشم على الشعب أولًا وثانيًا قائلًا:"
+  }
+ ],
+ "proofing_note": {
+  "summary_ar": "يحتاج النص مراجعة بشرية قبل الاعتماد عليه: المصدر تفريغ تطوعي لموقع غير رسمي، ولا يذكر طبعة مطبوعة معتمدة. أسماء المتحدثين مبنية على تسمية صريحة في المصدر في 92 جزءًا، ومُستنتجة من تسلسل الإرشادات في 34 جزءًا (مسرودة هنا).",
+  "inferred_speaker_blocks": [
+   {
+    "id": "bakour-016",
+    "title_ar": "صلاة الشكر",
+    "text_ar_head": "وعن ديرنا هذا"
+   },
+   {
+    "id": "bakour-018",
+    "title_ar": "بالنعمة والرأفات/خين بي إهموت",
+    "text_ar_head": "بالنعمةِ والرأفاتِ ومحبةِ البشرِ اللواتي لابنِكَ الوحيد، ربّ"
+   },
+   {
+    "id": "bakour-019",
+    "title_ar": "ارباع الناقوس",
+    "text_ar_head": "تعالوا فلنسجد للثالوث القدوس الذي هو الآب والابن والروح القد"
+   },
+   {
+    "id": "bakour-020",
+    "title_ar": "الصلاة السرية",
+    "text_ar_head": "يا لله الذي قبل إليه قرابين هابيل الصديق وذبيحة نوح وإبراهيم"
+   },
+   {
+    "id": "bakour-036",
+    "title_ar": "أوشية المرضي",
+    "text_ar_head": "للصلاة قفوا السلام للكل وأيضا فلنسأل الله ضابط الكل أبا ربنا"
+   },
+   {
+    "id": "bakour-042",
+    "title_ar": "أوشية المسافرين",
+    "text_ar_head": "صلاة رفع بخور عشية وباكر الخولاجي"
+   },
+   {
+    "id": "bakour-043",
+    "title_ar": "أوشية القرابين",
+    "text_ar_head": "وأيضًا فلنسأل الله ضابط الكل أبا ربنا وإلهنا ومخلصنا يسوع ال"
+   },
+   {
+    "id": "bakour-047",
+    "title_ar": "أوشية القرابين",
+    "text_ar_head": "الذكصولوجيات"
+   },
+   {
+    "id": "bakour-049",
+    "title_ar": "الذكصولوجيات",
+    "text_ar_head": "السلام لك نسألك: أيتها القديسة الممتلئة مجدًا العذراء كل حين"
+   },
+   {
+    "id": "bakour-050",
+    "title_ar": "الذكصولوجيات",
+    "text_ar_head": "مقدمه الدكصولوجيات"
+   },
+   {
+    "id": "bakour-051",
+    "title_ar": "مقدمه الدكصولوجيات",
+    "text_ar_head": "السلام لك أيتها العذراء الملكة الحقيقية الحقانية السلام لفخر"
+   },
+   {
+    "id": "bakour-053",
+    "title_ar": "ذكصولوجيه القديسه مريم",
+    "text_ar_head": "* طوباك أنت يا مريم الحكيمة العفيفة القبة الثانية الكنز الرو"
+   },
+   {
+    "id": "bakour-054",
+    "title_ar": "ذكصولوجيه القديسه مريم",
+    "text_ar_head": "طوباك أنت يا مريم الحكيمة العفيفة القبة الثانية الكنز الروحي"
+   },
+   {
+    "id": "bakour-055",
+    "title_ar": "ذكصولوجية السمائيين كلهم",
+    "text_ar_head": "* سبعة رؤساء ملائكة وقوف يسبحون أمام الضابط الكل يخدمون السر"
+   },
+   {
+    "id": "bakour-056",
+    "title_ar": "ذكصولوجيه الشهيد يوحنا المعمدان",
+    "text_ar_head": "* شهد يوحنا في الأناجيل الأربع إنى عمدت مخلصى في مياه الأردن"
+   },
+   {
+    "id": "bakour-057",
+    "title_ar": "ذكصولوجيه الشهيد يوحنا المعمدان",
+    "text_ar_head": "شهد يوحنا في الأناجيل الأربع أني عمدت مخلصي في مياه الأردن و"
+   },
+   {
+    "id": "bakour-058",
+    "title_ar": "ذكصولوجية الأباء الرسل",
+    "text_ar_head": "* الرب يسوع المسيح اختار رسله وهم بطرس وأندراوس ويوحنا ويعقو"
+   },
+   {
+    "id": "bakour-059",
+    "title_ar": "ذكصولوجية الأباء الرسل",
+    "text_ar_head": "الرب يسوع المسيح اختار رسله وهم بطرس وأندراوس و يوحنا ويعقوب"
+   },
+   {
+    "id": "bakour-060",
+    "title_ar": "ذكصولوجيه الشهيد مار مرقس",
+    "text_ar_head": "* ماركوس بى آبوسطولوس: أووه بى غيف أنجيليستيس: بى ميثرى خا ن"
+   },
+   {
+    "id": "bakour-061",
+    "title_ar": "ذكصولوجيه الشهيد مار مرقس",
+    "text_ar_head": "يا مرقس الرسول و الإنجيلي الشاهد لآلام الإله الوحيد أتيت وأن"
+   },
+   {
+    "id": "bakour-062",
+    "title_ar": "ذكصولوجية الشماس استفانوس",
+    "text_ar_head": "* الشهيد المكرم الذى لربنا يسوع المسيح القديس استفانوس الذى "
+   },
+   {
+    "id": "bakour-063",
+    "title_ar": "ذكصولوجية الشماس استفانوس",
+    "text_ar_head": "الشهيد المكرم الذي لربنا يسوع المسيح القديس إسطفانوس الذي تأ"
+   },
+   {
+    "id": "bakour-064",
+    "title_ar": "ذكصولوجية مار جرجس الروماني",
+    "text_ar_head": "* سبع سنين أكملها القديس جؤرجيوس وال 70 ملكًا منافقين يحكمون"
+   },
+   {
+    "id": "bakour-065",
+    "title_ar": "ذكصولوجية مار جرجس الروماني",
+    "text_ar_head": "سبع سنين أكملها القديس جاورجيوس وال 70 ملكًا منافقين يحكمون "
+   },
+   {
+    "id": "bakour-066",
+    "title_ar": "ذكصولوجية انبا ابرام",
+    "text_ar_head": "المصباح المنر في الفيوم وكل مصر من أجل عجائبه وآياته ومحبته "
+   },
+   {
+    "id": "bakour-067",
+    "title_ar": "ذكصولوجية أنبا تكلا هيمانوت",
+    "text_ar_head": "1- الروح المعزي: لما نزل من السماء: على الطوباوي: القديس تكل"
+   },
+   {
+    "id": "bakour-068",
+    "title_ar": "ذكصولوجية الأربعة والعشرين قسيسًا",
+    "text_ar_head": "+ عظيمة هي كرامة القديسين الغير المتجسدين كهنة الحق الاربعة "
+   },
+   {
+    "id": "bakour-069",
+    "title_ar": "الصلوات أثناء وبعد ختام الذكسولوجيات",
+    "text_ar_head": "اللهم إرحمنا / افنوتى ناينان"
+   },
+   {
+    "id": "bakour-070",
+    "title_ar": "اللهم ارحمنا",
+    "text_ar_head": "وننتظر قيامة الأموات وحياة الدهر الآتي آمين اللهم إرحمنا قرر"
+   },
+   {
+    "id": "bakour-080",
+    "title_ar": "مقدمة الإنجيل",
+    "text_ar_head": "قفوا بخوف الله لسماع الإنجيل المقدس"
+   },
+   {
+    "id": "bakour-084",
+    "title_ar": "أوشيه السلامة",
+    "text_ar_head": "صل"
+   },
+   {
+    "id": "bakour-096",
+    "title_ar": "أوشية الموضع",
+    "text_ar_head": "أذكر يارب خلاص هذا الموضع المقدس الذي لك وكل المواضع وكل أدي"
+   },
+   {
+    "id": "bakour-101",
+    "title_ar": "أوشية المياه",
+    "text_ar_head": "اطلبوا عن صعود مياه الأنهار في هذه السنة لكي يباركها المسيح "
+   },
+   {
+    "id": "bakour-127",
+    "title_ar": "صلاة الختام والبركة والانصراف",
+    "text_ar_head": "+آمين هلليلويا . المجد للآب والإبن والروح القدس، الآن وكل أو"
+   }
+  ],
+  "source_disagreements": [
+   {
+    "where_ar": "ترتيب الأواشي في باكر",
+    "what_ar": "كتاب المصدر يجمع العشية وباكر في ترتيب واحد ولا يحدد موضع كل أوشية؛ المواضع أعلاه (condition_ar) مأخوذة من خولاجي دير الأنبا أنطونيوس بكروفلباخ، لا من المصدر نفسه.",
+    "source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf"
+   }
+  ],
+  "not_verified_ar": "لم تُقارن الصياغة العربية كلمة بكلمة مع طبعة مطبوعة؛ المقارنة التي تمت كانت على الترتيب وأسماء المتحدثين فقط."
+ }
+}

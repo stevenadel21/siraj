@@ -1,0 +1,40 @@
+{
+ "app": "سراج",
+ "subtitle_ar": "افعلوا هذا لذكري",
+ "generated": "2026-12-17",
+ "language_rule": "عربي + قبطي معرّب بحروف عربية فقط؛ بلا إنجليزية وبلا حروف قبطية",
+ "shape_note": "كل قسم: parts مرتبة؛ لكل جزء id, order, title_ar, speaker (أبونا/الشماس/الشعب), speaker_key, speaker_confidence, rubric_ar, text_ar, text_coptic_arabic, source_url، وcondition_ar حيث ينطبق. والأقسام تحمل coverage وoutline وmissing_parts وunresolved_blocks وproofing_note.",
+ "sections": [
+  {
+   "id": "bakour_baker",
+   "title_ar": "رفع بخور باكر",
+   "file": "10_bakour_baker.json",
+   "parts": 126
+  },
+  {
+   "id": "haml",
+   "title_ar": "الحمل",
+   "file": "20_haml.json",
+   "parts": 8
+  },
+  {
+   "id": "basili",
+   "title_ar": "القداس الباسيلي",
+   "file": "30_basili.json",
+   "parts": 201
+  },
+  {
+   "id": "ghirighori",
+   "title_ar": "القداس الغريغوري",
+   "file": "40_ghirighori.json",
+   "parts": 0,
+   "status": "not_built"
+  }
+ ],
+ "speaker_labels": {
+  "priest": "أبونا",
+  "deacon": "الشماس",
+  "congregation": "الشعب"
+ },
+ "info_row_note": "صف «معلومات عن القداس» ليس نصًا طقسيًا ولم يُكتب. مصدر عربي منشور لترتيب القداس ومعاني صلواته موجود: دورة «طقس القداس - علم اللاهوت الطقسي» (الكلية الإكليريكية بالقاهرة) على موقع الأنبا تكلا، 28 جزءًا، والرابط في SOURCES.md."
+}
