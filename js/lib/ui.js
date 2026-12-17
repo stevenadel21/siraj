@@ -38,6 +38,7 @@ export const icons = {
   hourVespers: S('<path d="M3 17.4h18"/><path d="M7.6 17.4a4.4 4.4 0 0 1 8.8 0"/><path d="M12 12.8V9.4M9.6 11.4 12 13.8l2.4-2.4"/><path d="M5 20.6h14"/>'),
   hourMidnight: S('<circle cx="11.4" cy="12.4" r="5"/><path d="M6 5.4l.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4z" fill="currentColor" stroke="none"/><path d="M17.6 16.4l.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4z" fill="currentColor" stroke="none"/><circle cx="18.2" cy="7" r=".9" fill="currentColor" stroke="none"/>'),
   crescent: S('<path d="M20.2 15.6A8.3 8.3 0 0 1 9.6 4.4 8.5 8.5 0 1 0 20.2 15.6z" fill="currentColor" stroke="none"/><path d="M16 5.2l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z" fill="currentColor" stroke="none"/><path d="M19.4 10.4l.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4z" fill="currentColor" stroke="none"/>'),
+  pray: S('<path d="M10.6 20.4V9c0-2.1.9-3.6 1.4-4.4.5.8 1.4 2.3 1.4 4.4v11.4z"/><path d="M8.4 20.4V11.4c0-1.7.6-3 1.3-4"/><path d="M15.6 20.4V11.4c0-1.7-.6-3-1.3-4"/><path d="M5.8 20.4h12.4"/>'),
   scroll: S('<path d="M7.6 4.6h9a2.4 2.4 0 0 1 0 4.8H8.8"/><path d="M8.8 9.4h7.6a2.4 2.4 0 0 1 2.4 2.4v5.2a2 2 0 0 1-2 2H6.6a2 2 0 0 1-2-2V7a2.4 2.4 0 0 1 3-2.4"/><path d="M10.2 13.4h4.4M10.2 16.2h3.2"/>'),
   route: S('<path d="M3.2 18.6c2.8 0 3.4-4.8 6.4-4.8s3.4 4.4 6.4 4.4" stroke-dasharray="2 2.6"/><path d="M18.4 5.2a2.8 2.8 0 0 1 2.8 2.8c0 2.2-2.8 4.6-2.8 4.6s-2.8-2.4-2.8-4.6a2.8 2.8 0 0 1 2.8-2.8z"/>'),
   list: S('<path d="M6.2 7.4h11.6M7.6 12h10.4M9 16.6h9.4"/>'),
