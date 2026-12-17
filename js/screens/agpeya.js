@@ -1,9 +1,9 @@
-import { mountPartsNav } from '../lib/partsnav.js?v=355';
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=355';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=355';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=355';
-import { watchHour } from '../lib/clock.js?v=355';
-import { tocButton, openToc } from '../lib/toc.js?v=355';
+import { mountPartsNav } from '../lib/partsnav.js?v=358';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=358';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=358';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=358';
+import { watchHour } from '../lib/clock.js?v=358';
+import { tocButton, openToc } from '../lib/toc.js?v=358';
 
 /* التسجيلات: شباب الأنبا رويس، من tasbeha.org — ملفات على Release في نفس المستودع */
 const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';
@@ -220,6 +220,11 @@ export async function renderHour(view, hourId) {
       </div>` : ''}
     </div>
 
+    <div class="hourstrip">
+      <b>${esc(h.full)}</b>
+      ${tocButton('hs-toc', 'محتويات الصلاة', 'hs-btn')}
+    </div>
+
     <div id="pnav-host"></div>
 
     ${sections}
@@ -309,6 +314,8 @@ export async function renderHour(view, hourId) {
 
   const tocBtn = view.querySelector('#hour-toc');
   if (tocBtn) tocBtn.onclick = () => openToc(tocItems, 'محتويات ' + h.full);
+  const hsBtn = view.querySelector('#hs-toc');
+  if (hsBtn) hsBtn.onclick = () => openToc(tocItems, 'محتويات ' + h.full);
 
   const when = () => {
     const el = view.querySelector('#hour-when');

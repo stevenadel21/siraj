@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=355';
-import { esc, ar } from '../lib/format.js?v=355';
-import { tocButton, openToc } from '../lib/toc.js?v=355';
-import { mountReadingsBar } from '../lib/readings.js?v=355';
-import { versePool, dayOfYear } from '../lib/verse.js?v=355';
-import { mountPartsNav } from '../lib/partsnav.js?v=355';
+import { icon, toast } from '../lib/ui.js?v=358';
+import { esc, ar } from '../lib/format.js?v=358';
+import { tocButton, openToc } from '../lib/toc.js?v=358';
+import { mountReadingsBar } from '../lib/readings.js?v=358';
+import { versePool, dayOfYear } from '../lib/verse.js?v=358';
+import { mountPartsNav } from '../lib/partsnav.js?v=358';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -27,7 +27,7 @@ function fmtText(t) {
 const cache = {};
 async function partData(file) {
   if (cache[file]) return cache[file];
-  const res = await fetch(`data/liturgy/${file}.json`, { cache: 'force-cache' });
+  const res = await fetch(`data/liturgy/${file}.json`);
   cache[file] = await res.json();
   return cache[file];
 }
