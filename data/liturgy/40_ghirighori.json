@@ -3,27 +3,1478 @@
  "title_ar": "القداس الغريغوري",
  "order_in_app": 4,
  "subtitle_ar": "افعلوا هذا لذكري",
- "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/Arab-Copts-Mass-Book-003-index-Al-Koddas-Al-Ghreghory.html",
- "source_note": "لم يُبنَ: لا يوجد بين المصادر التي تحققتُ منها مصدر يعطي القداس الغريغوري بعربي وقبطي معرّب. صفحاته على موقع الأنبا تكلا إرشادات متصلة وأغلبها ناقص (32 صفًا ثنائي العمود في القسم كله مقابل 201 جزءًا في الباسيلي)، وخولاجي دير كروفلباخ يعطي القبطي بالحرف القبطي وبحروف لاتينية وألماني وعربي، ولا يعطي القبطي بالحروف العربية.",
- "status": "not_built",
+ "status": "built",
+ "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+ "source_note": "دير السيدة العذراء السريان — صفحة «القداس الغريغورى»: نص عربي بصيغة HTML (لا صورة ممسوحة)، سليم من خلل اللام-ألف، مع إرشادات المتحدثين. القبطي موجود فقط في ردود قليلة (قبطي معرّب). الصلوات المشتركة مع الباسيلي يحيل إليها المصدر بدل تكرارها.",
+ "language_rule": "عربي أولًا؛ القبطي المعرّب موجود حيث ورد في المصدر فقط",
  "speaker_labels": {
   "priest": "أبونا",
   "deacon": "الشماس",
   "congregation": "الشعب"
  },
- "parts": [],
- "missing_parts": [
+ "intro_note_ar": "للقديس غريغوريوس الناطق بالإلهيات بعد صلاة باكر يبتدئ الكاهن كما جاء في قداس القديس باسيليوس بسري الاستعداد وتقديم الحمل إلى ما بعد قراءة إنجيل القداس، ما عدا التحليل للإبن الذي قبل تحليل الخدام فإنه يستبدل بتحليل الآب الذي كتب في قداس القديس باسيليوس ما قبل التوزيع ثم يقول صلاة الحجاب سراً: أيها الرب الإله ضابط الكل العارف أفكار البشر والفاحص القلوب والكلي إذ وأنا غير مستحق دعوتني إلى خدمتك المقدسة هذه لا ترذلني ولا تصرف وجهك عني بل أمح جميع سيئاتي وإغسل عيب جسدي ودنس نفسي وطهرني كاملاً لكي لا أطلب من صلاحك أن تعطي غفران الخطايا لآخرين وأكون أنا غير مستحق نعم يا رب لا تردني ذليلاً مخزياً بل أرسل على نعمة روحك القدوس، وإجعلني مستحقاً أن أقف على مذبحك المقدس بغير وقوع في دينونة وأقرب لك الذبيحة الناطقة غير الدموية بسريرة نقية صفحاً لخطاياي وسيئاتي وغفراناً لجهالات شعبك ، ونياحة وراحة لآبائنا وإخوتنا الذين سبقوا فرقدوا في الإيمان الأرثوذكسي وبنياناً لشعبك أجمع ومجداً لك ولابنك الوحيد والروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور آمين\"",
+ "coverage": {
+  "parts": 68,
+  "with_coptic_arabic": 19,
+  "speaker_from_rubric": 68,
+  "by_speaker": {
+   "أبونا": 46,
+   "الشماس": 10,
+   "الشعب": 12
+  },
+  "cross_check": {
+   "agree": 37,
+   "not_comparable": 10,
+   "partial": 10,
+   "absent_in_st_takla": 11
+  },
+  "common_with_basil": 3
+ },
+ "parts": [
   {
-   "title_ar": "القداس الغريغوري بالكامل",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/Arab-Copts-Mass-Book-003-index-Al-Koddas-Al-Ghreghory.html",
-   "reason": "لا مصدر يعطي القسم بعربي + قبطي معرّب"
+   "id": "ghirighori-001",
+   "order": 1,
+   "title_ar": "ويقول الكاهن صلاة الصلح هذه للابن:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ويقول الكاهن صلاة الصلح هذه للابن:",
+   "text_ar": "\" أيها الكائن الذي كان الدائم إلى الأبد، الذاتي والمساوى والجليس والخالق الشريك مع الآب ، الذي من أجل الصلاح وحده مما لم يكن كونت الإنسان وجعلته في فردوس النعيم ، وعندما سقط بغواية العدو ومخالفة وصيتك المقدسة، وأردت ان تجدده وترده إلى رتبته الأولي، لا ملاك ولا رئيس ملائكة ولا رئيس آباء ولا نبي إئتمنته على خلاصنا بل أنت بغير استحالة تجسدت وتأنست وشابهتنا في كل شيء ما خلا الخطية وحدها وصرت لنا وسيطاً لدى الآب والحاجز المتوسط نقضته والعداوة القديمة هدمتها وأصلحت الأرضيين مع السمائيين وجعلت الاثنين واحداً وأكملت التدبير بالجسد وعند صعودك إلى السموات جسدياً إذ ملأت الكل بلاهوتك قلت لتلاميذك ورسلك القديسين سلامي أعطيكم سلامي أنا أترك لكم هذا أيضاً الآن أنعم به علينا يا سيدنا ، وطهرنا من كل دنس ومن كل غش ومن كل رياء ومن كل شر ومن كل مكيدة ومن تذكار الشر الملبس الموت.\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-002-Salaat-Alsolh.html",
+    "agreement": "agree",
+    "ratio": 0.87
+   }
+  },
+  {
+   "id": "ghirighori-002",
+   "order": 2,
+   "title_ar": "يقول الشماس",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "\"صلوا من أجل السلام الكامل والمحبة والقبلات الطاهرة الرسولية \"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-002-Salaat-Alsolh.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-003",
+   "order": 3,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "وإجعلنا مستحقين كلنا يا سيدنا أن نقبل بعضنا بعضاً بقبلة طاهرة لنتناول بغير إنطراح في الحكم من موهبتك غير المائتة السمائية بنعمتك ومسرة الروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور كلها آمين\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-003-Kiss-Each-other-Holy-Kiss.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-004",
+   "order": 4,
+   "title_ar": "يقول الشماس",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "\"قبلوا بعضكم بعضاً بقبلة مقدسة يا رب إرحم يا رب إرحم نعم يا رب الذي هو يسوع المسيح إبن الله اسمعنا وإرحمنا تقدموا على الرسم، قفوا برعدة وإلى الشرق أنظروا فلنقف حسناً لنقف بتقوي لنقف باتصال لنقف بسلام بطلبة وشكر بهدوء وسكوت إرفعوا عيونكم إلى ناحية المشرق لتنظروا المذبح وجسد ودم عمانوئيل إلهنا موضوعين عليه الملائكة ورؤساء الملائكة قيام السيرافيم ذوو الستة الأجنحة والشاروبيم الممتلئون أعيناً يسترون وجوههم من أجل بهاء عظمة مجده غير المنظور ولا منطوق به يسبحون بصوت واحد صارخين قائلين قدوس قدوس قدوس رب الصاباؤوت السماء والأرض مملوءتان من مجدك الأقدس\" وهنا يقبل الكهنة والشعب بعضهم بعضاً",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-003-Kiss-Each-other-Holy-Kiss.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-005",
+   "order": 5,
+   "title_ar": "ويقول الشعب",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "ويقول الشعب",
+   "text_ar": "\"بشفاعات والدة الإله القديسة مريم ، يا رب أنعم لنا بمغفرة خطايانا ، نسجد لك أيها المسيح مع أبيك الصالح ، والروح القدس ، لأنك أتيت وخلصتنا رحمة السلام ذبيحة التسبيح\" صلاة صلح أخري لابن للبطريرك ساويرس \"أيها المسيح إلهنا القوة المخوفة غير المفهومة التي لله الآب الجالس فوق العرش الملتهب الشاوربيمي والمخدوم من القوات النارية، وأنت نار آكلة كإله من أجل تنازلك غير الموصوف ومحبتك للبشر لم تحرق الخائن الغاش عندما دنا منك بل قبلته قبلة المصاحبة جاذباً إياه إلى التوبة ومعرفة جسارته إجعلنا مستحقين نحن أيضاً . سيدنا في هذه الساعة المخوفة بفكر واحد بغير شيء من التشكك وبقية البشر أن تقبل بعضنا بعضاً بقبلة مقدسة ولا تطرحنا في الحكم، وأن كنا غير أنقياء بالكمال من حمأة الخطية والخبث وتذكار الشر القاتل كما يرضي صلاحك ولكن أنت بتعطفك غير الموصوف ولا مخبر به إذ تعرف ضعف جبلتنا وإنغماسها إلى أسفل ، أمح كل ادناس سيئاتنا لكي لا يكون لنا هذا السر الذي للاهوتك دينونة ولا وقوعاً في دينونة\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-004-Solh-Prayer-2-Sawiros.html",
+    "agreement": "agree",
+    "ratio": 0.75
+   }
+  },
+  {
+   "id": "ghirighori-006",
+   "order": 6,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "\"لأنك أنت القادر أن ترفع كل الخطايا وتنقل الظلم والآثام التي للناس الأشقياء إذ أنت طهر العالم كله، وأنت الذي ينبغي لك التمجيد بصوت واحد من كل أحد المجد والكرامة والعظمة والسجود مع أبيك الصالح والروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور كلها آمين\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-004-Solh-Prayer-2-Sawiros.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-007",
+   "order": 7,
+   "title_ar": "يقول الشماس: \"قبلوا بعضكم بعضاً .. الخ\"",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس: \"قبلوا بعضكم بعضاً .. الخ\"",
+   "text_ar": "وإذا أراد الشعب فيقولون الأسبسمس الآدام وباقي المرد كما جاء في القداس الباسيلي",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-004-Solh-Prayer-2-Sawiros.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   },
+   "shared_note": "وإذا أراد الشعب فيقولون الأسبسمس الآدام وباقي المرد كما جاء في القداس الباسيلي"
+  },
+  {
+   "id": "ghirighori-008",
+   "order": 8,
+   "title_ar": "يقول الكاهن : وهو يرشم الشعب باللفافة التي على الصينية",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن : وهو يرشم الشعب باللفافة التي على الصينية",
+   "text_ar": "محبة الله الآب ونعمة الإبن الوحيد الجنس ربنا وإلهنا ومخلصنا يسوع المسيح وشركة وموهبة الروح القدس تكون مع جميعكم.",
+   "text_coptic_arabic": "إى آغابي توثيئو كي باتروس كي إيخاريس تومونوجينوس إيو كيريو ذى كي ثيئوكي سوتيروس إيمون إيسوإخريستوكي إى كينونيا كي إى ذوريئاتو آجيو بنيفماتوس إى إى ميتا بانطون إيمون.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-005-Mostahek-Wa-Adel.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-009",
+   "order": 9,
+   "title_ar": "يقول الشعب",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "ومع روحك أيضاً",
+   "text_coptic_arabic": "كي ميتا تو بنيفماتوس سو",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "not_comparable",
+    "ratio": null
+   }
+  },
+  {
+   "id": "ghirighori-010",
+   "order": 10,
+   "title_ar": "يقول الكاهن وهو يرشم الخدام شرقاً",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن وهو يرشم الخدام شرقاً",
+   "text_ar": "إرفعوا قلوبكم",
+   "text_coptic_arabic": "آنو إيمون طاس كارذياس",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "not_comparable",
+    "ratio": null
+   }
+  },
+  {
+   "id": "ghirighori-011",
+   "order": 11,
+   "title_ar": "يقول الشعب",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "هي عند الرب",
+   "text_coptic_arabic": "إيخومين إبروس تون كيريون",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "not_comparable",
+    "ratio": null
+   }
+  },
+  {
+   "id": "ghirighori-012",
+   "order": 12,
+   "title_ar": "يقول الكاهن وهو يرشم ذاته ..",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن وهو يرشم ذاته ..",
+   "text_ar": "فلنشكر الرب",
+   "text_coptic_arabic": "إفخاريس تيسومين تو كيريون",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "not_comparable",
+    "ratio": null
+   }
+  },
+  {
+   "id": "ghirighori-013",
+   "order": 13,
+   "title_ar": "يقول الشعب",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "مستحق عادل آكسيون كي ذيكيئون",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "not_comparable",
+    "ratio": 0
+   }
+  },
+  {
+   "id": "ghirighori-014",
+   "order": 14,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "مستحق وعادل . مستحق وعادل. مستحق وعادل. مستحق بالحقيقة وعادل ، أن نسبحك ونباركك ونخدمك ونسجد لك ونمجدك أيها الواحد وحده الحقيقي ، الله محب البشر، الذي لا ينطق به، غير المرئي، غير المحوي غير المبتدئ الأبدي ، غير الزمني، الذي لا يحد، غير المفحوص، غير المستحيل، خالق الكل ، مخلص الجميع ، غافر خطايانا، منقذ حياتنا من الفساد ، مكللنا بالمراحم والرأفات . أنت الذي تسبحك الملائكة وتسجد لك رؤساء رؤساء الملائكة . أنت الذي تباركك الرؤساء، وتصرخ نحوك الآرباب ، أنت الذي تنطق السلاطين بمجدك، انت الذي ترسل لكل الكراسي الكرامة، ألوف ألوف وقوف قدامك، وربوات ربوات يقدمون لك الخدمة، انت الذي يباركك غير المرئيين ، وأنت الذي يسجد لك الظاهرون ويصنعون كلهم كلمتك يا سيدنا\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-005-Mostahek-Wa-Adel.html",
+    "agreement": "agree",
+    "ratio": 0.59
+   }
+  },
+  {
+   "id": "ghirighori-015",
+   "order": 15,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "\"أيها الكائن السيد الرب، الإله الحق من الإله الحق، الذي أظهر لنا نور الآب ، الذي أنعم علينا بمعرفة الروح القدس الحقيقة ، الذي أظهر لنا هذا السر العظيم الذي للحياة ، الذي ثبت قيام صفوف غير المتجسدين في البشر ،الذي أعطي الذين على الأرض تسبيح السيراقيم، إقبل منا نحن أيضاً أصواتنا مع غير المرئيين ،إحسبنا مع القوات السمائية ولنقل نحن إيضاً مع أولئك إذ قد طرحنا عنا كل أفكار الخواطر الشريرة ، ونصرخ بما يرسله أولئك بأصوات لا تسكت وأفواه لا تفتر ونبارك عظمتك\".",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-006-Aioha-Al-Kaen.html",
+    "agreement": "agree",
+    "ratio": 0.56
+   }
+  },
+  {
+   "id": "ghirighori-016",
+   "order": 16,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "\"أنت هو القيام حولك الشاروبيم والسيرافيم ، ستة أجنحة للواحد، وستة أجنحة للأخر، فبجناحين يغطون وجوههم، وبإثنين يسترون أرجلهم ويطيرون بإثنين ويصرخون واحد قبالة واحد منهم ، يرسلون تسبيح الغلبة والخلاص الذي لنا بصوت ممتلئ مجداً يسبحون وينشدون ويصرخون هاتفين قائلين:\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-007-Anta-Howa-Al-Keyam.html",
+    "agreement": "agree",
+    "ratio": 0.7
+   }
+  },
+  {
+   "id": "ghirighori-017",
+   "order": 17,
+   "title_ar": "يقول الشماس : فننصت.",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس : فننصت.",
+   "text_ar": "\"قدوس قدوس قدوس رب الصاباؤوت ، السماء والأرض مملوءتان من مجدك الأقدس\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-003-Kiss-Each-other-Holy-Kiss.html",
+    "agreement": "partial",
+    "ratio": 0.38
+   }
+  },
+  {
+   "id": "ghirighori-018",
+   "order": 18,
+   "title_ar": "ثم يرشم الكاهن ذاته باللفافة التي على الكأس أولاً والخدام ثانياً ثم الشعب غرباً – وفي كل مرة يقول \" آجيوس .. ثم يكمل بعد ذلك:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ثم يرشم الكاهن ذاته باللفافة التي على الكأس أولاً والخدام ثانياً ثم الشعب غرباً – وفي كل مرة يقول \" آجيوس .. ثم يكمل بعد ذلك:",
+   "text_ar": "\"قدوس قدوس أنت أيها الرب وقدوس في كل شيء، وبالأكثر مختار هو نور جوهريتك ، وغير موصوفة هي قوة حكمتك وليس شيء من النطق يستطيع أن يحد عمق محبتك للبشر، خلقتني إنساناً كمحب للبشر، ولم تكن أنت محتاجاً إلى عبوديتي بل أنا المحتاج إلى ربوبيتك، من أجل تعطفاتك الجزيلة كونني إذ لم أكن أقمت السماء لي سقفاً، وثبت لي الأرض لأمشي عليها من أجلي ألجمت البحر، من أجلي أظهرت طبيعة الحيوان، أخضعت كل شيء تحت قدمي لم تدعني معوزاً شيئاً من أعمال كرامتك أنت الذي جبلتني ووضعت يدك علي، ورسمت في صورة سلطانك ووضعت في موهبة النطق، وفتحت لي الفردوس لأتنعم وأعطيتني علم معرفتك اظهرت لي شجرة الحياة وعرفتني شوكة الموت. غرس واحد نهيتني ان آكل منه هذا الذي قلت لا تأكل منه وحده فأكلت بإرادتي وتركت عني ناموسك برأيي وتكاسلت عن وصاياك أنا أختطفت لي قضية الموت\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-007-Anta-Howa-Al-Keyam.html",
+    "agreement": "agree",
+    "ratio": 0.9
+   }
+  },
+  {
+   "id": "ghirighori-019",
+   "order": 19,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "\"أنت يا سيدي حولت لي العقوبة خلاصاً كراع صالح سعيت في طلب الضال ، كأب حقيقي تعبت معي أنا الذي سقطت، أدبتني بكل التأديبات المؤدية إلى الحياة أنت الذي أرسلت لي الأنبياء من أجلي أنا المريض ، أعطيتني الناموس عوناً أنت الذي خدمت لي الخلاص لما خالفت ناموسك، كنور حقيقي أشرقت للضالين وغير العارفين\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-008-Hawalt-Al-3okooba.html",
+    "agreement": "agree",
+    "ratio": 0.72
+   }
+  },
+  {
+   "id": "ghirighori-020",
+   "order": 20,
+   "title_ar": "يقول الشعب: يا رب ارحم",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب: يا رب ارحم",
+   "text_ar": "\" أنت الكائن في كل زمان ، أتيت إلينا على الأرض ، أتيت إلى بطن العذراء، أيها الغير المحوي إذ أنت الإله لم تضمر إختطافاً أن تكون مساوياً لله، لكن وضعت ذاتك وأخذت شكل العبد، وباركت طبيعتي فيك وأكملت ناموسك عني، وأريتني القيام من سقطتي أعطيت إطلاقاً لمن قبض عليهم في الجحيم، أزلت لعنة الناموس، أبطلت الخطيئة بالجسد أريتني قوة سلطانك وهبت النظر للعميان، أقمت الموتي من القبور، أخضعت الطبيعة بالكلمة ، أظهرت لي تدبير تعطفك أحتملت ظلم الأشرار، بذلت ظهرك للسياط وخديك أهملتهما للطم، لأجلي يا سيدي لم ترد وجهك عن خزي البصاق\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-008-Hawalt-Al-3okooba.html",
+    "agreement": "agree",
+    "ratio": 0.76
+   }
+  },
+  {
+   "id": "ghirighori-021",
+   "order": 21,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "أتيت إلى الذبح مثل حمل حتى إلى الصليب أظهرت عظم إهتمامك بي قتلت خطيئتي بقبرك. أصعدت باكورتي إلى السماء. أظهرت لي إعلان مجيئك هذا الذي تأتي فيه لتدين الأحياء والأموات. وتعطي كل واحد كأعماله. آكئي إى إبخولخيل إفريتي إن أو إيمسو أو شا إى إخري إى أو إستافروس آكئوأونه إيفول إنتيك نيشتي إمميت فاي روؤوش خاروي آكخوتيب إمبا نوفي خين بيك إمهاف. آك أولى إنتا أبارشي إى إبشوى إى إتفي أب أوأونه ني إيقول إن إتباروسيا إنتي بيك جينئي. ثاى إيت أكينو إنخيتس إيتهياب إى أني إيتئونخ نيم نيئثموؤوت. أووه إيتي إمبي أواى بي أواطي كاطا نيف إهفيئوي.",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-009-Ataita-Ila-Al-Thabh.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-022",
+   "order": 22,
+   "title_ar": "يقول الشعب",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "كرحمتك يا رب وليس كخطايانا.",
+   "text_coptic_arabic": "كاطا تو إيليئوس سو كيريى كي مي كاطا طاس آمرتياس إيمون.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-009-Ataita-Ila-Al-Thabh.html",
+    "agreement": "not_comparable",
+    "ratio": 1.0
+   },
+   "common_with_basil": {
+    "section": "basili",
+    "part_id": "basili-099",
+    "similarity": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-023",
+   "order": 23,
+   "title_ar": "يرشم الكاهن درج البخور رشماً واحداً، ثم يأخذ من البخور ويضعه في المجمرة ويقول..",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يرشم الكاهن درج البخور رشماً واحداً، ثم يأخذ من البخور ويضعه في المجمرة ويقول..",
+   "text_ar": "أقدم لك يا سيدي مشورات حريتي . وأكتب أعمالي تبعاً لأقوالك. أنت الذي أعطيتني هذه الخدمة المملوءة سراً. أعطيتني إصعاد جسدك بخبز وخمر.",
+   "text_coptic_arabic": "تي إيني ناك إى إهري بانيب إنني سيمفولون إنتي تاميت ريمهي. تي إسخاي إننا إهفيئوي إنسا نيكساجي إنثوك بي إيتاكتي إيتوت إمباي شيمشي إثميه إم ميستيريون آكتي ني أن إثميت آليم إبسيسي إنتي تيك ساركس خين أو أويك نيم أو إيرب.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-010-Okadem-Lak.html",
+    "agreement": "agree",
+    "ratio": 0.89
+   }
+  },
+  {
+   "id": "ghirighori-024",
+   "order": 24,
+   "title_ar": "يقول الشعب",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب",
+   "text_ar": "نؤمن بيستيفؤمين يبخر الكاهن يديه على المجمرة ثلاث مرات ويقول.. لأنك في الليلة التي أسلمت فيها ذاتك بإرادتكم وسلطانك وحدك. إن إهري غارخين بي إيجوره إيتيك ناتيك إنخيتف خين بيك أو أوش إممين إمموك نيم تيك إكسوسيا إممافاتك.",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-011-Al-Roshoomat.html",
+    "agreement": "agree",
+    "ratio": 0.94
+   }
+  },
+  {
+   "id": "ghirighori-025",
+   "order": 25,
+   "title_ar": "يرفع يديه من على المجمرة، ويأخذ الخبز عليهما، ويرفع اللفافة من الصينية وهو يقول. .",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يرفع يديه من على المجمرة، ويأخذ الخبز عليهما، ويرفع اللفافة من الصينية وهو يقول. .",
+   "text_ar": "\"أخذت خبزاً على يديك الطاهرتين اللتين بلا عيب ولا دنس الطوباويتين المحييتين\".",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-011-Al-Roshoomat.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-026",
+   "order": 26,
+   "title_ar": "يرفع الكاهن نظر إلى فوق ويقول : \"ونظرت إلى فوق نحو السماء إلى الله أبيك وسيد كل أحد \" ويرشم الخبز ثلاثة رشوم وفي كل مرة يقول\" .",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يرفع الكاهن نظر إلى فوق ويقول : \"ونظرت إلى فوق نحو السماء إلى الله أبيك وسيد كل أحد \" ويرشم الخبز ثلاثة رشوم وفي كل مرة يقول\" .",
+   "text_ar": "وشكرت، وباركته ، وقدسته (ويجاوبه الشعب في كل مرة قائلاً : ((آمين )) ثم يقولون : \"نؤمن ونعترف ونمجد\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-011-Al-Roshoomat.html",
+    "agreement": "agree",
+    "ratio": 0.75
+   }
+  },
+  {
+   "id": "ghirighori-027",
+   "order": 27,
+   "title_ar": "يقسم الكاهن القربانة ثلثاً عن اليمين وثلثين عن اليسار بدون أن يفصلهما وينفخ نفخة الروح القدس ويقول:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقسم الكاهن القربانة ثلثاً عن اليمين وثلثين عن اليسار بدون أن يفصلهما وينفخ نفخة الروح القدس ويقول:",
+   "text_ar": "\"وقسمته وأعطيته لتلاميذك المكرمين القديسين ورسلك الأطهار قائلاً: خذوا كلوا منه كلكم لأن هذا هو جسدي (وعندئذ يفرق رأس القربانة أسفلها بدون فصل ويقول ) الذي يقسم عنكم وعن كثيرين يعطي لمغفرة الخطايا هذا إصنعوه لذكري.",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-011-Al-Roshoomat.html",
+    "agreement": "agree",
+    "ratio": 0.94
+   }
+  },
+  {
+   "id": "ghirighori-028",
+   "order": 28,
+   "title_ar": "يضع الكاهن يده على حافة الكأس ويقول:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يضع الكاهن يده على حافة الكأس ويقول:",
+   "text_ar": "\"هكذا أيضاً بعد أن أكلوا أخذت كأساً ومزجتها من ثمرة الكرمة والماء (يرشم الكاهن الكأس ثلاثة رشوم وفي كل رشم يقول) وشكرت وباركتها وقدستها (ويقول الشعب في كل رشم : آمين ، وبعد آخر مرة يقولون : وأيضاً: \"نؤمن ونعترف ونمجد\" ثم يمسك الكاهن حافة الكأس ويميلها للأربع جهات مثال الصليب وينفخ نفخة الروح القدس ويقول: \"وذقت وأعطيتها أيضاً لتلاميذك المكرمين القديسين ورسلك الأطهار قائلاً : خذوا إشربوا منها كلكم لأن هذا هو دمي الذي للعهد الجديد الذي يسفك عنكم وعن كثيرين يعطي لمغفرة الخطايا هذا إصنعوه لذكري\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-012-Akhathta-Ka2san.html",
+    "agreement": "agree",
+    "ratio": 0.93
+   }
+  },
+  {
+   "id": "ghirighori-029",
+   "order": 29,
+   "title_ar": "يشير الكاهن بيديه إلى الجسد والدم ويقول:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يشير الكاهن بيديه إلى الجسد والدم ويقول:",
+   "text_ar": "\"لأن كل مرة تأكلون من هذا الخبز ، وتشربون من هذه الكأس تبشرون بموتي ، وتعترفون بقيامتي، وتذكروني إلى أن آجئ\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-013-Fi-Kol-Marra.html",
+    "agreement": "partial",
+    "ratio": 0.29
+   }
+  },
+  {
+   "id": "ghirighori-030",
+   "order": 30,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "\"فإذا يا سيدنا فيما نحن نصنع ذكر نزولك على الأرض، وموتك المحيي ،و قبرك ثلاثة أيام، وقيامتك من الأموات، وصعودك إلى السموات وجلوسك عن يمين أبيك، وظهورك الثاني الآتي من السموات ، المخوف المملوء مجداً، نقرب لك قرابينك من الذي لك على كل حال ومن أجل كل حال وفي كل حال\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-013-Fi-Kol-Marra.html",
+    "agreement": "agree",
+    "ratio": 0.74
+   }
+  },
+  {
+   "id": "ghirighori-031",
+   "order": 31,
+   "title_ar": "يخضع الكاهن برأسه ويقول سراً:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يخضع الكاهن برأسه ويقول سراً:",
+   "text_ar": "\"أنت يا سيدنا بصوتك وحدك حول هذين الموضوعين ، أنت الحال معنا هيئ لنا هذه الخدمة المملوءة سراً، أنت أغرس فينا ذكر خدمتك المقدسة ، أنت أرسل علينا نعمة روحك القدوس، لكي تطهر وتنقل هذه القرابين الموضوعة إلى جسد ودم خلاصنا\"",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-013-Fi-Kol-Marra.html",
+    "agreement": "agree",
+    "ratio": 0.68
+   }
+  },
+  {
+   "id": "ghirighori-032",
+   "order": 32,
+   "title_ar": "وأثناء ذلك يقول الكاهن سراً",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "وأثناء ذلك يقول الكاهن سراً",
+   "text_ar": "(ربنا وإلهنا ومخلصنا يسوع المسيح يعطي لمغفرة الخطايا وحياة أبدية لمن يتناول منه)",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-005-Mostahek-Wa-Adel.html",
+    "agreement": "absent_in_st_takla",
+    "ratio": 0.11
+   }
+  },
+  {
+   "id": "ghirighori-033",
+   "order": 33,
+   "title_ar": "ثم يرشم الكاهن الكأس ثلاثة رشوم سريعاً وهو يقول:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ثم يرشم الكاهن الكأس ثلاثة رشوم سريعاً وهو يقول:",
+   "text_ar": "(وهذه الكأس أيضاً دماً كريماً لعهدك الجديد )",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-014-Salawat-Al-Takdis.html",
+    "agreement": "partial",
+    "ratio": 0.33
+   }
+  },
+  {
+   "id": "ghirighori-034",
+   "order": 34,
+   "title_ar": "ثم يقول الكاهن هذه الطلبة وفي كل ربع منها يجاوبه الشعب قائلين (يا رب إرحم)",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ثم يقول الكاهن هذه الطلبة وفي كل ربع منها يجاوبه الشعب قائلين (يا رب إرحم)",
+   "text_ar": "(نعم نسألك أيها المسيح إلهنا ثبت أساس الكنيسة وحدانية القلب التي للمحبة فتتأصل فينا لينم بر الإيمان سهل لنا طريق التقوي الرعاة أضبطهم والذين يرعونهم ثبتهم أعط بهاءاً للإكليروس نسكاً للرهبان والراهبات طهارة للذين في البتولية حياة صالحة للمتزوجين رحمة للتائبين صلاحاً للأغنياء وداعة للفضلاء معونة للمساكين الشيوخ قوّهم الذين في الحداثة أدبهم غير المؤمنين ردهم لتنقض إنقسامات الكنيسة جل تعاظم أهل البدع ونحن كلنا احسبنا في وحدانية التقوي",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-015-Al-Telba.html",
+    "agreement": "absent_in_st_takla",
+    "ratio": 0.08
+   }
+  },
+  {
+   "id": "ghirighori-035",
+   "order": 35,
+   "title_ar": "ثم يقول الأواشي الآتية",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ثم يقول الأواشي الآتية",
+   "text_ar": "(أذكر يا رب سلام كنيستك الواحدة الوحيدة المقدسة الجامعة الرسولية) صلوا من أجل سلام كنيسة الله الواحدة المقدسة الجامعة الرسولية الأرثوذكسية",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-016-Oshiat-Al-Salam.html",
+    "agreement": "absent_in_st_takla",
+    "ratio": 0.06
+   }
+  },
+  {
+   "id": "ghirighori-036",
+   "order": 36,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "هذه الكائنة من أقاصي المسكونة إلى أقصاها والذين يفصلون فيها كلمة الحق باستقامة وبالأكثر بطريركنا الأب المكرم البابا أنبا (…) وشريكه في الخدمة الرسولية أبينا الأسقف الأنبا",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-016-Oshiat-Al-Salam.html",
+    "agreement": "absent_in_st_takla",
+    "ratio": 0.18
+   }
+  },
+  {
+   "id": "ghirighori-037",
+   "order": 37,
+   "title_ar": "يقول الشماس",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "(صلوا من أجل رئيس كهنتنا أنبا (…) بابا وبطريريك ورئيس أساقفة المدينة العظمي الإسكندرية وسائر أساقفتنا الأرثوذكسيين )",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-017-Oushiat-Al-Abba2.html",
+    "agreement": "absent_in_st_takla",
+    "ratio": 0.08
+   }
+  },
+  {
+   "id": "ghirighori-038",
+   "order": 38,
+   "title_ar": "يقول الشماس",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "صلوا من أجل القمامصة والقسوس والشمامسة والإيبوذياكونين وسبع طغمات كنيسة الله )",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "absent_in_st_takla",
+    "ratio": 0
+   }
+  },
+  {
+   "id": "ghirighori-039",
+   "order": 39,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "(والأغنسطسين والمرتلين والقارئين والرهبان والعذاري والأرامل والأيتام والنساك وعن كل إمتلاء كنيستك يا إله المؤمنين أذكر يا رب الذين تملكوا في التقوي والذين هم الآن حكام",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-018-Ousheyat-Al-Molook.html",
+    "agreement": "partial",
+    "ratio": 0.27
+   }
+  },
+  {
+   "id": "ghirighori-040",
+   "order": 40,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "إذكر يا رب إخوتنا المؤمنين الأرثوذكسيين الذين في البلاط وجميع الأجناد",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-018-Ousheyat-Al-Molook.html",
+    "agreement": "agree",
+    "ratio": 0.57
+   }
+  },
+  {
+   "id": "ghirighori-041",
+   "order": 41,
+   "title_ar": "يقول الشماس",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "صلوا من أحل الإخوة المؤمنين الأرثوذكسيين الذي في البلاط وسائر الأجناد",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "absent_in_st_takla",
+    "ratio": 0
+   }
+  },
+  {
+   "id": "ghirighori-042",
+   "order": 42,
+   "title_ar": "يشير اكاهن إلى القرابين بيديه ويقول:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يشير اكاهن إلى القرابين بيديه ويقول:",
+   "text_ar": "أذكر يا رب الذين قدموا لك هذه القرابين والذين قدمت عنهم والذين قدمت بواسطتهم أعطهم كلهم الأجر السمائي الذي من السموات (بدون اللحن المعروف)",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "absent_in_st_takla",
+    "ratio": 0
+   },
+   "common_with_basil": {
+    "section": "basili",
+    "part_id": "basili-001",
+    "similarity": 0.6
+   }
+  },
+  {
+   "id": "ghirighori-043",
+   "order": 43,
+   "title_ar": "يقول الشماس",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس",
+   "text_ar": "صلوا من أجل هذه القرابين المقدسة الكريمة وتقدماتنا والذين قدموها (بدون اللحن المعروف)",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-019-Osheiat-Al-Karabeen.html",
+    "agreement": "partial",
+    "ratio": 0.22
+   },
+   "common_with_basil": {
+    "section": "basili",
+    "part_id": "basili-002",
+    "similarity": 0.67
+   }
+  },
+  {
+   "id": "ghirighori-044",
+   "order": 44,
+   "title_ar": "يقول الكاهن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن",
+   "text_ar": "إذكر يا رب الساكنين في الجبال والمغاير وإخوتنا الذين في السبي",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-019-Osheiat-Al-Karabeen.html",
+    "agreement": "partial",
+    "ratio": 0.29
+   }
+  },
+  {
+   "id": "ghirighori-045",
+   "order": 45,
+   "title_ar": "يقول الكاهن (بلحن العتيقة )",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن (بلحن العتيقة )",
+   "text_ar": "أنعم عليهم بالعودة سالمين إلى منازلهم",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "not_comparable",
+    "ratio": 0
+   }
+  },
+  {
+   "id": "ghirighori-046",
+   "order": 46,
+   "title_ar": "يخضع كل الشعب للرب ويخضع الكاهن برأسه ويقول سراً:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يخضع كل الشعب للرب ويخضع الكاهن برأسه ويقول سراً:",
+   "text_ar": "(إذكر يا رب ضعفي أنا أيضا وإغفر لي جميع خطاياي وحيثما كثر الإثم فلتكثر هناك نعمتك ومن أجل خطاياي خاصة ونجاسات قلبي لا تمنع عن شعبك نعمة روحك القدوس)",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-020-Je-Nai-Nan-Hymn.html",
+    "agreement": "agree",
+    "ratio": 0.6
+   }
+  },
+  {
+   "id": "ghirighori-047",
+   "order": 47,
+   "title_ar": "يقول الشعب باللحن ثلاث مرات (ارحمنا يا الله مخلصنا)",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب باللحن ثلاث مرات (ارحمنا يا الله مخلصنا)",
+   "text_ar": "وفي هذه الأثناء يلف الكاهن يده بلفافة ويلتفت إلى الشعب بغير رشم ويقول باللحن القطعة الآتية (وعند كلمة يطلبون يلتفت إلى الشرق ويكمل) لأن شعبك وكنيستك يطلبون إليك وبك إلى الآب معك قائلين",
+   "text_coptic_arabic": "بيك لاؤس غارنيم تيك إككليسيا سي تيهو إيروك أووه إيفول هيطوطك إى إفيوت نيماك إفجو إمموس.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-020-Je-Nai-Nan-Hymn.html",
+    "agreement": "partial",
+    "ratio": 0.21
+   }
+  },
+  {
+   "id": "ghirighori-048",
+   "order": 48,
+   "title_ar": "ثم يقول ثلاث مرات",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ثم يقول ثلاث مرات",
+   "text_ar": "إرحمنا يا الله مخلصنا جي ناي نان إفنوتي بين سوتير",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-020-Je-Nai-Nan-Hymn.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-049",
+   "order": 49,
+   "title_ar": "يجاوبه الشمامسة والشعب في كل مرة قائلين:",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يجاوبه الشمامسة والشعب في كل مرة قائلين:",
+   "text_ar": "ارحمنا يا الله مخلصنا",
+   "text_coptic_arabic": "إيليسون إيماس أوثيئوس أو سوتير إيمون.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "not_comparable",
+    "ratio": null
+   }
+  },
+  {
+   "id": "ghirighori-050",
+   "order": 50,
+   "title_ar": "وبعد ذلك يقول الكاهن:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": null,
+   "text_ar": "انعم على شعبك بوحدانية القلب أعط طمأنينة للعالم وإعتدالاً حسناً للهواء",
+   "text_coptic_arabic": "آري إهموت إمبيك لاؤس إنتي ميتهيت إن أوأوت موى إن أوسيمني إمبي كوزموس أوثوت إينانيف إمبي آإير.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-021-Al-Telbaat-2.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-051",
+   "order": 51,
+   "title_ar": "لحن إفشيس",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": null,
+   "text_ar": "بصلوات وشفاعات ذات كل قداسة الممجدة الطاهرة المباركة سيدتنا والدة الإله الدائمة البتولية مريم والقديس النبي السابق المعمدان الشيهد يوحنا والقديس إستفانوس رئيس الشمامسة وأول الشهداء والقديسين الرسل الممجدين والأنبياء والحسني الظفر الشهداء وكل مصاف القديسين أنبا (…) رئيس أساقفة المدينة العظمي الأسكندرية وأساقفتنا الأرثوذكسيين المشكورين ومن أجل الراقدين ونياحتهم وآبائنا القديسين القديس مرقس الرسول الإنجيلي رئيس الأساقفة الشهيد ثم يرد الشعب قائلين ( بركتهم المقدسة فلتكن معنا آمين المجد لك يا رب يا رب ارحم يا رب إرحم يا رب باركنا يا رب نيحهم أمين ) ثم يقول الكاهن بصوت مرتفع ويداه مرتفعتان إلى فوق أذكر يا رب المؤمنين الآخرين الذين ذكرناهم وأيضاً الأرثوذكسين الذين لم نذكرهم اذكرنا نحن وهم يا الله كصالح ومحب البشر",
+   "text_coptic_arabic": "إفشيس كي إبريسفياس تيس بان آجياس إيبيرين ذو كسو أكرانطو إيبير إفلو جيمينيس ذيس بينيس إيمون ثيئوتوكوكي آإى بارثينو مارياس. كيتو آجيو إبروفيتوكي إبروذروموفا بتيستوكي مارتيروس يوأنو كيتو آجيو إستيفانوتو أرشي ذياكونو كي إبروتو مارتيروس كيتون آجيون إبوسطولون إنذوكسون إبروفيتون كي كاللينيكون مارتيرون كي بانطون طون خورون طون آجيون سو. آفا ( … ) كيريوتو أرشي إبسكوبو تيس ميغالوبوليئوس أليكسندرياس كيتون اورثوذكسون إيمون إبيسكوبون تو إفخارستيريون كي إيبير غيمنيسيءوس كي ىنا بافسيئوس كيتو آجيون باتيرون إيمون أواي ماركو تو آجيو أبوسطولو إيف أنجيليستو أرشي إبيسكوبوكي مارتيروس. ري إفميفئي إبشويس إن ني كيكوؤوني إيتان إيربوميفئي إم بيستوس نيم نيئون إيتي إمبين إيربو ميفئي إن اورثوذكسوس ناي إيتي آنون نيموؤو هوس آغاثوس أووه إم ماى رومي إفنوتي.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-025-Besalawat.html",
+    "agreement": "agree",
+    "ratio": 0.5
+   }
+  },
+  {
+   "id": "ghirighori-052",
+   "order": 52,
+   "title_ar": "يقول الشعب:",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب:",
+   "text_ar": "حل وأغفر وإصفح لنا يا الله عن زلاتنا التي صنعناها بإرادتنا والتي صنعناها بغير إرادتنا التي فعلناها بمعرفة والتي فعلناها بغير معرفة ، الخفية والظاهرة ، يا رب إغفرها لنا. فول إيفول كو إيفول أريسين خورين نان إفنوتي إن نين بارابطوما: ني إيتان آيتو خين بين أواوش نيم ني إيتان آيتو خين بين أوأوش أن. ني إيتان آيتو خين أو إيمي نيم ني إيتان آيتو خين أو ميت آتئيمي ني إتهيب نيم ني إثؤو أونه إيفول إبشويس إيك إيكاف نان إيفول.",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-027-Vol-Evol.html",
+    "agreement": "agree",
+    "ratio": 0.88
+   }
+  },
+  {
+   "id": "ghirighori-053",
+   "order": 53,
+   "title_ar": "يقول الكاهن:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن:",
+   "text_ar": "لأنك أنت هو الله الرحوم الذي لا يشاء موت الخاطئ مثل ما يرجع ويحيا ردنا يا الله إلى خلاصك واصنع معنا كصلاحك يا من يصنع أكثر مما نسأل أو نفهم.",
+   "text_coptic_arabic": "إنثوك غاربي إفنوتي بي نائيت في إثؤو أوشي إم إفمو آن إم بي ريفئير نوفي إم إفريتي إنتيف كوتف أووه إنتيف اونخ ماطاستون إفنوتي إيخون إيبك أوجاي. آري اوى نيمان كاطاتيك ميت آغاثوس فيئيت إيري إم بي هوؤو إي نيئيتين إريتين إم موؤويى نيئيتين كاتي إيروؤو.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-027-Vol-Evol.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-054",
+   "order": 54,
+   "title_ar": "يقول الكاهن:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن:",
+   "text_ar": "لكي بهذا كما أيضا في كل شئ يتمجد ويتبارك ويرتفع إسمك العظيم القدوس في كل شيء كريم ومبارك مع يسوع المسيح إبنك الحبيب والروح القدس السلام للكل هينا نيم خين فاى كاطا إفريتي اون خين هوب نيفين غنتيف تشي اوأو أووه إنتيف تشي إزمو أووه إنتيف تشيسي إنجي بيك نشتي إنران إثؤواب خين هوب نيفين إتطايوت أووه إت إزماروؤوت نيم بيك يوت إن آغاثوس نيم بي إبنيفما لإثؤواب. إيريني باسي.",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-028-Hina-Nem-5en.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-055",
+   "order": 55,
+   "title_ar": "يقول الشعب :",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب :",
+   "text_ar": "ولروحك أيضاً",
+   "text_coptic_arabic": "كيطو إبنيفماتي سو",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "not_comparable",
+    "ratio": null
+   }
+  },
+  {
+   "id": "ghirighori-056",
+   "order": 56,
+   "title_ar": "يقول الكاهن مقدمة القسمة:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن مقدمة القسمة:",
+   "text_ar": "يا سيدنا ومخلصنا محب البشر الصالح محيي أنفسنا يا الله الذي أسلم ذاته عنا خلاصاً من أجل خطايانا الذي بكثرة رحمته حل عداو البشر أيها الإله الوحيد الجنس الذي في حضن أبيه يارب بارك",
+   "text_coptic_arabic": "بيننيب بيسنو تيربي ماى رومي إن آغاثوس. بي ريف تانخو إنتي نين إبسيشي إفنوتي فيئيتافتيف إم مين إمموف إنسوتي خارون إثقي نيننوفي . فيئيتي إيفول هيتين إب آشاى إنتي بيف ناي أف فول أيقول إنتي ميتجاجي غنتي ني رومي بي مونوجينيس أن نوتي فيئتكي خين كينف إم بيفيوت كيريي أفلوجيصون.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-029-Al-Kisma-Intro.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-057",
+   "order": 57,
+   "title_ar": "يأخذ الكاهن الجسد الطاهر على يديه ويغمس إصبعه في الكأس ويرشم بها الدم الكريم ويقول:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يأخذ الكاهن الجسد الطاهر على يديه ويغمس إصبعه في الكأس ويرشم بها الدم الكريم ويقول:",
+   "text_ar": "يا من بارك في ذلك الزمان الآن أيضاً بارك",
+   "text_coptic_arabic": "فيئيطلف إزمو إمبي سييو تينو أون إزمو.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-030-Fi-Etaf.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-058",
+   "order": 58,
+   "title_ar": "يرشم الكاهن الجسد الطاهر من الكأس بإصبعه ويقول:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يرشم الكاهن الجسد الطاهر من الكأس بإصبعه ويقول:",
+   "text_ar": "يا من قدس في ذلك الزمان الآن أيضاً قدس",
+   "text_coptic_arabic": "فيئيطاف إير آجيازين إمبي سيوتينو أون آري آجيازين.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-030-Fi-Etaf.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-059",
+   "order": 59,
+   "title_ar": "يقسم الكاهن الجسد الطاهر ثلثين وثلثا من غير فصل ويقول:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقسم الكاهن الجسد الطاهر ثلثين وثلثا من غير فصل ويقول:",
+   "text_ar": "يا من قسم في ذلك الزمان الآن أيضاً قسم",
+   "text_coptic_arabic": "فيئيطاف فوشي إمبي سيوينو أون فوشي.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-030-Fi-Etaf.html",
+    "agreement": "agree",
+    "ratio": 1.0
+   }
+  },
+  {
+   "id": "ghirighori-060",
+   "order": 60,
+   "title_ar": "يفصل الكاهن القربانة ويضع ثلثها على الثلثين مثال الصليب ويقول:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يفصل الكاهن القربانة ويضع ثلثها على الثلثين مثال الصليب ويقول:",
+   "text_ar": "يا من أعطي تلاميذه القديسين ورسله الأطهار في ذلك الزمان الآن أيضاً يا سيدنا أعطنا وكل شعبك يا ضابط الكل رب إلهنا يقوزل الشعب: نسجد لجسدك المقدس ودمك الكريم يا رب إرحم",
+   "text_coptic_arabic": "فيئيطاف تي أى طوطو إنتيف آجيوس إم ماثيتيس أووه إن آبسطولوس إثؤواب إم بي سيو تينو اون بين نيب موى نان نيم بيك لاؤس تيرف بي بانطوكراطور إبشويس بيننوتي.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-030-Fi-Etaf.html",
+    "agreement": "agree",
+    "ratio": 0.64
+   }
+  },
+  {
+   "id": "ghirighori-061",
+   "order": 61,
+   "title_ar": "يقول الكاهن:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن:",
+   "text_ar": "السلام للكل",
+   "text_coptic_arabic": "إيريني باسي.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "not_comparable",
+    "ratio": null
+   }
+  },
+  {
+   "id": "ghirighori-062",
+   "order": 62,
+   "title_ar": "يقول الكاهن صلاة القسمة هذه للإبن",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن صلاة القسمة هذه للإبن",
+   "text_ar": "(مبارك أنت أيها المسيح إلهنا ضابط الكل مخلص كنيستك أيها الكلمة المتجسد الذي من قبل تجسدك غير المدرك أعددت لنا خبزاً سمائياً جسدك المقدس هذا السري والمقدس في كل شيء مزجت لنا كأساً من كرمة حقيقية التي هي جنبك الإلهي غير الدنس هذا الذي من بعد أن أسلمت الروح فاض لنا منه ماء ودم هذان الصائران طهرا لكل العالم إقتنا لك أيها الصالح نحن عبيدك غير المستحقين وإجعلنا لك شعباً مجتمعاً مملكة وكهنوتاً وامة مقدسة طهرنا نحن أيضاً يا سيدنا كما قدست هذه القرابين الموضوعة وجعلتها غير مرئية من المرئيين وأسراراً معقولة لك يا ربنا وإلهنا ومخلصنا يسوع المسيح أنت من أجل تحننك جعلتنا كلنا أهلًا للبنوة بالمعمودية المقدسة وعلمتنا امثلة الصلاة السرية لندعو أباك بها انت أيضاً الآن يا سيدنا إجعلنا مستحقين بنية طاهرة وفكر صالح يليق بالبنين وإشتياق ودالة أن نجرؤ ونصرخ نحو الله أبيك القدوس الذي في السموات ونقول (أبانا الذي … الخ)",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-031-Kesma-Lel-Ebn.html",
+    "agreement": "partial",
+    "ratio": 0.21
+   }
+  },
+  {
+   "id": "ghirighori-063",
+   "order": 63,
+   "title_ar": "بعد الإنتهاء يقول التحاليل الثلاثة ثم يذكر من يريد من الأحياء والأموات وبعد ذلك يقول:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "بعد الإنتهاء يقول التحاليل الثلاثة ثم يذكر من يريد من الأحياء والأموات وبعد ذلك يقول:",
+   "text_ar": "(أذكر يا رب عبيدك خدام هذا اليوم وحاللهم وإجعلهم مستحقين أن يكملوا هذه الخدمة الطاهرة كما يرضيك (ثم يقول عن نفسه) أذكر يا رب ضعفي أنا أيضاً وإغفر لي خطاياي الكثيرة وحيث كثر الإثم فلتكثر هناك نعمتك ومن أجل خطاياي خاصة ونجاسات قلبي لا تمنع شعبك نعمة روحك القدوس بل حاللهم أجميعن إملأنا من خوفك وقؤمنا إلى إرادتك المقدسة الصالحة لأنك أنت هو إلهنا الذي يليق بك المجد إلى (ثم يقول) أذكر يارب اجتماعاتنا باركها. )",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-020-Je-Nai-Nan-Hymn.html",
+    "agreement": "partial",
+    "ratio": 0.25
+   }
+  },
+  {
+   "id": "ghirighori-064",
+   "order": 64,
+   "title_ar": "يقول الشماس :",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس :",
+   "text_ar": "خلصنا حقاً ومع روحك ننصت بخوف الله",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": null,
+    "agreement": "absent_in_st_takla",
+    "ratio": 0
+   }
+  },
+  {
+   "id": "ghirighori-065",
+   "order": 65,
+   "title_ar": "ثم يقول الكاهن الاعتراف",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "ثم يقول الكاهن الاعتراف",
+   "text_ar": "(أمين أمين أمين آؤمن آؤمن آؤمن وأعترف إلى النفس الأخير أن هذا هو الجسد المحيي الذي أخذته أيها المسيح إلهنا من سيدتنا كلنا الإله القديسة الطاهرة مريم وجعلته واحداً مع لاهوتك بغير اختلاط ولا امتزاج ولا تغيير وإعترفت الإعتراف الحسن أمام بيلاطس البنطي وأسلمته عنا علي خشبة الصليب المقدسة بإرادتك وحدك عنا كلنا أرمن أن لاهوتك لم يفارق ناسوتك لحظة واحدة ولا طرفة عين يعطي عنا خلاصاً وغفراناً للخطايا وحياة أبدية لمن يتناول منه أؤمن ان هذا هو بالحقيقة آمين )",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-033-Al-I3teraf.html",
+    "agreement": "agree",
+    "ratio": 0.53
+   }
+  },
+  {
+   "id": "ghirighori-066",
+   "order": 66,
+   "title_ar": "يقول الشماس الخديم هذا الاعتراف :",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشماس الخديم هذا الاعتراف :",
+   "text_ar": "آمين آمين آمين أؤمن أؤمن أؤمن أن هذا هو بالحقيقة آمين أطلبوا عنا وعن كل المسيحيين الذين قالوا لنا من أجلهم ان نذكرهم في بيت الرب يا الله الرحوم إذكرنا نحن وإياهم برحمتك إلى الأبد في ملكوت السموات يا يسوع المسيح ملكنا إستجب لنا وإرحمنا صارخين قائلين : هلليلويا صلوا من أجل التناول باستحقاق من هذه الأسرار المقدسة الطاهرة السمائية )",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-033-Al-I3teraf.html",
+    "agreement": "partial",
+    "ratio": 0.33
+   }
+  },
+  {
+   "id": "ghirighori-067",
+   "order": 67,
+   "title_ar": "يقول الشعب: يا رب إرحم",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الشعب: يا رب إرحم",
+   "text_ar": "ثم يرد الشعب بما يوافق الألحان كما توضح بالقداس الباسيلي وبعد ذلك يقول: صلاة الشكر بعد التناول نشكرك أيها السيد المسيح إلهنا الكلمة الحقيقي الذي هو من جوهر الآب غير الدنس القدوس لأنك أحببتنا وبذلت ذاتك للذبح عن خطايانا شفيتنا بضرباتك وأبرأتنا بجراحاتك وأنعمت علينا بالحياة من قبل جسدك المقدس ودمك الكريم اللذين جعلتنا مستحقين الآن أن نتناول منهما ومن أجل هذا نشكرك يا الله محب جبلته ونرسل لك إلى فوق المجد والكرامة والسجود مع أبيك الصالح والروح القدس المنحيي المساوي لك الآن وكل أوان .. الخ )",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-004-Solh-Prayer-2-Sawiros.html",
+    "agreement": "absent_in_st_takla",
+    "ratio": 0.04
+   }
+  },
+  {
+   "id": "ghirighori-068",
+   "order": 68,
+   "title_ar": "يقول الكاهن بعد التناول صلاة وضع يد وهي خضوع للإبن (للبطريريك ساويرس)",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "rubric",
+   "rubric_ar": "يقول الكاهن بعد التناول صلاة وضع يد وهي خضوع للإبن (للبطريريك ساويرس)",
+   "text_ar": "((أيها الكائن الذي كان ، الذي آتي وأيضاً يأتي الذي تجسر وتأنس وصلب على الصليب من أجلنا تألم بإرادته بالجسد وكان غير متألم كإله و دفن ووضع في القبر وقام من الأموات في اليوم الثالث وصعد إلى السموات و جلس عن يمين عظمة الآب وسيأتي ليدين الأحياء والأموات الذي تباركه الملائكة وتسبحه رؤساء الملائكة الذي تنطق بمجده السيرافيم وتسجد له الشاروبيم الذي تخاف وترتعد منه جميع الطبائع الإبن كلمة الله الآب يسوع المسيح ربنا انت الذي يخضع لك شعبك وميراثك هؤلاء الذين إقتنيتهم لك بدمك الكريم أنظر إلينا كلنا يا رب من سمائك المقدسة ومن مسكنك المستعد بارك عبيدك بكل بركة روحية وإحفظهم بيدك العزيزة وثبتهم في إيمانك أنعم عليهم وعلينا أيضاً بطهارة أنفسنا وأجسادنا وأرواحنا وأعطنا الكمال المسيحي الذي يرضيك لأن ملكوتك نفي ومملوء مجداً أيها المسيح إلهنا هذا الذي نرجو أن نناله كلنا وأنت الذي نرسل لك إلى فوق المجد والإكرام والسجود مع أبيك الصالح والروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور آمين )) ثم يعطي التسريح للشعب ويقول البركة ويوزع البركة عليهم ويصرفهم بسلام الرب آمين",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-004-Solh-Prayer-2-Sawiros.html",
+    "agreement": "absent_in_st_takla",
+    "ratio": 0.07
+   }
   }
  ],
- "unresolved_blocks": [],
+ "missing_parts": [
+  {
+   "title_ar": "الصلوات المشتركة مع القداس الباسيلي",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "reason": "المصدر يحيل إليها بدل تكرارها؛ وهي مبنية في ملف القداس الباسيلي."
+  }
+ ],
  "proofing_note": {
-  "summary_ar": "لم يُبنَ هذا القسم لأن المصدر لا يعطيه بالتنسيق نفسه.",
-  "inferred_speaker_blocks": [],
-  "source_disagreements": [],
-  "not_verified_ar": ""
+  "summary_ar": "النص تفريغ بشري من موقع دير، وليس طبعة مطبوعة. أُصلحت 10 كلمات فيها تحريف حروف واضح، و18 موضعًا مشكوكًا تُرك كما ورد. لا ترجمة آلية ولا صياغة من عندي.",
+  "fixes": [
+   {
+    "from": "باسيلوس",
+    "to": "باسيليوس",
+    "count": 1,
+    "rubric": ""
+   },
+   {
+    "from": "شيئ ",
+    "to": "شيء ",
+    "count": 1,
+    "rubric": "ثم يرشم الكاهن ذاته باللفافة التي على الكأس أولاً والخدام ثا"
+   },
+   {
+    "from": "المؤية",
+    "to": "المؤدية",
+    "count": 1,
+    "rubric": "يقول الكاهن"
+   },
+   {
+    "from": "أرتني",
+    "to": "أريتني",
+    "count": 1,
+    "rubric": "يقول الشعب: يا رب ارحم"
+   },
+   {
+    "from": "قؤهم",
+    "to": "قوّهم",
+    "count": 1,
+    "rubric": "ثم يقول الكاهن هذه الطلبة وفي كل ربع منها يجاوبه الشعب قائلي"
+   },
+   {
+    "from": "المكقدس",
+    "to": "المقدس",
+    "count": 1,
+    "rubric": "يقول الكاهن صلاة القسمة هذه للإبن"
+   },
+   {
+    "from": "كشل شيء",
+    "to": "كل شيء",
+    "count": 1,
+    "rubric": "يقول الكاهن صلاة القسمة هذه للإبن"
+   },
+   {
+    "from": "قاض لنا منه",
+    "to": "فاض لنا منه",
+    "count": 1,
+    "rubric": "يقول الكاهن صلاة القسمة هذه للإبن"
+   },
+   {
+    "from": "أخلاً للبنوة",
+    "to": "أهلًا للبنوة",
+    "count": 1,
+    "rubric": "يقول الكاهن صلاة القسمة هذه للإبن"
+   },
+   {
+    "from": "المعمدوية",
+    "to": "المعمودية",
+    "count": 1,
+    "rubric": "يقول الكاهن صلاة القسمة هذه للإبن"
+   }
+  ],
+  "doubtful_words": [
+   {
+    "word": "الأولي",
+    "rubric": "ويقول الكاهن صلاة الصلح هذه للابن:",
+    "context": "المقدسة، وأردت ان تجدده وترده إلى رتبته الأولي، لا ملاك ولا رئيس ملائكة ولا رئيس"
+   },
+   {
+    "word": "إئتمنته",
+    "rubric": "ويقول الكاهن صلاة الصلح هذه للابن:",
+    "context": "ك ولا رئيس ملائكة ولا رئيس آباء ولا نبي إئتمنته على خلاصنا بل أنت بغير استحالة ت"
+   },
+   {
+    "word": "بتقوي",
+    "rubric": "يقول الشماس",
+    "context": "رعدة وإلى الشرق أنظروا فلنقف حسناً لنقف بتقوي لنقف باتصال لنقف بسلام بطلبة وشكر "
+   },
+   {
+    "word": "ادناس",
+    "rubric": "ويقول الشعب",
+    "context": " ضعف جبلتنا وإنغماسها إلى أسفل ، أمح كل ادناس سيئاتنا لكي لا يكون لنا هذا السر ا"
+   },
+   {
+    "word": "تعطفك",
+    "rubric": "ويقول الشعب",
+    "context": "ار الشر القاتل كما يرضي صلاحك ولكن أنت بتعطفك غير الموصوف ولا مخبر به إذ تعرف ضع"
+   },
+   {
+    "word": "الآرباب",
+    "rubric": "يقول الكاهن",
+    "context": "ة . أنت الذي تباركك الرؤساء، وتصرخ نحوك الآرباب ، أنت الذي تنطق السلاطين بمجدك، "
+   },
+   {
+    "word": "رؤساء رؤساء الملائكة",
+    "rubric": "يقول الكاهن",
+    "context": "أفات . أنت الذي تسبحك الملائكة وتسجد لك رؤساء رؤساء الملائكة . أنت الذي تباركك ا"
+   },
+   {
+    "word": "السيراقيم",
+    "rubric": "يقول الكاهن",
+    "context": " البشر ،الذي أعطي الذين على الأرض تسبيح السيراقيم، إقبل منا نحن أيضاً أصواتنا مع"
+   },
+   {
+    "word": "كونني",
+    "rubric": "ثم يرشم الكاهن ذاته باللفافة التي على الكأس أولاً والخدام ثا",
+    "context": "تاج إلى ربوبيتك، من أجل تعطفاتك الجزيلة كونني إذ لم أكن  أقمت السماء لي سقفاً، و"
+   },
+   {
+    "word": "أهملتهما",
+    "rubric": "يقول الشعب: يا رب ارحم",
+    "context": "ملت ظلم الأشرار، بذلت ظهرك للسياط وخديك أهملتهما للطم، لأجلي يا سيدي لم ترد وجهك"
+   },
+   {
+    "word": "الموتي",
+    "rubric": "يقول الشعب: يا رب ارحم",
+    "context": "تني قوة سلطانك وهبت النظر للعميان، أقمت الموتي من القبور، أخضعت الطبيعة بالكلمة "
+   },
+   {
+    "word": "تعطفك",
+    "rubric": "يقول الشعب: يا رب ارحم",
+    "context": " أخضعت الطبيعة بالكلمة ، أظهرت لي تدبير تعطفك أحتملت ظلم الأشرار، بذلت ظهرك للسي"
+   },
+   {
+    "word": "إصنعوه",
+    "rubric": "يقسم الكاهن القربانة ثلثاً عن اليمين وثلثين عن اليسار بدون أ",
+    "context": "عنكم وعن كثيرين يعطي لمغفرة الخطايا هذا إصنعوه لذكري."
+   },
+   {
+    "word": "إصنعوه",
+    "rubric": "يضع الكاهن يده على حافة الكأس ويقول:",
+    "context": "نكم وعن كثيرين يعطي لمغفرة الخطايا  هذا إصنعوه لذكري\""
+   },
+   {
+    "word": "آجئ",
+    "rubric": "يشير الكاهن بيديه إلى الجسد والدم ويقول:",
+    "context": "وتي ، وتعترفون بقيامتي، وتذكروني إلى أن آجئ\""
+   },
+   {
+    "word": "بهاءاً",
+    "rubric": "ثم يقول الكاهن هذه الطلبة وفي كل ربع منها يجاوبه الشعب قائلي",
+    "context": " الرعاة أضبطهم والذين يرعونهم ثبتهم أعط بهاءاً للإكليروس نسكاً للرهبان والراهبات"
+   },
+   {
+    "word": "إنقسامات",
+    "rubric": "ثم يقول الكاهن هذه الطلبة وفي كل ربع منها يجاوبه الشعب قائلي",
+    "context": "ي الحداثة أدبهم غير المؤمنين ردهم لتنقض إنقسامات الكنيسة جل تعاظم أهل البدع ونحن"
+   },
+   {
+    "word": "أضبطهم",
+    "rubric": "ثم يقول الكاهن هذه الطلبة وفي كل ربع منها يجاوبه الشعب قائلي",
+    "context": "م بر الإيمان سهل لنا طريق التقوي الرعاة أضبطهم والذين يرعونهم ثبتهم أعط بهاءاً ل"
+   }
+  ],
+  "disagreements_with_st_takla": [
+   {
+    "id": "ghirighori-017",
+    "title_ar": "يقول الشماس : فننصت.",
+    "ratio": 0.38,
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-003-Kiss-Each-other-Holy-Kiss.html"
+   },
+   {
+    "id": "ghirighori-029",
+    "title_ar": "يشير الكاهن بيديه إلى الجسد والدم ويقول:",
+    "ratio": 0.29,
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-013-Fi-Kol-Marra.html"
+   },
+   {
+    "id": "ghirighori-033",
+    "title_ar": "ثم يرشم الكاهن الكأس ثلاثة رشوم سريعاً وهو يقول:",
+    "ratio": 0.33,
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-014-Salawat-Al-Takdis.html"
+   },
+   {
+    "id": "ghirighori-039",
+    "title_ar": "يقول الكاهن",
+    "ratio": 0.27,
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-018-Ousheyat-Al-Molook.html"
+   },
+   {
+    "id": "ghirighori-043",
+    "title_ar": "يقول الشماس",
+    "ratio": 0.22,
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-019-Osheiat-Al-Karabeen.html"
+   },
+   {
+    "id": "ghirighori-044",
+    "title_ar": "يقول الكاهن",
+    "ratio": 0.29,
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-019-Osheiat-Al-Karabeen.html"
+   },
+   {
+    "id": "ghirighori-047",
+    "title_ar": "يقول الشعب باللحن ثلاث مرات (ارحمنا يا الله مخلصنا)",
+    "ratio": 0.21,
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-020-Je-Nai-Nan-Hymn.html"
+   },
+   {
+    "id": "ghirighori-062",
+    "title_ar": "يقول الكاهن صلاة القسمة هذه للإبن",
+    "ratio": 0.21,
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-031-Kesma-Lel-Ebn.html"
+   },
+   {
+    "id": "ghirighori-063",
+    "title_ar": "بعد الإنتهاء يقول التحاليل الثلاثة ثم يذكر من يريد من الأحياء والأموات وبعد ذلك يقول:",
+    "ratio": 0.25,
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-020-Je-Nai-Nan-Hymn.html"
+   },
+   {
+    "id": "ghirighori-066",
+    "title_ar": "يقول الشماس الخديم هذا الاعتراف :",
+    "ratio": 0.33,
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-033-Al-I3teraf.html"
+   }
+  ],
+  "absent_from_st_takla": [
+   {
+    "id": "ghirighori-032",
+    "title_ar": "وأثناء ذلك يقول الكاهن سراً"
+   },
+   {
+    "id": "ghirighori-034",
+    "title_ar": "ثم يقول الكاهن هذه الطلبة وفي كل ربع منها يجاوبه الشعب قائلين (يا رب إرحم)"
+   },
+   {
+    "id": "ghirighori-035",
+    "title_ar": "ثم يقول الأواشي الآتية"
+   },
+   {
+    "id": "ghirighori-036",
+    "title_ar": "يقول الكاهن"
+   },
+   {
+    "id": "ghirighori-037",
+    "title_ar": "يقول الشماس"
+   },
+   {
+    "id": "ghirighori-038",
+    "title_ar": "يقول الشماس"
+   },
+   {
+    "id": "ghirighori-041",
+    "title_ar": "يقول الشماس"
+   },
+   {
+    "id": "ghirighori-042",
+    "title_ar": "يشير اكاهن إلى القرابين بيديه ويقول:"
+   },
+   {
+    "id": "ghirighori-064",
+    "title_ar": "يقول الشماس :"
+   },
+   {
+    "id": "ghirighori-067",
+    "title_ar": "يقول الشعب: يا رب إرحم"
+   },
+   {
+    "id": "ghirighori-068",
+    "title_ar": "يقول الكاهن بعد التناول صلاة وضع يد وهي خضوع للإبن (للبطريريك ساويرس)"
+   }
+  ],
+  "not_verified_ar": "لم تُقارن الصياغة كلمة بكلمة مع طبعة مطبوعة؛ المقارنة مع موقع الأنبا تكلا تمت على مقاطع من خمس كلمات."
  }
 }
