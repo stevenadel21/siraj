@@ -213,3 +213,21 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .note-item .txt,#view .note-item .ref,#view .note-item .orn,#view .note-item .foot,#view .note-item .del,#view .note-item .top{position:relative;z-index:2}
 /* شريط رجوع الساعة لازم يكون معتم، وإلا النص اللي تحته بيبان من وراه وهو ثابت */
 #view .rtop-hour{background:linear-gradient(180deg,rgba(26,18,12,.99) 0%,rgba(26,18,12,.97) 100%)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(213,182,135,.16)}
+
+/* ===== مذكراتي: شريط الصورة فوق، وسحابة تحت العنوان عشان يبان على الشمس ===== */
+#view .nb-top{position:relative;margin:-10px -20px 0;height:232px;border-radius:0 0 26px 26px;overflow:hidden;
+  background-image:
+    linear-gradient(180deg,rgba(10,7,4,.10) 0%,rgba(12,8,5,.42) 52%,rgba(20,14,9,.86) 100%),
+    url("../assets/scenes/notebook-hero.webp");
+  background-position:center,center 42%;
+  background-size:cover,cover;background-repeat:no-repeat;
+  box-shadow:0 20px 42px -30px rgba(0,0,0,.95)}
+#view .nb-head{position:relative;margin-top:-56px;padding:0 4px 6px;text-align:start}
+#view .nb-head::before{content:"";position:absolute;inset-inline:-20px;inset-block:-8px -6px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(14,10,6,0) 0%,rgba(14,10,6,.55) 42%,rgba(14,10,6,.86) 100%);border-radius:22px}
+#view .nb-head > *{position:relative;z-index:2}
+#view .nb-head h1{text-shadow:0 3px 16px rgba(0,0,0,.85)}
+#view .hour-top::after{content:none}
+/* زرار البيت في مذكراتي يقعد فوق الصورة زي ساعة الأجبية */
+#view:has(.nb-top) .homebar{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:6;margin:0;padding:0}
+#view:has(.nb-top) .homebar .homebtn{border:1px solid rgba(213,182,135,.55);background:rgba(18,12,8,.55);color:var(--s-gold);width:44px;height:44px;border-radius:50%}
