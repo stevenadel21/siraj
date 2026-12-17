@@ -495,3 +495,22 @@ html[data-screen="settings"]{--screen-img:url("../assets/scenes/home-bg-clean.we
 #view .pnav-chip:active{transform:scale(.97)}
 #view .hcard{scroll-margin-top:96px}
 #view .lp{scroll-margin-top:96px}
+
+/* ══ تجربة القراءة: خط كنسي للنصوص، عناوين ذهبية، وتباعد مريح ══ */
+#view{--church-font:Amiri,'Noto Naskh Arabic',serif}
+#view .prayer,#view .lp-ar,#view .lp-cop,#view .lp-rubric{font-family:var(--church-font)}
+#view .prayer{font-size:18px;line-height:2.05;letter-spacing:0}
+#view .prayer + .prayer{margin-top:14px}
+#view .hcard-t,#view .lp-title{font-family:Cairo,Plex,sans-serif;color:var(--s-gold);font-weight:700}
+#view .hcard-t span{font-size:14px}
+#view .lp-ar{font-size:17.5px;line-height:1.95}
+#view .lp-cop{font-size:17px;line-height:1.9;color:rgba(241,211,179,.72)}
+#view .hsep{margin:22px 0}
+/* أرقام الآيات على الورقة الفاتحة تفضل غامقة (تباين)، بنكبر المسافة بس */
+#view .scripture .v .n{margin-inline-end:.34em}
+#view .pnav-step{position:absolute;top:8px;bottom:9px;width:34px;display:grid;place-items:center;font-size:22px;line-height:1;
+  color:var(--s-gold);background:linear-gradient(180deg,rgba(12,8,5,.96),rgba(12,8,5,.86));z-index:2;
+  border-inline:1px solid rgba(213,182,135,.22)}
+#view .pnav-prev{inset-inline-start:0}
+#view .pnav-next{inset-inline-end:0}
+#view .pnav:has(.pnav-step) .pnav-in{padding-inline:40px}
