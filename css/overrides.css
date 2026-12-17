@@ -120,7 +120,10 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .lt-hero{border-radius:0 0 30px 30px;overflow:hidden;box-shadow:0 22px 46px -30px rgba(0,0,0,.95)}
 #view .lt-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(10,7,4,.15) 0%,rgba(10,7,4,.35) 55%,rgba(16,11,7,.88) 100%)}
-#view .lt-sub{position:absolute;z-index:3;inset-inline-end:5%;top:77%;padding:5px 13px;border-radius:999px;
+#view .lt-hero::before{content:"القداس";position:absolute;z-index:3;right:6%;left:auto;bottom:48px;
+  font-size:40px;font-weight:700;line-height:1;color:#FDD375;letter-spacing:0;text-align:right;
+  text-shadow:0 4px 20px rgba(0,0,0,.9),0 0 26px rgba(225,162,79,.4)}
+#view .lt-sub{position:absolute;z-index:3;right:6%;left:auto;bottom:16px;top:auto;width:max-content;max-width:86%;
   font-size:12.5px;font-weight:700;color:#F3D093;border:1px solid rgba(225,162,79,.38);
   background:rgba(12,8,5,.62);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
   box-shadow:0 8px 20px -14px rgba(0,0,0,.9)}
