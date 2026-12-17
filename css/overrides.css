@@ -525,3 +525,7 @@ html[data-screen="settings"]{--screen-img:url("../assets/scenes/home-bg-clean.we
 #view .desk{overflow-x:hidden}
 /* جزء الصلاة: عنوان القسم مايستخبّاش تحت الشريط بعد ما تنقله */
 #view .hcard{scroll-margin-top:124px}
+
+/* شريط القداس تحت شريط العنوان العلوي، مش فوقه */
+#view #lt-body .pnav{top:58px}
+#view .lp{scroll-margin-top:150px}
