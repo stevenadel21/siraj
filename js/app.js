@@ -1,31 +1,31 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=329';
-import { icon } from './lib/ui.js?v=329';
-import { esc } from './lib/format.js?v=329';
-import { renderHome } from './screens/home.js?v=329';
-import { renderBible, renderChapters } from './screens/bible.js?v=329';
-import { renderReading } from './screens/reading.js?v=329';
-import { renderLiturgy, renderRite } from './screens/liturgy.js?v=329';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=329';
-import { renderRecorder } from './screens/recorder.js?v=329';
-import { renderNotebook } from './screens/notebook.js?v=329';
-import { renderProgress } from './screens/progress.js?v=329';
-import { renderSettings } from './screens/settings.js?v=329';
-import { renderPlan } from './screens/plan.js?v=329';
-import { renderBackfill } from './screens/backfill.js?v=329';
-import { renderNotify } from './screens/notify.js?v=329';
-import { renderBackup } from './screens/backup.js?v=329';
-import { renderPlans } from './screens/plans.js?v=329';
-import { renderShared } from './screens/shared.js?v=329';
-import { renderExplain } from './screens/explain.js?v=329';
-import { renderSearch, renderFather } from './screens/search.js?v=329';
-import { bootNotify } from './lib/notify.js?v=329';
-import { bootPush } from './lib/push.js?v=329';
-import { syncNative } from './lib/native.js?v=329';
-import { maybeAskNotify } from './lib/notify-ask.js?v=329';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=329';
-import { cfg as notifyCfg } from './lib/notify.js?v=329';
-import { maybeStartTour } from './lib/tour.js?v=329';
-import './lib/stats.js?v=329';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=331';
+import { icon } from './lib/ui.js?v=331';
+import { esc } from './lib/format.js?v=331';
+import { renderHome } from './screens/home.js?v=331';
+import { renderBible, renderChapters } from './screens/bible.js?v=331';
+import { renderReading } from './screens/reading.js?v=331';
+import { renderLiturgy, renderRite } from './screens/liturgy.js?v=331';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=331';
+import { renderRecorder } from './screens/recorder.js?v=331';
+import { renderNotebook } from './screens/notebook.js?v=331';
+import { renderProgress } from './screens/progress.js?v=331';
+import { renderSettings } from './screens/settings.js?v=331';
+import { renderPlan } from './screens/plan.js?v=331';
+import { renderBackfill } from './screens/backfill.js?v=331';
+import { renderNotify } from './screens/notify.js?v=331';
+import { renderBackup } from './screens/backup.js?v=331';
+import { renderPlans } from './screens/plans.js?v=331';
+import { renderShared } from './screens/shared.js?v=331';
+import { renderExplain } from './screens/explain.js?v=331';
+import { renderSearch, renderFather } from './screens/search.js?v=331';
+import { bootNotify } from './lib/notify.js?v=331';
+import { bootPush } from './lib/push.js?v=331';
+import { syncNative } from './lib/native.js?v=331';
+import { maybeAskNotify } from './lib/notify-ask.js?v=331';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=331';
+import { cfg as notifyCfg } from './lib/notify.js?v=331';
+import { maybeStartTour } from './lib/tour.js?v=331';
+import './lib/stats.js?v=331';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -246,7 +246,7 @@ async function boot() {
     document.body.classList.add('ready');
     const s2 = document.getElementById('splash');
     if (s2) { s2.classList.add('gone'); setTimeout(() => s2.remove(), 300); }
-  }, 2200);
+  }, 3600);
   try { await initStore(); }
   catch (e) {
     console.error('store init', e);
@@ -263,7 +263,9 @@ async function boot() {
   if (!location.hash) location.replace('#/');
   // الشاشة الافتتاحية: الصليب بيرسم نفسه على الأرضية الداكنة، وبيقفل أول ما أول
   // شاشة تبقى جاهزة — من غير ما يستنى الـSW ولا التحديثات اللي بتشتغل في الخلفية
-  const drew = new Promise(r => setTimeout(r, 620));
+  // الرشم كامل ١٫٣٤ ثانية (نازل ثم عرضي) + وقفة قصيرة قبل ما الشاشة تدوب
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const drew = new Promise(r => setTimeout(r, calm ? 0 : 1400));
   await route();
   window.__boot.step = 'routed';
   await drew;
