@@ -96,6 +96,14 @@ export async function renderHome(view) {
       <span class="ph-go">اقرأ ${icon('chevronLeft')}</span>
     </a>
 
+    <div class="ph-row ph-today" role="status">
+      <span class="ph-ic">${icon('calendar')}</span>
+      <span class="ph-txt">
+        <b>قراءتك النهاردة</b>
+        <span>${order.map(t => { const pt = day.portion[t]; const i = bookInfo(pt.book); return i ? `${esc(i.name)} ${ar(pt.ch)}` : ''; }).filter(Boolean).join(' · ') || 'اختار خطة وابدأ'}</span>
+      </span>
+    </div>
+
     ${rows}
     ${extra.map(x => {
       const info = bookInfo(x.book);
