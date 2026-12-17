@@ -74,6 +74,10 @@ export async function renderHome(view) {
     <section class="ph-hero">
       <a class="ph-hit ph-hit-set" id="ph-set" href="#/settings" aria-label="الإعدادات"></a>
       <a class="ph-hit ph-hit-bell" href="#/notify" aria-label="الإشعارات"></a>
+      <div class="hero-txt">
+        <h1>الصلاة</h1>
+        <p>نهارك مع الرب · سفر وقراءة وصلاة</p>
+      </div>
     </section>
 
     <a class="ph-strip" id="ph-strip" href="${v ? `#/read/${v.b}/${v.c}` : '#/bible'}">
