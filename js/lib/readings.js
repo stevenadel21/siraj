@@ -62,14 +62,38 @@ function openAllSheet(items, title) {
   });
 }
 
-/* فتح القراءة: أول مقطع. لو جوه الـ٦٦ سفر بنروح للقارئ، ولو خارجها بنعرض النص المحفوظ */
-export async function openReading(item) {
+
+/* قراءة فيها أكتر من مقطع: بنعرض مقاطعها كلها، مش بنفتح الأول ونسكت */
+function openPassageList(item) {
+  document.querySelectorAll('.rd-wrap').forEach(e => e.remove());
+  const wrap = document.createElement('div');
+  wrap.className = 'rd-wrap';
+  wrap.innerHTML = `<div class="rd-scrim"></div>
+    <div class="rd-sheet" role="dialog" aria-modal="true">
+      <div class="rd-head"><b>${esc(item.label)}</b><span>${ar(item.passages.length)} مقاطع</span>
+        <button class="rd-x" aria-label="قفل">${icon('close')}</button></div>
+      <div class="rd-list">${item.passages.map((p, i) => `<button class="rd-row" data-pp="${i}">
+        <b><bdi>${ar(i + 1)}</bdi></b><span><bdi dir="ltr">${esc(ar(String(p[1])))}: ${esc(ar(String(p[2])))}</bdi></span>
+      </button>`).join('')}</div>
+    </div>`;
+  document.body.appendChild(wrap);
+  document.body.classList.add('no-nav');
+  const close = () => { wrap.remove(); document.body.classList.remove('no-nav'); };
+  wrap.querySelector('.rd-scrim').onclick = close;
+  wrap.querySelector('.rd-x').onclick = close;
+  wrap.querySelectorAll('[data-pp]').forEach(b => {
+    b.onclick = () => {
+      const p = item.passages[Number(b.getAttribute('data-pp'))];
+      close();
+      if (p[3] === 1) location.hash = `#/read/${p[0]}/${p[1]}`;
+      else openExtra({ ...item, passages: [p] });
+    };
+  });
+}
+
+async function openExtra(item) {
   const p = (item.passages || [])[0];
   if (!p) return;
-  if (p[3] === 1) {
-    location.hash = `#/read/${p[0]}/${p[1]}`;
-    return;
-  }
   const extra = await loadExtra();
   const hit = extra && extra[`${p[0]}|${p[1]}|${p[2]}`];
   if (!hit) return;
@@ -90,17 +114,34 @@ export async function openReading(item) {
   wrap.querySelector('.rd-x').onclick = close;
 }
 
+/* فتح القراءة: أول مقطع. لو جوه الـ٦٦ سفر بنروح للقارئ، ولو خارجها بنعرض النص المحفوظ */
+export async function openReading(item) {
+  const ps = item.passages || [];
+  if (!ps.length) return;
+  if (ps.length > 1) { openPassageList(item); return; }
+  const p = ps[0];
+  if (p[3] === 1) {
+    location.hash = `#/read/${p[0]}/${p[1]}`;
+    return;
+  }
+  return openExtra(item);
+}
+
 export async function mountReadingsBar(view, date = new Date()) {
   const bar = view.querySelector('#rd-bar');
+  const block = view.querySelector('#rd-block');
+  const lab = view.querySelector('#rd-lab');
   if (!bar) return;
   const data = await todayReadings(date);
   if (!bar.isConnected) return;
-  if (!data || !data.items.length) { bar.hidden = true; return; }
+  if (!data || !data.items.length) { if (block) block.hidden = true; return; }
+  if (lab) lab.innerHTML = `<b>قراءات النهاردة</b><span>${esc(data.day.c || '')}</span>`;
+  if (block) block.hidden = false;
   const items = data.items;
-  const many = items.length > 10;
-  const shown = many ? items.slice(0, 10) : items;
+  const mass = items.filter(it => (it.meta && it.meta.svc) === 'قداس' || it.label === 'النبوات');
+  const shown = mass.length ? mass : items;
   bar.innerHTML = shown.map(chip).join('')
-    + (many ? `<button class="rd-chip rd-all" id="rd-all">كل القراءات · ${ar(items.length)}</button>` : '');
+    + `<button class="rd-chip rd-all" id="rd-all">كل القراءات · ${ar(items.length)}</button>`;
   bar.hidden = false;
   bar.querySelectorAll('[data-rd]').forEach(b => {
     b.onclick = () => { const it = items.find(x => x.key === b.getAttribute('data-rd')); if (it) openReading(it); };
