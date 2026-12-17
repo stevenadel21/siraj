@@ -451,3 +451,32 @@ body:has(.ph-hero)::after{display:none}
   background:linear-gradient(90deg,rgba(var(--s-gold-rgb),0),rgba(244,209,150,.9),rgba(var(--s-gold-rgb),0));
   filter:blur(.2px)}
 #view .lt-row.lt-off::before{opacity:.35}
+
+/* ══ خلفية كل شاشة: صورتها هي، بس ممتدة على طول السكرول بتغطية واحدة وبلور واحد ══ */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0B0908}
+#bg::before{content:"";position:absolute;inset:-7%;background-image:var(--screen-img,none);
+  background-size:cover;background-position:center 22%;background-repeat:no-repeat;
+  filter:blur(18px) saturate(.92) brightness(.58);transform:scale(1.07)}
+#bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,9,8,.40) 0%,rgba(11,9,8,.66) 38%,rgba(11,9,8,.84) 72%,rgba(11,9,8,.92) 100%)}
+html[data-screen="home"]{--screen-img:url("../assets/scenes/home-bg-clean.webp")}
+html[data-screen="bible"]{--screen-img:url("../assets/scenes/index-hero-clean.webp")}
+html[data-screen="agpeya"]{--screen-img:url("../assets/scenes/agpeya-hero.webp")}
+html[data-screen="notebook"]{--screen-img:url("../assets/scenes/notebook-hero.webp")}
+html[data-screen="progress"]{--screen-img:url("../assets/scenes/progress-hero.webp")}
+html[data-screen="liturgy"]{--screen-img:url("../assets/scenes/liturgy/hero.webp")}
+html[data-screen="plans"]{--screen-img:url("../assets/scenes/index-hero-clean.webp")}
+html[data-screen="settings"]{--screen-img:url("../assets/scenes/home-bg-clean.webp")}
+
+/* ══ أيقونة كل صلاة في الأجبية: نفس مقاس ومكان أيقونة السفر في إنجيلي ══ */
+#view .bookitem.agp-row{height:72px;border-radius:24px;padding:0;gap:0;overflow:hidden;
+  background:rgba(26,17,11,.82);border:1px solid rgba(213,182,135,.28)}
+#view .bookitem.agp-row:active{transform:scale(.985)}
+#view .agp-art{flex:none;width:118px;height:100%;position:relative;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to left,#000 62%,transparent 100%);
+  mask-image:linear-gradient(to left,#000 62%,transparent 100%)}
+#view .agp-art-img{width:100%;height:100%;object-fit:cover;display:block}
+#view .agp-row .spacer{flex:1;min-width:0;padding-inline:12px 8px;text-align:right}
+#view .agp-row .nm{font-size:16px;font-weight:700}
+#view .agp-row .ct{margin-top:3px}
+#view .agp-row > svg{flex:none;margin-inline-end:14px;color:rgba(213,182,135,.55)}
