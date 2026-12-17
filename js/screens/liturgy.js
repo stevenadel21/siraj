@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=351';
-import { esc, ar } from '../lib/format.js?v=351';
-import { tocButton, openToc } from '../lib/toc.js?v=351';
-import { mountReadingsBar } from '../lib/readings.js?v=351';
-import { versePool, dayOfYear } from '../lib/verse.js?v=351';
-import { mountPartsNav } from '../lib/partsnav.js?v=351';
+import { icon, toast } from '../lib/ui.js?v=352';
+import { esc, ar } from '../lib/format.js?v=352';
+import { tocButton, openToc } from '../lib/toc.js?v=352';
+import { mountReadingsBar } from '../lib/readings.js?v=352';
+import { versePool, dayOfYear } from '../lib/verse.js?v=352';
+import { mountPartsNav } from '../lib/partsnav.js?v=352';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -178,7 +178,9 @@ export async function renderRite(view, id) {
 
   const html = parts.map(pt => {
     const sp = pt.speaker_key ? `<span class="lp-sp sp-${pt.speaker_key}">${esc(pt.speaker || '')}</span>` : '';
-    const rub = pt.rubric_ar ? `<p class="lp-rubric">${fmtText(pt.rubric_ar)}</p>` : '';
+    // لو عنوان الجزء هو نفسه إشارة المتكلم، مش بنكررها مرتين في نفس الكارت
+    const rub = (pt.rubric_ar && pt.rubric_ar.trim() !== (pt.title_ar || '').trim())
+      ? `<p class="lp-rubric">${fmtText(pt.rubric_ar)}</p>` : '';
     const cop = pt.text_coptic_arabic ? `<p class="lp-cop">${fmtText(pt.text_coptic_arabic)}</p>` : '';
     return `<article class="lp" id="${esc(pt.id)}">
       <div class="lp-head">${sp}<b class="lp-title">${esc(pt.title_ar || '')}</b></div>
