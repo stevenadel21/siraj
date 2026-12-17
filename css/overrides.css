@@ -21,8 +21,15 @@
 
 /* أول فتحة: الستارة كانت سودة وضبابها تقيل لدرجة إن الشاشة اللي وراها تبان مكسورة */
 .ob-wrap{background:rgba(6,5,4,.46);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)}
-/* الخلفية على كل الشاشات، مش الرئيسية بس — الشاشات التانية كانت لون سادة */
-body{background:url(../assets/scenes/home-bg-clean.webp) top center/cover no-repeat fixed}
+/* الخلفية على كل الشاشات، مش الرئيسية بس — الشاشات التانية كانت لون سادة.
+   متصفحات الموبايل بتتجاهل background-attachment:fixed، والصورة كانت بتترسم على قد
+   ارتفاع body (شاشة واحدة) والباقي بيبان أسود أول ما تنزل. فالخلفية بقت طبقة ثابتة
+   على قد الشاشة نفسها، مش مربوطة بارتفاع المحتوى ولا بمحاذاة الصورة. */
+html{background:#0B0703}
+body{background-image:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(12,8,5,.18),rgba(12,8,5,.42)),
+             url(../assets/scenes/home-bg-clean.webp) top center/cover no-repeat}
 /* الصورة الأصلية فيها كلمة «الصلاة» والشريط والزرارين محروقين جواها، فبتظهر ورا عنوان
    أي شاشة تانية. بنستخدم نسخة مقصوصة من تحت العنوان — نفس الصورة ببيكسل حقيقي */
 .rtop{background:linear-gradient(180deg,rgba(12,8,5,.92),rgba(12,8,5,.55) 72%,rgba(12,8,5,0))!important}
