@@ -49,7 +49,7 @@ export function renderLiturgy(view) {
         </a>`).join('')}
 
       <a class="lt-row lt-info" href="#/liturgy/info" id="lt-info-row">
-        <span class="lt-art" style="background-image:url('assets/scenes/liturgy/info.webp')"></span>
+        <span class="lt-art lt-art-ico">${icon('bookOpen')}</span>
         <span class="lt-txt"><b>معلومات عن القداس</b><span>مواعيد، ترتيب، ومعاني الصلوات</span></span>
         <span class="lt-soon">قريبًا</span>
       </a>
