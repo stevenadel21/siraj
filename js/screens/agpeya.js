@@ -122,13 +122,19 @@ export async function renderHour(view, hourId) {
   const prayed = prayedToday().includes(hourId);
 
   // كل جزء في صندوق ليه عنوانه فوقه وأيقونته — زي صورته
+  // كل نوع جزء له أيقونته: كتاب للمقدمة، إيدين للصلاة الربانية، مزمور للهزامير، كنيسة للتسبيح، صليب للإيمان، قنديل للطلبة
   const secIcon = (t) => {
     const x = t || '';
+    if (/مقدمة/.test(x)) return 'book';
+    if (/الصلاة الربانية|تفضل يا رب|فلتدن وسيلتي/.test(x)) return 'pray';
+    if (/صلاة الشكر/.test(x)) return 'sun';
     if (/^من المزمور|^المزمور/.test(x)) return 'scroll';
     if (/الإنجيل|البولس|من إيمان/.test(x)) return 'bookOpen';
     if (/قانون الإيمان|بدء قانون/.test(x)) return 'cross';
-    if (/كيرياليسون|قدوس|تقديسات|طلبة|التحليل|تسبحة/.test(x)) return 'church';
-    if (/مقدمة|القطع|هلم نسجد|صلاة الشكر|الصلاة الربانية|تفضل|فلتدن/.test(x)) return 'book';
+    if (/كيرياليسون|قدوس|تقديسات|تسبحة|السلام لك/.test(x)) return 'church';
+    if (/طلبة|التحليل/.test(x)) return 'lamp';
+    if (/القطع/.test(x)) return 'agpeya';
+    if (/هلم نسجد/.test(x)) return 'cross';
     return 'book';
   };
   const sec = (title, body) => {
@@ -143,12 +149,12 @@ export async function renderHour(view, hourId) {
   }).join('<div class="hsep"><i></i><b>✝</b><i></i></div>');
 
   view.innerHTML = `
-    <div class="rtop rtop-hour">
-      <a class="iconbtn" href="#/agpeya" aria-label="رجوع">${icon('chevronLeft')}</a>
-      <div class="ttl"><b>${esc(h.name)}</b><span>من ${h.time}</span></div>
+    <div class="hour-top">
+      <a class="hour-btn hour-back" href="#/agpeya" aria-label="رجوع">${icon('chevronLeft')}</a>
+      <a class="hour-btn hour-home" href="#/home" aria-label="الرئيسية">${icon('home')}</a>
     </div>
 
-    <div class="hour-hero">
+    <div class="hour-head">
       <div class="crosses">✧ ✝ ✧</div>
       <h1>${esc(h.full)}</h1>
       <div class="hpill">${meta.time}</div>
