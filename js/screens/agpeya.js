@@ -1,8 +1,12 @@
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=316';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=316';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=316';
-import { watchHour } from '../lib/clock.js?v=316';
-import { tocButton, openToc } from '../lib/toc.js?v=316';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=317';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=317';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=317';
+import { watchHour } from '../lib/clock.js?v=317';
+import { tocButton, openToc } from '../lib/toc.js?v=317';
+
+/* التسجيلات: شباب الأنبا رويس، من tasbeha.org — ملفات على Release في نفس المستودع */
+const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';
+const AUDIO_HOURS = { prime: 1, terce: 1, sext: 1, none: 1, vespers: 1, compline: 1, midnight: 1 };
 
 /* نص الصلاة: النجمة بتتشال، والاقتباس المستقيم بيتحول لمزهرية معزولة
    عشان علامة الاتجاه ما تقلبوش، والأرقام بين قوسين بتتعزل زي باقي الشاشات. */
@@ -175,6 +179,11 @@ export async function renderHour(view, hourId) {
       <h1>${esc(h.full)}</h1>
       <div class="hpill">${meta.time}</div>
       <div class="t" id="hour-when"></div>
+      ${AUDIO_HOURS[hourId] ? `<div class="hour-listen">
+        <button class="hl-btn" id="hl-play" aria-label="اسمع الساعة" aria-pressed="false">${icon('play')}</button>
+        <span class="hl-txt"><b>اسمع الساعة</b><span id="hl-sub">بصوت شباب الأنبا رويس · tasbeha.org</span></span>
+        <audio id="hl-audio" preload="none" src="${AUDIO_BASE}${hourId}.opus"></audio>
+      </div>` : ''}
     </div>
 
     ${sections}
@@ -188,6 +197,28 @@ export async function renderHour(view, hourId) {
     </div>
     <p class="tiny center" style="color:var(--dim);margin-top:18px">نص الصلاة من الأجبية القبطية</p>
   `;
+
+  const hlBtn = view.querySelector('#hl-play');
+  const hlAudio = view.querySelector('#hl-audio');
+  const hlSub = view.querySelector('#hl-sub');
+  if (hlBtn && hlAudio) {
+    hlBtn.onclick = () => {
+      if (hlAudio.paused) {
+        hlAudio.play().then(() => {
+          hlBtn.innerHTML = icon('pause');
+          hlBtn.setAttribute('aria-pressed', 'true');
+        }).catch(() => {
+          hlSub.textContent = 'التسجيل مش راضي يحمّل. جرّب تاني بعد شوية.';
+        });
+      } else {
+        hlAudio.pause();
+        hlBtn.innerHTML = icon('play');
+        hlBtn.setAttribute('aria-pressed', 'false');
+      }
+    };
+    hlAudio.onended = () => { hlBtn.innerHTML = icon('play'); hlBtn.setAttribute('aria-pressed', 'false'); };
+    hlAudio.onerror = () => { hlSub.textContent = 'التسجيل مش راضي يحمّل. جرّب تاني بعد شوية.'; };
+  }
 
   const tocBtn = view.querySelector('#hour-toc');
   if (tocBtn) tocBtn.onclick = () => openToc(tocItems, 'محتويات ' + h.full);
