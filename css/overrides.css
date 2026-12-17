@@ -121,8 +121,9 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
   background:linear-gradient(180deg,#3E2C1C 0%,var(--s-surface) 100%);
   box-shadow:0 10px 22px -14px rgba(0,0,0,.95)}
 #view .hcard-t svg{width:16px;height:16px;color:var(--s-gold);flex:none}
-#view .hcard .prayer{text-align:center;color:#F6EBD8;font-size:19.5px;line-height:2.06;margin:0}
-#view .hcard .prayer + .prayer{margin-top:14px}
+/* المقاس والتباعد من نفس متغيّرات القارئ — نفس اللي بيقراه في الإنجيل */
+#view .hcard .prayer{text-align:center;color:#F6EBD8;font-size:calc(var(--read-size) * var(--fs));line-height:var(--read-lh);margin:0}
+#view .hcard .prayer + .prayer{margin-top:12px}
 #view .hcard .prayer.psalm{color:#F8F0E2}
 #view .hcard .prayer.lead{color:#E6D3B6}
 #view .hsep{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 0;color:var(--s-gold);font-size:13px}
@@ -498,9 +499,11 @@ html[data-screen="settings"]{--screen-img:url("../assets/scenes/home-bg-clean.we
 
 /* ══ تجربة القراءة: خط كنسي للنصوص، عناوين ذهبية، وتباعد مريح ══ */
 #view{--church-font:Amiri,'Noto Naskh Arabic',serif}
-#view .prayer,#view .lp-ar,#view .lp-cop,#view .lp-rubric{font-family:var(--church-font)}
-#view .prayer{font-size:18px;line-height:2.05;letter-spacing:0}
-#view .prayer + .prayer{margin-top:14px}
+#view .lp-ar,#view .lp-cop,#view .lp-rubric{font-family:var(--church-font)}
+/* نص الأجبية بنفس خط القارئ بالظبط: نفس العيلة والوزن والمقاس والتباعد */
+#view .prayer{font-family:var(--read-font);font-size:calc(var(--read-size) * var(--fs));line-height:var(--read-lh);
+  font-weight:var(--read-weight,400);letter-spacing:0;color:var(--text)}
+#view .prayer + .prayer{margin-top:12px}
 #view .hcard-t,#view .lp-title{font-family:Cairo,Plex,sans-serif;color:var(--s-gold);font-weight:700}
 #view .hcard-t span{font-size:14px}
 #view .lp-ar{font-size:17.5px;line-height:1.95}
