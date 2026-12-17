@@ -18,6 +18,10 @@ function coversText(covers) {
   return `${ar(c[0])}–${ar(c[c.length - 1])}`;
 }
 
+/* الرسالة اللي بتظهر لو الأصحاح مالوش تفسير — بدل مكان فاضي الزرار بيوَدّي عليه */
+const LUKA_NONE = `<div class="luka-none"><b>تفسير الأصحاح لسه مش متاح للإصحاح ده</b>
+  <span class="small">بنضيفه من مصدر مكتوب، ومش بنكتب تفسير من عندنا. اللي متاح دلوقتي بيظهر في الأصحاحات اللي ليها تفسير.</span></div>`;
+
 function lukaHtml(lk, b, ch) {
   if (!lk) return '';
   const head = `<div class="lk-head"><span class="lk-ic">${icon('play')}</span>
@@ -218,7 +222,7 @@ export async function renderReading(view, bookId, ch) {
               ? `<div class="t done">خلصت الإصحاح ده ✓</div>
                  <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الإكمال</button>`
               : ''}
-            <div id="luka-slot">${lk ? lukaHtml(lk, b, ch) : ''}</div>
+            <div id="luka-slot">${lk ? lukaHtml(lk, b, ch) : LUKA_NONE}</div>
             <div id="fathers-slot"></div>
             <div id="feed-slot"></div>
             <div class="myrefs feed">
@@ -296,7 +300,8 @@ export async function renderReading(view, bookId, ch) {
 
   lukaFor(bookId, ch, b.name).then((lkData) => {
     const slot = view.querySelector('#luka-slot');
-    if (slot && lkData) slot.innerHTML = lukaHtml(lkData, b, ch);
+    // مفيش تفسير للأصحاح؟ بنقولها بالعربي مكان ما الزرار بيوَدّي، مش بنسيب مكان فاضي
+    if (slot) slot.innerHTML = lkData ? lukaHtml(lkData, b, ch) : LUKA_NONE;
   }).catch(() => {});
 
   /* الإصحاح اللي قبله واللي بعده بيتنزّلوا في وقت الفراغ */
