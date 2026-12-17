@@ -18,14 +18,18 @@
 <style>
 /* الأرضية الداكنة بترسم قبل ملف الستايل نفسه — مفيش وميض أبيض بين الأيقونة والتطبيق */
 html,body{margin:0;background:#0B0908;color:#F8F0E2}
-#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0B0908}
-#splash svg path{stroke-dasharray:200;stroke-dashoffset:200;animation:sp-draw .55s ease-out forwards}
-#splash svg path:nth-child(2){animation-delay:.5s}
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0B0908;
+  transition:opacity .34s ease}
+#splash.gone{opacity:0;pointer-events:none}
+/* رشم الصليب: الخط النازل الأول (من الجبهة للصدر)، بعده العرضي من اليمين للشمال، وبعدها يثبت */
+#splash svg path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+  animation:sp-draw .7s cubic-bezier(.35,.05,.4,1) forwards}
+#splash svg path:nth-child(2){animation-duration:.62s;animation-delay:.7s}
 @keyframes sp-draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){#splash svg path{animation:none;stroke-dashoffset:0}}
 </style>
-<link rel="stylesheet" href="css/app.css?v=329">
-  <link rel="stylesheet" href="css/overrides.css?v=329">
+<link rel="stylesheet" href="css/app.css?v=331">
+  <link rel="stylesheet" href="css/overrides.css?v=331">
 <script>
   // بنمسك دعوة التثبيت بدري قبل ما أي حاجة تتنفّذ
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installPrompt = e; });
@@ -44,9 +48,12 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
   </g>
 </svg>
 <div id="splash" aria-hidden="true">
-  <svg viewBox="0 0 100 124" width="104" height="129" fill="none" aria-hidden="true">
-    <path d="M50 10 V114" stroke="#E2B76D" stroke-width="6" stroke-linecap="round"/>
-    <path d="M14 42 H86" stroke="#E2B76D" stroke-width="6" stroke-linecap="round"/>
+  <svg viewBox="0 0 24 24" width="116" height="116" fill="none" aria-hidden="true"
+       style="filter:drop-shadow(0 0 14px rgba(226,183,109,.35))">
+    <path d="M12 2.6 V21.4" stroke="#E2B76D" stroke-width="1.15" stroke-linecap="round"
+          style="--len:18.8"/>
+    <path d="M17.9 8.6 H6.1" stroke="#E2B76D" stroke-width="1.15" stroke-linecap="round"
+          style="--len:11.8"/>
   </svg>
 </div>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="torn">
@@ -60,16 +67,12 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>window.addEventListener("error",e=>console.error("app error",e.message,e.filename,e.lineno));window.addEventListener("unhandledrejection",e=>console.error("app rejection",e.reason));</script>
 <script>
-/* أول فتح على نت ضعيف: الشاشة ما تفشلش بسرعة.
-   بنقيس اللي اتنزّل فعلًا من الشبكة، بنقوله، وبنفضل نستنى.
-   زرار «جرّب تاني» بيظهر بس لو التنزيل وقف خالص. */
+/* شاشة الفتح: الصليب بيرشم نفسه وبس — مفيش نص ولا نسبة ولا عدّاد كيلو.
+   لو التنزيل وقف خالص (سكون طويل) بنعمل محاولة سرية واحدة، من غير ما نكتب حاجة. */
 (function () {
   var sp = document.getElementById('splash');
   if (!sp) return;
-  var started = Date.now();
-  var TOTAL = 1050 * 1024;          // تقدير أول فتح بالبايت (بيتظبط مع كل تصغير)
   var lastGot = 0, lastMove = Date.now(), reloaded = false;
-  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function bytes() {
     var t = 0;
     try {
@@ -80,38 +83,14 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
     } catch (e) {}
     return t;
   }
-  sp.innerHTML = '<div style="text-align:center;font:600 15px/1.9 system-ui,sans-serif;color:#F8F0E2;width:250px">'
-    + '<div id="sp-line" style="margin-bottom:10px">بنجهّز التطبيق…</div>'
-    + '<div style="height:6px;border-radius:99px;background:#241D16;overflow:hidden">'
-    + '<div id="sp-bar" style="height:100%;width:2%;background:#E2B76D;transition:width .4s"></div></div>'
-    + '<div id="sp-note" style="margin-top:10px;font-weight:500;font-size:12.5px;color:#A8977F"></div>'
-    + '<button id="sp-retry" style="display:none;margin-top:16px;font:700 15px system-ui,sans-serif;color:#0B0908;background:#E2B76D;border:0;border-radius:14px;padding:12px 26px">جرّب تاني</button>'
-    + '</div>';
-  var line = document.getElementById('sp-line'), bar = document.getElementById('sp-bar'),
-      note = document.getElementById('sp-note'), retry = document.getElementById('sp-retry');
-  retry.onclick = function () {
-    try { sessionStorage.removeItem('siraj-boot'); } catch (e) {}
-    location.reload();
-  };
   var timer = setInterval(function () {
     if (document.body.classList.contains('ready')) { clearInterval(timer); return; }
-    var got = bytes(), secs = Math.round((Date.now() - started) / 1000);
+    var got = bytes();
     if (got > lastGot + 2048) { lastGot = got; lastMove = Date.now(); }
-    var pct = Math.min(97, Math.round(got / TOTAL * 100));
-    bar.style.width = Math.max(2, pct) + '%';
-    line.textContent = 'بنجهّز التطبيق — ' + ar(Math.round(got / 1024)) + ' من حوالي ' + ar(Math.round(TOTAL / 1024)) + ' كيلو';
-    var stalled = Date.now() - lastMove;
-    if (stalled > 20000) {
-      note.textContent = 'النت واقف شكله — بنحاول تاني لوحده';
-      retry.style.display = 'inline-block';
-      // محاولة تلقائية واحدة بعد سكون طويل، من غير ما نضيّع اللي اتنزّل
-      if (!reloaded && stalled > 60000) { reloaded = true; location.reload(); }
-    } else if (secs > 6) {
-      note.textContent = 'أول مرة بس — بعد كده التطبيق بيفتح من غير نت';
-    }
-  }, 500);
+    if (!reloaded && Date.now() - lastMove > 60000) { reloaded = true; location.reload(); }
+  }, 1000);
 })();
 </script>
-<script type="module" src="js/app.js?v=329"></script>
+<script type="module" src="js/app.js?v=331"></script>
 </body>
 </html>
