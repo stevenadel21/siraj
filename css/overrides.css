@@ -527,5 +527,5 @@ html[data-screen="settings"]{--screen-img:url("../assets/scenes/home-bg-clean.we
 #view .hcard{scroll-margin-top:124px}
 
 /* شريط القداس تحت شريط العنوان العلوي، مش فوقه */
-#view #lt-body .pnav{top:74px}
+#view #lt-body .pnav{top:78px}
 #view .lp{scroll-margin-top:150px}
