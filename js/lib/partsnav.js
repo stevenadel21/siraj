@@ -11,7 +11,7 @@ export function mountPartsNav(view, items, opts = {}) {
   bar.innerHTML = `<div class="pnav-in">${list.map((it, i) =>
     `<button class="pnav-chip${i === 0 ? ' on' : ''}" data-i="${i}">${it.label}</button>`).join('')}</div>`;
   // لازم يتحط جوه الحاوية اللي بتطول مع المحتوى، مش جوه عنصر بارتفاعه هو
-  if (opts.before) host.insertBefore(bar, opts.before);
+  if (opts.before && opts.before.parentNode) opts.before.parentNode.insertBefore(bar, opts.before);
   else host.appendChild(bar);
 
   const inner = bar.querySelector('.pnav-in');
