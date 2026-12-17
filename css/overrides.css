@@ -392,3 +392,11 @@ body:has(.ph-hero)::after{display:none}
 /* حواف الشريط بتدوب بدل ما تتقطع */
 #view .rd-bar{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
   mask-image:linear-gradient(to left,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
+/* عنوان صغير فوق شريط القراءات + دوبان حقيقي على الحواف */
+#view .rd-block{margin:-2px 0 8px}
+#view .rd-block[hidden]{display:none}
+#view .rd-lab{display:flex;align-items:baseline;gap:8px;padding:0 20px 6px}
+#view .rd-lab b{color:var(--s-gold);font-size:11.5px;font-weight:700;letter-spacing:.4px}
+#view .rd-lab span{color:rgba(241,211,179,.55);font-size:11px}
+#view .rd-bar{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%);
+  mask-image:linear-gradient(to left,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%)}
