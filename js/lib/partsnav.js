@@ -4,6 +4,7 @@ export function mountPartsNav(view, items, opts = {}) {
   const list = (items || []).filter(x => x && x.label && x.id);
   if (list.length < 2) return null;
   const host = opts.host || view;
+  const scroller = opts.scroller || null;   // لو المحتوى جوه حاوية بتمرر لوحدها
   const bar = document.createElement('div');
   bar.className = 'pnav';
   bar.setAttribute('role', 'navigation');
@@ -63,8 +64,13 @@ export function mountPartsNav(view, items, opts = {}) {
       if (!el) return;
       lock = Date.now() + 700;      // مانخليش المراقب يرجّعنا لعنصر تاني وإحنا بنتحرك
       setActive(i);
-      const y = window.scrollY + el.getBoundingClientRect().top - bar.offsetHeight - 10;
-      try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+      if (scroller) {
+        const dy = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - bar.offsetHeight - 10;
+        try { scroller.scrollTo({ top: Math.max(0, dy), behavior: 'smooth' }); } catch (e) { scroller.scrollTop = Math.max(0, dy); }
+      } else {
+        const y = window.scrollY + el.getBoundingClientRect().top - bar.offsetHeight - 10;
+        try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+      }
       // بعد ما التمرير يهدى، بنخلي التحديد يتبع المكان اللي وقفنا فيه فعلاً
       setTimeout(() => { lock = 0; pick(); }, 850);
     };
@@ -76,10 +82,11 @@ export function mountPartsNav(view, items, opts = {}) {
     raf = requestAnimationFrame(() => { raf = 0; pick(); });
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  if (scroller) scroller.addEventListener('scroll', onScroll, { passive: true });
   setTimeout(pick, 60);
 
   return {
     el: bar,
-    destroy() { window.removeEventListener('scroll', onScroll); },
+    destroy() { window.removeEventListener('scroll', onScroll); if (scroller) scroller.removeEventListener('scroll', onScroll); },
   };
 }
