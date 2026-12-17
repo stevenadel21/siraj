@@ -1,8 +1,8 @@
-import { icon } from '../lib/ui.js?v=305';
-import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=305';
-import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=305';
-import { openBulk } from '../lib/bulk.js?v=305';
-import { covenantSection } from '../lib/covenant.js?v=305';
+import { icon } from '../lib/ui.js?v=318';
+import { ar, esc, daysAgoKey, dateLine } from '../lib/format.js?v=318';
+import { store, streak, chaptersRead, prayedToday } from '../lib/state.js?v=318';
+import { openBulk } from '../lib/bulk.js?v=318';
+import { covenantSection } from '../lib/covenant.js?v=318';
 
 export async function renderProgress(view) {
   const d = store.data;
@@ -34,6 +34,14 @@ export async function renderProgress(view) {
   }
 
   view.innerHTML = `
+    <div class="pg-hero hero">
+      <a class="hero-btn hero-home" href="#/" aria-label="الرئيسية">${icon('home')}</a>
+      <div class="hero-txt">
+        <h1>تقدمي</h1>
+        <p>قدّيسك اليومي · قرايتك على مدار السنة</p>
+      </div>
+    </div>
+
     ${covenantSection()}
 
 
