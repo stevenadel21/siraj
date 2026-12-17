@@ -12,7 +12,7 @@ function getJSON(url) {
   return p;
 }
 
-export const RANGE = { from: '2026-01-01', to: '2027-12-31' };
+export const RANGE = { from: '2026-01-01', to: '2031-12-31' };
 
 export function dateKey(d = new Date()) {
   const p = n => String(n).padStart(2, '0');
@@ -41,6 +41,10 @@ export function loadYear(year) {
 export async function loadDay(key) {
   const j = await loadYear(key.slice(0, 4));
   return j && j.days ? j.days[key] || null : null;
+}
+
+export function loadExtra() {
+  return getJSON('data/church/extra-text.json');
 }
 
 export async function loadSynaxarium(month, day) {

@@ -1,0 +1,102 @@
+import { esc, ar } from './format.js?v=318';
+import { icon } from './ui.js?v=318';
+import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=318';
+
+/* قراءات النهاردة: بنقرا ملف السنة الحالية بس، وبعد الرسم — مش قبل أول شاشة. */
+export async function todayReadings(date = new Date()) {
+  const key = dateKey(date);
+  if (!inRange(key)) return null;
+  const d = await loadDay(key);
+  if (!d || !Array.isArray(d.r) || !d.r.length) return null;
+  return {
+    key,
+    day: d,
+    items: d.r.map(r => ({ key: r[0], label: r[1] || '', display: r[2] || '', passages: r[3] || [], meta: r[4] || {} })),
+  };
+}
+
+const SVC_ORDER = ['العشية', 'باكر', 'قداس', 'الساعة'];
+
+function chip(item) {
+  const t = item.display ? `${item.label} · ${ar(item.display)}` : item.label;
+  return `<button class="rd-chip" data-rd="${esc(item.key)}">${esc(t)}</button>`;
+}
+
+function openAllSheet(items, title) {
+  document.querySelectorAll('.rd-wrap').forEach(e => e.remove());
+  const groups = {};
+  items.forEach(it => {
+    const s = (it.meta && it.meta.svc) || 'قداس';
+    (groups[s] = groups[s] || []).push(it);
+  });
+  const order = SVC_ORDER.filter(s => groups[s]).concat(Object.keys(groups).filter(s => !SVC_ORDER.includes(s)));
+  const rows = order.map(s => `<div class="rd-grp">
+      <div class="rd-gh">${esc(s)}</div>
+      ${groups[s].map(it => `<button class="rd-row" data-rd="${esc(it.key)}">
+        <b>${esc(it.label)}</b><span>${esc(ar(it.display))}</span>
+      </button>`).join('')}
+    </div>`).join('');
+  const wrap = document.createElement('div');
+  wrap.className = 'rd-wrap';
+  wrap.innerHTML = `<div class="rd-scrim"></div>
+    <div class="rd-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+      <div class="rd-head"><b>${esc(title)}</b><span>${ar(items.length)} قراءة</span>
+        <button class="rd-x" aria-label="قفل">${icon('close')}</button></div>
+      <div class="rd-list">${rows}</div>
+    </div>`;
+  document.body.appendChild(wrap);
+  document.body.classList.add('no-nav');
+  const close = () => { wrap.remove(); document.body.classList.remove('no-nav'); };
+  wrap.querySelector('.rd-scrim').onclick = close;
+  wrap.querySelector('.rd-x').onclick = close;
+  wrap.querySelectorAll('[data-rd]').forEach(b => {
+    b.onclick = () => { const it = items.find(x => x.key === b.getAttribute('data-rd')); if (it) { close(); openReading(it); } };
+  });
+}
+
+/* فتح القراءة: أول مقطع. لو جوه الـ٦٦ سفر بنروح للقارئ، ولو خارجها بنعرض النص المحفوظ */
+export async function openReading(item) {
+  const p = (item.passages || [])[0];
+  if (!p) return;
+  if (p[3] === 1) {
+    location.hash = `#/read/${p[0]}/${p[1]}`;
+    return;
+  }
+  const extra = await loadExtra();
+  const hit = extra && extra[`${p[0]}|${p[1]}|${p[2]}`];
+  if (!hit) return;
+  document.querySelectorAll('.rd-wrap').forEach(e => e.remove());
+  const wrap = document.createElement('div');
+  wrap.className = 'rd-wrap';
+  wrap.innerHTML = `<div class="rd-scrim"></div>
+    <div class="rd-sheet" role="dialog" aria-modal="true">
+      <div class="rd-head"><b>${esc(hit.book_ar || item.label)} ${ar(hit.chapter)}</b>
+        <span>${esc(item.label)}</span>
+        <button class="rd-x" aria-label="قفل">${icon('close')}</button></div>
+      <div class="rd-list">${(hit.verses || []).map(v => `<p class="rd-verse"><b>${ar(v[0])}</b> ${esc(v[1])}</p>`).join('')}</div>
+    </div>`;
+  document.body.appendChild(wrap);
+  document.body.classList.add('no-nav');
+  const close = () => { wrap.remove(); document.body.classList.remove('no-nav'); };
+  wrap.querySelector('.rd-scrim').onclick = close;
+  wrap.querySelector('.rd-x').onclick = close;
+}
+
+export async function mountReadingsBar(view, date = new Date()) {
+  const bar = view.querySelector('#rd-bar');
+  if (!bar) return;
+  const data = await todayReadings(date);
+  if (!bar.isConnected) return;
+  if (!data || !data.items.length) { bar.hidden = true; return; }
+  const items = data.items;
+  const many = items.length > 10;
+  const shown = many ? items.slice(0, 10) : items;
+  bar.innerHTML = shown.map(chip).join('')
+    + (many ? `<button class="rd-chip rd-all" id="rd-all">كل القراءات · ${ar(items.length)}</button>` : '');
+  bar.hidden = false;
+  bar.querySelectorAll('[data-rd]').forEach(b => {
+    b.onclick = () => { const it = items.find(x => x.key === b.getAttribute('data-rd')); if (it) openReading(it); };
+  });
+  const all = bar.querySelector('#rd-all');
+  if (all) all.onclick = () => openAllSheet(items, `قراءات ${data.day.w || ''} ${data.day.c || ''}`.trim());
+}
