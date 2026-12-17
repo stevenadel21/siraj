@@ -1,5 +1,5 @@
-import { esc, ar } from './format.js?v=355';
-import { icon } from './ui.js?v=355';
+import { esc, ar } from './format.js?v=358';
+import { icon } from './ui.js?v=358';
 
 /* فهرس الصفحات الطويلة: زر في الهيدر بيفتح شيت بأسماء الأقسام بالترتيب،
    والضغط على اسم بيقفل الشيت ويروح للقسم — القسم بيقف تحت الهيدر الثابت. */

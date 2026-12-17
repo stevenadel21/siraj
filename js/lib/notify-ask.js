@@ -5,9 +5,9 @@
    فكان التطبيق بيسكت تمامًا من غير ما يقول حاجة.
    بقى: طلب واحد بعد الجولة أو أول فتحة، وشريط على الرئيسية طول ما هي مقفولة،
    وزرار بيفتح إعدادات النظام لو أندرويد مابقاش بيسأل تاني. */
-import { store, persist } from './state.js?v=355';
-import { inShell, nativePermission, askNative, openNativeSettings, syncNative } from './native.js?v=355';
-import { icon } from './ui.js?v=355';
+import { store, persist } from './state.js?v=358';
+import { inShell, nativePermission, askNative, openNativeSettings, syncNative } from './native.js?v=358';
+import { icon } from './ui.js?v=358';
 
 export function notifyAllowed() {
   return inShell() && nativePermission() === 'granted';
