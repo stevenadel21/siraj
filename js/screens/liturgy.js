@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=338';
-import { esc, ar } from '../lib/format.js?v=338';
-import { tocButton, openToc } from '../lib/toc.js?v=338';
-import { mountReadingsBar } from '../lib/readings.js?v=338';
-import { versePool, dayOfYear } from '../lib/verse.js?v=338';
-import { mountPartsNav } from '../lib/partsnav.js?v=338';
+import { icon, toast } from '../lib/ui.js?v=340';
+import { esc, ar } from '../lib/format.js?v=340';
+import { tocButton, openToc } from '../lib/toc.js?v=340';
+import { mountReadingsBar } from '../lib/readings.js?v=340';
+import { versePool, dayOfYear } from '../lib/verse.js?v=340';
+import { mountPartsNav } from '../lib/partsnav.js?v=340';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -182,7 +182,7 @@ export async function renderRite(view, id) {
   // شريط التنقل جوه القداس: مجموعات الأجزاء الحقيقية بترتيب المصدر، والضغط بينقلك للجزء
   const firstPart = view.querySelector('.lp');
   if (firstPart && groups.length > 1) {
-    const nav = mountPartsNav(view, groups.map(g => ({ id: g.id, label: g.label })), { ariaLabel: 'أجزاء القداس', before: firstPart });
+    const nav = mountPartsNav(view, groups.map(g => ({ id: g.id, label: g.label })), { ariaLabel: 'أجزاء القداس', before: firstPart, arrows: true });
     if (nav) { const prev = window.__screenCleanup; window.__screenCleanup = () => { try { nav.destroy(); } catch (e) {} if (prev) prev(); }; }
   }
 
