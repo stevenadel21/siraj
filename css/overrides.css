@@ -9,3 +9,8 @@
    (.view.paged .endnote .chapend{display:none}) فمحتاجين نفس القوة أو أعلى */
 .view.paged .endnote .chapend.chapend-quiz{display:flex;justify-content:center;margin:22px 0 6px}
 .view.paged .endnote .chapend.chapend-quiz .ce{min-width:150px;justify-content:center}
+/* رسالة «التفسير مش متاح» — شكل مقروء مش مكان فاضي */
+.luka-none{display:grid;gap:6px;padding:16px 14px;border-radius:14px;background:rgba(24,15,10,.5);
+  border:1px solid rgba(213,182,135,.28);color:var(--text);text-align:right}
+.luka-none b{font-size:14.5px;color:var(--ds-gold-hi)}
+.luka-none .small{font-size:12.5px;color:var(--muted);line-height:1.8}
