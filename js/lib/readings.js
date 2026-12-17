@@ -1,7 +1,7 @@
-import { esc, ar } from './format.js?v=319';
-import { icon } from './ui.js?v=319';
-import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=319';
-import { bookInfo, loadMeta } from './bible.js?v=319';
+import { esc, ar } from './format.js?v=320';
+import { icon } from './ui.js?v=320';
+import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=320';
+import { bookInfo, loadMeta } from './bible.js?v=320';
 
 /* قراءات النهاردة: بنقرا ملف السنة الحالية بس، وبعد الرسم — مش قبل أول شاشة. */
 export async function todayReadings(date = new Date()) {
@@ -25,9 +25,17 @@ function refHTML(display) {
 
 const SVC_ORDER = ['العشية', 'باكر', 'قداس', 'الساعة'];
 
+/* اسم السفر اللي التطبيق بيستخدمه هو الاسم الكامل (أعمال الرسل، كورنثوس الثانية).
+   ملف القراءات بيكتبه مختصر (اعمال)، فلو سيبنا الشريط بيكتب حاجة والشيت بيكتب تانية. */
+function itemDisplay(item) {
+  const ps = item.passages || [];
+  if (!ps.length) return item.display || '';
+  return ps.map(p => `${passageBook(p)} ${String(p[2] || '').replace(/^(\d+)\s*:\s*/, '$1: ')}`).join('; ');
+}
+
 function chip(item) {
   const lab = esc(item.label);
-  const dis = item.display ? ` · ${refHTML(item.display)}` : '';
+  const dis = itemDisplay(item) ? ` · ${refHTML(itemDisplay(item))}` : '';
   return `<button class="rd-chip" data-rd="${esc(item.key)}">${lab}${dis}</button>`;
 }
 
@@ -42,7 +50,7 @@ function openAllSheet(items, title) {
   const rows = order.map(s => `<div class="rd-grp">
       <div class="rd-gh">${esc(s)}</div>
       ${groups[s].map(it => `<button class="rd-row" data-rd="${esc(it.key)}">
-        <b>${esc(it.label)}</b><span>${refHTML(it.display)}</span>
+        <b>${esc(it.label)}</b><span>${refHTML(itemDisplay(it))}</span>
       </button>`).join('')}
     </div>`).join('');
   const wrap = document.createElement('div');
@@ -148,6 +156,8 @@ export async function mountReadingsBar(view, date = new Date()) {
   if (lab) lab.innerHTML = `<b>قراءات النهاردة</b><span>${esc(data.day.c || '')}</span>`;
   if (block) block.hidden = false;
   const items = data.items;
+  // أسماء الأسفار من books.json — من غيرها الشريط بيرجع للاختصار اللي في الملف
+  if (items.some(it => (it.passages || []).some(p => !bookInfo(p[0])))) { try { await loadMeta(); } catch (e) {} }
   const mass = items.filter(it => (it.meta && it.meta.svc) === 'قداس' || it.label === 'النبوات');
   const shown = mass.length ? mass : items;
   bar.innerHTML = shown.map(chip).join('')
