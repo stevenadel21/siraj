@@ -183,3 +183,31 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 .homebar:has(+ .hour-top){display:none}
 /* لغاية ما صورة رأس الساعة توصل: صليب خفيف مكانها، مش فراغ */
 #view .hour-top::after{content:"✝";position:absolute;inset:0;display:grid;place-items:center;font-size:54px;color:rgba(225,162,79,.16);text-shadow:0 0 40px rgba(225,162,79,.22)}
+
+/* ===== الرئيسية: سطر «قراءتك النهاردة» (بانر، مش زرار) وورق الآية ===== */
+#view .ph-today{margin-top:10px;padding-block:12px}
+#view .ph-today .ph-ic{background:rgba(225,162,79,.14);border:1px solid rgba(213,182,135,.32);
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--s-gold);flex:none}
+#view .ph-today .ph-ic svg{width:21px;height:21px}
+#view .ph-today .ph-txt b{font-size:15.5px;color:#F6E7CE}
+#view .ph-today .ph-txt span{font-size:12px;color:var(--muted)}
+#view .ph-strip{
+  background-image:
+    repeating-linear-gradient(93deg, rgba(146,104,58,.055) 0 1.5px, rgba(255,255,255,0) 1.5px 4px),
+    repeating-linear-gradient(3deg, rgba(146,104,58,.045) 0 2px, rgba(255,255,255,0) 2px 6px),
+    radial-gradient(130% 110% at 26% -10%, #FCF2DF 0%, #F6E4C6 42%, #E9CEA9 78%, #DFBE96 100%);
+  border-color:rgba(126,86,42,.5);
+  box-shadow:0 14px 30px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 0 46px rgba(120,70,20,.18)}
+#view .ph-strip::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(120,78,36,.10) 0.6px, transparent 0.7px),radial-gradient(rgba(120,78,36,.07) 0.6px, transparent 0.7px);
+  background-size:7px 7px,11px 11px;background-position:0 0,3px 4px}
+
+/* الفاصل بين «القداس» والآية تحته */
+#view .lt-orn2{position:absolute;z-index:3;right:6%;left:auto;bottom:44px;display:flex;align-items:center;gap:8px;color:var(--s-gold);font-size:11px}
+#view .lt-orn2 i{display:block;width:44px;height:1px;background:linear-gradient(90deg,transparent,rgba(225,162,79,.9),transparent)}
+#view .lt-hero::before{bottom:64px}
+
+/* مذكراتي: سحابة غامقة ورا نص الآية عشان تطغى على الصورة من غير ما تعتّم الأطراف */
+#view .note-item::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 46% at 50% 52%, rgba(10,6,3,.72) 0%, rgba(10,6,3,.5) 46%, rgba(10,6,3,0) 78%)}
+#view .note-item .txt,#view .note-item .ref,#view .note-item .orn,#view .note-item .foot,#view .note-item .del,#view .note-item .top{position:relative;z-index:2}
