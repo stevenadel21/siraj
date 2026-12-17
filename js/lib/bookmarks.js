@@ -1,6 +1,6 @@
 // علامة كل سفر: أول حرف من اسمه جوّه لونه بلون عيلته
 // (العلامة دي للسفر، والشعلة بتاعة SIRAJ مكانها الشريط والسبلاش والأيقونة بس)
-import { bookInfo } from './bible.js?v=358';
+import { bookInfo } from './bible.js?v=359';
 
 const FAMILY = {
   law:    ['GEN', 'EXO', 'LEV', 'NUM', 'DEU'],
