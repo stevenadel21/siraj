@@ -352,3 +352,11 @@ body:has(.ph-hero)::after{display:none}
 .view:has(.ph-hero) .ph-cont{margin-top:0!important;margin-bottom:0!important}
 .view:has(.ph-hero){row-gap:12px}
 #view .lt-orn2{display:none}
+
+/* صف «معلومات عن القداس» كان بيستخدم صورة فيها النص محروق، فكان بيطلع نص فوق نص */
+#view .lt-art-ico{display:grid;place-items:center;color:var(--s-gold);background:rgba(var(--s-gold-rgb),.10)}
+#view .lt-art-ico svg{width:30px;height:30px}
+/* اليوم: تقفيل المسافة بين كارت الآية وشريط «صلاتك دلوقتي» */
+.view:has(.ph-hero) .ph-lead{margin-top:-4px}
+#view .lt-info .lt-art-ico{width:64px;height:64px;border-radius:18px;align-self:center}
+#view .lt-info .lt-txt{flex:1}
