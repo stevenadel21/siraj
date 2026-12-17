@@ -1,8 +1,8 @@
 /* شاشة البحث: الكتاب المقدس، أقوال الآباء، وقايمة الآباء. */
-import { icon } from '../lib/ui.js?v=323';
-import { esc, ar } from '../lib/format.js?v=323';
-import { bookInfo } from '../lib/bible.js?v=323';
-import { searchBible, searchFathers, fatherIndex, goToVerse } from '../lib/search.js?v=323';
+import { icon } from '../lib/ui.js?v=324';
+import { esc, ar } from '../lib/format.js?v=324';
+import { bookInfo } from '../lib/bible.js?v=324';
+import { searchBible, searchFathers, fatherIndex, goToVerse } from '../lib/search.js?v=324';
 
 const mark = (text, q) => {
   // بنعلّم الكلمة اللي دوّر عليها في النص المعروض
@@ -44,6 +44,17 @@ export async function renderSearch(view, rawQuery) {
 
   const input = view.querySelector('#sr-input');
   const out = view.querySelector('#sr-out');
+  // البحث وهو بيكتب: ٢٨٠ مللي بعد آخر حرف، والزرار وEnter زي ما هما
+  let typing = null;
+  input.addEventListener('input', () => {
+    clearTimeout(typing);
+    const v = input.value.trim();
+    typing = setTimeout(() => {
+      if (v.length >= 2) draw(v);
+      else if (!v.length) draw('');
+    }, 280);
+  });
+
   view.querySelector('#sr-form').onsubmit = (e) => {
     e.preventDefault();
     const v = input.value.trim();
@@ -58,7 +69,7 @@ export async function renderSearch(view, rawQuery) {
     };
   });
 
-  const draw = async () => {
+  const draw = async (query = q) => {
     if (tab === 'byfather') {
       out.innerHTML = '<p class="small muted center">بنجهّز قايمة الآباء…</p>';
       const list = await fatherIndex();
@@ -72,21 +83,21 @@ export async function renderSearch(view, rawQuery) {
       return;
     }
 
-    if (!q || q.length < 2) {
+    if (!query || query.length < 2) {
       out.innerHTML = '<p class="small muted center">اكتب حرفين على الأقل.</p>';
       return;
     }
 
     if (tab === 'bible') {
       out.innerHTML = '<p class="small muted center" id="sr-prog">بندوّر في الكتاب…</p>';
-      const res = await searchBible(q, {
+      const res = await searchBible(query, {
         onProgress: (i, n) => {
           const el = view.querySelector('#sr-prog');
           if (el) el.textContent = `بندوّر في الكتاب… ${ar(i)} من ${ar(n)} سفر`;
         },
       });
       if (!res.rows.length) {
-        out.innerHTML = `<p class="small muted center">مفيش نتيجة لـ «${esc(q)}».</p>`;
+        out.innerHTML = `<p class="small muted center">مفيش نتيجة لـ «${esc(query)}».</p>`;
         return;
       }
       // تجميع بالسفر والأصحاح
@@ -104,14 +115,14 @@ export async function renderSearch(view, rawQuery) {
           ${g.rows.slice(0, 6).map((r) => `
             <button class="sr-row" data-b="${r.b}" data-c="${r.c}" data-v="${r.v}">
               <span class="sr-v">${ar(r.v)}</span>
-              <span class="sr-t">${mark(r.t, q)}</span>
+              <span class="sr-t">${mark(r.t, query)}</span>
             </button>`).join('')}
           ${g.rows.length > 6 ? `<button class="sr-more" data-b="${g.b}" data-c="${g.c}">باقي ${ar(g.rows.length - 6)} آية في الأصحاح</button>` : ''}
         </div>`;
       }).join('');
       out.innerHTML = head + html;
       out.querySelectorAll('.sr-row').forEach((b) => {
-        b.onclick = () => goToVerse(b.dataset.b, Number(b.dataset.c), Number(b.dataset.v), q);
+        b.onclick = () => goToVerse(b.dataset.b, Number(b.dataset.c), Number(b.dataset.v), query);
       });
       out.querySelectorAll('.sr-more').forEach((b) => {
         b.onclick = () => goToVerse(b.dataset.b, Number(b.dataset.c), 1, q);
@@ -121,9 +132,9 @@ export async function renderSearch(view, rawQuery) {
 
     // تبويب الآباء: بحث في الاقتباسات وأسماء الآباء
     out.innerHTML = '<p class="small muted center">بندوّر في كلام الآباء…</p>';
-    const res = await searchFathers(q);
+    const res = await searchFathers(query);
     if (!res.rows.length) {
-      out.innerHTML = `<p class="small muted center">مفيش اقتباس فيه «${esc(q)}».</p>`;
+      out.innerHTML = `<p class="small muted center">مفيش اقتباس فيه «${esc(query)}».</p>`;
       return;
     }
     out.innerHTML = `<p class="sr-count">${ar(res.total)} اقتباس</p>` + res.rows.map((r) => {
@@ -146,7 +157,7 @@ export async function renderSearch(view, rawQuery) {
 
 /* شاشة أب واحد: الأصحاحات اللي فيها كلامه */
 export async function renderFather(view, name) {
-  const { chaptersForFather } = await import('../lib/search.js?v=323');
+  const { chaptersForFather } = await import('../lib/search.js?v=324');
   const rows = await chaptersForFather(name);
   const byBook = new Map();
   for (const r of rows) {

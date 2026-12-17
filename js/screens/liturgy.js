@@ -1,7 +1,7 @@
-import { icon, toast } from '../lib/ui.js?v=323';
-import { esc, ar } from '../lib/format.js?v=323';
-import { tocButton, openToc } from '../lib/toc.js?v=323';
-import { mountReadingsBar } from '../lib/readings.js?v=323';
+import { icon, toast } from '../lib/ui.js?v=324';
+import { esc, ar } from '../lib/format.js?v=324';
+import { tocButton, openToc } from '../lib/toc.js?v=324';
+import { mountReadingsBar } from '../lib/readings.js?v=324';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -54,11 +54,11 @@ export function renderLiturgy(view) {
           <span class="lt-chev">${icon('chevronLeft')}</span>
         </a>`).join('')}
 
-      <a class="lt-row lt-info" href="#/liturgy/info" id="lt-info-row">
+      <div class="lt-row lt-info lt-off" id="lt-info-row" aria-disabled="true">
         <span class="lt-art lt-art-ico">${icon('bookOpen')}</span>
         <span class="lt-txt"><b>معلومات عن القداس</b><span>مواعيد، ترتيب، ومعاني الصلوات</span></span>
         <span class="lt-soon">قريبًا</span>
-      </a>
+      </div>
     </div>
     <p class="tiny center" style="color:var(--dim);margin-top:16px">النصوص من كتب الطقس القبطي الأرثوذكسي المتداولة</p>
   `;
@@ -66,11 +66,7 @@ export function renderLiturgy(view) {
   // قراءات النهاردة: فوق الليستة على طول، وبتترسم بعد الرسم عشان اليوم ميتأخرش
   mountReadingsBar(view);
 
-  const info = view.querySelector('#lt-info-row');
-  if (info) info.onclick = (e) => {
-    e.preventDefault();
-    toast('معلومات عن القداس لسه بتتجهّز — مش بنكتب معلومة مش متأكدين منها');
-  };
+  // صف «معلومات عن القداس» مش جاهز: مش زرار ومش بيعمل حاجة لما تدوس عليه
 }
 
 /* قارئ الطقس: كل جزء بمتكلمه بالاسم، والقبطي بحروف عربية تحت العربي */
