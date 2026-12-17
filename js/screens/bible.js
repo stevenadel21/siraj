@@ -25,8 +25,12 @@ export async function renderBible(view) {
     const list = tab === 'ot' ? ot : nt;
     view.innerHTML = `
       <div class="ix-hero">
-        <a class="ix-hot home" href="#/" aria-label="الرئيسية"></a>
-        <a class="ix-hot search" href="#/search" aria-label="بحث"></a>
+        <a class="hero-btn hero-home" href="#/" aria-label="الرئيسية">${icon('home')}</a>
+        <a class="hero-search" href="#/search">${icon('search')}<span>بحث في الكتاب المقدس</span></a>
+        <div class="hero-txt">
+          <h1>الإنجيل</h1>
+          <p>كل العهد · في كتاب واحد</p>
+        </div>
       </div>
       <div class="ix-toggle">
         <button data-t="nt" class="${tab === 'nt' ? 'on' : ''}">${CROSS}<span>العهد الجديد</span></button>

@@ -95,7 +95,7 @@ export async function renderNotebook(view) {
       </div>`).join('') : emptyState('pen', withYa('مفيش تأملات لسه', store.data.name), 'من أي إصحاح اضغط «قل تأملك» وسجّل صوتك');
 
     view.innerHTML = `
-      <div class="nb-top" aria-hidden="true"></div>
+      <div class="nb-top"><a class="hero-btn hero-home" href="#/" aria-label="الرئيسية">${icon('home')}</a></div>
       <div class="pagehead nb-head">
         <h1>مذكراتي</h1>
         <p>${ar(saves.length)} آية محفوظة · ${ar(refs.length)} تأمل</p>

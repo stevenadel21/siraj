@@ -32,9 +32,12 @@ async function partData(file) {
 export function renderLiturgy(view) {
   view.innerHTML = `
     <div class="lt-hero">
-      <a class="lt-home" href="#/" aria-label="الرئيسية"></a>
+      <a class="hero-btn hero-home" href="#/" aria-label="الرئيسية">${icon('home')}</a>
       <span class="lt-orn2" aria-hidden="true"><i></i><b>✝</b><i></i></span>
-      <span class="lt-sub">صلوات مقدسة .. لحياة أَقدس</span>
+      <div class="hero-txt">
+        <h1>القداس</h1>
+        <p>صلوات مقدسة .. لحياة أَقدس</p>
+      </div>
     </div>
 
     <div class="lt-list">

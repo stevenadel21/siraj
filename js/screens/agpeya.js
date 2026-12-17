@@ -173,13 +173,16 @@ export async function renderHour(view, hourId) {
   view.innerHTML = `
     <div class="hour-top">
       <a class="hour-btn hour-back" href="#/agpeya" aria-label="رجوع">${icon('chevronLeft')}</a>
-      <a class="hour-btn hour-home" href="#/home" aria-label="الرئيسية">${icon('home')}</a>
+      <a class="hero-btn hero-home" href="#/" aria-label="الرئيسية">${icon('home')}</a>
       ${tocButton('hour-toc', 'محتويات الصلاة', 'hour-btn hour-toc')}
+      <div class="hero-txt">
+        <h1>${esc(h.full)}</h1>
+        <p>${esc(meta.time)} · من الأجبية القبطية</p>
+      </div>
     </div>
 
     <div class="hour-head">
       <div class="crosses">✧ ✝ ✧</div>
-      <h1>${esc(h.full)}</h1>
       <div class="hpill">${meta.time}</div>
       <div class="t" id="hour-when"></div>
       ${AUDIO_HOURS[hourId] ? `<div class="hour-listen">
