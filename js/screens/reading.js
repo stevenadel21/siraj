@@ -1,14 +1,14 @@
-import { dailyLine } from '../lib/voice.js?v=346';
-import { icon, toast, haptic } from '../lib/ui.js?v=346';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=346';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=346';
-import { lukaFor } from '../lib/luka.js?v=346';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=346';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS } from '../lib/state.js?v=346';
-import { shareVerseCard } from '../lib/card.js?v=346';
-import { warmChapter, verbatimFor } from '../lib/explain.js?v=346';
-import { takeFindTarget } from '../lib/search.js?v=346';
-import { mountPartsNav } from '../lib/partsnav.js?v=346';
+import { dailyLine } from '../lib/voice.js?v=347';
+import { icon, toast, haptic } from '../lib/ui.js?v=347';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=347';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=347';
+import { lukaFor } from '../lib/luka.js?v=347';
+import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=347';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS } from '../lib/state.js?v=347';
+import { shareVerseCard } from '../lib/card.js?v=347';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=347';
+import { takeFindTarget } from '../lib/search.js?v=347';
+import { mountPartsNav } from '../lib/partsnav.js?v=347';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -311,7 +311,8 @@ export async function renderReading(view, bookId, ch) {
     add('luka-slot', 'التفسير');
     add('rd-refs', 'تأملاتك');
     if (items.length > 1) {
-      const nav = mountPartsNav(view, items, { ariaLabel: 'أجزاء الإصحاح', before: desk, scroller: desk });
+      // الشريط جوه حاوية التمرير نفسها: بيثبت فوقها، والهيدر بيمر تحته بدل ما يتغطى
+      const nav = mountPartsNav(view, items, { ariaLabel: 'أجزاء الإصحاح', host: desk, before: desk.firstElementChild, scroller: desk });
       if (nav) { const prev = window.__screenCleanup; window.__screenCleanup = () => { try { nav.destroy(); } catch (e) {} if (prev) prev(); }; }
     }
   })();
