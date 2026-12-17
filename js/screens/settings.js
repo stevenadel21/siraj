@@ -76,10 +76,6 @@ export async function renderSettings(view) {
       <span style="color:var(--dim)">${icon('chevronLeft')}</span>
     </a>
 
-    <button class="switch" id="tour-again" type="button" style="width:100%;font:inherit;color:inherit;text-align:right">
-      <span class="lab"><b>شوف الجولة تاني</b><span>جولة سريعة على أقسام التطبيق</span></span>
-      <span style="color:var(--dim)">${icon('play')}</span>
-    </button>
 
     <a class="switch" href="#/notify" style="margin-top:4px">
       <span class="lab"><b>الإشعارات</b><span>آية الصبح، تذكير الصلاة، وتذكير القراية</span></span>
@@ -162,8 +158,7 @@ export async function renderSettings(view) {
     tash.classList.toggle('on', store.data.tashkeel !== false);
     tash.setAttribute('aria-checked', String(store.data.tashkeel !== false));
   };
-  const tourBtn = view.querySelector('#tour-again');
-  if (tourBtn) tourBtn.onclick = () => { try { haptic(8); } catch (e) {} startTour(); };
+  // الجولة اتشالت، فالزرار مش موجود
 
   const anon = view.querySelector('#anon');
   anon.onclick = () => {
