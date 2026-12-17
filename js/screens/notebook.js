@@ -62,7 +62,7 @@ export async function renderNotebook(view) {
 
     const versesHtml = saves.length ? saves.map(s => {
       const info = bookInfo(s.book);
-      return `<div class="note-item" data-id="${esc(s.id)}">
+      return `<div class="note-item" data-id="${esc(s.id)}" style="--art:url('../assets/scenes/books-art/${esc(s.book)}.webp')">
         <div class="top">
           <span style="width:10px;height:10px;border-radius:99px;background:${COLORS[s.color] || COLORS.g};flex:none"></span>
           <span class="ref">${esc(refName(s.book, s.ch, s.v))}</span>
@@ -71,6 +71,7 @@ export async function renderNotebook(view) {
         </div>
         <div class="txt">«${esc(s.text)}»</div>
         ${s.note ? `<div class="mynote">${esc(s.note)}</div>` : ''}
+        <div class="orn" aria-hidden="true"><i></i>✝<i></i></div>
         <div class="foot"><span>${esc(info ? info.name : '')}</span></div>
       </div>`;
     }).join('') : (() => {
