@@ -81,7 +81,10 @@ export async function renderHome(view) {
       </div>
     </section>
 
-    <div class="rd-bar" id="rd-bar" hidden></div>
+    <div class="rd-block" id="rd-block" hidden>
+      <div class="rd-lab" id="rd-lab"></div>
+      <div class="rd-bar" id="rd-bar"></div>
+    </div>
 
     <a class="ph-strip" id="ph-strip" href="${v ? `#/read/${v.b}/${v.c}` : '#/bible'}">
       <span class="ph-strip-art" aria-hidden="true"></span>
