@@ -34,3 +34,47 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
    أي شاشة تانية. بنستخدم نسخة مقصوصة من تحت العنوان — نفس الصورة ببيكسل حقيقي */
 .rtop{background:linear-gradient(180deg,rgba(12,8,5,.92),rgba(12,8,5,.55) 72%,rgba(12,8,5,0))!important}
 html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,240,.95),rgba(255,250,240,.6) 72%,rgba(255,250,240,0))!important}
+
+/* ===== فهرس الإنجيل: صفوف زي صورته =====
+   الصورة بتخرج لآخر الصف من غير كورنر داخلي، والصف أعلى شوية، والسهم في دايرة ذهبية،
+   والسطح أدفأ وأتخن عشان مايبانش متكسّر فوق الصورة. */
+.ix-row{height:72px;border-radius:24px;background:rgba(26,17,11,.82);border:1px solid rgba(213,182,135,.28);
+  padding:0;gap:0;overflow:hidden}
+.ix-art{width:118px;height:100%;border-radius:0;background:none;box-shadow:none;position:relative;
+  -webkit-mask-image:linear-gradient(to left,#000 62%,transparent 100%);
+  mask-image:linear-gradient(to left,#000 62%,transparent 100%)}
+.ix-art-img{width:100%;height:100%;object-fit:cover;display:block}
+.ix-txt{gap:3px;padding-inline-start:2px}
+.ix-name{font-size:17px;font-weight:700;color:#F6E7CE}
+.ix-sub{font-size:12px;color:rgba(225,162,79,.92)}
+.ix-chev{width:34px;height:34px;border-radius:50%;border:1px solid rgba(213,182,135,.45);
+  margin-inline-start:14px;color:#E1A24F;flex:none}
+.ix-chev svg{width:15px;height:15px}
+.ix-toggle{height:46px;border-radius:23px;background:rgba(26,17,11,.9);border-color:rgba(213,182,135,.30)}
+.ix-toggle button.on{background:linear-gradient(180deg,#FDD375,#9F6E2F);color:#20140A;border-radius:23px}
+
+/* ===== مذكراتي: كارت الآية زي صورته ===== */
+#view .note-item{position:relative;overflow:hidden;border-radius:26px;min-height:236px;
+  border:1px solid rgba(213,182,135,.55);padding:56px 18px 16px;
+  display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(180deg,rgba(10,7,4,.20) 0%,rgba(10,7,4,.55) 52%,rgba(10,7,4,.82) 100%),
+             var(--art) center/cover no-repeat;
+  box-shadow:0 14px 34px -20px rgba(0,0,0,.95), inset 0 0 0 1px rgba(0,0,0,.35)}
+#view .note-item .top{position:absolute;inset-inline:14px;top:12px;display:flex;align-items:center;gap:8px;justify-content:space-between;margin:0}
+#view .note-item .top > span[style]{display:none}
+#view .note-item .spacer{display:none}
+#view .note-item .ref{font-size:12.5px;font-weight:700;color:#F6E7CE;
+  background:rgba(24,14,7,.62);border:1px solid rgba(213,182,135,.55);border-radius:999px;padding:6px 13px}
+#view .note-item .ref::before{content:"★";color:#FDD375;margin-inline-end:6px}
+#view .note-item .del{background:rgba(24,14,7,.62);border:1px solid rgba(213,182,135,.45);
+  width:36px;height:36px;border-radius:50%;color:#E9C79A;display:grid;place-items:center}
+#view .note-item .txt{font-family:var(--read-font);font-size:19px;line-height:2.05;text-align:center;
+  color:#F8EEDC;margin:6px 0 2px;padding:0 4px}
+#view .note-item .mynote{text-align:center;border:0;padding:0;margin-top:8px;color:#E6D3B6}
+#view .note-item .orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 6px;
+  color:#E1A24F;font-size:13px}
+#view .note-item .orn i{display:block;width:58px;height:1px;background:linear-gradient(90deg,transparent,rgba(225,162,79,.85),transparent)}
+#view .note-item .foot{justify-content:center;margin-top:2px;font-size:13px;color:#E1A24F;font-weight:700}
+
+/* التابات في مذكراتي: نفس الذهبي بتاع الفهرس */
+#view .tabs button.on{background:linear-gradient(180deg,#FDD375,#9F6E2F);color:#20140A}
