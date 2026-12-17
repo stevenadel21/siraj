@@ -29,8 +29,8 @@ export async function renderBible(view) {
         <a class="ix-hot search" href="#/search" aria-label="بحث"></a>
       </div>
       <div class="ix-toggle">
-        <button data-t="ot" class="${tab === 'ot' ? 'on' : ''}">${MENORAH}<span>العهد القديم</span></button>
         <button data-t="nt" class="${tab === 'nt' ? 'on' : ''}">${CROSS}<span>العهد الجديد</span></button>
+        <button data-t="ot" class="${tab === 'ot' ? 'on' : ''}">${MENORAH}<span>العهد القديم</span></button>
       </div>
       <div class="ix-list">
         ${list.map(b => {
