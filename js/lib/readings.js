@@ -18,8 +18,9 @@ export async function todayReadings(date = new Date()) {
 const SVC_ORDER = ['العشية', 'باكر', 'قداس', 'الساعة'];
 
 function chip(item) {
-  const t = item.display ? `${item.label} · ${ar(item.display)}` : item.label;
-  return `<button class="rd-chip" data-rd="${esc(item.key)}">${esc(t)}</button>`;
+  const lab = esc(item.label);
+  const dis = item.display ? ` · <bdi>${esc(ar(item.display))}</bdi>` : '';
+  return `<button class="rd-chip" data-rd="${esc(item.key)}">${lab}${dis}</button>`;
 }
 
 function openAllSheet(items, title) {
@@ -33,7 +34,7 @@ function openAllSheet(items, title) {
   const rows = order.map(s => `<div class="rd-grp">
       <div class="rd-gh">${esc(s)}</div>
       ${groups[s].map(it => `<button class="rd-row" data-rd="${esc(it.key)}">
-        <b>${esc(it.label)}</b><span>${esc(ar(it.display))}</span>
+        <b>${esc(it.label)}</b><span><bdi>${esc(ar(it.display))}</bdi></span>
       </button>`).join('')}
     </div>`).join('');
   const wrap = document.createElement('div');
