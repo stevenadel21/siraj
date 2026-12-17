@@ -372,6 +372,12 @@ body:has(.ph-hero)::after{display:none}
   -webkit-overflow-scrolling:touch;scrollbar-width:none}
 #view .rd-bar::-webkit-scrollbar{display:none}
 #view .rd-bar[hidden]{display:none}
+/* شرايح القراءات: ست شرايح مش بيتسعوا في سطر واحد، فالسحب بيقف على حرف الشريحة
+   والحرف بيتلاشى بدل ما يتقص */
+#view .rd-block.rd-lt .rd-bar{scroll-snap-type:x proximity;padding-inline:18px;
+  -webkit-mask-image:linear-gradient(to left,transparent 0,#000 46px,#000 calc(100% - 20px),transparent 100%);
+  mask-image:linear-gradient(to left,transparent 0,#000 46px,#000 calc(100% - 20px),transparent 100%)}
+#view .rd-block.rd-lt .rd-chip{scroll-snap-align:start;flex:none}
 #view .rd-chip{flex:none;white-space:nowrap;padding:9px 13px;border-radius:14px;font-size:12.5px;font-weight:600;
   color:var(--s-cream);background:rgba(var(--s-gold-rgb),.10);border:1px solid rgba(213,182,135,.32)}
 #view .rd-chip:active{background:rgba(var(--s-gold-rgb),.2)}
