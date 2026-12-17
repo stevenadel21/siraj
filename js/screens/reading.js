@@ -161,13 +161,15 @@ export async function renderReading(view, bookId, ch) {
       ${(() => { const l = dailyLine('chapter', store.data.name); return l ? `<p class="rd-hello">${esc(l)}</p>` : ''; })()}
     </div>`;
 
-  const endnote = `<div class="endnote">
-      ${done
-        ? `<div class="t" style="color:var(--gold);font-weight:600">خلصت الإصحاح ده ✓</div>
+  const endStateHtml = (isDone) => isDone
+    ? `<div class="t" style="color:var(--gold);font-weight:600">خلصت الإصحاح ده ✓</div>
            <div class="t small">${next ? `اللي بعده ${esc(b.name)} ${ar(next.ch)}` : 'ده آخر إصحاح في السفر'}</div>
            <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الإكمال</button>`
-        : `<div class="t">خلصت الإصحاح؟ علّمه علشان يتحفظ في تقدمك</div>
-           <button class="btn btn-gold btn-sm" id="markdone">${icon('check')} أيوه، خلصت</button>`}
+    : `<div class="t">خلصت الإصحاح؟ علّمه علشان يتحفظ في تقدمك</div>
+           <button class="btn btn-gold btn-sm" id="markdone">${icon('check')} أيوه، خلصت</button>`;
+
+  const endnote = `<div class="endnote">
+      ${endStateHtml(done)}
       <a class="btn btn-ghost btn-sm" href="#/rec/${bookId}/${ch}" style="margin-top:10px">${icon('pen')} ${chapterRefs.length ? `عندك ${ar(chapterRefs.length)} تأمل — أضف كمان` : 'أضف تأملك'}</a>
       ${lk ? lukaHtml(lk, b, ch) : ''}
     </div>
@@ -218,10 +220,7 @@ export async function renderReading(view, bookId, ch) {
               <a class="ce" href="#/rec/${bookId}/${ch}">قل تأملك</a>
               <button class="ce ce-t" type="button">التفسير</button>
             </div>
-            ${done
-              ? `<div class="t done">خلصت الإصحاح ده ✓</div>
-                 <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الإكمال</button>`
-              : ''}
+            <span id="endstate" style="display:contents">${endStateHtml(done)}</span>
             <div id="luka-slot">${lk ? lukaHtml(lk, b, ch) : LUKA_NONE}</div>
             <div id="fathers-slot"></div>
             <div id="feed-slot"></div>
@@ -582,7 +581,34 @@ export async function renderReading(view, bookId, ch) {
       }
     }
 
-    const pill = pscroll.querySelector('#mark-read');
+    // الزرار ده في الهيرو بره #pscroll، فلو ريّحنا الربط على pscroll مش بيتلاقى ومش بيتنفّذ
+    const pill = view.querySelector('#mark-read');
+    const refreshEnd = () => {
+      const box = pscroll.querySelector('#endstate');
+      if (!box) return;
+      box.innerHTML = endStateHtml(isRead(bookId, ch));
+      bindEnd();
+    };
+    const bindEnd = () => {
+      const mb = pscroll.querySelector('#markdone');
+      if (mb) mb.onclick = () => {
+        const res = markRead(bookId, ch);
+        const p = d.pos[res.testament];
+        const adv = p && p.book === bookId && p.ch === ch ? advancePlan(res.testament) : null;
+        haptic(14);
+        if (adv && adv.finishedBook && adv.book) toast(`خلصت ${bookInfo(adv.finishedBook).name} — كمّلنا بـ${bookInfo(adv.book).name}`);
+        else toast('تمام — اتسجل في تقدمك');
+        renderReading(view, bookId, ch);
+      };
+      const ub = pscroll.querySelector('#markundo');
+      if (ub) ub.onclick = () => {
+        unmarkRead(bookId, ch);
+        haptic(10);
+        toast('اتشالت العلامة');
+        renderReading(view, bookId, ch);
+      };
+    };
+    bindEnd();
     if (pill) pill.onclick = () => {
       const wasDone = isRead(bookId, ch);
       if (wasDone) {
@@ -599,25 +625,7 @@ export async function renderReading(view, bookId, ch) {
       const nowDone = !wasDone;
       pill.classList.toggle('on', nowDone);
       pill.innerHTML = nowDone ? `${icon('check')} مقروء` : 'علّم كمقروء';
-    };
-
-    const markBtn = pscroll.querySelector('#markdone');
-    if (markBtn) markBtn.onclick = () => {
-      const res = markRead(bookId, ch);
-      const p = d.pos[res.testament];
-      const adv = p && p.book === bookId && p.ch === ch ? advancePlan(res.testament) : null;
-      haptic(14);
-      if (adv && adv.finishedBook && adv.book) toast(`خلصت ${bookInfo(adv.finishedBook).name} — كمّلنا بـ${bookInfo(adv.book).name}`);
-      else toast('تمام — اتسجل في تقدمك');
-      renderReading(view, bookId, ch);
-    };
-
-    const undoBtn = pscroll.querySelector('#markundo');
-    if (undoBtn) undoBtn.onclick = () => {
-      unmarkRead(bookId, ch);
-      haptic(10);
-      toast('اتشالت العلامة');
-      renderReading(view, bookId, ch);
+      refreshEnd();
     };
   };
 
