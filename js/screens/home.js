@@ -5,6 +5,7 @@ import { icon, toast, haptic } from '../lib/ui.js?v=318';
 import { ar, esc, dayKey } from '../lib/format.js?v=318';
 import { verseOfDay, storedVerse } from '../lib/verse.js?v=318';
 import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=318';
+import { mountReadingsBar } from '../lib/readings.js?v=318';
 
 /* الرئيسية = شاشة «الصلاة» اللي المستخدم بعتها بالظبط.
    مفيش حاجة زيادة عليها: صورة فوق، شريط الآية، «صلاتك دلوقتي»، سطر الصلاة،
@@ -79,6 +80,8 @@ export async function renderHome(view) {
         <p>نهارك مع الرب · سفر وقراءة وصلاة</p>
       </div>
     </section>
+
+    <div class="rd-bar" id="rd-bar" hidden></div>
 
     <a class="ph-strip" id="ph-strip" href="${v ? `#/read/${v.b}/${v.c}` : '#/bible'}">
       <span class="ph-strip-art" aria-hidden="true"></span>
@@ -171,8 +174,10 @@ export async function renderHome(view) {
   // الترس بيروح للإعدادات — المظهر ليه صف جوه الإعدادات، فمش محتاجين زرار تالت في الهيرو
 
   // آية اليوم: المحفوظ بيتعرض على طول، والمجموع بيتنزّل بعد الرسم وبيملا الشريط في مكانه
+  mountReadingsBar(view);
+
   if (!v) {
-    new Promise(res => setTimeout(res, 900)).then(() => verseOfDay()).then(late => {
+  new Promise(res => setTimeout(res, 900)).then(() => verseOfDay()).then(late => {
       if (!late || !late.t) return;
       const ref = view.querySelector('#ph-ref');
       const tx = view.querySelector('#ph-vtext');
