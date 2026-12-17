@@ -14,3 +14,7 @@
   border:1px solid rgba(213,182,135,.28);color:var(--text);text-align:right}
 .luka-none b{font-size:14.5px;color:var(--ds-gold-hi)}
 .luka-none .small{font-size:12.5px;color:var(--muted);line-height:1.8}
+
+/* الرمز مش بيتحط فوق صورة السفر خالص — بس لو الصورة نفسها مش موجودة
+   (onerror بيشيل الـimg فالقاعدة دي بتبطّل ويرجع الرمز) */
+.ix-art:has(.ix-art-img) .ix-medal{display:none}
