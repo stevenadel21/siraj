@@ -514,3 +514,4 @@ html[data-screen="settings"]{--screen-img:url("../assets/scenes/home-bg-clean.we
 #view .pnav-prev{inset-inline-start:0}
 #view .pnav-next{inset-inline-end:0}
 #view .pnav:has(.pnav-step) .pnav-in{padding-inline:40px}
+#view #rd-head,#view #paper,#view #luka-slot,#view #rd-refs,#view #quiz-slot{scroll-margin-top:96px}
