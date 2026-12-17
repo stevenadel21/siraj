@@ -36,13 +36,13 @@ const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
    و«تقصي» أصلها «تقدمي» — والكنيسة في الشريط هي الأجبية زي شاشة الساعة اللي بعتها. */
 /* القداس لسه مش في البناء الحيّ: الشاشة موجودة بس متنها لسه مش نص الصلاة الحقيقي.
    لما النص يبقى جاهز، الفلاج دي بتتحوّل true وبيرجع التاب السادس في مكانه. */
-const LITURGY_LIVE = false;
+const LITURGY_LIVE = true;
 
 /* ترتيب التابات زي ما هو حدده: مذكراتي · الإنجيل · اليوم · الأجبية · القداس · تقدمي
    (الأول في المصفوفة هو الأقرب لليمين في الشاشة العربية) */
 const NAV = [
   { key: 'notebook', href: '#/notebook', label: 'مذكراتي', icon: 'notebook' },
-  { key: 'bible', href: '#/bible', label: 'الإنجيل', icon: 'book' },
+  { key: 'bible', href: '#/bible', label: 'إنجيلي', icon: 'book' },
   { key: 'home', href: '#/', label: 'اليوم', icon: 'home' },
   { key: 'agpeya', href: '#/agpeya', label: 'الأجبية', icon: 'church' },
   ...(LITURGY_LIVE ? [{ key: 'liturgy', href: '#/liturgy', label: 'القداس', icon: 'lamp' }] : []),
