@@ -286,7 +286,7 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
   background-repeat:no-repeat;
   box-shadow:0 20px 42px -30px rgba(0,0,0,.95)}
 #view .ix-hero{--hero-img:url("../assets/scenes/index-hero.webp")}
-#view .ph-hero{--hero-img:url("../assets/scenes/home-bg.webp")}
+#view .ph-hero{--hero-img:url("../assets/scenes/home-bg-clean.webp")}
 #view .lt-hero{--hero-img:url("../assets/scenes/liturgy/hero.webp")}
 #view .nb-top{--hero-img:url("../assets/scenes/notebook-hero.webp")}
 #view .hour-top{--hero-img:url("../assets/scenes/hour-hero.webp")}
