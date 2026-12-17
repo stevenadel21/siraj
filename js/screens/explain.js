@@ -1,8 +1,8 @@
-import { explainFor, liveExplain, cachedLive, chapterExplainFor, BUSY } from '../lib/explain.js?v=329';
-import { icon } from '../lib/ui.js?v=329';
-import { esc, ar } from '../lib/format.js?v=329';
-import { bookInfo, getChapter } from '../lib/bible.js?v=329';
-import { fathersFor } from '../lib/reflections.js?v=329';
+import { explainFor, liveExplain, cachedLive, chapterExplainFor, BUSY } from '../lib/explain.js?v=331';
+import { icon } from '../lib/ui.js?v=331';
+import { esc, ar } from '../lib/format.js?v=331';
+import { bookInfo, getChapter } from '../lib/bible.js?v=331';
+import { fathersFor } from '../lib/reflections.js?v=331';
 
 export async function renderExplain(view, bookId, ch, verseNo) {
   const b = bookInfo(bookId);
