@@ -1,6 +1,6 @@
-import { icon, toast } from '../lib/ui.js?v=319';
-import { esc, ar } from '../lib/format.js?v=319';
-import { tocButton, openToc } from '../lib/toc.js?v=319';
+import { icon, toast } from '../lib/ui.js?v=320';
+import { esc, ar } from '../lib/format.js?v=320';
+import { tocButton, openToc } from '../lib/toc.js?v=320';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
