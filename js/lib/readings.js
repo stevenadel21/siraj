@@ -1,7 +1,7 @@
-import { esc, ar } from './format.js?v=331';
-import { icon } from './ui.js?v=331';
-import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=331';
-import { bookInfo, loadMeta } from './bible.js?v=331';
+import { esc, ar } from './format.js?v=334';
+import { icon } from './ui.js?v=334';
+import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=334';
+import { bookInfo, loadMeta } from './bible.js?v=334';
 
 /* قراءات النهاردة: بنقرا ملف السنة الحالية بس، وبعد الرسم — مش قبل أول شاشة. */
 export async function todayReadings(date = new Date()) {
