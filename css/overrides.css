@@ -406,3 +406,48 @@ body:has(.ph-hero)::after{display:none}
 #view .rd-lab span{color:rgba(241,211,179,.55);font-size:11px}
 #view .rd-bar{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%);
   mask-image:linear-gradient(to left,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%)}
+
+/* ══ القداس زي شاشته: زخرفة تحت العنوان، ورقة ملفوفة لآية اليوم، صفوف بسهم لبره ══ */
+#view .lt-orn{display:flex;align-items:center;gap:7px;margin:1px 0 3px}
+#view .lt-orn i{display:block;width:42px;height:1px;
+  background:linear-gradient(90deg,rgba(var(--s-gold-rgb),0),rgba(240,205,150,.85))}
+#view .lt-orn i:last-child{background:linear-gradient(90deg,rgba(240,205,150,.85),rgba(var(--s-gold-rgb),0))}
+#view .lt-orn b{font-size:14px;line-height:1;color:#F0CD96;font-weight:400;
+  text-shadow:0 0 10px rgba(var(--s-gold-rgb),.55)}
+
+#view .lt-scroll{position:relative;margin:16px 6px 12px;padding:0;filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
+#view .lt-scroll::before,#view .lt-scroll::after{content:"";position:absolute;left:-7px;right:-7px;height:19px;z-index:2;
+  border-radius:999px;
+  background:linear-gradient(180deg,#F2E1BE 0%,#E3CBA1 42%,#C7A876 100%);
+  box-shadow:inset 0 2px 3px rgba(255,246,224,.75),inset 0 -3px 6px rgba(120,86,42,.55),0 4px 10px rgba(0,0,0,.45)}
+#view .lt-scroll::before{top:-8px}
+#view .lt-scroll::after{bottom:-8px;background:linear-gradient(180deg,#C7A876 0%,#E3CBA1 58%,#F2E1BE 100%);
+  box-shadow:inset 0 3px 6px rgba(120,86,42,.5),inset 0 -2px 3px rgba(255,246,224,.7),0 6px 12px rgba(0,0,0,.5)}
+#view .lt-scroll .sc-in{position:relative;padding:16px 20px 13px;border-radius:4px;
+  background:
+    radial-gradient(120% 70% at 50% 0%,rgba(255,247,226,.55),rgba(255,247,226,0) 60%),
+    radial-gradient(120% 70% at 50% 100%,rgba(150,110,58,.35),rgba(150,110,58,0) 62%),
+    linear-gradient(180deg,#EFDCB7 0%,#E4CDA2 46%,#D8BD8D 100%);
+  box-shadow:inset 0 0 26px rgba(120,84,40,.30),inset 0 1px 0 rgba(255,249,232,.6)}
+#view .lt-scroll .sc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#view .lt-scroll .sc-ico{display:grid;place-items:center;color:#8A6A2F}
+#view .lt-scroll .sc-ico svg{width:22px;height:22px}
+#view .lt-scroll .sc-lab{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:#8A6A2F;
+  letter-spacing:.2px}
+#view .lt-scroll .sc-sp{font-style:normal;font-size:12px;color:#C79A46}
+#view .lt-scroll .sc-v{margin:12px 0 9px;font-family:Amiri,'Noto Naskh Arabic',serif;font-size:16.5px;line-height:2;
+  color:#4A3517;text-align:center;text-wrap:balance}
+#view .lt-scroll .sc-foot{position:relative;display:flex;align-items:center;justify-content:flex-end;min-height:18px}
+#view .lt-scroll .sc-orn{position:absolute;left:50%;transform:translateX(-50%)}
+#view .lt-scroll .sc-ref{font-size:12px;font-weight:700;color:#6B4F22;font-variant-numeric:tabular-nums}
+#view .lt-scroll .sc-orn{display:inline-flex;align-items:center;gap:7px;color:#8A6A2F}
+#view .lt-scroll .sc-orn i{display:block;width:44px;height:1px;background:linear-gradient(90deg,rgba(138,106,47,0),rgba(138,106,47,.65))}
+#view .lt-scroll .sc-orn i:last-child{background:linear-gradient(90deg,rgba(138,106,47,.65),rgba(138,106,47,0))}
+#view .lt-scroll .sc-orn b{font-size:13px;line-height:1;font-weight:400}
+
+/* الصفوف: السهم لبره، وشعاع دهبي رفيع على الحرف السفلي */
+#view .lt-row{position:relative;box-shadow:0 16px 30px -26px rgba(var(--s-gold-rgb),.95)}
+#view .lt-row::before{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2px;border-radius:2px;z-index:2;
+  background:linear-gradient(90deg,rgba(var(--s-gold-rgb),0),rgba(244,209,150,.9),rgba(var(--s-gold-rgb),0));
+  filter:blur(.2px)}
+#view .lt-row.lt-off::before{opacity:.35}
