@@ -113,6 +113,9 @@ export async function verbatimFor(bookId, ch) {
   return hit || null;
 }
 
+/* الأسفار اللي ليها ملف اقتباسات ثابت في data/explain — غيرها بيتخطى على طول */
+const STATIC_EXPLAIN = new Set(['ACT', 'GEN', 'HEB', 'JHN', 'LUK', 'MAT', 'MRK', 'PROV', 'PSA', 'ROM']);
+
 export async function explainFor(bookId, ch) {
   const book = String(bookId || '').toUpperCase();
   if (!book) return null;
@@ -120,11 +123,13 @@ export async function explainFor(bookId, ch) {
     const d = cache.get(book);
     return (d && d.chapters && d.chapters[String(Number(ch))]) || null;
   }
+  const fileName = STATIC_EXPLAIN.has(book) ? book : (EXPLAIN_ALIAS[book] && STATIC_EXPLAIN.has(EXPLAIN_ALIAS[book]) ? EXPLAIN_ALIAS[book] : null);
+  if (!fileName) { cache.set(book, null); return null; }
   try {
-    let res = await fetch(`data/explain/${book}.json`, { cache: 'force-cache' });
+    let res = await fetch(`data/explain/${fileName}.json`, { cache: 'force-cache' });
     // بعض ملفات الاقتباسات بتتسمّى بمعرّف مختلف عن معرّف السفر في التطبيق
     // (الأمثال: معرّف السفر عندنا PRO والملف اسمه PROV)
-    if ((!res || !res.ok) && EXPLAIN_ALIAS[book]) {
+    if ((!res || !res.ok) && EXPLAIN_ALIAS[book] && STATIC_EXPLAIN.has(EXPLAIN_ALIAS[book])) {
       res = await fetch(`data/explain/${EXPLAIN_ALIAS[book]}.json`, { cache: 'force-cache' });
     }
     const data = res && res.ok ? await res.json() : null;
