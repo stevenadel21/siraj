@@ -1,11 +1,10 @@
-import { watchHour } from '../lib/clock.js?v=320';
-import { maybeStartTour } from '../lib/tour.js?v=320';
-import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=320';
-import { icon, toast, haptic } from '../lib/ui.js?v=320';
-import { ar, esc, dayKey } from '../lib/format.js?v=320';
-import { verseOfDay, storedVerse } from '../lib/verse.js?v=320';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=320';
-import { mountReadingsBar } from '../lib/readings.js?v=320';
+import { watchHour } from '../lib/clock.js?v=322';
+import { maybeStartTour } from '../lib/tour.js?v=322';
+import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=322';
+import { icon, toast, haptic } from '../lib/ui.js?v=322';
+import { ar, esc, dayKey } from '../lib/format.js?v=322';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=322';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=322';
 
 /* الرئيسية = شاشة «الصلاة» اللي المستخدم بعتها بالظبط.
    مفيش حاجة زيادة عليها: صورة فوق، شريط الآية، «صلاتك دلوقتي»، سطر الصلاة،
@@ -80,11 +79,6 @@ export async function renderHome(view) {
         <p>نهارك مع الرب · سفر وقراءة وصلاة</p>
       </div>
     </section>
-
-    <div class="rd-block" id="rd-block" hidden>
-      <div class="rd-lab" id="rd-lab"></div>
-      <div class="rd-bar" id="rd-bar"></div>
-    </div>
 
     <a class="ph-strip" id="ph-strip" href="${v ? `#/read/${v.b}/${v.c}` : '#/bible'}">
       <span class="ph-strip-art" aria-hidden="true"></span>
@@ -177,7 +171,6 @@ export async function renderHome(view) {
   // الترس بيروح للإعدادات — المظهر ليه صف جوه الإعدادات، فمش محتاجين زرار تالت في الهيرو
 
   // آية اليوم: المحفوظ بيتعرض على طول، والمجموع بيتنزّل بعد الرسم وبيملا الشريط في مكانه
-  mountReadingsBar(view);
 
   if (!v) {
   new Promise(res => setTimeout(res, 900)).then(() => verseOfDay()).then(late => {

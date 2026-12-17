@@ -1,6 +1,7 @@
-import { icon, toast } from '../lib/ui.js?v=320';
-import { esc, ar } from '../lib/format.js?v=320';
-import { tocButton, openToc } from '../lib/toc.js?v=320';
+import { icon, toast } from '../lib/ui.js?v=322';
+import { esc, ar } from '../lib/format.js?v=322';
+import { tocButton, openToc } from '../lib/toc.js?v=322';
+import { mountReadingsBar } from '../lib/readings.js?v=322';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -40,6 +41,11 @@ export function renderLiturgy(view) {
       </div>
     </div>
 
+    <div class="rd-block rd-lt" id="rd-block" hidden>
+      <div class="rd-lab" id="rd-lab"></div>
+      <div class="rd-bar" id="rd-bar"></div>
+    </div>
+
     <div class="lt-list">
       ${PARTS.map(p => `
         <a class="lt-row" href="#/liturgy/${p.id}" data-p="${p.id}">
@@ -56,6 +62,9 @@ export function renderLiturgy(view) {
     </div>
     <p class="tiny center" style="color:var(--dim);margin-top:16px">النصوص من كتب الطقس القبطي الأرثوذكسي المتداولة</p>
   `;
+
+  // قراءات النهاردة: فوق الليستة على طول، وبتترسم بعد الرسم عشان اليوم ميتأخرش
+  mountReadingsBar(view);
 
   const info = view.querySelector('#lt-info-row');
   if (info) info.onclick = (e) => {
