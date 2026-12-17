@@ -6,12 +6,12 @@
    - التطبيق مقفول: بنسيب للمتصفح موعد جاهز، وPeriodic Background Sync
      بيصحّي الـSW أقرب فرصة يسمح بيها (مرة أو مرتين في اليوم)، فبيوصل
      لو لسه في وقته. لو فات وقته، مابنبعتهوش متأخر. */
-import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=346';
-import { verseOfDay, storedVerse } from './verse.js?v=346';
-import { dailyLine } from './voice.js?v=346';
-import { ar, dayKey, ya, withYa } from './format.js?v=346';
-import { bookInfo } from './bible.js?v=346';
-import { kvGet, kvSet } from './db.js?v=346';
+import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=347';
+import { verseOfDay, storedVerse } from './verse.js?v=347';
+import { dailyLine } from './voice.js?v=347';
+import { ar, dayKey, ya, withYa } from './format.js?v=347';
+import { bookInfo } from './bible.js?v=347';
+import { kvGet, kvSet } from './db.js?v=347';
 
 export const DEFAULTS = {
   verse: { on: true, at: '07:00' },
