@@ -30,7 +30,8 @@ export function renderLiturgy(view) {
   view.innerHTML = `
     <div class="lt-hero">
       <a class="lt-home" href="#/" aria-label="الرئيسية"></a>
-      <span class="lt-sub">«افعلوا هذا لذكري»</span>
+      <span class="lt-orn2" aria-hidden="true"><i></i><b>✝</b><i></i></span>
+      <span class="lt-sub">صلوات مقدسة .. لحياة أَقدس</span>
     </div>
 
     <div class="lt-list">
