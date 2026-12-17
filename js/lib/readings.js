@@ -1,6 +1,7 @@
-import { esc, ar } from './format.js?v=318';
-import { icon } from './ui.js?v=318';
-import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=318';
+import { esc, ar } from './format.js?v=319';
+import { icon } from './ui.js?v=319';
+import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=319';
+import { bookInfo, loadMeta } from './bible.js?v=319';
 
 /* قراءات النهاردة: بنقرا ملف السنة الحالية بس، وبعد الرسم — مش قبل أول شاشة. */
 export async function todayReadings(date = new Date()) {
@@ -63,8 +64,17 @@ function openAllSheet(items, title) {
 }
 
 
+/* اسم السفر بالعربي من كود المقطع: الملف بيجي بكود (ACT) والواجهة لازم تقرا اسم (اعمال).
+   الأسفار اللي بره الـ٦٦ (زي سيراخ) بتيجي باسمها العربي أصلاً، فبنستخدمه زي ما هو. */
+function passageBook(p) {
+  const info = bookInfo(p[0]);
+  return info ? info.name : String(p[0] || '');
+}
+
 /* قراءة فيها أكتر من مقطع: بنعرض مقاطعها كلها، مش بنفتح الأول ونسكت */
-function openPassageList(item) {
+async function openPassageList(item) {
+  // أسماء الأسفار بتحتاج books.json؛ لو مش محمّل بنحمّله قبل ما نرسم الصفوف
+  if (item.passages.some(p => !bookInfo(p[0]))) { try { await loadMeta(); } catch (e) {} }
   document.querySelectorAll('.rd-wrap').forEach(e => e.remove());
   const wrap = document.createElement('div');
   wrap.className = 'rd-wrap';
@@ -73,7 +83,7 @@ function openPassageList(item) {
       <div class="rd-head"><b>${esc(item.label)}</b><span>${ar(item.passages.length)} مقاطع</span>
         <button class="rd-x" aria-label="قفل">${icon('close')}</button></div>
       <div class="rd-list">${item.passages.map((p, i) => `<button class="rd-row" data-pp="${i}">
-        <b><bdi>${ar(i + 1)}</bdi></b><span><bdi dir="ltr">${esc(ar(String(p[1])))}: ${esc(ar(String(p[2])))}</bdi></span>
+        <b>${esc(passageBook(p))}</b><span>${refHTML(String(p[2] || '').replace(/^(\d+)\s*:\s*/, '$1: '))}</span>
       </button>`).join('')}</div>
     </div>`;
   document.body.appendChild(wrap);
