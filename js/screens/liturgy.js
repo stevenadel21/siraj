@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=340';
-import { esc, ar } from '../lib/format.js?v=340';
-import { tocButton, openToc } from '../lib/toc.js?v=340';
-import { mountReadingsBar } from '../lib/readings.js?v=340';
-import { versePool, dayOfYear } from '../lib/verse.js?v=340';
-import { mountPartsNav } from '../lib/partsnav.js?v=340';
+import { icon, toast } from '../lib/ui.js?v=346';
+import { esc, ar } from '../lib/format.js?v=346';
+import { tocButton, openToc } from '../lib/toc.js?v=346';
+import { mountReadingsBar } from '../lib/readings.js?v=346';
+import { versePool, dayOfYear } from '../lib/verse.js?v=346';
+import { mountPartsNav } from '../lib/partsnav.js?v=346';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -72,11 +72,11 @@ export function renderLiturgy(view) {
           <span class="lt-chev">${icon('chevronRight')}</span>
         </a>`).join('')}
 
-      <div class="lt-row lt-info lt-off" id="lt-info-row" aria-disabled="true">
+      <a class="lt-row lt-info" href="#/liturgy/info" id="lt-info-row">
         <span class="lt-art lt-art-ico">${icon('bookOpen')}</span>
-        <span class="lt-txt"><b>معلومات عن القداس</b><span>مواعيد، ترتيب، ومعاني الصلوات</span></span>
-        <span class="lt-soon">قريبًا</span>
-      </div>
+        <span class="lt-txt"><b>معلومات عن القداس</b><span>الصلوات اللي بنعرضها وترتيبها</span></span>
+        <span class="lt-chev">${icon('chevronRight')}</span>
+      </a>
     </div>
     <p class="tiny center" style="color:var(--dim);margin-top:16px">النصوص من كتب الطقس القبطي الأرثوذكسي المتداولة</p>
   `;
@@ -101,8 +101,36 @@ export function renderLiturgy(view) {
   // صف «معلومات عن القداس» مش جاهز: مش زرار ومش بيعمل حاجة لما تدوس عليه
 }
 
+
+/* معلومات عن القداس: بس اللي إحنا شايلينه فعلاً — الأربع صلوات ووصف كل واحدة بترتيبها.
+   مفيش مواعيد ولا شروح من عندنا. */
+export function renderLiturgyInfo(view) {
+  view.innerHTML = `
+    <div class="rtop rtop-hour">
+      <a class="iconbtn" href="#/liturgy" aria-label="رجوع">${icon('chevronLeft')}</a>
+      <div class="ttl"><b>معلومات عن القداس</b><span>اللي التطبيق شايله</span></div>
+    </div>
+    <section class="lt-rhead" style="margin:18px 0 14px">
+      <b>الصلوات الأربع</b>
+      <span>بترتيب عرضها في التطبيق، وكل واحدة بتفتح نصها</span>
+    </section>
+    <div class="lt-list" style="margin-top:0">
+      ${PARTS.map((p, i) => `
+        <a class="lt-row" href="#/liturgy/${p.id}">
+          <span class="lt-art" style="background-image:url('assets/scenes/liturgy/${p.art}.webp')"></span>
+          <span class="lt-txt"><b>${esc(p.name)}</b><span>${esc(p.sub)}</span></span>
+          <span class="lt-chev">${icon('chevronRight')}</span>
+        </a>`).join('')}
+    </div>
+    <section class="lt-pending" style="margin-top:18px">
+      <p class="tiny" style="margin:0">بنعرض النصوص زي ما هي من كتب الطقس القبطي الأرثوذكسي المتداولة، من غير شرح من عندنا.</p>
+      <p class="tiny muted" style="margin:8px 0 0">القداس الغريغوري: النص الكامل لسه مش مبني عندنا لأن المصدر اللي اتحققنا منه مش بيديه كامل.</p>
+    </section>`;
+}
+
 /* قارئ الطقس: كل جزء بمتكلمه بالاسم، والقبطي بحروف عربية تحت العربي */
 export async function renderRite(view, id) {
+  if (id === 'info') { renderLiturgyInfo(view); return; }
   const p = PARTS.find(x => x.id === id);
   if (!p) {
     view.innerHTML = `
