@@ -78,3 +78,7 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 
 /* التابات في مذكراتي: نفس الذهبي بتاع الفهرس */
 #view .tabs button.on{background:linear-gradient(180deg,#FDD375,#9F6E2F);color:#20140A}
+
+/* ===== هيرو الرئيسية: ما يدخلش تحت شريط الحالة ===== */
+.ph-hero{margin-top:env(safe-area-inset-top,0px)}
+.ph-hit-set,.ph-hit-bell{min-width:44px;min-height:44px}
