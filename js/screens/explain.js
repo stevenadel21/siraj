@@ -14,6 +14,8 @@ export async function renderExplain(view, bookId, ch, verseNo) {
   const ref = `${b ? b.name : bookId} ${ar(chNum)}:${ar(vNum)}`;
 
   const refl = (ex && Array.isArray(ex.reflections)) ? ex.reflections : [];
+  // الفكرة الرئيسية: بتتقرا من بيانات الشرح نفسها. مفيش تأليف — لو مش موجودة بنقول إنها جاية
+  const mainIdea = ex && (ex.mainIdea || ex.idea) ? String(ex.mainIdea || ex.idea) : '';
   const summary = ex && ex.summary ? String(ex.summary) : '';
 
   const reflHtml = refl.length
@@ -34,6 +36,13 @@ export async function renderExplain(view, bookId, ch, verseNo) {
     <section class="ex-verse">
       <p>${esc(verse)}</p>
       <span class="ex-ref">${esc(b ? b.name : bookId)} ${ar(chNum)}:${ar(vNum)}</span>
+    </section>
+
+    <section class="ex-block" id="ex-main">
+      <h2 class="ex-h">الفكرة الرئيسية</h2>
+      ${mainIdea
+        ? `<p class="ex-sum">${esc(mainIdea)}</p>`
+        : `<p class="ex-sum muted">الفكرة الرئيسية للإصحاح ده لسه بتتجهّز. بنكتبها من نفس المصدر اللي بنشرح منه، ومش بنألّفها، وهتلاقيها هنا أول ما تيجي.</p>`}
     </section>
 
     <section class="ex-block" id="ex-ch">
