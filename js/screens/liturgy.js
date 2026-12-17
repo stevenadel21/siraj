@@ -1,53 +1,117 @@
-import { icon } from '../lib/ui.js?v=301';
-import { esc } from '../lib/format.js?v=301';
+import { icon, toast } from '../lib/ui.js?v=305';
+import { esc, ar } from '../lib/format.js?v=305';
 
-/* أقسام القداس: تابات أفقية بتقلب بينها، مش سكرول واحد طويل */
+/* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
-  { id: 'thurible', name: 'رفع بخور باكر', short: 'بخور باكر' },
-  { id: 'lamb', name: 'الحمل', short: 'الحمل' },
-  { id: 'basil', name: 'القداس الباسيلي', short: 'الباسيلي' },
-  { id: 'gregory', name: 'القداس الغريغوري', short: 'الغريغوري' },
-  { id: 'sign', name: 'لغة الإشارة', short: 'الإشارة' },
-  { id: 'tunes', name: 'ألحان المناسبات والأعياد', short: 'الألحان' },
+  { id: 'bakour_baker', name: 'رفع بخور باكر', sub: 'صلاة البداية في النهار', art: 'thurible', file: '10_bakour_baker' },
+  { id: 'haml', name: 'الحمل', sub: 'صلاة الحمل', art: 'altar', file: '20_haml' },
+  { id: 'basili', name: 'القداس الباسيلي', sub: 'على طريقة القديس باسيليوس', art: 'basil', file: '30_basili' },
+  { id: 'ghirighori', name: 'القداس الغريغوري', sub: 'على طريقة القديس غريغوريوس', art: 'gregory', file: '40_ghirighori' },
 ];
 
-/* المتكلم: لون + اسم، عشان اللون لوحده مش كفاية */
-export const SPEAKERS = {
-  priest: { label: 'أبونا', cls: 'sp-priest' },
-  deacon: { label: 'الشماس', cls: 'sp-deacon' },
-  people: { label: 'الشعب', cls: 'sp-people' },
-};
-
-export async function renderLiturgy(view) {
-  let part = sessionStorage.getItem('siraj.liturgy.part') || 'thurible';
-  const draw = () => {
-    const cur = PARTS.find(p => p.id === part) || PARTS[0];
-    view.innerHTML = `
-      <div class="lt-hero">
-        <a class="lt-home" href="#/" aria-label="الرئيسية"></a>
-        <span class="lt-sub">«افعلوا هذا لذكري»</span>
-      </div>
-      <div class="lt-tabs" role="tablist">
-        ${PARTS.map(p => `<button role="tab" data-p="${p.id}" class="${p.id === part ? 'on' : ''}">${esc(p.short || p.name)}</button>`).join('')}
-      </div>
-      <section class="lt-body">
-        <h2 class="lt-part">${esc(cur.name)}</h2>
-        <div class="lt-pending">
-          <p>نص الصلاة لسه بيتجهّز: كل سطر متعلّم بمتكلمه (أبونا، الشماس، الشعب) بلون واسم، والقبطي مكتوب بحروف عربية تحت العربي.</p>
-          <p class="tiny muted">مش بنحط نص مش متأكد منه.</p>
-        </div>
-        <div class="lt-legend">
-          <span class="sp-priest">أبونا</span><span class="sp-deacon">الشماس</span><span class="sp-people">الشعب</span>
-        </div>
-      </section>`;
-    view.querySelectorAll('.lt-tabs button').forEach(b => {
-      b.onclick = () => { part = b.dataset.p; sessionStorage.setItem('siraj.liturgy.part', part); draw(); };
-    });
-  };
-  draw();
+const cache = {};
+async function partData(file) {
+  if (cache[file]) return cache[file];
+  const res = await fetch(`data/liturgy/${file}.json`, { cache: 'force-cache' });
+  cache[file] = await res.json();
+  return cache[file];
 }
 
+export function renderLiturgy(view) {
+  view.innerHTML = `
+    <div class="lt-hero">
+      <a class="lt-home" href="#/" aria-label="الرئيسية"></a>
+      <span class="lt-sub">«افعلوا هذا لذكري»</span>
+    </div>
+
+    <div class="lt-list">
+      ${PARTS.map(p => `
+        <a class="lt-row" href="#/liturgy/${p.id}" data-p="${p.id}">
+          <span class="lt-art" style="background-image:url('assets/scenes/liturgy/${p.art}.webp')"></span>
+          <span class="lt-txt"><b>${esc(p.name)}</b><span>${esc(p.sub)}</span></span>
+          <span class="lt-chev">${icon('chevronLeft')}</span>
+        </a>`).join('')}
+
+      <a class="lt-row lt-info" href="#/liturgy/info" id="lt-info-row">
+        <span class="lt-art" style="background-image:url('assets/scenes/liturgy/info.webp')"></span>
+        <span class="lt-txt"><b>معلومات عن القداس</b><span>مواعيد، ترتيب، ومعاني الصلوات</span></span>
+        <span class="lt-soon">قريبًا</span>
+      </a>
+    </div>
+    <p class="tiny center" style="color:var(--dim);margin-top:16px">النصوص من كتب الطقس القبطي الأرثوذكسي المتداولة</p>
+  `;
+
+  const info = view.querySelector('#lt-info-row');
+  if (info) info.onclick = (e) => {
+    e.preventDefault();
+    toast('معلومات عن القداس لسه بتتجهّز — مش بنكتب معلومة مش متأكدين منها');
+  };
+}
+
+/* قارئ الطقس: كل جزء بمتكلمه بالاسم، والقبطي بحروف عربية تحت العربي */
 export async function renderRite(view, id) {
-  sessionStorage.setItem('siraj.liturgy.part', id);
-  return renderLiturgy(view);
+  const p = PARTS.find(x => x.id === id);
+  if (!p) {
+    view.innerHTML = `
+      <div class="rtop rtop-hour">
+        <a class="iconbtn" href="#/liturgy" aria-label="رجوع">${icon('chevronLeft')}</a>
+        <div class="ttl"><b>القداس</b><span>معلومات</span></div>
+      </div>
+      <section class="lt-pending">
+        <p><b>معلومات عن القداس</b> لسه مش جاهزة. مش بنكتب شرح من عندنا.</p>
+        <p class="tiny muted">الطريق اللي هنمشي فيه: دورة «طقس القداس» من الكلية الإكليريكية بالقاهرة، منشورة على موقع الأنبا تكلا.</p>
+      </section>`;
+    return;
+  }
+
+  view.innerHTML = `
+    <div class="rtop rtop-hour">
+      <a class="iconbtn" href="#/liturgy" aria-label="رجوع">${icon('chevronLeft')}</a>
+      <div class="ttl"><b>${esc(p.name)}</b><span>القداس</span></div>
+    </div>
+    <div id="lt-body"><p class="tiny center muted" style="margin-top:20px">بيحمّل…</p></div>`;
+
+  const body = view.querySelector('#lt-body');
+  let d;
+  try { d = await partData(p.file); } catch (e) {
+    body.innerHTML = `<section class="lt-pending"><p>النص مش راضي يحمّل. جرّب تاني بعد شوية.</p></section>`;
+    return;
+  }
+  if (!body || !body.isConnected) return;
+
+  const parts = d.parts || [];
+  if (!parts.length) {
+    body.innerHTML = `
+      <section class="lt-pending">
+        <p><b>${esc(p.name)}:</b> النص الكامل مش جاهز بعد. مش بنحط نص مش متأكدين منه.</p>
+        <p class="tiny muted">${esc((d.source_note || '').slice(0, 220))}</p>
+      </section>`;
+    return;
+  }
+
+  const head = `
+    <div class="lt-rhead">
+      <b>${esc(d.title_ar || p.name)}</b>
+      <span>${ar(parts.length)} جزء · ${ar((d.coverage && d.coverage.with_coptic_arabic) || 0)} بالقبطي</span>
+    </div>`;
+
+  const html = parts.map(pt => {
+    const sp = pt.speaker_key ? `<span class="lp-sp sp-${pt.speaker_key}">${esc(pt.speaker || '')}</span>` : '';
+    const rub = pt.rubric_ar ? `<p class="lp-rubric">${esc(pt.rubric_ar)}</p>` : '';
+    const cop = pt.text_coptic_arabic ? `<p class="lp-cop">${esc(pt.text_coptic_arabic)}</p>` : '';
+    return `<article class="lp" id="${esc(pt.id)}">
+      <div class="lp-head">${sp}<b class="lp-title">${esc(pt.title_ar || '')}</b></div>
+      ${rub}
+      <p class="lp-ar">${esc(pt.text_ar || '')}</p>
+      ${cop}
+    </article>`;
+  }).join('');
+
+  const foot = `
+    <section class="lt-pending" style="margin-top:22px">
+      <p class="tiny" style="margin:0">${esc((d.proofing_note && d.proofing_note.summary_ar) || '')}</p>
+      ${d.source_url ? `<p class="tiny muted" style="margin:8px 0 0">المصدر: <span style="word-break:break-all">${esc(d.source_url)}</span></p>` : ''}
+    </section>`;
+
+  body.innerHTML = head + html + foot;
 }

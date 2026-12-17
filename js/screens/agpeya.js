@@ -1,7 +1,7 @@
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=301';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=301';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=301';
-import { watchHour } from '../lib/clock.js?v=301';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=305';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=305';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=305';
+import { watchHour } from '../lib/clock.js?v=305';
 
 /* كل ساعة ليها علامتها: فجر شمس طالعة، الضهر شمس عالية، الغروب شمس غايبة، نص الليل قمر كامل، النوم هلال */
 const HOUR_EMBLEM = {
@@ -121,24 +121,37 @@ export async function renderHour(view, hourId) {
   if (!h) { view.innerHTML = `<div class="pagehead"><h1>الساعة مش موجودة</h1></div>`; return; }
   const prayed = prayedToday().includes(hourId);
 
+  // كل جزء في صندوق ليه عنوانه فوقه وأيقونته — زي صورته
+  const secIcon = (t) => {
+    const x = t || '';
+    if (/^من المزمور|^المزمور/.test(x)) return 'scroll';
+    if (/الإنجيل|البولس|من إيمان/.test(x)) return 'bookOpen';
+    if (/قانون الإيمان|بدء قانون/.test(x)) return 'cross';
+    if (/كيرياليسون|قدوس|تقديسات|طلبة|التحليل|تسبحة/.test(x)) return 'church';
+    if (/مقدمة|القطع|هلم نسجد|صلاة الشكر|الصلاة الربانية|تفضل|فلتدن/.test(x)) return 'book';
+    return 'book';
+  };
+  const sec = (title, body) => {
+    const pill = title
+      ? `<div class="hcard-t">${icon(secIcon(title))}<span>${esc(title)}</span></div>`
+      : '';
+    return `<section class="hcard">${pill}${body}</section>`;
+  };
   const sections = h.sections.map(s => {
-    const title = s.title ? `<div class="section-title">${esc(s.title)}</div>` : '';
-    const items = s.items.map(it => `<p class="prayer ${it.k === 'psalm' ? 'psalm' : ''}">${esc(it.t)}</p>`).join('');
-    if (!s.title && s.items.length === 1) return `<p class="prayer lead">${esc(s.items[0].t)}</p>`;
-    return title + items;
-  }).join('');
+    const body = s.items.map(it => `<p class="prayer ${it.k === 'psalm' ? 'psalm' : ''}">${esc(it.t)}</p>`).join('');
+    return sec(s.title, body);
+  }).join('<div class="hsep"><i></i><b>✝</b><i></i></div>');
 
   view.innerHTML = `
-    <div class="rtop">
-      <a class="iconbtn" href="#/agpeya" aria-label="رجوع">${icon('chevronRight')}</a>
-      <div class="ttl"><b>${esc(h.name)}</b><span>${h.time} · الأجبية</span></div>
-      <span style="width:44px"></span>
+    <div class="rtop rtop-hour">
+      <a class="iconbtn" href="#/agpeya" aria-label="رجوع">${icon('chevronLeft')}</a>
+      <div class="ttl"><b>${esc(h.name)}</b><span>من ${h.time}</span></div>
     </div>
 
     <div class="hour-hero">
       <div class="crosses">✧ ✝ ✧</div>
       <h1>${esc(h.full)}</h1>
-      <div class="t">${meta.time}</div>
+      <div class="hpill">${meta.time}</div>
       <div class="t" id="hour-when"></div>
     </div>
 
