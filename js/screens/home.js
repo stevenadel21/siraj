@@ -178,7 +178,7 @@ export async function renderHome(view) {
   }
 
   // أول مرة: نسأله يختار سفرين — واحد من العهد القديم وواحد من الجديد
-  if (!store.data.onboarded) {
+  if (!store.data.onboarded && !store.data.nameSet) {
     const ask = () => {
       document.querySelectorAll('.ob-wrap').forEach(x => x.remove());
       const wrap = document.createElement('div');
@@ -201,18 +201,21 @@ export async function renderHome(view) {
           // الاسم اتكتب؟ بنسمّع عليه وبنستنى «تمام» أو «غيّر الاسم»
           if (pendingName) {
             wrap.innerHTML = `<div class="ob-card ob-name ob-confirm">
-              <b class="ob-q">أهلاً يا ${esc(pendingName)}</b>
-              <span class="ob-qs">كده صح؟</span>
-              <button class="btn btn-gold" id="ob-yes">تمام</button>
-              <button class="btn btn-ghost" id="ob-change">غيّر الاسم</button>
+              <b class="ob-q">اسمك ${esc(pendingName)}</b>
+              <span class="ob-qs">دوس «أيوه» وده هيدخّلك على طول. مش محتاج تكتب حاجة تانية.</span>
+              <button class="btn btn-gold" id="ob-yes">أيوه، كده صح</button>
+              <button class="btn btn-ghost" id="ob-change">لأ، غيّر الاسم</button>
             </div>`;
             wrap.querySelector('#ob-yes').onclick = () => {
               store.data.name = pendingName;
               store.data.nameSet = true;
-              store.data.onboardStep = 1;
+              store.data.onboarded = true;
+              delete store.data.onboardStep;
               persist();
-              step = 1;
-              draw();
+              wrap.remove();
+              try { document.body.classList.remove('no-nav'); } catch (e) {}
+              renderHome(view);
+              maybeStartTour();
             };
             wrap.querySelector('#ob-change').onclick = () => {
               typedName = pendingName;
@@ -227,6 +230,7 @@ export async function renderHome(view) {
             <input id="ob-name" class="ob-input" placeholder="اسمك" maxlength="24"
                    autocomplete="off" autocapitalize="words" enterkeyhint="done">
             <button class="btn btn-gold" id="ob-name-go">يلا بينا</button>
+            <button class="btn btn-ghost" id="ob-skip">دخول من غير اسم</button>
           </div>`;
           const inp = wrap.querySelector('#ob-name');
           if (typedName) inp.value = typedName;
@@ -238,6 +242,16 @@ export async function renderHome(view) {
             draw();          // شاشة التأكيد
           };
           wrap.querySelector('#ob-name-go').onclick = go;
+          wrap.querySelector('#ob-skip').onclick = () => {
+            store.data.nameSet = true;
+            store.data.onboarded = true;
+            delete store.data.onboardStep;
+            persist();
+            wrap.remove();
+            try { document.body.classList.remove('no-nav'); } catch (e) {}
+            renderHome(view);
+            maybeStartTour();
+          };
           inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
           setTimeout(() => { try { inp.focus(); if (typedName) inp.select(); } catch (e) {} }, 150);
           return;
