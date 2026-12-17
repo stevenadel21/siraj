@@ -1,7 +1,20 @@
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=305';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=305';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=305';
-import { watchHour } from '../lib/clock.js?v=305';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=316';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=316';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=316';
+import { watchHour } from '../lib/clock.js?v=316';
+import { tocButton, openToc } from '../lib/toc.js?v=316';
+
+/* نص الصلاة: النجمة بتتشال، والاقتباس المستقيم بيتحول لمزهرية معزولة
+   عشان علامة الاتجاه ما تقلبوش، والأرقام بين قوسين بتتعزل زي باقي الشاشات. */
+function bodyText(t) {
+  return esc(String(t || ''))
+    .replace(/\*/g, '')
+    .replace(/&quot;([^&]*?)&quot;/g, '<bdi>«$1»</bdi>')
+    .replace(/&quot;/g, '\u00AB')
+    .replace(/\(([\d\u0660-\u0669]+)\)/g, '<bdi>($1)</bdi>');
+}
+
+
 
 /* كل ساعة ليها علامتها: فجر شمس طالعة، الضهر شمس عالية، الغروب شمس غايبة، نص الليل قمر كامل، النوم هلال */
 const HOUR_EMBLEM = {
@@ -137,21 +150,24 @@ export async function renderHour(view, hourId) {
     if (/هلم نسجد/.test(x)) return 'cross';
     return 'book';
   };
-  const sec = (title, body) => {
+  const sec = (title, body, sid) => {
     const pill = title
       ? `<div class="hcard-t">${icon(secIcon(title))}<span>${esc(title)}</span></div>`
       : '';
-    return `<section class="hcard">${pill}${body}</section>`;
+    return `<section class="hcard" id="${sid || ''}">${pill}${body}</section>`;
   };
-  const sections = h.sections.map(s => {
-    const body = s.items.map(it => `<p class="prayer ${it.k === 'psalm' ? 'psalm' : ''}">${esc(it.t)}</p>`).join('');
-    return sec(s.title, body);
+  const sections = h.sections.map((s, i) => {
+    const body = s.items.map(it => `<p class="prayer ${it.k === 'psalm' ? 'psalm' : ''}">${bodyText(it.t)}</p>`).join('');
+    return sec(s.title, body, 'hsec-' + i);
   }).join('<div class="hsep"><i></i><b>✝</b><i></i></div>');
+  /* الأقسام اللي مالهاش عنوان مش بتتحط في الفهرس — مكانها فاصل، مش قسم */
+  const tocItems = h.sections.map((s, i) => ({ id: 'hsec-' + i, label: (s.title || '').trim() })).filter(x => x.label);
 
   view.innerHTML = `
     <div class="hour-top">
       <a class="hour-btn hour-back" href="#/agpeya" aria-label="رجوع">${icon('chevronLeft')}</a>
       <a class="hour-btn hour-home" href="#/home" aria-label="الرئيسية">${icon('home')}</a>
+      ${tocButton('hour-toc', 'محتويات الصلاة', 'hour-btn hour-toc')}
     </div>
 
     <div class="hour-head">
@@ -172,6 +188,9 @@ export async function renderHour(view, hourId) {
     </div>
     <p class="tiny center" style="color:var(--dim);margin-top:18px">نص الصلاة من الأجبية القبطية</p>
   `;
+
+  const tocBtn = view.querySelector('#hour-toc');
+  if (tocBtn) tocBtn.onclick = () => openToc(tocItems, 'محتويات ' + h.full);
 
   const when = () => {
     const el = view.querySelector('#hour-when');

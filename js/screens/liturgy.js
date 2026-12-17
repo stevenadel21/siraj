@@ -1,5 +1,6 @@
-import { icon, toast } from '../lib/ui.js?v=305';
-import { esc, ar } from '../lib/format.js?v=305';
+import { icon, toast } from '../lib/ui.js?v=316';
+import { esc, ar } from '../lib/format.js?v=316';
+import { tocButton, openToc } from '../lib/toc.js?v=316';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -15,6 +16,8 @@ export const PARTS = [
 function fmtText(t) {
   return esc(String(t || ''))
     .replace(/\*/g, '')
+    .replace(/&quot;([^&]*?)&quot;/g, '<bdi>«$1»</bdi>')
+    .replace(/&quot;/g, '\u00AB')
     .replace(/\((\d+)\)/g, '<bdi>($1)</bdi>');
 }
 
@@ -78,6 +81,7 @@ export async function renderRite(view, id) {
     <div class="rtop rtop-hour">
       <a class="iconbtn" href="#/liturgy" aria-label="رجوع">${icon('chevronLeft')}</a>
       <div class="ttl"><b>${esc(p.name)}</b><span>القداس</span></div>
+      ${tocButton('lt-toc', 'محتويات القداس')}
     </div>
     <div id="lt-body"><p class="tiny center muted" style="margin-top:20px">بيحمّل…</p></div>`;
 
@@ -124,4 +128,23 @@ export async function renderRite(view, id) {
     </section>`;
 
   body.innerHTML = head + html + foot;
+
+  /* فهرس القداس: ١٢٦ جزء كتير على شيت مسطح، فبنجمّعهم بمجموعات متتالية
+     بنفس العنوان — نفس ترتيب المصدر، من غير أي دمج أو إعادة ترتيب. */
+  const groups = [];
+  for (const pt of parts) {
+    const t = (pt.title_ar || '').trim();
+    if (!t) continue;
+    const last = groups[groups.length - 1];
+    if (last && last.label === t) last.count += 1;
+    else groups.push({ id: pt.id, label: t, count: 1 });
+  }
+  const tocBtn = view.querySelector('#lt-toc');
+  if (tocBtn) tocBtn.onclick = () => openToc(groups, 'محتويات ' + p.name);
+}
+
+/* اسم الجزء جوه المجموعة: أول كلمات نصه، مش عنوان مخترع */
+function partLabel(pt) {
+  const t = String(pt.text_ar || '').replace(/\s+/g, ' ').trim();
+  return t.length > 38 ? t.slice(0, 38) + '…' : (t || (pt.title_ar || 'جزء'));
 }
