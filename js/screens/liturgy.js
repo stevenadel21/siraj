@@ -1,7 +1,8 @@
-import { icon, toast } from '../lib/ui.js?v=325';
-import { esc, ar } from '../lib/format.js?v=325';
-import { tocButton, openToc } from '../lib/toc.js?v=325';
-import { mountReadingsBar } from '../lib/readings.js?v=325';
+import { icon, toast } from '../lib/ui.js?v=328';
+import { esc, ar } from '../lib/format.js?v=328';
+import { tocButton, openToc } from '../lib/toc.js?v=328';
+import { mountReadingsBar } from '../lib/readings.js?v=328';
+import { versePool, dayOfYear } from '../lib/verse.js?v=328';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -37,9 +38,25 @@ export function renderLiturgy(view) {
       <span class="lt-orn2" aria-hidden="true"><i></i><b>✝</b><i></i></span>
       <div class="hero-txt">
         <h1>القداس</h1>
+        <span class="lt-orn" aria-hidden="true"><i></i><b>+</b><i></i></span>
         <p>صلوات مقدسة .. لحياة أَقدس</p>
       </div>
     </div>
+
+    <!-- آية اليوم على ورقة ملفوفة زي شاشته -->
+    <figure class="lt-scroll" id="lt-scroll">
+      <div class="sc-in">
+        <div class="sc-top">
+          <span class="sc-ico" aria-hidden="true">${icon('bookOpen')}</span>
+          <span class="sc-lab"><i class="sc-sp" aria-hidden="true">✦</i>آية اليوم</span>
+        </div>
+        <p class="sc-v" id="sc-v">…</p>
+        <div class="sc-foot">
+          <span class="sc-orn" aria-hidden="true"><i></i><b>✝</b><i></i></span>
+          <span class="sc-ref" id="sc-ref"></span>
+        </div>
+      </div>
+    </figure>
 
     <div class="rd-block rd-lt" id="rd-block" hidden>
       <div class="rd-lab" id="rd-lab"></div>
@@ -51,7 +68,7 @@ export function renderLiturgy(view) {
         <a class="lt-row" href="#/liturgy/${p.id}" data-p="${p.id}">
           <span class="lt-art" style="background-image:url('assets/scenes/liturgy/${p.art}.webp')"></span>
           <span class="lt-txt"><b>${esc(p.name)}</b><span>${esc(p.sub)}</span></span>
-          <span class="lt-chev">${icon('chevronLeft')}</span>
+          <span class="lt-chev">${icon('chevronRight')}</span>
         </a>`).join('')}
 
       <div class="lt-row lt-info lt-off" id="lt-info-row" aria-disabled="true">
@@ -65,6 +82,20 @@ export function renderLiturgy(view) {
 
   // قراءات النهاردة: فوق الليستة على طول، وبتترسم بعد الرسم عشان اليوم ميتأخرش
   mountReadingsBar(view);
+
+  // آية اليوم: من نفس مصدر آية الرئيسية، بس باختيار تاني عشان متتكررش بنفس الكلمات
+  versePool().then((list) => {
+    if (!view.isConnected || !list || !list.length) return;
+    const n = list.length;
+    const home = dayOfYear() % n;
+    let i = (dayOfYear() * 5 + 7) % n;
+    if (i === home) i = (i + 1) % n;
+    const v = list[i];
+    const pv = view.querySelector('#sc-v');
+    const pr = view.querySelector('#sc-ref');
+    if (pv) pv.textContent = `«${v.t}»`;
+    if (pr) pr.textContent = `${v.book || ''} ${ar(v.c)}:${ar(v.v)}`.trim();
+  }).catch(() => {});
 
   // صف «معلومات عن القداس» مش جاهز: مش زرار ومش بيعمل حاجة لما تدوس عليه
 }
