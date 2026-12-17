@@ -18,3 +18,8 @@
 /* الرمز مش بيتحط فوق صورة السفر خالص — بس لو الصورة نفسها مش موجودة
    (onerror بيشيل الـimg فالقاعدة دي بتبطّل ويرجع الرمز) */
 .ix-art:has(.ix-art-img) .ix-medal{display:none}
+
+/* أول فتحة: الستارة كانت سودة وضبابها تقيل لدرجة إن الشاشة اللي وراها تبان مكسورة */
+.ob-wrap{background:rgba(6,5,4,.46);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)}
+/* الخلفية على كل الشاشات، مش الرئيسية بس — الشاشات التانية كانت لون سادة */
+body{background:url(../assets/scenes/home-bg.webp) top center/cover no-repeat fixed}
