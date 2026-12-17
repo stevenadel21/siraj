@@ -51,6 +51,8 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
    والسطح أدفأ وأتخن عشان مايبانش متكسّر فوق الصورة. */
 .ix-row{height:72px;border-radius:24px;background:rgba(26,17,11,.82);border:1px solid rgba(213,182,135,.28);
   padding:0;gap:0;overflow:hidden}
+/* الصورة بتخرج من حرف الصف لآخر ارتفاعه (مش بلوك جواه)، وبندوب في الكارت
+   بتدرّج أفقي عشان العنوان يقف على الطرف الغامق. */
 .ix-art{width:118px;height:100%;border-radius:0;background:none;box-shadow:none;position:relative;
   -webkit-mask-image:linear-gradient(to left,#000 62%,transparent 100%);
   mask-image:linear-gradient(to left,#000 62%,transparent 100%)}
@@ -270,3 +272,37 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .hl-txt{display:flex;flex-direction:column;gap:3px;text-align:start}
 #view .hl-txt b{color:var(--s-gold-bright);font-size:14.5px}
 #view .hl-txt span{color:rgba(241,211,179,.72);font-size:11.5px}
+
+
+/* ── هيرو واحد لكل الشاشات: نفس الارتفاع، نفس الحواف، نفس التدرّج، نفس مكان العنوان ── */
+#view .hero,#view .ix-hero,#view .ph-hero,#view .lt-hero,#view .nb-top,#view .hour-top,#view .agp-hero,#view .pg-hero{
+  position:relative;margin:-10px -20px 0;height:212px;border-radius:0 0 28px 28px;overflow:hidden;
+  background-image:
+    linear-gradient(180deg,rgba(10,7,4,.10) 0%,rgba(12,8,5,.34) 46%,rgba(18,12,8,.80) 78%,rgba(20,14,9,.97) 100%),
+    var(--hero-img,none),
+    linear-gradient(180deg,#2E2015 0%,#171009 100%);
+  background-position:center,center 20%,center;
+  background-size:cover,cover,cover;
+  background-repeat:no-repeat;
+  box-shadow:0 20px 42px -30px rgba(0,0,0,.95)}
+#view .ix-hero{--hero-img:url("../assets/scenes/index-hero.webp")}
+#view .ph-hero{--hero-img:url("../assets/scenes/home-bg.webp")}
+#view .lt-hero{--hero-img:url("../assets/scenes/liturgy/hero.webp")}
+#view .nb-top{--hero-img:url("../assets/scenes/notebook-hero.webp")}
+#view .hour-top{--hero-img:url("../assets/scenes/hour-hero.webp")}
+#view .agp-hero{--hero-img:url("../assets/scenes/agpeya-hero.webp")}
+#view .pg-hero{--hero-img:url("../assets/scenes/progress-hero.webp")}
+#view .hero-txt{position:absolute;inset-inline-end:20px;bottom:16px;z-index:3;display:flex;flex-direction:column;gap:4px;text-align:start;margin:0}
+#view .hero-txt h1{margin:0;color:#F6E7CE;font-size:25px;line-height:1.15;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+#view .hero-txt p{margin:0;color:rgba(var(--s-gold-rgb),.92);font-size:12.5px}
+#view .hero-btn{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;color:var(--s-gold);z-index:4;border:1px solid rgba(213,182,135,.55);background:rgba(18,12,8,.55)}
+#view .hero-btn svg{width:19px;height:19px}
+#view .hero-home{right:14px}
+#view .hero-back{left:14px}
+/* عنوان الساعة يقف على الهيرو زي باقي الشاشات */
+#view .hour-head{position:relative;z-index:4;margin-top:-104px;padding-bottom:8px}
+/* اليوم: الصفحة نفسها مش عليها padding، فالهيرو مايخرجش برّه الشاشة */
+#view .ph-hero{margin:-10px 0 0}
+/* الشاشتين اللي ليهم هيرو فاضي: زرار البيت بقى جوه الهيرو */
+.homebar:has(+ .agp-hero),.homebar:has(+ .pg-hero){display:none}
