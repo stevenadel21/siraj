@@ -186,9 +186,17 @@ export async function renderHour(view, hourId) {
       <div class="hpill">${meta.time}</div>
       <div class="t" id="hour-when"></div>
       ${AUDIO_HOURS[hourId] ? `<div class="hour-listen">
-        <button class="hl-btn" id="hl-play" aria-label="اسمع الساعة" aria-pressed="false">${icon('play')}</button>
-        <span class="hl-txt"><b>اسمع الساعة</b><span id="hl-sub">بصوت شباب الأنبا رويس · tasbeha.org</span></span>
-        <audio id="hl-audio" preload="none" src="${AUDIO_BASE}${hourId}.opus"></audio>
+        <div class="hl-top">
+          <button class="hl-btn" id="hl-back" aria-label="ارجع ١٥ ثانية">${icon('undo')}</button>
+          <button class="hl-btn hl-main" id="hl-play" aria-label="اسمع الساعة" aria-pressed="false">${icon('play')}</button>
+          <button class="hl-btn hl-fwd" id="hl-fwd" aria-label="قدّم ١٥ ثانية">${icon('undo')}</button>
+          <span class="hl-txt"><b>اسمع الساعة</b><span id="hl-sub">بصوت شباب الأنبا رويس · tasbeha.org</span></span>
+        </div>
+        <div class="hl-bar" id="hl-bar" role="slider" tabindex="0" aria-label="موضع التشغيل" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+          <i id="hl-fill"></i><b id="hl-knob"></b>
+        </div>
+        <div class="hl-times"><span><bdi id="hl-cur">٠:٠٠</bdi></span><span><bdi id="hl-dur">٠:٠٠</bdi></span></div>
+        <audio id="hl-audio" preload="metadata" src="${AUDIO_BASE}${hourId}.opus"></audio>
       </div>` : ''}
     </div>
 
@@ -208,6 +216,45 @@ export async function renderHour(view, hourId) {
   const hlAudio = view.querySelector('#hl-audio');
   const hlSub = view.querySelector('#hl-sub');
   if (hlBtn && hlAudio) {
+    const bar = view.querySelector('#hl-bar');
+    const fill = view.querySelector('#hl-fill');
+    const knob = view.querySelector('#hl-knob');
+    const curEl = view.querySelector('#hl-cur');
+    const durEl = view.querySelector('#hl-dur');
+    const mmss = (t) => {
+      if (!isFinite(t) || t < 0) t = 0;
+      const m = Math.floor(t / 60), sec = Math.floor(t % 60);
+      return ar(m) + ':' + (sec < 10 ? '٠' + ar(sec) : ar(sec));
+    };
+    const paint = () => {
+      const d = hlAudio.duration || 0, c = hlAudio.currentTime || 0;
+      const pct = d ? Math.min(100, (c / d) * 100) : 0;
+      if (fill) fill.style.width = pct + '%';
+      if (knob) knob.style.insetInlineStart = 'calc(' + pct + '% - 7px)';
+      if (curEl) curEl.textContent = mmss(c);
+      if (durEl) durEl.textContent = d ? mmss(d) : '٠:٠٠';
+      if (bar) { bar.setAttribute('aria-valuemax', String(Math.round(d))); bar.setAttribute('aria-valuenow', String(Math.round(c))); }
+    };
+    const seekAt = (clientX) => {
+      if (!bar || !hlAudio.duration) return;
+      const r = bar.getBoundingClientRect();
+      const x = Math.min(Math.max(clientX - r.left, 0), r.width);
+      const frac = 1 - x / r.width; /* RTL: الشريط بيمشي من اليمين للشمال */
+      hlAudio.currentTime = Math.min(hlAudio.duration - 0.2, Math.max(0, frac * hlAudio.duration));
+      paint();
+    };
+    if (bar) {
+      let dragging = false;
+      bar.addEventListener('pointerdown', (e) => { dragging = true; seekAt(e.clientX); });
+      bar.addEventListener('pointermove', (e) => { if (dragging) { seekAt(e.clientX); e.preventDefault(); } });
+      bar.addEventListener('pointerup', () => { dragging = false; });
+      bar.addEventListener('pointercancel', () => { dragging = false; });
+      bar.addEventListener('pointerleave', () => { dragging = false; });
+    }
+    const jump = (d) => { hlAudio.currentTime = Math.max(0, Math.min((hlAudio.duration || 0) - 0.2, (hlAudio.currentTime || 0) + d)); paint(); };
+    const back = view.querySelector('#hl-back'), fwd = view.querySelector('#hl-fwd');
+    if (back) back.onclick = () => jump(-15);
+    if (fwd) fwd.onclick = () => jump(15);
     hlBtn.onclick = () => {
       if (hlAudio.paused) {
         hlAudio.play().then(() => {
@@ -222,8 +269,12 @@ export async function renderHour(view, hourId) {
         hlBtn.setAttribute('aria-pressed', 'false');
       }
     };
-    hlAudio.onended = () => { hlBtn.innerHTML = icon('play'); hlBtn.setAttribute('aria-pressed', 'false'); };
+    hlAudio.addEventListener('timeupdate', paint);
+    hlAudio.addEventListener('loadedmetadata', paint);
+    hlAudio.addEventListener('durationchange', paint);
+    hlAudio.onended = () => { hlBtn.innerHTML = icon('play'); hlBtn.setAttribute('aria-pressed', 'false'); paint(); };
     hlAudio.onerror = () => { hlSub.textContent = 'التسجيل مش راضي يحمّل. جرّب تاني بعد شوية.'; };
+    paint();
   }
 
   const tocBtn = view.querySelector('#hour-toc');
