@@ -1,7 +1,7 @@
 /* كروت العهدين والخاتم الكبير — الشكل اللي في تصميمه، بيتستعمل في تقدمي */
-import { store, chaptersRead, isRead } from './state.js?v=295';
-import { booksByTestament } from './bible.js?v=295';
-import { icon } from './ui.js?v=295';
+import { store, chaptersRead, isRead } from './state.js?v=301';
+import { booksByTestament } from './bible.js?v=301';
+import { icon } from './ui.js?v=301';
 
 /* الأرقام جوه الخواتم لاتينية زي تصميمه، مش هندية */
 const lat = (n) => String(n);
@@ -57,8 +57,9 @@ export function covenantSection() {
 
   const card = (key, title, list, rd, total, art) => {
     const p = list.find(b => !isRead(b, 1)) || list[0];
+    if (!p) return '';   // الأسفار لسه ما اتحمّلتش: كارت فاضي أحسن من لينك مكسور
     const pctCard = total ? (rd / total) * 100 : 0;
-    return `<a class="cg-card" href="#/read/${p.book}/${p.ch}">
+    return `<a class="cg-card" href="#/read/${p.id}/1">
       <span class="cg-art" style="background-image:url(assets/scenes/${art}.webp)"></span>
       <span class="cg-shade" aria-hidden="true"></span>
       <b class="cg-ct">${title}</b>

@@ -1,7 +1,7 @@
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=295';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=295';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=295';
-import { watchHour } from '../lib/clock.js?v=295';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=301';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=301';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=301';
+import { watchHour } from '../lib/clock.js?v=301';
 
 /* كل ساعة ليها علامتها: فجر شمس طالعة، الضهر شمس عالية، الغروب شمس غايبة، نص الليل قمر كامل، النوم هلال */
 const HOUR_EMBLEM = {
