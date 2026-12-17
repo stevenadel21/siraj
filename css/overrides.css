@@ -360,3 +360,35 @@ body:has(.ph-hero)::after{display:none}
 .view:has(.ph-hero) .ph-lead{margin-top:-4px}
 #view .lt-info .lt-art-ico{width:64px;height:64px;border-radius:18px;align-self:center}
 #view .lt-info .lt-txt{flex:1}
+
+/* ── شريط قراءات النهاردة: تحت الهيرو وفوق كارت الآية ── */
+#view .rd-bar{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 20px 6px;margin:-4px 0 6px;scroll-padding-inline:20px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+#view .rd-bar::-webkit-scrollbar{display:none}
+#view .rd-bar[hidden]{display:none}
+#view .rd-chip{flex:none;white-space:nowrap;padding:9px 13px;border-radius:14px;font-size:12.5px;font-weight:600;
+  color:var(--s-cream);background:rgba(var(--s-gold-rgb),.10);border:1px solid rgba(213,182,135,.32)}
+#view .rd-chip:active{background:rgba(var(--s-gold-rgb),.2)}
+#view .rd-all{color:#1A1206;background:var(--gold-grad);border-color:transparent}
+.rd-wrap{position:fixed;inset:0;z-index:97;display:flex;align-items:flex-end}
+.rd-scrim{position:absolute;inset:0;background:rgba(8,5,3,.62)}
+.rd-sheet{position:relative;width:100%;max-height:80vh;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#2C2016 0%,#1A1310 100%);border-top:1px solid rgba(var(--s-gold-rgb),.38);
+  border-radius:22px 22px 0 0;box-shadow:0 -20px 44px rgba(0,0,0,.6);padding-bottom:env(safe-area-inset-bottom,0px)}
+.rd-head{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;border-bottom:1px solid rgba(var(--s-gold-rgb),.18)}
+.rd-head b{color:var(--s-gold-bright);font-size:16px;flex:1}
+.rd-head span{color:rgba(241,211,179,.6);font-size:12px}
+.rd-x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(213,182,135,.4);background:rgba(18,12,8,.5);color:var(--s-gold);display:grid;place-items:center}
+.rd-x svg{width:16px;height:16px}
+.rd-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 12px 20px}
+.rd-gh{color:var(--s-gold);font-size:12px;font-weight:700;margin:12px 4px 6px}
+.rd-row{display:flex;align-items:baseline;gap:8px;width:100%;text-align:start;background:none;border:0;
+  color:var(--s-cream);font:inherit;font-size:14px;padding:10px 8px;border-radius:10px}
+.rd-row:active{background:rgba(var(--s-gold-rgb),.15)}
+.rd-row b{color:var(--s-gold-bright);font-size:13px;flex:none}
+.rd-row span{color:rgba(241,211,179,.9)}
+.rd-verse{color:var(--s-cream);font-size:15px;line-height:1.9;margin:0 0 10px}
+.rd-verse b{color:var(--s-gold);font-size:12px;margin-inline-end:6px}
+/* حواف الشريط بتدوب بدل ما تتقطع */
+#view .rd-bar{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
+  mask-image:linear-gradient(to left,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
