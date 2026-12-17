@@ -1,8 +1,8 @@
-import { icon, toast } from '../lib/ui.js?v=328';
-import { esc, ar } from '../lib/format.js?v=328';
-import { tocButton, openToc } from '../lib/toc.js?v=328';
-import { mountReadingsBar } from '../lib/readings.js?v=328';
-import { versePool, dayOfYear } from '../lib/verse.js?v=328';
+import { icon, toast } from '../lib/ui.js?v=329';
+import { esc, ar } from '../lib/format.js?v=329';
+import { tocButton, openToc } from '../lib/toc.js?v=329';
+import { mountReadingsBar } from '../lib/readings.js?v=329';
+import { versePool, dayOfYear } from '../lib/verse.js?v=329';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -47,8 +47,8 @@ export function renderLiturgy(view) {
     <figure class="lt-scroll" id="lt-scroll">
       <div class="sc-in">
         <div class="sc-top">
-          <span class="sc-ico" aria-hidden="true">${icon('bookOpen')}</span>
           <span class="sc-lab"><i class="sc-sp" aria-hidden="true">✦</i>آية اليوم</span>
+          <span class="sc-ico" aria-hidden="true">${icon('bookOpen')}</span>
         </div>
         <p class="sc-v" id="sc-v">…</p>
         <div class="sc-foot">
