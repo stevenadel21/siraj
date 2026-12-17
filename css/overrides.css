@@ -360,6 +360,10 @@ body:has(.ph-hero)::after{display:none}
 .view:has(.ph-hero) .ph-lead{margin-top:-4px}
 #view .lt-info .lt-art-ico{width:64px;height:64px;border-radius:18px;align-self:center}
 #view .lt-info .lt-txt{flex:1}
+/* صف «معلومات عن القداس» مش جاهز: باهت، من غير سهم، ومش بيتفاعل مع الدوس */
+#view .lt-row.lt-off{opacity:.55;cursor:default;pointer-events:none}
+#view .lt-row.lt-off .lt-art{filter:grayscale(.35)}
+#view .lt-row.lt-off .lt-soon{opacity:1}
 
 /* ── شريط قراءات النهاردة: تحت الهيرو وفوق كارت الآية ── */
 #view .rd-bar{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 20px 6px;margin:-4px 0 6px;scroll-padding-inline:20px;
