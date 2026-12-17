@@ -160,3 +160,26 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .lp-ar{font-family:var(--read-font);font-size:19px;line-height:2.02;color:#F6EBD8;margin:0;text-align:right}
 #view .lp-cop{font-family:var(--read-font);font-size:16.5px;line-height:1.95;color:#C9B896;margin:12px 0 0;
   padding-top:10px;border-top:1px solid rgba(var(--s-gold-rgb),.18);text-align:right}
+
+/* ===== الأجبية: رأس الساعة زي صورته ===== */
+#view .hour-top{position:relative;margin:-10px -20px 0;height:212px;border-radius:0 0 28px 28px;overflow:hidden;
+  background-image:
+    linear-gradient(180deg,rgba(12,8,5,.06) 0%,rgba(14,10,6,.30) 46%,rgba(18,12,8,.72) 76%,rgba(20,14,9,.96) 100%),
+    url("../assets/scenes/hour-hero.webp"),
+    linear-gradient(180deg,#2E2015 0%,#171009 100%);
+  background-position:center,center 18%,center;
+  background-size:cover,cover,cover;
+  background-repeat:no-repeat;
+  box-shadow:0 20px 42px -30px rgba(0,0,0,.95)}
+#view .hour-btn{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;color:var(--s-gold);z-index:3;
+  border:1px solid rgba(213,182,135,.55);background:rgba(18,12,8,.55)}
+#view .hour-btn svg{width:19px;height:19px}
+#view .hour-back{left:14px}
+#view .hour-home{right:14px}
+#view .hour-head{position:relative;text-align:center;padding:24px 0 2px}
+#view .hour-head .crosses{color:var(--s-gold-bright);font-size:15px;letter-spacing:9px;opacity:.95}
+#view .hour-head h1{color:#F6E7CE;font-size:25px;margin:12px 0 14px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.homebar:has(+ .hour-top){display:none}
+/* لغاية ما صورة رأس الساعة توصل: صليب خفيف مكانها، مش فراغ */
+#view .hour-top::after{content:"✝";position:absolute;inset:0;display:grid;place-items:center;font-size:54px;color:rgba(225,162,79,.16);text-shadow:0 0 40px rgba(225,162,79,.22)}
