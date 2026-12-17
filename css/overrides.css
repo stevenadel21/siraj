@@ -22,4 +22,8 @@
 /* أول فتحة: الستارة كانت سودة وضبابها تقيل لدرجة إن الشاشة اللي وراها تبان مكسورة */
 .ob-wrap{background:rgba(6,5,4,.46);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)}
 /* الخلفية على كل الشاشات، مش الرئيسية بس — الشاشات التانية كانت لون سادة */
-body{background:url(../assets/scenes/home-bg.webp) top center/cover no-repeat fixed}
+body{background:url(../assets/scenes/home-bg-clean.webp) top center/cover no-repeat fixed}
+/* الصورة الأصلية فيها كلمة «الصلاة» والشريط والزرارين محروقين جواها، فبتظهر ورا عنوان
+   أي شاشة تانية. بنستخدم نسخة مقصوصة من تحت العنوان — نفس الصورة ببيكسل حقيقي */
+.rtop{background:linear-gradient(180deg,rgba(12,8,5,.92),rgba(12,8,5,.55) 72%,rgba(12,8,5,0))!important}
+html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,240,.95),rgba(255,250,240,.6) 72%,rgba(255,250,240,0))!important}
