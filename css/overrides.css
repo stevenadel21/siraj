@@ -141,8 +141,8 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
   font-size:12.5px;font-weight:700;color:#F3D093;border:1px solid rgba(var(--s-gold-rgb),.38);
   background:rgba(12,8,5,.62);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
   box-shadow:0 8px 20px -14px rgba(0,0,0,.9)}
-#view .lt-list{margin-top:10px;gap:12px}
-#view .lt-row{height:auto;min-height:92px;padding-block:8px}
+#view .lt-list{margin-top:6px;gap:12px}
+#view .lt-row{height:auto;min-height:88px;padding-block:6px}
 #view .lt-art{border-radius:0;
   -webkit-mask-image:linear-gradient(to left,#000 64%,transparent 100%);
   mask-image:linear-gradient(to left,#000 64%,transparent 100%)}
@@ -401,7 +401,7 @@ body:has(.ph-hero)::after{display:none}
 /* عنوان صغير فوق شريط القراءات + دوبان حقيقي على الحواف */
 #view .rd-block{margin:-2px 0 8px}
 /* على القداس الشريط تحت الهيرو فوق الليستة، محتاج مسافة تنفّسه عن حرف الهيرو */
-#view .rd-block.rd-lt{margin:6px 0 6px}
+#view .rd-block.rd-lt{margin:2px 0 2px}
 #view .rd-block[hidden]{display:none}
 #view .rd-lab{display:flex;align-items:baseline;gap:8px;padding:0 20px 6px}
 #view .rd-lab b{color:var(--s-gold);font-size:11.5px;font-weight:700;letter-spacing:.4px}
@@ -417,7 +417,7 @@ body:has(.ph-hero)::after{display:none}
 #view .lt-orn b{font-size:14px;line-height:1;color:#F0CD96;font-weight:400;
   text-shadow:0 0 10px rgba(var(--s-gold-rgb),.55)}
 
-#view .lt-scroll{position:relative;margin:10px 6px 8px;padding:0;filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
+#view .lt-scroll{position:relative;margin:6px 6px 4px;padding:0;filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
 #view .lt-scroll::before,#view .lt-scroll::after{content:"";position:absolute;left:-7px;right:-7px;height:19px;z-index:2;
   border-radius:999px;
   background:linear-gradient(180deg,#F2E1BE 0%,#E3CBA1 42%,#C7A876 100%);
