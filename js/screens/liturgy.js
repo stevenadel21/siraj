@@ -9,6 +9,15 @@ export const PARTS = [
   { id: 'ghirighori', name: 'القداس الغريغوري', sub: 'على طريقة القديس غريغوريوس', art: 'gregory', file: '40_ghirighori' },
 ];
 
+
+/* الأرقام بين قوسين لازم تفضل في مكانها وسط العربي: نعزلها بـbdi،
+   والنجمة اللي في المصدر بتتشال لأنها علامة تحرير مش نص. */
+function fmtText(t) {
+  return esc(String(t || ''))
+    .replace(/\*/g, '')
+    .replace(/\((\d+)\)/g, '<bdi>($1)</bdi>');
+}
+
 const cache = {};
 async function partData(file) {
   if (cache[file]) return cache[file];
@@ -97,12 +106,12 @@ export async function renderRite(view, id) {
 
   const html = parts.map(pt => {
     const sp = pt.speaker_key ? `<span class="lp-sp sp-${pt.speaker_key}">${esc(pt.speaker || '')}</span>` : '';
-    const rub = pt.rubric_ar ? `<p class="lp-rubric">${esc(pt.rubric_ar)}</p>` : '';
-    const cop = pt.text_coptic_arabic ? `<p class="lp-cop">${esc(pt.text_coptic_arabic)}</p>` : '';
+    const rub = pt.rubric_ar ? `<p class="lp-rubric">${fmtText(pt.rubric_ar)}</p>` : '';
+    const cop = pt.text_coptic_arabic ? `<p class="lp-cop">${fmtText(pt.text_coptic_arabic)}</p>` : '';
     return `<article class="lp" id="${esc(pt.id)}">
       <div class="lp-head">${sp}<b class="lp-title">${esc(pt.title_ar || '')}</b></div>
       ${rub}
-      <p class="lp-ar">${esc(pt.text_ar || '')}</p>
+      <p class="lp-ar">${fmtText(pt.text_ar)}</p>
       ${cop}
     </article>`;
   }).join('');
