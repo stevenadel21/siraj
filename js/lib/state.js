@@ -1,6 +1,6 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=295';
-import { dayKey, daysAgoKey } from './format.js?v=295';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=295';
+import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=300';
+import { dayKey, daysAgoKey } from './format.js?v=300';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=300';
 
 export const FS = [0.86, 0.94, 1, 1.18, 1.4];
 
@@ -60,6 +60,9 @@ export const store = { data: structuredClone(DEFAULTS), saves: [], reflections: 
 
 let saveTimer = null;
 export function persist() {
+  // ممنوع نحفظ قبل ما الحالة المحفوظة تتحمّل — أي حفظ بدري بيكتب الافتراضيات
+  // فوق اللي متخزّن، وده اللي كان بيرجّع شاشة الاسم وبيضيّع التقدم مع كل فتحة
+  if (!store.ready) return;
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => { kvSet('app', store.data); }, 60);
 }
