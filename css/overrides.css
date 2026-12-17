@@ -5,3 +5,7 @@
 .view:has(.ph-hero) .ph-cont{margin-top:auto;margin-bottom:10px}
 /* عنوان صغير فوق أسئلة الإصحاح */
 .qz-h{font-family:Cairo,Plex,sans-serif;font-size:13.5px;font-weight:700;color:#8A5A18;margin:0 0 10px;letter-spacing:.2px}
+/* زرار «الأسئلة» في آخر الإصحاح: القاعدة القديمة كانت بتخفي .chapend جوه الورقة
+   (.view.paged .endnote .chapend{display:none}) فمحتاجين نفس القوة أو أعلى */
+.view.paged .endnote .chapend.chapend-quiz{display:flex;justify-content:center;margin:22px 0 6px}
+.view.paged .endnote .chapend.chapend-quiz .ce{min-width:150px;justify-content:center}
