@@ -1,7 +1,7 @@
-import { esc, ar } from './format.js?v=322';
-import { icon } from './ui.js?v=322';
-import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=322';
-import { bookInfo, loadMeta } from './bible.js?v=322';
+import { esc, ar } from './format.js?v=323';
+import { icon } from './ui.js?v=323';
+import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=323';
+import { bookInfo, loadMeta } from './bible.js?v=323';
 
 /* قراءات النهاردة: بنقرا ملف السنة الحالية بس، وبعد الرسم — مش قبل أول شاشة. */
 export async function todayReadings(date = new Date()) {
@@ -26,16 +26,36 @@ function refHTML(display) {
 const SVC_ORDER = ['العشية', 'باكر', 'قداس', 'الساعة'];
 
 /* اسم السفر اللي التطبيق بيستخدمه هو الاسم الكامل (أعمال الرسل، كورنثوس الثانية).
-   ملف القراءات بيكتبه مختصر (اعمال)، فلو سيبنا الشريط بيكتب حاجة والشيت بيكتب تانية. */
+   ملف القراءات بيكتبه مختصر (اعمال)، فلو سيبنا الشريط بيكتب حاجة والشيت بيكتب تانية.
+   وفي الشريط بس: بنشيل «إنجيل» لأن نوع القراءة مكتوب أصلاً (الإنجيل)،
+   ولو القراءة أكتر من مقطع بنكتب السفر مرة واحدة والمراجع بعدها بـ + */
+function bookLabel(id) {
+  const info = bookInfo(id);
+  return String(info ? info.name : (id || '')).replace(/^إنجيل\s+/, '');
+}
+
+function oneRef(p) {
+  return esc(ar(String(p[2] || '').replace(/^(\d+)\s*:\s*/, '$1: ')));
+}
+
 function itemDisplay(item) {
   const ps = item.passages || [];
-  if (!ps.length) return item.display || '';
-  return ps.map(p => `${passageBook(p)} ${String(p[2] || '').replace(/^(\d+)\s*:\s*/, '$1: ')}`).join('; ');
+  if (!ps.length) return esc(ar(item.display || ''));
+  const out = [];
+  let i = 0;
+  while (i < ps.length) {
+    const nm = bookLabel(ps[i][0]);
+    const refs = [];
+    while (i < ps.length && bookLabel(ps[i][0]) === nm) { refs.push(oneRef(ps[i])); i++; }
+    // المراجع كلها جوه bdi واحد: الأرقام والنطاقات والـ+ تفضل بترتيبها الصح وسط العربي
+    out.push(`${esc(nm)} <bdi dir="ltr">${refs.join(' + ')}</bdi>`);
+  }
+  return out.join('; ');
 }
 
 function chip(item) {
   const lab = esc(item.label);
-  const dis = itemDisplay(item) ? ` · ${refHTML(itemDisplay(item))}` : '';
+  const dis = itemDisplay(item) ? ` · ${itemDisplay(item)}` : '';
   return `<button class="rd-chip" data-rd="${esc(item.key)}">${lab}${dis}</button>`;
 }
 
@@ -50,7 +70,7 @@ function openAllSheet(items, title) {
   const rows = order.map(s => `<div class="rd-grp">
       <div class="rd-gh">${esc(s)}</div>
       ${groups[s].map(it => `<button class="rd-row" data-rd="${esc(it.key)}">
-        <b>${esc(it.label)}</b><span>${refHTML(itemDisplay(it))}</span>
+        <b>${esc(it.label)}</b><span>${itemDisplay(it)}</span>
       </button>`).join('')}
     </div>`).join('');
   const wrap = document.createElement('div');
