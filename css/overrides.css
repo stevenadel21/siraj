@@ -292,7 +292,7 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .hour-top{--hero-img:url("../assets/scenes/hour-hero.webp")}
 #view .agp-hero{--hero-img:url("../assets/scenes/agpeya-hero.webp")}
 #view .pg-hero{--hero-img:url("../assets/scenes/progress-hero.webp")}
-#view .hero-txt{position:absolute;inset-inline-end:20px;bottom:16px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;margin:0}
+#view .hero-txt{position:absolute;inset-inline-start:20px;inset-inline-end:auto;bottom:16px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:right;margin:0}
 #view .hero-txt h1{margin:0;color:#F6E7CE;font-size:25px;line-height:1.15;text-shadow:0 2px 14px rgba(0,0,0,.65)}
 #view .hero-txt p{margin:0;color:rgba(var(--s-gold-rgb),.92);font-size:12.5px}
 #view .hero-btn{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;
