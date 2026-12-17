@@ -515,3 +515,10 @@ html[data-screen="settings"]{--screen-img:url("../assets/scenes/home-bg-clean.we
 #view .pnav-next{inset-inline-end:0}
 #view .pnav:has(.pnav-step) .pnav-in{padding-inline:40px}
 #view #rd-head,#view #paper,#view #luka-slot,#view #rd-refs,#view #quiz-slot{scroll-margin-top:96px}
+
+/* شريط أجزاء الإصحاح: جوه حاوية التمرير، من غير هوامش سالبة تخترع سكرول أفقي */
+#view .desk > .pnav{margin:0 0 10px;border-radius:0}
+#view .desk > .pnav .pnav-in{padding:0 4px}
+#view .desk{overflow-x:hidden}
+/* جزء الصلاة: عنوان القسم مايستخبّاش تحت الشريط بعد ما تنقله */
+#view .hcard{scroll-margin-top:124px}
