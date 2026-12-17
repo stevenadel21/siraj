@@ -211,3 +211,5 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .note-item::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(70% 46% at 50% 52%, rgba(10,6,3,.72) 0%, rgba(10,6,3,.5) 46%, rgba(10,6,3,0) 78%)}
 #view .note-item .txt,#view .note-item .ref,#view .note-item .orn,#view .note-item .foot,#view .note-item .del,#view .note-item .top{position:relative;z-index:2}
+/* شريط رجوع الساعة لازم يكون معتم، وإلا النص اللي تحته بيبان من وراه وهو ثابت */
+#view .rtop-hour{background:linear-gradient(180deg,rgba(26,18,12,.99) 0%,rgba(26,18,12,.97) 100%)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(213,182,135,.16)}
