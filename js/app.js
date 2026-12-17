@@ -1,31 +1,31 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=331';
-import { icon } from './lib/ui.js?v=331';
-import { esc } from './lib/format.js?v=331';
-import { renderHome } from './screens/home.js?v=331';
-import { renderBible, renderChapters } from './screens/bible.js?v=331';
-import { renderReading } from './screens/reading.js?v=331';
-import { renderLiturgy, renderRite } from './screens/liturgy.js?v=331';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=331';
-import { renderRecorder } from './screens/recorder.js?v=331';
-import { renderNotebook } from './screens/notebook.js?v=331';
-import { renderProgress } from './screens/progress.js?v=331';
-import { renderSettings } from './screens/settings.js?v=331';
-import { renderPlan } from './screens/plan.js?v=331';
-import { renderBackfill } from './screens/backfill.js?v=331';
-import { renderNotify } from './screens/notify.js?v=331';
-import { renderBackup } from './screens/backup.js?v=331';
-import { renderPlans } from './screens/plans.js?v=331';
-import { renderShared } from './screens/shared.js?v=331';
-import { renderExplain } from './screens/explain.js?v=331';
-import { renderSearch, renderFather } from './screens/search.js?v=331';
-import { bootNotify } from './lib/notify.js?v=331';
-import { bootPush } from './lib/push.js?v=331';
-import { syncNative } from './lib/native.js?v=331';
-import { maybeAskNotify } from './lib/notify-ask.js?v=331';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=331';
-import { cfg as notifyCfg } from './lib/notify.js?v=331';
-import { maybeStartTour } from './lib/tour.js?v=331';
-import './lib/stats.js?v=331';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist } from './lib/state.js?v=334';
+import { icon } from './lib/ui.js?v=334';
+import { esc } from './lib/format.js?v=334';
+import { renderHome } from './screens/home.js?v=334';
+import { renderBible, renderChapters } from './screens/bible.js?v=334';
+import { renderReading } from './screens/reading.js?v=334';
+import { renderLiturgy, renderRite } from './screens/liturgy.js?v=334';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=334';
+import { renderRecorder } from './screens/recorder.js?v=334';
+import { renderNotebook } from './screens/notebook.js?v=334';
+import { renderProgress } from './screens/progress.js?v=334';
+import { renderSettings } from './screens/settings.js?v=334';
+import { renderPlan } from './screens/plan.js?v=334';
+import { renderBackfill } from './screens/backfill.js?v=334';
+import { renderNotify } from './screens/notify.js?v=334';
+import { renderBackup } from './screens/backup.js?v=334';
+import { renderPlans } from './screens/plans.js?v=334';
+import { renderShared } from './screens/shared.js?v=334';
+import { renderExplain } from './screens/explain.js?v=334';
+import { renderSearch, renderFather } from './screens/search.js?v=334';
+import { bootNotify } from './lib/notify.js?v=334';
+import { bootPush } from './lib/push.js?v=334';
+import { syncNative } from './lib/native.js?v=334';
+import { maybeAskNotify } from './lib/notify-ask.js?v=334';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=334';
+import { cfg as notifyCfg } from './lib/notify.js?v=334';
+import { maybeStartTour } from './lib/tour.js?v=334';
+import './lib/stats.js?v=334';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -150,6 +150,11 @@ async function route() {
     view.innerHTML = `<div class="pagehead"><h1>حصلت مشكلة</h1><p class="small muted">حاجة ما حملتش. جرّب تفتح الصفحة تاني، ولو فضلت، ارجع للرئيسية.</p></div>
       <a class="btn btn-ghost" href="#/">رجوع للرئيسية</a>`;
   }
+  // خلفية الشاشة: كل شاشة بصورتها، والطبقة الثابتة تحت المحتوى بتغطي طول السكرول
+  try {
+    const sk = p[0] === 'liturgy' ? 'liturgy' : (p[0] === 'hymns' ? 'agpeya' : active);
+    document.documentElement.setAttribute('data-screen', sk);
+  } catch (e) {}
   document.body.classList.toggle('bare', bare);
   view.classList.toggle('reader', p[0] === 'read' || p[0] === 'agpeya' && p.length > 1 || p[0] === 'rec' || p[0] === 'settings');
   renderNav(active);
