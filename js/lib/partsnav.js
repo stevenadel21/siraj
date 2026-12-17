@@ -8,8 +8,25 @@ export function mountPartsNav(view, items, opts = {}) {
   bar.className = 'pnav';
   bar.setAttribute('role', 'navigation');
   bar.setAttribute('aria-label', opts.ariaLabel || 'أجزاء النص');
+  const arrows = !!opts.arrows;
   bar.innerHTML = `<div class="pnav-in">${list.map((it, i) =>
     `<button class="pnav-chip${i === 0 ? ' on' : ''}" data-i="${i}">${it.label}</button>`).join('')}</div>`;
+  if (arrows) {
+    // سابق/تالي: تنقّل جزء جزء من غير ما تدور في الشريط
+    const mk = (dir, label, glyph) => {
+      const b = document.createElement('button');
+      b.className = 'pnav-step pnav-' + dir;
+      b.setAttribute('aria-label', label);
+      b.innerHTML = glyph;
+      return b;
+    };
+    const prev = mk('prev', 'الجزء السابق', '‹');
+    const next = mk('next', 'الجزء التالي', '›');
+    bar.insertBefore(prev, bar.firstChild);
+    bar.appendChild(next);
+    prev.onclick = () => chips[Math.max(0, cur - 1)].click();
+    next.onclick = () => chips[Math.min(chips.length - 1, cur + 1)].click();
+  }
   // لازم يتحط جوه الحاوية اللي بتطول مع المحتوى، مش جوه عنصر بارتفاعه هو
   if (opts.before && opts.before.parentNode) opts.before.parentNode.insertBefore(bar, opts.before);
   else host.appendChild(bar);
