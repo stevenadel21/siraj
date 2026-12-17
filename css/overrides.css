@@ -494,3 +494,4 @@ html[data-screen="settings"]{--screen-img:url("../assets/scenes/home-bg-clean.we
 #view .pnav-chip.on{color:#1A1206;background:linear-gradient(180deg,#EFCB8C,#C79A4E);border-color:transparent}
 #view .pnav-chip:active{transform:scale(.97)}
 #view .hcard{scroll-margin-top:96px}
+#view .lp{scroll-margin-top:96px}
