@@ -1,7 +1,7 @@
 import { watchHour } from '../lib/clock.js?v=301';
 import { maybeStartTour } from '../lib/tour.js?v=301';
 import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=301';
-import { icon, toast, haptic, themeWipe } from '../lib/ui.js?v=301';
+import { icon, toast, haptic } from '../lib/ui.js?v=301';
 import { ar, esc, dayKey } from '../lib/format.js?v=301';
 import { verseOfDay, storedVerse } from '../lib/verse.js?v=301';
 import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=301';
@@ -72,7 +72,7 @@ export async function renderHome(view) {
 
   view.innerHTML = `
     <section class="ph-hero">
-      <button class="ph-hit ph-hit-set" id="ph-theme" aria-label="غيّر المظهر"></button>
+      <a class="ph-hit ph-hit-set" id="ph-set" href="#/settings" aria-label="الإعدادات"></a>
       <a class="ph-hit ph-hit-bell" href="#/notify" aria-label="الإشعارات"></a>
     </section>
 
@@ -156,13 +156,7 @@ export async function renderHome(view) {
     };
   });
 
-  // المظهر: زرار الشمس في الصورة هو نفسه زرار المظهر في التطبيق
-  const themeBtn = view.querySelector('#ph-theme');
-  if (themeBtn) themeBtn.onclick = () => {
-    const next = (store.data.theme === 'light') ? 'dark' : 'light';
-    try { haptic(6); } catch (e) {}
-    themeWipe(() => { store.data.theme = next; applyPrefs(); persist(); renderHome(view); });
-  };
+  // الترس بيروح للإعدادات — المظهر ليه صف جوه الإعدادات، فمش محتاجين زرار تالت في الهيرو
 
   // آية اليوم: المحفوظ بيتعرض على طول، والمجموع بيتنزّل بعد الرسم وبيملا الشريط في مكانه
   if (!v) {
