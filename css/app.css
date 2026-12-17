@@ -1842,7 +1842,7 @@ html[data-font="naskh"]{--read-lh:1.75}
 .ph-ref{display:block;font-size:17.5px;font-weight:700;color:#3A2410;letter-spacing:.1px;line-height:1.3}
 .ph-vtext{margin:8px 0 0;font-size:14.5px;line-height:1.75;color:#2A1808;font-weight:500;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.ph-bar{position:absolute;inset-inline:24%;bottom:12px;height:6px;border-radius:4px;background:rgba(122,74,32,.42);box-shadow:inset 0 1px 2px rgba(60,30,8,.35);overflow:hidden}
+.ph-bar{position:absolute;inset-inline:24%;bottom:12px;height:6px;border-radius:4px;background:rgba(46,26,12,.72);box-shadow:inset 0 1px 2px rgba(30,14,4,.55);overflow:hidden}
 .ph-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#E4B472,#BB7823);transition:width .4s ease}
 
 /* «صلاتك دلوقتي» */

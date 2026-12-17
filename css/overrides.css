@@ -231,3 +231,31 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 /* زرار البيت في مذكراتي يقعد فوق الصورة زي ساعة الأجبية */
 #view:has(.nb-top) .homebar{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:6;margin:0;padding:0}
 #view:has(.nb-top) .homebar .homebtn{border:1px solid rgba(213,182,135,.55);background:rgba(18,12,8,.55);color:var(--s-gold);width:44px;height:44px;border-radius:50%}
+
+/* ── فهرس الصفحات الطويلة: زر في الهيدر + شيت أسماء الأقسام ── */
+#view .hour-toc{right:70px;border:1px solid rgba(213,182,135,.55);background:rgba(18,12,8,.55);color:var(--s-gold)}
+#view .rtop-hour .toc-btn{order:0;border:1px solid rgba(213,182,135,.55);background:rgba(26,18,12,.55);color:var(--s-gold)}
+.toc-wrap{position:fixed;inset:0;z-index:96;display:flex;align-items:flex-end}
+.toc-scrim{position:absolute;inset:0;background:rgba(8,5,3,.62)}
+.toc-sheet{position:relative;width:100%;max-height:80vh;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#2C2016 0%,#1A1310 100%);
+  border-top:1px solid rgba(var(--s-gold-rgb),.38);border-radius:22px 22px 0 0;
+  box-shadow:0 -20px 44px rgba(0,0,0,.6);padding-bottom:env(safe-area-inset-bottom,0px);
+  animation:tocUp .22s ease-out}
+@keyframes tocUp{from{transform:translateY(18px);opacity:.4}to{transform:none;opacity:1}}
+.toc-head{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;border-bottom:1px solid rgba(var(--s-gold-rgb),.18)}
+.toc-head b{color:var(--s-gold-bright);font-size:17px;flex:1}
+.toc-c{color:rgba(241,211,179,.6);font-size:12px}
+.toc-x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(213,182,135,.4);background:rgba(18,12,8,.5);color:var(--s-gold);display:grid;place-items:center}
+.toc-x svg{width:16px;height:16px}
+.toc-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 10px 20px}
+.toc-row{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:none;border:0;
+  color:var(--s-cream);font:inherit;font-size:15px;padding:11px 10px;border-radius:12px}
+.toc-row:active{background:rgba(var(--s-gold-rgb),.15)}
+.toc-row>span:first-child{flex:1;line-height:1.5}
+.toc-n{color:var(--s-gold);font-size:12px;background:rgba(var(--s-gold-rgb),.14);border-radius:999px;padding:2px 8px;flex:none}
+.toc-grp-h b{color:var(--s-gold-bright);font-size:15px;flex:1;text-align:start;line-height:1.45}
+.toc-kids{margin:0 14px 6px;padding-inline-start:10px;border-inline-start:1px solid rgba(var(--s-gold-rgb),.22)}
+.toc-kid{color:rgba(241,211,179,.85);font-size:13.5px;padding:8px 8px}
+/* القسم يوصل تحت الهيدر مش وراه */
+.hcard,.lp{scroll-margin-top:82px}
