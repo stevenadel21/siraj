@@ -85,7 +85,7 @@ async function loadQuiz(bookId, ch) {
 }
 
 function quizHtml(qs) {
-  return `<div class="quiz" id="quiz-box">
+  return `<div class="quiz" id="quiz-box" hidden>
       <p class="qz-h">أسئلة الإصحاح</p>
       <div class="quiz-in">
         ${qs.map((q, i) => `<div class="qz" data-i="${i}">
@@ -218,7 +218,6 @@ export async function renderReading(view, bookId, ch) {
               ? `<div class="t done">خلصت الإصحاح ده ✓</div>
                  <button class="btn btn-ghost btn-sm" id="markundo">شيل علامة الإكمال</button>`
               : ''}
-            <div id="quiz-slot"></div>
             <div id="luka-slot">${lk ? lukaHtml(lk, b, ch) : ''}</div>
             <div id="fathers-slot"></div>
             <div id="feed-slot"></div>
@@ -231,6 +230,11 @@ export async function renderReading(view, bookId, ch) {
               <div id="feed-list"></div>
               <a class="myref-add" href="#/rec/${bookId}/${ch}">${icon('pen')} اكتب أو سجّل تأملك على الإصحاح ده</a>
             </div>
+            <div class="chapend chapend-quiz">
+              <button class="ce ce-q" type="button" id="quiz-btn">${icon('book')} الأسئلة</button>
+            </div>
+            <div id="quiz-slot"></div>
+
             <div class="chnav">
               ${prev ? `<a class="btn btn-ghost btn-sm" href="#/read/${prev.book}/${prev.ch}">${icon('chevronRight')} السابق</a>` : ''}
               ${next ? `<a class="btn btn-ghost btn-sm" href="#/read/${next.book}/${next.ch}">التالي ${icon('chevronLeft')}</a>` : ''}
@@ -411,6 +415,20 @@ export async function renderReading(view, bookId, ch) {
       const lkEl = view.querySelector('#luka-slot');
       if (lkEl) lkEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }; });
+    // «الأسئلة»: بتفتح نفسها بنفسها. لو البيانات لسه ماوصلتش بنجيبها وقت الضغط،
+    // ولو مفيش أسئلة للإصحاح بنقول كده بالعربي بدل ما الزرار يعمل ولا حاجة
+    const quizBtn = view.querySelector('#quiz-btn');
+    if (quizBtn) quizBtn.onclick = async () => {
+      const open = (box) => { box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      try {
+        let box = view.querySelector('#quiz-box');
+        if (!box) { await mountQuiz(); box = view.querySelector('#quiz-box'); }
+        if (!box) { toast('الأسئلة لسه مش جاهزة للإصحاح ده'); return; }
+        open(box);
+      } catch (e) {
+        toast('الأسئلة لسه مش جاهزة للإصحاح ده');
+      }
+    };
 
     // تأمل الآباء (مثبّت فوق) + تأملات الناس مرتبة باللايكات
     {
