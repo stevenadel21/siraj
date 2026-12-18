@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v433';
+const VERSION = 'siraj-v434';
 const SHELL = [
   './',
   'index.html',
