@@ -10,7 +10,7 @@ const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 
 // نفس رقم نسخة باقي الملفات: أي رقم مختلف = نسخة تانية من الوحدة،
 // وstore بتاعها فاضي فالتأملات المخفية كانت بترجع تاني
-import { store } from './state.js?v=425';
+import { store } from './state.js?v=426';
 
 const jsonH = { ...H, 'Content-Type': 'application/json' };
 const devH = () => ({ 'x-device-id': deviceId() });
@@ -99,7 +99,7 @@ export async function feedFor(bookId, ch) {
   const book = String(bookId || '').toUpperCase();
   if (!book) return [];
   try {
-    const url = `${SB}/rest/v1/refl_public_feed?select=id,book,chapter,body,display_name,created_at`
+    const url = `${SB}/rest/v1/refl_public_feed?select=id,book,chapter,body,display_name,created_at,like_count`
       + `&book=eq.${encodeURIComponent(book)}&chapter=eq.${Number(ch)}`
       + '&order=created_at.desc&limit=60';
     const res = await fetch(url, { headers: { ...H, ...devH() } });
@@ -109,15 +109,47 @@ export async function feedFor(bookId, ch) {
     const hidden = (store && Array.isArray(store.data.hiddenRefs)) ? store.data.hiddenRefs : [];
     return rows
       .filter(r => !hidden.includes(r.id))
-      .map(r => Object.assign({}, r, { like_count: 0, newschema: true }));
+      .map(r => Object.assign({}, r, { like_count: Number(r.like_count) || 0 }));
   } catch (e) {
     return [];
   }
 }
 
-/* اللايكات لسه على الجدول القديم، فالفيد الجديد مابيعرضهاش */
-export async function myLikes() { return new Set(); }
-export async function setLike() { return false; }
+/* اللايكات: صف واحد لكل جهاز لكل تأمل، والعدد من الدالة على السيرفر.
+   القراية بتعدي من refl_my_likes اللي بتقارن مفتاح الجهاز، فمفيش device_id بيتعرض. */
+export async function myLikes(ids) {
+  const list = (ids || []).filter(Boolean).map(String);
+  if (!list.length) return new Set();
+  try {
+    const res = await fetch(`${SB}/rest/v1/rpc/refl_my_likes`, {
+      method: 'POST',
+      headers: { ...jsonH, ...devH() },
+      body: JSON.stringify({ p_ids: list }),
+    });
+    if (!res.ok) return new Set();
+    const rows = await res.json().catch(() => null);
+    return new Set(Array.isArray(rows) ? rows.map(String) : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+export async function setLike(reflectionId, on) {
+  const id = String(reflectionId || '');
+  if (!id) return false;
+  try {
+    const res = await fetch(`${SB}/rest/v1/rpc/refl_like`, {
+      method: 'POST',
+      headers: { ...jsonH, ...devH() },
+      body: JSON.stringify({ p_id: id, p_on: !!on }),
+    });
+    if (!res.ok) return false;
+    const n = await res.json().catch(() => -1);
+    return Number(n) >= 0;
+  } catch (e) {
+    return false;
+  }
+}
 
 function newId() {
   try { return crypto.randomUUID(); } catch (e) {
@@ -359,16 +391,18 @@ export function ourAudio(url) {
   return u.startsWith(AUDIO_PREFIX) ? u : null;
 }
 
-/* إبلاغ عن تأمل: بيتسجل في reflection_reports، والقراءة مقفولة على الجميع */
+/* إبلاغ عن تأمل: بيتسجل في refl_reports عن طريق دالة، والقراءة مقفولة على الجميع */
 export async function reportReflection(id, reason) {
   if (!id || !reason) return false;
   try {
-    const res = await fetch(`${SB}/rest/v1/reflection_reports`, {
+    const res = await fetch(`${SB}/rest/v1/rpc/refl_report`, {
       method: 'POST',
-      headers: { ...jsonH, ...devH(), Prefer: 'return=minimal' },
-      body: JSON.stringify([{ reflection_id: String(id), reason: String(reason).slice(0, 40), device_id: deviceId() }]),
+      headers: { ...jsonH, ...devH() },
+      body: JSON.stringify({ p_id: String(id), p_reason: String(reason).slice(0, 40) }),
     });
-    return res.ok || res.status === 201;
+    if (!res.ok) return false;
+    const ok = await res.json().catch(() => false);
+    return ok === true;
   } catch (e) {
     return false;
   }
