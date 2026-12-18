@@ -376,6 +376,8 @@ Deno.serve(async (req) => {
     const maxChapters = Math.min(Math.max(Number(body.queue.maxChapters) || 12, 1), maxCount);
     const started = Date.now();
     const made: string[] = [];
+    let cachedSkipped = 0;
+    let scanned = 0;
     let quotaHit = false;
     let stoppedAt: string | null = null;
     // آخر سبب فشل، بيترجع مع الرد عشان التيك اللي بعده يعرف ليه اللي قبله ماعملش حاجة
@@ -384,11 +386,24 @@ Deno.serve(async (req) => {
     // بدل ما كل تيك ينزّل كل كتب العهد القديم من الأول ويسيب اللي خلص،
     // بنقرا اللي خلص مرة واحدة، وبنعرف عدد الأصحاحات من ملف صغير واحد.
     const haveByBook = new Map<string, Set<number>>();
-    const { data: allRows } = await sb.from('chapter_explanations').select('book,chapter');
-    for (const row of (allRows || []) as { book: string; chapter: number }[]) {
-      const set = haveByBook.get(row.book) || new Set<number>();
-      set.add(Number(row.chapter));
-      haveByBook.set(row.book, set);
+    /* Supabase بيرجّع ١٠٠٠ صف كحد أقصى في الرد الواحد. القراية من غير تقسيم
+       كانت بتخلي الطابور يفتكر أصحاحات مخزّنة إنها ناقصة، فيصرف التيك كله
+       عليها وهي راجعة cached، و«made» يقول ١٢ والعدد الحقيقي واقف مكانه. */
+    const PAGE = 1000;
+    for (let from = 0; ; from += PAGE) {
+      const { data: page, error: pageErr } = await sb.from('chapter_explanations')
+        .select('book,chapter')
+        .order('book', { ascending: true })
+        .order('chapter', { ascending: true })
+        .range(from, from + PAGE - 1);
+      if (pageErr) break;
+      const rows = (page || []) as { book: string; chapter: number }[];
+      for (const row of rows) {
+        const set = haveByBook.get(row.book) || new Set<number>();
+        set.add(Number(row.chapter));
+        haveByBook.set(row.book, set);
+      }
+      if (rows.length < PAGE) break;
     }
     let counts: Map<string, number> = new Map();
     try {
@@ -418,9 +433,8 @@ Deno.serve(async (req) => {
       for (let ch = 1; ch <= total; ch++) {
         if (have.has(ch)) continue;
         if (Date.now() - started > budgetMs || made.length >= maxChapters) { stoppedAt = `${bk} ${ch}`; break; }
+        scanned++;
         const r = await genChapter(bk, ch);
-        // لو الأصحاح الواحد خد وقته، نقف هنا بدل ما نسحب التيك كله
-        if (!r.error && Date.now() - started > budgetMs) { made.push(`${bk} ${ch}`); stoppedAt = `${bk} ${ch + 1}`; break; }
         if (r.error) {
           // نقص بيانات في المصدر بس هو اللي بنعديه. أي فشل من الموديل (حصة خلصت، مفيش موديل رد)
           // بيوقف الطابور مكانه — ممنوع نعدّي أصحاح من غير ما نعمله، وإلا الطابور يمشي على الفاضي.
@@ -430,14 +444,25 @@ Deno.serve(async (req) => {
           stoppedAt = `${bk} ${ch}`;
           break;
         }
+        // مخزّن خلاص: مش شغل جداد ومش بيتحسب من سقف التيك
+        if (r.cached) { cachedSkipped++; continue; }
         made.push(`${bk} ${ch}`);
+        have.add(ch);
+        // لو الأصحاح الواحد خد وقته، نقف هنا بدل ما نسحب التيك كله
+        if (Date.now() - started > budgetMs) { stoppedAt = `${bk} ${ch + 1}`; break; }
       }
       if (stoppedAt) break;
     }
     const { count: doneAfter } = await sb.from('chapter_explanations').select('*', { count: 'exact', head: true });
+    const done = doneAfter || 0;
+    const grew = done - (doneBefore || 0);
+    /* السطر بيقول اللي حصل فعلاً: كام أصحاح جديد اتخزن، وكام اتشاف مخزّن،
+       وكام واحد اتفحص — مش كام واحد كان نفسه يعمل. */
+    const log = `new ${made.length} · cached ${cachedSkipped} · scanned ${scanned} · stored ${doneBefore || 0}→${done}`;
     return out({
-      made: made.length, madeChapters: made, quotaHit, stoppedAt, lastError, keys: keyStats,
-      chaptersDone: doneAfter || 0, total: 1189, startedFrom: doneBefore || 0,
+      made: made.length, madeChapters: made, cachedSkipped, scanned, log,
+      storedGrew: grew, quotaHit, stoppedAt, lastError, keys: keyStats,
+      chaptersDone: done, total: 1189, startedFrom: doneBefore || 0,
       ms: Date.now() - started,
     });
   }
