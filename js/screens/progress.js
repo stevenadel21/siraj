@@ -1,11 +1,11 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=422';
-import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=422';
-import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=422';
-import { openBulk } from '../lib/bulk.js?v=422';
-import { covenantSection } from '../lib/covenant.js?v=422';
-import { dateSheet, listSheet, formSheet } from '../lib/pick.js?v=422';
-import * as auth from '../lib/auth.js?v=422';
-import { openUsernameDoor, openGoogle, openAccountPanel, GOOGLE_READY } from '../lib/account-ui.js?v=422';
+import { icon, toast, haptic } from '../lib/ui.js?v=423';
+import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=423';
+import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=423';
+import { openBulk } from '../lib/bulk.js?v=423';
+import { covenantSection } from '../lib/covenant.js?v=423';
+import { dateSheet, listSheet, formSheet } from '../lib/pick.js?v=423';
+import * as auth from '../lib/auth.js?v=423';
+import { openUsernameDoor, openGoogle, openAccountPanel, GOOGLE_READY } from '../lib/account-ui.js?v=423';
 
 /* ── كتل بروفايل تقدمي: الهوية، القداس والاعتراف، البيانات، الحساب، الدعوة ──
    كلها اختيارية، وكلها على الجهاز — مفيش حساب ولا سيرفر في أي واحدة منهم. */
@@ -289,7 +289,7 @@ export async function renderProgress(view) {
   `;
 
   /* التاريخ القبطي من ملفات الكنيسة — بيتحمّل بعد الرسم عشان مايعطّلش الشاشة */
-  import('../lib/church.js?v=422').then(m => m.loadDay(m.dateKey()))
+  import('../lib/church.js?v=423').then(m => m.loadDay(m.dateKey()))
     .then(day => { const el = view.querySelector('#pg-cop'); if (el && day && day.c) el.textContent = day.c; })
     .catch(() => {});
 
