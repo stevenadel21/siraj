@@ -1250,3 +1250,7 @@ html[data-theme="light"] .tpick .tp-c{color:rgba(58,39,17,.6)}
 /* اختيار السفر بقى زرار بيفتح قايمة التطبيق */
 .bk-sel{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:right}
 .bk-sel svg{width:18px;height:18px;flex:none;opacity:.6}
+/* زرار النسخ: زرار صغير بحجم الأيقونة، مش لوحة */
+.pk-copy svg{width:18px;height:18px;flex:none}
+.pk-center{text-align:center;margin-top:12px}
+.pk-copy.inline{display:inline-flex;align-items:center;gap:8px;width:auto;margin:0;padding:0 20px;min-height:44px}

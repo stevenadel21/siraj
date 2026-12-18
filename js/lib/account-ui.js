@@ -2,9 +2,9 @@
   واجهة الحساب: كلها أوراق من التطبيق نفسه بنفس لغة ورقة التأكيد.
   الحساب عايش جوه تقدّمي — مش بوابة على التطبيق.
 */
-import { icon, toast } from './ui.js?v=420';
-import { sheet, formSheet } from './pick.js?v=420';
-import * as auth from './auth.js?v=420';
+import { icon, toast } from './ui.js?v=421';
+import { sheet, formSheet } from './pick.js?v=421';
+import * as auth from './auth.js?v=421';
 
 const USER_RULE = /^[a-z0-9._-]{3,20}$/;
 
@@ -51,7 +51,7 @@ export function showRecoveryCode(code) {
       title: 'كود الاسترجاع',
       body: 'الكود ده هو طريقك الوحيد للرجوع لحسابك لو نسيت كلمة السر — مفيش إيميل نبعت عليه. اكتبه في مكان أمين دلوقتي.',
       html: `<div class="pk-code" id="rccode">${code}</div>
-             <button type="button" class="pk-copy" id="rccopy">${icon('share')} انسخ الكود</button>
+             <div class="pk-center"><button type="button" class="pk-copy inline" id="rccopy">${icon('share')} انسخ الكود</button></div>
              <p class="pk-note">الكود ده مش هيبان تاني — لا إحنا ولا إنت تقدر تشوفه بعد ما تقفل الورقة دي. لو ضاع الكود وكلمة السر، الحساب مش هيرجع (تقدمك اللي على الجهاز مش هيضيع برضه).</p>`,
       ok: 'حفظته، اقفل',
       cancel: null,
