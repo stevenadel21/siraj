@@ -1,7 +1,7 @@
-import { kvGet, kvGetStrict, kvSet, put, del, all, clearAll, writeHealth } from './db.js?v=401';
-import { dayKey, daysAgoKey } from './format.js?v=401';
-import { toast } from './ui.js?v=401';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=401';
+import { kvGet, kvGetStrict, kvSet, put, del, all, clearAll, writeHealth } from './db.js?v=402';
+import { dayKey, daysAgoKey } from './format.js?v=402';
+import { toast } from './ui.js?v=402';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=402';
 
 export const FS = [0.86, 0.94, 1, 1.18, 1.4];
 

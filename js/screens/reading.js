@@ -1,14 +1,15 @@
-import { dailyLine } from '../lib/voice.js?v=401';
-import { icon, toast, haptic } from '../lib/ui.js?v=401';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=401';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=401';
-import { lukaFor } from '../lib/luka.js?v=401';
-import { fathersFor, feedFor, myLikes, setLike, ourAudio, reportReflection } from '../lib/reflections.js?v=401';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS, hideRemoteReflection } from '../lib/state.js?v=401';
-import { shareVerseCard } from '../lib/card.js?v=401';
-import { warmChapter, verbatimFor } from '../lib/explain.js?v=401';
-import { takeFindTarget } from '../lib/search.js?v=401';
-import { mountPartsNav } from '../lib/partsnav.js?v=401';
+import { dailyLine } from '../lib/voice.js?v=402';
+import { icon, toast, haptic } from '../lib/ui.js?v=402';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=402';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=402';
+import { lukaFor } from '../lib/luka.js?v=402';
+import { fathersFor, feedFor, myLikes, setLike, ourAudio, reportReflection } from '../lib/reflections.js?v=402';
+import { verseList } from '../lib/readings.js?v=402';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS, hideRemoteReflection } from '../lib/state.js?v=402';
+import { shareVerseCard } from '../lib/card.js?v=402';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=402';
+import { takeFindTarget } from '../lib/search.js?v=402';
+import { mountPartsNav } from '../lib/partsnav.js?v=402';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -103,7 +104,7 @@ function quizHtml(qs) {
     </div>`;
 }
 
-export async function renderReading(view, bookId, ch) {
+export async function renderReading(view, bookId, ch, range) {
   warmChapter(bookId, ch); // بنجهّز شرح الأصحاح في الخلفية من غير ما يستنى
   let b = bookInfo(bookId);
   // لو فهرس الأسفار لسه ماوصلش (أول فتحة أو الشبكة قطعت) بنحاول تاني قبل ما نقول مش موجود
@@ -147,14 +148,28 @@ export async function renderReading(view, bookId, ch) {
   const next = ch < b.chapters ? { book: bookId, ch: ch + 1 }
     : (nextBook ? { book: nextBook.id, ch: 1 } : null);
 
-  const texts = verses.map(t => esc(showTashkeel ? t : noTashkeel(t)).replace(/\n/g, '<br>'));
+  /* المدى: «٢٦,٢٧,٤٥» أو «٢٦-٢٧». القراية المعيّنة بتتعرض بأرقامها الحقيقية —
+     لو رقّمناها ١،٢،٣ يبقى بنقول للمستخدم أرقام غلط وهو مطمن. */
+  const picked = range ? verseList(`${ch}:${String(range).replace(/-/g, '-')}`) : null;
+  // مدى مش موجود في الإصحاح ده (لينك قديم أو غلط): بنرجع للإصحاح كامل بدل صفحة فاضية
+  const inRange = picked ? picked.filter(v => v >= 1 && v <= verses.length) : null;
+  const nums = (inRange && inRange.length) ? inRange : verses.map((_, i) => i + 1);
+  const texts = nums.map(v => esc(showTashkeel ? verses[v - 1] : noTashkeel(verses[v - 1])).replace(/\n/g, '<br>'));
+  const ranged = !!(inRange && inRange.length);
 
+  /* عنوان المقطع المعيّن: «المزمور ١٠٥: ٢٦، ٢٧، ٤٥» — القارئ لازم يعرف إنه
+     بيقرا تعيين الكنيسة، مش الإصحاح كله، وباب جانبه يفتح الإصحاح لو حب */
+  const rangeLabel = nums.join('، ');
   const headHtml = `<div class="chapter-head">
       <div class="crosses">✧ ✝ ✧</div>
       <div class="bk">${esc(b.full || b.name)}</div>
-      <div class="nm">الأصحاح <span class="chapnum">${ordinal(ch)}</span></div>
+      <div class="nm">${ranged
+        ? `المقطع <span class="chapnum">${esc(rangeLabel)}</span>`
+        : `الأصحاح <span class="chapnum">${ordinal(ch)}</span>`}</div>
       <div class="rule"></div>
-      <button class="mark-read${done ? ' on' : ''}" id="mark-read">${done ? `${icon('check')} مقروء` : 'علّم كمقروء'}</button>
+      ${ranged
+        ? `<a class="ce ce-full" href="#/read/${bookId}/${ch}">افتح الإصحاح كامل</a>`
+        : `<button class="mark-read${done ? ' on' : ''}" id="mark-read">${done ? `${icon('check')} مقروء` : 'علّم كمقروء'}</button>`}
       <div class="chapend chapend-top">
         <a class="ce" href="#/rec/${bookId}/${ch}">${icon('pen')} قل تأملك</a>
         <button class="ce ce-t" type="button">${icon('lamp')} التفسير</button>
@@ -175,10 +190,10 @@ export async function renderReading(view, bookId, ch) {
       ${lk ? lukaHtml(lk, b, ch) : ''}
     </div>
 
-    <div class="chnav">
+    ${ranged ? '' : `<div class="chnav">
       ${prev ? `<a class="btn btn-ghost btn-sm" href="#/read/${prev.book}/${prev.ch}">${icon('chevronRight')} السابق</a>` : ''}
       ${next ? `<a class="btn btn-ghost btn-sm" href="#/read/${next.book}/${next.ch}">التالي ${icon('chevronLeft')}</a>` : ''}
-    </div>
+    </div>`}
     <p class="tiny center" style="color:var(--dim);margin-top:18px">النص: ترجمة فان دايك ١٨٦٥ — ملف eBible.org المعلن ملك عام</p>`;
 
   d.last = { book: bookId, ch };
@@ -189,7 +204,7 @@ export async function renderReading(view, bookId, ch) {
   view.classList.add('paged');
 
   const verseSpans = texts.map((t, i) =>
-    `<span class="v" data-v="${i + 1}"><span class="n">${ar(i + 1)}</span>${t} </span>`).join('');
+    `<span class="v" data-v="${nums[i]}"><span class="n">${ar(nums[i])}</span>${t} </span>`).join('');
 
   const folio = `<div class="folio" aria-hidden="true">
       <i class="dash"></i><span>${esc(b.name)} ${ar(ch)}</span><i class="dash"></i>

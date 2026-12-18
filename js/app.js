@@ -1,31 +1,31 @@
-import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=401';
-import { icon } from './lib/ui.js?v=401';
-import { esc } from './lib/format.js?v=401';
-import { renderHome } from './screens/home.js?v=401';
-import { renderBible, renderChapters } from './screens/bible.js?v=401';
-import { renderReading } from './screens/reading.js?v=401';
-import { renderLiturgy, renderRite } from './screens/liturgy.js?v=401';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=401';
-import { renderRecorder } from './screens/recorder.js?v=401';
-import { renderNotebook } from './screens/notebook.js?v=401';
-import { renderProgress } from './screens/progress.js?v=401';
-import { renderSettings } from './screens/settings.js?v=401';
-import { renderPlan } from './screens/plan.js?v=401';
-import { renderBackfill } from './screens/backfill.js?v=401';
-import { renderNotify } from './screens/notify.js?v=401';
-import { renderBackup } from './screens/backup.js?v=401';
-import { renderPlans } from './screens/plans.js?v=401';
-import { renderShared } from './screens/shared.js?v=401';
-import { renderExplain } from './screens/explain.js?v=401';
-import { renderSearch, renderFather } from './screens/search.js?v=401';
-import { bootNotify } from './lib/notify.js?v=401';
-import { bootPush } from './lib/push.js?v=401';
-import { syncNative } from './lib/native.js?v=401';
-import { maybeAskNotify } from './lib/notify-ask.js?v=401';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=401';
-import { cfg as notifyCfg } from './lib/notify.js?v=401';
-import { maybeStartTour } from './lib/tour.js?v=401';
-import './lib/stats.js?v=401';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=402';
+import { icon } from './lib/ui.js?v=402';
+import { esc } from './lib/format.js?v=402';
+import { renderHome } from './screens/home.js?v=402';
+import { renderBible, renderChapters } from './screens/bible.js?v=402';
+import { renderReading } from './screens/reading.js?v=402';
+import { renderLiturgy, renderRite } from './screens/liturgy.js?v=402';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=402';
+import { renderRecorder } from './screens/recorder.js?v=402';
+import { renderNotebook } from './screens/notebook.js?v=402';
+import { renderProgress } from './screens/progress.js?v=402';
+import { renderSettings } from './screens/settings.js?v=402';
+import { renderPlan } from './screens/plan.js?v=402';
+import { renderBackfill } from './screens/backfill.js?v=402';
+import { renderNotify } from './screens/notify.js?v=402';
+import { renderBackup } from './screens/backup.js?v=402';
+import { renderPlans } from './screens/plans.js?v=402';
+import { renderShared } from './screens/shared.js?v=402';
+import { renderExplain } from './screens/explain.js?v=402';
+import { renderSearch, renderFather } from './screens/search.js?v=402';
+import { bootNotify } from './lib/notify.js?v=402';
+import { bootPush } from './lib/push.js?v=402';
+import { syncNative } from './lib/native.js?v=402';
+import { maybeAskNotify } from './lib/notify-ask.js?v=402';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=402';
+import { cfg as notifyCfg } from './lib/notify.js?v=402';
+import { maybeStartTour } from './lib/tour.js?v=402';
+import './lib/stats.js?v=402';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -125,7 +125,7 @@ async function route() {
     if (p.length === 0) { active = 'home'; await renderHome(view); }
     else if (p[0] === 'bible' && p.length === 1) { active = 'bible'; await renderBible(view); }
     else if (p[0] === 'bible') { active = 'bible'; await renderChapters(view, p[1]); }
-    else if (p[0] === 'read') { active = 'bible'; bare = true; await renderReading(view, p[1], Number(p[2])); }
+    else if (p[0] === 'read') { active = 'bible'; bare = true; await renderReading(view, p[1], Number(p[2]), p[3] || null); }
     else if (p[0] === 'agpeya' && p.length === 1) { active = 'agpeya'; await renderAgpeya(view); }
     else if (p[0] === 'agpeya') { active = 'agpeya'; await renderHour(view, p[1]); }
     else if (p[0] === 'liturgy' && p.length === 1 && LITURGY_LIVE) { active = 'agpeya'; await renderLiturgy(view); }
