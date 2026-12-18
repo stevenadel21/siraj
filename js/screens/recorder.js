@@ -1,7 +1,7 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=414';
-import { ar, esc, duration, withYa } from '../lib/format.js?v=414';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=414';
-import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=414';
+import { icon, toast, haptic } from '../lib/ui.js?v=417';
+import { ar, esc, duration, withYa } from '../lib/format.js?v=417';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=417';
+import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=417';
 
 
 export async function renderRecorder(view, bookId, ch, verse = null) {

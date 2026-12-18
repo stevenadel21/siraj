@@ -1129,3 +1129,40 @@ html[data-theme="light"] .cal i.on{background:linear-gradient(180deg,#E8B968,#C8
 .pgx-pava{order:-1}
 .pgx-invf{max-width:56%}
 .pgx-invf code{font-size:9.5px}
+
+/* ══ الهيد بقى الفن نفسه: الصورة ورا الصفحة كلها، والمحتوى قاعد عليها ══ */
+#view:has(.pgx-head) .pg-bg::before{content:"";position:absolute;inset:0 0 auto 0;height:600px;
+  background-image:
+    linear-gradient(180deg,rgba(10,7,4,.42) 0%,rgba(12,8,5,.26) 34%,rgba(14,10,7,.72) 74%,rgba(16,12,9,.96) 94%,#100C09 100%),
+    url("../assets/scenes/progress-hero.webp");
+  background-size:cover,cover;background-position:center,center 26%;background-repeat:no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%)}
+#view:has(.pgx-head) .pgx-head{background:none;border-radius:0;overflow:visible;padding-bottom:4px}
+#view:has(.pgx-head) .pgx-head::after{content:"";position:absolute;inset-inline:0;bottom:-40px;height:120px;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(16,12,9,0),rgba(16,12,9,.75))}
+html[data-theme="light"] #view:has(.pgx-head) .pgx-head::after{background:linear-gradient(to bottom,rgba(255,253,248,0),rgba(255,248,236,.85))}
+
+/* الذهبي أعمق وأقرب لمرجعه: نفس العائلة، لكن اللمعة أعلى والظل أدفأ */
+#view:has(.pgx-head){--s-gold:#EDB863;--s-gold-bright:#FFE0A6;--s-gold-rgb:237,184,99}
+#view:has(.pgx-head) .pgx-tt h1{color:#F7DEA9;text-shadow:0 2px 18px rgba(0,0,0,.75),0 0 26px rgba(226,183,109,.25)}
+#view:has(.pgx-head) .pgx-nm b{color:#FBEFD6}
+#view:has(.pgx-head) .cg-arc{stroke:url(#cgold)}
+#view:has(.pgx-head) .pgx-gear{border-color:rgba(237,184,99,.7);color:#FFE0A6}
+#view:has(.pgx-head) .pgx-ava{border-color:rgba(237,184,99,.95);box-shadow:0 0 0 4px rgba(237,184,99,.16),0 0 26px -6px rgba(237,184,99,.45),0 12px 26px -14px rgba(0,0,0,.9)}
+
+/* لينك الدعوة كامل: خط أصغر وحقل أوسع، والقص بالثلاث نقط يختفي */
+.pgx-invf{max-width:60%;padding:5px 7px}
+.pgx-invf code{font-size:8.5px;letter-spacing:-.2px}
+
+/* ══ شريط التنقل بشكل المرجع: زجاج أدفأ، حافة دهبية، والمفتوح عليه نوره ══ */
+.nav{background:linear-gradient(180deg,rgba(34,25,16,.90) 0%,rgba(18,13,9,.95) 100%);
+  border-top:1px solid rgba(226,190,126,.28);
+  box-shadow:inset 0 1px 0 rgba(255,242,216,.12),0 18px 40px -22px rgba(0,0,0,.9)}
+html[data-theme="light"] .nav{background:linear-gradient(180deg,rgba(255,252,246,.95) 0%,rgba(255,246,232,.97) 100%);
+  border-top-color:rgba(138,90,24,.18);box-shadow:inset 0 1px 0 #fff,0 18px 36px -26px rgba(96,60,18,.5)}
+.nav a{color:rgba(241,211,179,.58)}
+html[data-theme="light"] .nav a{color:rgba(58,39,17,.55)}
+.nav a.on{color:#FFDFA4}
+html[data-theme="light"] .nav a.on{color:#8A5510}
+.nav a.on svg{filter:drop-shadow(0 0 7px rgba(237,184,99,.55))}

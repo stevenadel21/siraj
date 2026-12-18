@@ -1,15 +1,15 @@
 /* كروت العهدين والخاتم الكبير — الشكل اللي في تصميمه، بيتستعمل في تقدمي */
-import { store, chaptersRead, isRead } from './state.js?v=414';
-import { booksByTestament } from './bible.js?v=414';
-import { icon } from './ui.js?v=414';
+import { store, chaptersRead, isRead } from './state.js?v=417';
+import { booksByTestament } from './bible.js?v=417';
+import { icon } from './ui.js?v=417';
 
 /* الأرقام جوه الخواتم لاتينية زي تصميمه، مش هندية */
 const lat = (n) => String(n);
 
 const goldDefs = `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
   <linearGradient id="cgold" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#FFEFC6"/><stop offset="45%" stop-color="#F2CE86"/>
-    <stop offset="100%" stop-color="#C08A34"/>
+    <stop offset="0%" stop-color="#FFF6DC"/><stop offset="38%" stop-color="#F8D493"/>
+    <stop offset="72%" stop-color="#E0AC5C"/><stop offset="100%" stop-color="#B87C2A"/>
   </linearGradient></defs></svg>`;
 
 /* علامات دقيقة حوالين الخاتم: بيدّي إحساس المقياس، مش زينة */
