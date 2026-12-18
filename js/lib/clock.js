@@ -2,7 +2,7 @@
    مؤقّت واحد بس — بيتظبط على أول الدقيقة اللي جاية وبعدها كل دقيقة —
    وبيرجع دالة إلغاء، والراوتر بينداها أول ما الشاشة تتقفل.
    التكلفة: دقيقة واحدة بين كل نبضة، وشغل حقيقي بس لو الساعة اتغيّرت. */
-import { currentHour, nextHour } from './state.js?v=413';
+import { currentHour, nextHour } from './state.js?v=414';
 
 export function watchHour(cb) {
   let last = '';

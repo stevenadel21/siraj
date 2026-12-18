@@ -1,10 +1,10 @@
-import { dailyLine } from '../lib/voice.js?v=413';
-import { icon, toast, emptyState, askSheet } from '../lib/ui.js?v=413';
-import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=413';
-import { store, removeSave, removeReflection, hideRemoteReflection, planFor, enabledTestaments } from '../lib/state.js?v=413';
-import { deleteRemoteReflection } from '../lib/reflections.js?v=413';
-import { bookInfo, refName } from '../lib/bible.js?v=413';
-import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=413';
+import { dailyLine } from '../lib/voice.js?v=414';
+import { icon, toast, emptyState, askSheet } from '../lib/ui.js?v=414';
+import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=414';
+import { store, removeSave, removeReflection, hideRemoteReflection, planFor, enabledTestaments } from '../lib/state.js?v=414';
+import { deleteRemoteReflection } from '../lib/reflections.js?v=414';
+import { bookInfo, refName } from '../lib/bible.js?v=414';
+import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=414';
 
 const COLORS = { g: '#C89A3E', gr: '#4E7A57', b: '#3E6486', w: '#8A7A63' };
 

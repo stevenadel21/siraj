@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=413';
-import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=413';
-import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=413';
-import { openBulk } from '../lib/bulk.js?v=413';
-import { covenantSection } from '../lib/covenant.js?v=413';
+import { icon, toast, haptic } from '../lib/ui.js?v=414';
+import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=414';
+import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=414';
+import { openBulk } from '../lib/bulk.js?v=414';
+import { covenantSection } from '../lib/covenant.js?v=414';
 
 /* ── كتل بروفايل تقدمي: الهوية، القداس والاعتراف، البيانات، الحساب، الدعوة ──
    كلها اختيارية، وكلها على الجهاز — مفيش حساب ولا سيرفر في أي واحدة منهم. */
@@ -83,10 +83,11 @@ function twoCards() {
   const md = d.massDay;
   const massVal = (md === null || md === undefined) ? 'اختار اليوم' : WEEKDAYS[md];
   const lc = d.lastConfession;
-  let confVal = '٠';
+  let confVal = 'لسه مسجلش';
   if (lc) {
     const days = Math.max(0, Math.floor((Date.now() - new Date(lc + 'T12:00:00').getTime()) / 86400000));
-    confVal = ar(Math.max(0, Math.floor(days / 7)));
+    const wk = Math.floor(days / 7);
+    confVal = wk < 1 ? 'منذ آخر اعتراف: أقل من أسبوع' : `منذ آخر اعتراف: ${ar(wk)} أسابيع`;
   }
   return `<div class="pgx-two">
     <button class="pgx-card" id="pg-mass" type="button">
@@ -146,10 +147,10 @@ function inviteBlock() {
   return `<section class="pgx-inv">
     <div class="pgx-invt">
       <b>رابط دعوتك للأصحاب</b>
-      <span>انضم من خلاله: ${ar(0)} شخص</span>
+      <span>هيبان لما الحساب يشتغل</span>
     </div>
     <div class="pgx-invf">
-      <code dir="ltr">siraj.app/invite/…</code>
+      <code dir="ltr">stevenadel21.github.io/siraj</code>
       <button class="pgx-copy" type="button" aria-label="انسخ الرابط">${icon('share')}</button>
     </div>
     <span class="pgx-ic pgx-invic">${icon('share')}</span>
@@ -259,7 +260,7 @@ export async function renderProgress(view) {
   `;
 
   /* التاريخ القبطي من ملفات الكنيسة — بيتحمّل بعد الرسم عشان مايعطّلش الشاشة */
-  import('../lib/church.js?v=413').then(m => m.loadDay(m.dateKey()))
+  import('../lib/church.js?v=414').then(m => m.loadDay(m.dateKey()))
     .then(day => { const el = view.querySelector('#pg-cop'); if (el && day && day.c) el.textContent = day.c; })
     .catch(() => {});
 

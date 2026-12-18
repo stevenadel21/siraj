@@ -1,7 +1,7 @@
 /* كروت العهدين والخاتم الكبير — الشكل اللي في تصميمه، بيتستعمل في تقدمي */
-import { store, chaptersRead, isRead } from './state.js?v=413';
-import { booksByTestament } from './bible.js?v=413';
-import { icon } from './ui.js?v=413';
+import { store, chaptersRead, isRead } from './state.js?v=414';
+import { booksByTestament } from './bible.js?v=414';
+import { icon } from './ui.js?v=414';
 
 /* الأرقام جوه الخواتم لاتينية زي تصميمه، مش هندية */
 const lat = (n) => String(n);
