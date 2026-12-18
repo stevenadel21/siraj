@@ -21,15 +21,57 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0B0908;
   transition:opacity .34s ease}
 #splash.gone{opacity:0;pointer-events:none}
-/* رشم الصليب: الخط النازل الأول (من الجبهة للصدر)، بعده العرضي من اليمين للشمال، وبعدها يثبت */
-#splash svg path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
-  animation:sp-draw .7s cubic-bezier(.35,.05,.4,1) forwards}
-#splash svg path:nth-child(2){animation-duration:.62s;animation-delay:.7s}
+/* رشم الصليب: العمود الأول من فوق لتحت، وبعده العرضي من اليمين للشمال
+   (زي ما بنقرا)، وبعدها الأطراف بتتفتح بهدوء. الصليب قبطي: عمود طويل،
+   والعرضي في التلت العلوي، والأربع أطراف متفتحة شوية مش قدّام. */
+/* خط الرشم: سينزل — خط لاتيني منقوش بحروف متباعدة، مش خط النظام */
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-500.woff2) format('woff2');font-weight:500;font-display:block}
+/* أرضية الرشم: غروب حقيقي تحت الصليب، مش سواد سادة. الصورة مموّهة شوية
+   عشان تبان عمق مش صورة مكبّرة، والدايرة الغامقة بتخلي الضوء طالع من الصليب */
+#splash .sp-ground{position:absolute;inset:0;
+  background:
+    radial-gradient(56% 30% at 50% 43%,rgba(255,196,124,.20) 0%,rgba(214,142,62,.11) 40%,rgba(11,9,8,0) 72%),
+    radial-gradient(130% 82% at 50% 40%,rgba(62,38,18,.55) 0%,rgba(18,12,8,.94) 56%,#0B0908 100%),
+    linear-gradient(180deg,#0B0908 0%,#171009 52%,#0B0908 100%)}
+#splash .sp-inner{position:relative;display:grid;place-items:center;gap:26px}
+#splash .sp-cross{filter:drop-shadow(0 0 22px rgba(226,183,109,.45))}
+#splash .sp-cross path,#splash .sp-cross polygon{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+  animation:sp-draw .46s cubic-bezier(.35,.05,.4,1) forwards}
+#splash .sp-cross .v{animation-delay:.04s}
+#splash .sp-cross .h{animation-duration:.36s;animation-delay:.34s}
+#splash .sp-cross .tip{animation-duration:.26s;animation-delay:.62s;opacity:0;animation-name:sp-tip}
+#splash .sp-bloom{transform-origin:50% 50%;animation:sp-bloom 2.6s ease-out forwards}
+/* الكلمة: كل حرف بيطلع لوحده بفرق بسيط، فبتبان مكتوبة مش مطبوعة */
+#splash .sp-word{position:relative;display:flex;direction:ltr;font-family:Cinzel,serif;font-weight:500;
+  font-size:31px;line-height:1;letter-spacing:.34em;padding-left:.34em;
+  background:linear-gradient(180deg,#FFF1D2 0%,#EDB863 52%,#C08A38 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+#splash .sp-word .l{display:inline-block;opacity:0;transform:translateY(9px);filter:blur(3px);
+  animation:sp-letter .34s cubic-bezier(.2,.7,.25,1) forwards}
+/* كل حرف بعد اللي قبله بـ ٥٥ مللي — مكتوبين واحد واحد بدل ما نحسبهم */
+#splash .sp-word .l:nth-child(2){animation-delay:.60s}
+#splash .sp-word .l:nth-child(3){animation-delay:.66s}
+#splash .sp-word .l:nth-child(4){animation-delay:.72s}
+#splash .sp-word .l:nth-child(5){animation-delay:.78s}
+#splash .sp-word .l:nth-child(6){animation-delay:.84s}
+#splash .sp-word .sp-breath{position:absolute;inset:-38% -26%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,225,170,.5),rgba(237,184,99,.12) 55%,transparent 72%);
+  opacity:0;animation:sp-breath .5s ease-out 1.12s forwards}
 @keyframes sp-draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion: reduce){#splash svg path{animation:none;stroke-dashoffset:0}}
+@keyframes sp-tip{to{opacity:1;stroke-dashoffset:0}}
+@keyframes sp-bloom{0%{opacity:0;transform:scale(.62)}45%{opacity:.92;transform:scale(1)}100%{opacity:.58;transform:scale(1.05)}}
+@keyframes sp-letter{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes sp-breath{0%{opacity:0;transform:scale(.86)}40%{opacity:.5}100%{opacity:0;transform:scale(1.16)}}
+@media (prefers-reduced-motion: reduce){
+  #splash .sp-cross path,#splash .sp-cross polygon{animation:none;stroke-dashoffset:0;opacity:1}
+  #splash .sp-bloom{animation:none;opacity:.58}
+  #splash .sp-word .l{animation:none;opacity:1;transform:none;filter:none}
+  #splash .sp-word .sp-breath{animation:none;opacity:0}
+}
 </style>
-<link rel="stylesheet" href="css/app.css?v=422">
-  <link rel="stylesheet" href="css/overrides.css?v=422">
+<link rel="preload" href="fonts/cinzel-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=423">
+  <link rel="stylesheet" href="css/overrides.css?v=423">
 <script>
   // بنمسك دعوة التثبيت بدري قبل ما أي حاجة تتنفّذ
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installPrompt = e; });
@@ -48,13 +90,37 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
   </g>
 </svg>
 <div id="splash" aria-hidden="true">
-  <svg viewBox="0 0 24 24" width="116" height="116" fill="none" aria-hidden="true"
-       style="filter:drop-shadow(0 0 14px rgba(226,183,109,.35))">
-    <path d="M12 2.6 V21.4" stroke="#E2B76D" stroke-width="1.15" stroke-linecap="round"
-          style="--len:18.8"/>
-    <path d="M17.9 8.6 H6.1" stroke="#E2B76D" stroke-width="1.15" stroke-linecap="round"
-          style="--len:11.8"/>
+  <div class="sp-ground"></div>
+  <div class="sp-inner">
+  <svg viewBox="0 0 48 60" width="118" height="147" fill="none" aria-hidden="true" class="sp-cross">
+    <defs>
+      <radialGradient id="spg" cx="50%" cy="46%" r="52%">
+        <stop offset="0" stop-color="#FFE6B8" stop-opacity=".42"/>
+        <stop offset="60%" stop-color="#EDB863" stop-opacity=".16"/>
+        <stop offset="100%" stop-color="#EDB863" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="spgold" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="24" y2="60">
+        <stop offset="0" stop-color="#FFF1D2"/>
+        <stop offset="52%" stop-color="#EDB863"/>
+        <stop offset="100%" stop-color="#C08A38"/>
+      </linearGradient>
+    </defs>
+
+    <circle class="sp-bloom" cx="24" cy="28" r="26" fill="url(#spg)"/>
+
+    <!-- العمود: طويل، بيتحرش من فوق لتحت -->
+    <path class="v" d="M24 7.2 V52.8" stroke="url(#spgold)" stroke-width="3.6" stroke-linecap="butt" style="--len:46"/>
+    <!-- العرضي: في التلت العلوي، بيتحرش من اليمين للشمال -->
+    <path class="h" d="M40.4 19.6 H7.6" stroke="url(#spgold)" stroke-width="3.6" stroke-linecap="butt" style="--len:33"/>
+
+    <!-- الأربع أطراف: مربعة وبتتفتح سنة لبرّه — صليب الكنيسة، مش سنان ولا معيّنات -->
+    <polygon class="tip" points="20.4,7.2 27.6,7.2 28.7,2.9 19.3,2.9" fill="url(#spgold)" style="--len:20"/>
+    <polygon class="tip" points="20.4,52.8 27.6,52.8 28.7,57.1 19.3,57.1" fill="url(#spgold)" style="--len:20"/>
+    <polygon class="tip" points="7.6,15.5 7.6,23.7 3.3,24.6 3.3,14.6" fill="url(#spgold)" style="--len:20"/>
+    <polygon class="tip" points="40.4,15.5 40.4,23.7 44.7,24.6 44.7,14.6" fill="url(#spgold)" style="--len:20"/>
   </svg>
+  <div class="sp-word" role="img" aria-label="SIRAJ"><span class="sp-breath"></span><span class="l" style="--i:0">S</span><span class="l" style="--i:1">I</span><span class="l" style="--i:2">R</span><span class="l" style="--i:3">A</span><span class="l" style="--i:4">J</span></div>
+  </div>
 </div>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="torn">
 <feTurbulence type="fractalNoise" baseFrequency="0.02 0.035" numOctaves="5" seed="9" result="n"/>
@@ -92,6 +158,6 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
   }, 1000);
 })();
 </script>
-<script type="module" src="js/app.js?v=422"></script>
+<script type="module" src="js/app.js?v=423"></script>
 </body>
 </html>
