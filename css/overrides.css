@@ -719,3 +719,83 @@ html.lite[data-theme="light"] .pnav,html.lite[data-theme="light"] .hourstrip{bac
   border:1px solid rgba(var(--s-gold-rgb),.30);color:rgba(var(--s-gold-rgb),.92);background:rgba(var(--s-gold-rgb),.06);
   text-decoration:none;font-family:inherit}
 #view .ce-full:active{background:rgba(var(--s-gold-rgb),.14)}
+
+/* ══ تقدمي: هوية خفيفة فوق الكروت، وصفوف القداس والاعتراف، وكتل البروفايل ══ */
+#view .pg-id{display:flex;align-items:center;gap:13px;margin:6px 20px 14px}
+#view .pg-ava{width:58px;height:58px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;
+  border:1px solid rgba(var(--s-gold-rgb),.42);background:rgba(var(--s-gold-rgb),.08);color:rgba(var(--s-gold-rgb),.62)}
+#view .pg-ava.empty{border-style:dashed;background:transparent}
+#view .pg-ava img{width:100%;height:100%;object-fit:cover}
+#view .pg-ava svg{width:22px;height:22px}
+#view .pg-idtx{min-width:0;text-align:right}
+#view .pg-idtx b{display:block;font-size:17px;line-height:1.25;color:var(--cream,#F4E8D6)}
+#view .pg-idtx span{display:block;font-size:11.5px;color:rgba(var(--s-gold-rgb),.82);margin-top:2px}
+
+#view .pg-rows{display:grid;gap:10px;margin:14px 16px 0}
+#view .pg-row{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:18px;
+  background:rgba(30,21,14,.55);border:1px solid rgba(213,182,135,.20)}
+html[data-theme="light"] #view .pg-row{background:rgba(255,252,246,.75)}
+#view .pg-ic{width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:rgba(var(--s-gold-rgb),.10);color:var(--s-gold)}
+#view .pg-ic svg{width:17px;height:17px}
+#view .pg-tx{flex:1;min-width:0;text-align:right}
+#view .pg-tx b{display:block;font-size:13.5px;font-weight:600}
+#view .pg-tx span{display:block;font-size:11.5px;color:rgba(244,232,214,.6);margin-top:2px}
+html[data-theme="light"] #view .pg-tx span{color:rgba(46,33,19,.6)}
+#view .pg-act{flex:none;font-size:12px;padding:7px 13px;border-radius:11px;font-family:inherit;cursor:pointer;
+  border:1px solid rgba(var(--s-gold-rgb),.32);color:var(--s-gold);background:rgba(var(--s-gold-rgb),.07)}
+
+#view .pg-sec{margin:22px 22px 8px;font-size:11.5px;color:rgba(244,232,214,.42);letter-spacing:.3px}
+html[data-theme="light"] #view .pg-sec{color:rgba(46,33,19,.5)}
+#view .pg-card{margin:0 16px;border-radius:18px;padding:14px;background:rgba(30,21,14,.55);
+  border:1px solid rgba(213,182,135,.20)}
+html[data-theme="light"] #view .pg-card{background:rgba(255,252,246,.75)}
+#view .pg-one{display:flex;align-items:center;gap:12px}
+#view .pg-one span{flex:1;font-size:12.5px;line-height:1.6;color:rgba(244,232,214,.72)}
+html[data-theme="light"] #view .pg-one span{color:rgba(46,33,19,.72)}
+#view .pg-d{display:flex;align-items:center;justify-content:space-between;padding:9px 0;font-size:13px}
+#view .pg-d+.pg-d{border-top:1px solid rgba(213,182,135,.16)}
+#view .pg-d span{color:rgba(244,232,214,.6);font-size:12.5px}
+html[data-theme="light"] #view .pg-d span{color:rgba(46,33,19,.6)}
+#view .pg-acct p{margin:0 0 12px;font-size:12px;line-height:1.75;color:rgba(244,232,214,.66)}
+html[data-theme="light"] #view .pg-acct p{color:rgba(46,33,19,.66)}
+#view .pg-door{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:12px;margin-top:8px;
+  border-radius:13px;font-family:inherit;font-size:13.5px;cursor:pointer;
+  border:1px solid rgba(213,182,135,.22);background:rgba(255,255,255,.03);color:var(--cream,#F4E8D6)}
+html[data-theme="light"] #view .pg-door{background:rgba(255,255,255,.6);color:#2E2113}
+#view .pg-door svg{width:16px;height:16px}
+#view .pg-invite{margin-top:22px;border-style:dashed;border-color:rgba(var(--s-gold-rgb),.34);
+  background:linear-gradient(180deg,rgba(var(--s-gold-rgb),.06),transparent)}
+#view .pg-invite b{display:block;font-size:13.5px;margin-bottom:3px}
+#view .pg-invite p{margin:0 0 11px;font-size:11.5px;color:rgba(244,232,214,.6)}
+html[data-theme="light"] #view .pg-invite p{color:rgba(46,33,19,.6)}
+#view .pg-link{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;
+  background:rgba(0,0,0,.26);border:1px solid rgba(213,182,135,.18);font-size:11.5px;color:rgba(244,232,214,.55)}
+html[data-theme="light"] #view .pg-link{background:rgba(255,255,255,.65);color:rgba(46,33,19,.55)}
+#view .pg-link em{font-style:normal;color:var(--s-gold);font-size:12px}
+
+/* شيت اختيار يوم القداس */
+.pg-sheet-wrap{position:fixed;inset:0;z-index:80;display:grid;align-items:end}
+.pg-scrim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.pg-sheet{position:relative;background:#140D07;border-radius:22px 22px 0 0;padding:18px 16px 24px;
+  display:grid;gap:8px;border-top:1px solid rgba(213,182,135,.25)}
+html[data-theme="light"] .pg-sheet{background:#FBF5EA}
+.pg-sheet b{font-size:14px;color:var(--s-gold);margin-bottom:6px;text-align:center}
+.pg-pick{padding:12px;border-radius:13px;font-family:inherit;font-size:13.5px;cursor:pointer;
+  border:1px solid rgba(213,182,135,.22);background:rgba(255,255,255,.04);color:#F4E8D6}
+html[data-theme="light"] .pg-pick{background:#fff;color:#2E2113}
+.pg-pick.on{border-color:rgba(var(--s-gold-rgb),.7);color:var(--s-gold)}
+.pg-pick.none{color:rgba(244,232,214,.6);font-size:12px}
+/* الوضع الفاتح: نصوص كتل البروفايل محتاجة غمقان أكتر من الدهبي على أرضية فاتحة */
+html[data-theme="light"] #view .pg-idtx b{color:#2E2113}
+html[data-theme="light"] #view .pg-idtx span{color:#8A5A18}
+html[data-theme="light"] #view .pg-sec{color:rgba(46,33,19,.55)}
+html[data-theme="light"] #view .pg-act{color:#8A5A18;border-color:rgba(138,90,24,.32);background:rgba(138,90,24,.06)}
+html[data-theme="light"] #view .pg-ic{color:#8A5A18}
+html[data-theme="light"] #view .pg-ava{border-color:rgba(138,90,24,.35);color:rgba(138,90,24,.55)}
+html[data-theme="light"] #view .pg-invite b{color:#2E2113}
+html[data-theme="light"] #view .pg-link em{color:#8A5A18}
+/* الوضع الفاتح: عناوين الخاتم الكبير وسطر القلب كانوا دهبي فاتح على أرضية فاتحة (تباين ١.٥:١) */
+html[data-theme="light"] .cg-tt{color:#8A5A18}
+html[data-theme="light"] .cg-heart{color:rgba(46,33,19,.66)}
+html[data-theme="light"] .cg-heart-ic{color:#B98A3E}
