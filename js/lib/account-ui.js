@@ -2,9 +2,9 @@
   واجهة الحساب: كلها أوراق من التطبيق نفسه بنفس لغة ورقة التأكيد.
   الحساب عايش جوه تقدّمي — مش بوابة على التطبيق.
 */
-import { icon, toast } from './ui.js?v=421';
-import { sheet, formSheet } from './pick.js?v=421';
-import * as auth from './auth.js?v=421';
+import { icon, toast } from './ui.js?v=422';
+import { sheet, formSheet } from './pick.js?v=422';
+import * as auth from './auth.js?v=422';
 
 const USER_RULE = /^[a-z0-9._-]{3,20}$/;
 
@@ -163,16 +163,13 @@ export async function openRecover() {
   return true;
 }
 
-/* جوجل لسه مش متفعّل على المشروع — بنقول الحقيقة بدل زرار بيموت */
-export const GOOGLE_READY = false;
+/* جوجل بقى شغال: الباب بيفتح على طول. لو اتقفل تاني لأي سبب، الرسالة بتبان
+   بدل ما الزرار يموت — بنجرّب الأول وبنشوف. */
+export const GOOGLE_READY = true;
 
 export function openGoogle() {
-  return sheet({
-    title: 'الدخول بجوجل',
-    body: 'الدخول بجوجل لسه مش جاهز — محتاج خطوة أخيرة في إعدادات حساب جوجل. الباب التاني شغال دلوقتي: اسم مستخدم وكلمة سر، من غير إيميل.',
-    ok: 'اسم وكلمة سر',
-    cancel: 'تمام',
-  }).then((v) => (v === true ? openUsernameDoor() : null));
+  auth.signInGoogle();
+  return Promise.resolve(null);
 }
 
 /* لوحة الحساب للي مسجل */
