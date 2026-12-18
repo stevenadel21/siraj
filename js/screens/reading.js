@@ -1,15 +1,15 @@
-import { dailyLine } from '../lib/voice.js?v=425';
-import { icon, toast, haptic } from '../lib/ui.js?v=425';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=425';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=425';
-import { lukaFor } from '../lib/luka.js?v=425';
-import { fathersFor, feedFor, myLikes, setLike, ourAudio, reportReflection } from '../lib/reflections.js?v=425';
-import { verseList } from '../lib/readings.js?v=425';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS, hideRemoteReflection } from '../lib/state.js?v=425';
-import { shareVerseCard } from '../lib/card.js?v=425';
-import { warmChapter, verbatimFor } from '../lib/explain.js?v=425';
-import { takeFindTarget } from '../lib/search.js?v=425';
-import { mountPartsNav } from '../lib/partsnav.js?v=425';
+import { dailyLine } from '../lib/voice.js?v=426';
+import { icon, toast, haptic } from '../lib/ui.js?v=426';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=426';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=426';
+import { lukaFor } from '../lib/luka.js?v=426';
+import { fathersFor, feedFor, myLikes, setLike, ourAudio, reportReflection } from '../lib/reflections.js?v=426';
+import { verseList } from '../lib/readings.js?v=426';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS, hideRemoteReflection } from '../lib/state.js?v=426';
+import { shareVerseCard } from '../lib/card.js?v=426';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=426';
+import { takeFindTarget } from '../lib/search.js?v=426';
+import { mountPartsNav } from '../lib/partsnav.js?v=426';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -572,10 +572,10 @@ export async function renderReading(view, bookId, ch, range) {
               <span class="fr-item-t${voice ? ' voice' : ''}">${play}</span>
               <div class="fr-item-f">
                 <span class="fr-name">${esc(r.display_name || 'بدون اسم')}</span>
-                ${r.newschema ? '' : `<button class="fr-like${liked ? ' on' : ''}" type="button" data-id="${esc(r.id)}" aria-label="لايك">
+                <button class="fr-like${liked ? ' on' : ''}" type="button" data-id="${esc(r.id)}" aria-label="لايك">
                   <span class="fr-heart">♥</span><span class="fr-n">${ar(Number(r.like_count) || 0)}</span>
                 </button>
-                <button class="fr-rep" type="button" data-rep="${esc(r.id)}" aria-label="إبلاغ عن التأمل">إبلاغ</button>`}
+                <button class="fr-rep" type="button" data-rep="${esc(r.id)}" aria-label="إبلاغ عن التأمل">إبلاغ</button>
               </div>
             </div>`;
           }).join('');
