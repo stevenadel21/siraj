@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v386';
+const VERSION = 'siraj-v387';
 const SHELL = [
   './',
   'index.html',
@@ -69,8 +69,8 @@ self.addEventListener('install', e => {
 
 /* كاش صوت الأجبية: بيفضل بين الإصدارات — الملفات نزلت مرة على جهاز المستخدم
    ومش منطقي نمسحها مع كل تحديث كود. */
-const AUDIO_CACHE = 'siraj-audio-v1';
-const AUDIO_RE = /^https:\/\/github\.com\/stevenadel21\/siraj\/releases\/download\/agpeya-audio-v1\//;
+const AUDIO_CACHE = 'siraj-audio-v2';
+const AUDIO_RE = /^https:\/\/github\.com\/stevenadel21\/siraj\/releases\/download\/agpeya-audio-v2\//;
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {

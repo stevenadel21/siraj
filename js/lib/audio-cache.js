@@ -3,8 +3,8 @@
    فبنحفظه في الكاش كـopaque — الكاش بيقبله، والـSW بيخدمه cache-first بعد كده.
    بنحفظ ساعتين بس (اللي بتتفتح واللي بعدها) عشان منتفخش جهاز حد:
    الساعة الواحدة حوالي ١١–١٦ ميجا، والسبعة كلهم حوالي ٩٥ ميجا. */
-export const AUDIO_CACHE = 'siraj-audio-v1';
-export const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';
+export const AUDIO_CACHE = 'siraj-audio-v2';
+export const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v2/';
 export const AUDIO_ORDER = ['prime', 'terce', 'sext', 'none', 'vespers', 'compline', 'midnight'];
 const ORDER_KEY = 'siraj_audio_order';
 const MAX_KEPT = 2;   // حد أمان بس لو الجهاز رفض المساحة
@@ -12,8 +12,8 @@ const MAX_KEPT = 2;   // حد أمان بس لو الجهاز رفض المسا�
 /* أحجام الملفات السبعة بالبايت (مقاسة من الريلز نفسه). الردود opaque
    فمش بنقدر نقرا Content-Length بعد الحفظ، والأرقام دي هي اللي بنحسب بيها المساحة. */
 export const AUDIO_SIZES = {
-  prime: 14906159, terce: 14651001, sext: 13846996, none: 13257257,
-  vespers: 10993157, compline: 11267223, midnight: 15663193,
+  prime: 7905433, terce: 7558872, sext: 7126567, none: 6822692,
+  vespers: 5624482, compline: 5836984, midnight: 11542061,
 };
 export const AUDIO_TOTAL_BYTES = Object.values(AUDIO_SIZES).reduce((a, b) => a + b, 0);
 

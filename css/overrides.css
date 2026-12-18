@@ -475,6 +475,10 @@ body:has(.ph-hero)::after{display:none}
 #view .aa-btn{flex:none;height:32px;padding:0 12px;border-radius:11px;font:inherit;font-size:11.5px;font-weight:700;
   color:var(--s-gold);background:rgba(var(--s-gold-rgb),.08);border:1px solid rgba(var(--s-gold-rgb),.28)}
 #view .aa-btn:active{background:rgba(var(--s-gold-rgb),.18)}
+#view .aa-acts{display:flex;gap:8px;flex:none}
+#view .aa-btn[hidden]{display:none}
+#view .aa-btn:disabled{opacity:.6}
+#view .aa-main{background:rgba(var(--s-gold-rgb),.16)}
 #view .lg-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
 #view .lg-lab{font-size:12px;font-weight:700;color:var(--s-gold)}
 #view .lg-ref{font-size:12.5px;color:#D8C4A6}

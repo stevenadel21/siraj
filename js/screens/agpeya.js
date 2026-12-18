@@ -1,10 +1,10 @@
-import { mountPartsNav } from '../lib/partsnav.js?v=386';
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=386';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=386';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=386';
-import { watchHour } from '../lib/clock.js?v=386';
-import { tocButton, openToc } from '../lib/toc.js?v=386';
-import { isKept, keep, audioUrl, nextHour as nextAudioHour, audioStatus, clearAudio } from '../lib/audio-cache.js?v=386';
+import { mountPartsNav } from '../lib/partsnav.js?v=387';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=387';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=387';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=387';
+import { watchHour } from '../lib/clock.js?v=387';
+import { tocButton, openToc } from '../lib/toc.js?v=387';
+import { isKept, keep, audioUrl, nextHour as nextAudioHour, audioStatus, clearAudio, prefetchAudio, audioMetered, AUDIO_TOTAL_BYTES } from '../lib/audio-cache.js?v=387';
 
 /* التسجيلات: شباب الأنبا رويس، من tasbeha.org — ملفات على Release في نفس المستودع */
 const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';
@@ -81,30 +81,72 @@ export async function renderAgpeya(view) {
         </a>`;
       }).join('')}
     </div>
-    <section class="agp-audio" id="agp-audio" hidden>
-      <div class="aa-txt"><b>صوت الأجبية على الجهاز</b><span id="aa-sub"></span></div>
-      <button class="aa-btn" id="aa-clear">امسح</button>
+    <section class="agp-audio" id="agp-audio">
+      <div class="aa-txt"><b id="aa-title">صوت الأجبية على الجهاز</b><span id="aa-sub"></span></div>
+      <div class="aa-acts">
+        <button class="aa-btn aa-main" id="aa-dl">نزّل</button>
+        <button class="aa-btn aa-clear" id="aa-clear" hidden>امسح</button>
+      </div>
     </section>
 
     <p class="tiny center" style="color:var(--dim);margin-top:18px">نصوص الأجبية من الصلوات القبطية الأرثوذكسية المتداولة</p>
   `;
 
-  /* حالة صوت الأجبية: كام ساعة متخزنة وكام ميجا، وزرار يمسحها.
-     التنزيل نفسه بيمشي في الخلفية من غير ما حد يطلب. */
+  /* صوت الأجبية: مفيش تنزيل من غير ما حد يطلبه.
+     السطر بيقول الكام ساعة والكام ميجا، والزرار بينزّل السبعة في الخلفية لما يتداس. */
   const audioBox = view.querySelector('#agp-audio');
+  const audioTitle = view.querySelector('#aa-title');
   const audioSub = view.querySelector('#aa-sub');
+  const audioDl = view.querySelector('#aa-dl');
   const audioClear = view.querySelector('#aa-clear');
   const mb = (b) => ar(Math.round(b / (1024 * 1024)));
+  const totalMb = mb(AUDIO_TOTAL_BYTES);
+  let downloading = false;
+
   const paintAudio = async () => {
-    if (!audioBox) return;
+    if (!audioBox || !audioSub) return;
     const st = await audioStatus();
     if (!audioBox.isConnected) return;
-    audioBox.hidden = st.count === 0;
-    if (st.count === 0) return;
-    audioSub.textContent = st.count >= st.total
-      ? `السبعة محفوظين · حوالي ${mb(st.bytes)} ميجا`
-      : `${ar(st.count)} من ${ar(st.total)} محفوظين · حوالي ${mb(st.bytes)} ميجا — الباقي بينزل في الخلفية`;
+    if (downloading) {
+      audioTitle.textContent = 'صوت الأجبية على الجهاز';
+      audioSub.textContent = `بينزّل… ${ar(st.count)} من ${ar(st.total)} · حوالي ${mb(st.bytes)} ميجا`;
+      audioDl.hidden = false; audioDl.disabled = true; audioDl.textContent = 'بيتنزّل…';
+      audioClear.hidden = st.count === 0;
+      return;
+    }
+    audioDl.disabled = false;
+    if (st.count === 0) {
+      audioTitle.textContent = 'نزّل صوت الأجبية على الجهاز';
+      audioSub.textContent = `${totalMb} ميجا · السبعة كلهم · يشتغل من غير نت`;
+      audioDl.hidden = false; audioDl.textContent = 'نزّل';
+      audioClear.hidden = true;
+    } else if (st.count >= st.total) {
+      audioTitle.textContent = 'صوت الأجبية على الجهاز';
+      audioSub.textContent = `السبعة محفوظين · حوالي ${mb(st.bytes)} ميجا`;
+      audioDl.hidden = true;
+      audioClear.hidden = false;
+    } else {
+      audioTitle.textContent = 'صوت الأجبية على الجهاز';
+      audioSub.textContent = `${ar(st.count)} من ${ar(st.total)} محفوظين · حوالي ${mb(st.bytes)} ميجا`;
+      audioDl.hidden = false; audioDl.textContent = 'كمّل التنزيل';
+      audioClear.hidden = false;
+    }
   };
+
+  const startDownload = async () => {
+    if (downloading) return;
+    if (audioMetered()) {
+      audioSub.textContent = 'الاتصال محدود أو ضعيف — التنزيل بيستنى واي فاي';
+      return;
+    }
+    downloading = true;
+    paintAudio();
+    try { await prefetchAudio(() => { paintAudio(); }); }
+    catch (e) {}
+    downloading = false;
+    paintAudio();
+  };
+  if (audioDl) audioDl.onclick = startDownload;
   if (audioClear) audioClear.onclick = async () => {
     audioClear.disabled = true;
     await clearAudio();
@@ -112,12 +154,6 @@ export async function renderAgpeya(view) {
     paintAudio();
   };
   paintAudio();
-  /* التنزيل بيمشي في الخلفية، فالسطر بيتحدّث كل شوية وهو على الشاشة */
-  let audioPoll = setInterval(paintAudio, 3000);
-  const stopAudioPoll = () => { if (audioPoll) { clearInterval(audioPoll); audioPoll = null; } };
-  const prevCleanup = window.__screenCleanup;
-  window.__screenCleanup = () => { stopAudioPoll(); if (prevCleanup) prevCleanup(); };
-  setTimeout(stopAudioPoll, 120000);
 
   const nameLine = () => { const y = ya(store.data.name); return y ? `${greeting()} ${y}` : ''; };
   const navTop = () => {
