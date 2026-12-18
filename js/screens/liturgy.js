@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=369';
-import { esc, ar } from '../lib/format.js?v=369';
-import { tocButton, openToc } from '../lib/toc.js?v=369';
-import { mountReadingsBar } from '../lib/readings.js?v=369';
-import { versePool, dayOfYear } from '../lib/verse.js?v=369';
-import { mountPartsNav } from '../lib/partsnav.js?v=369';
+import { icon, toast } from '../lib/ui.js?v=370';
+import { esc, ar } from '../lib/format.js?v=370';
+import { tocButton, openToc } from '../lib/toc.js?v=370';
+import { mountReadingsBar } from '../lib/readings.js?v=370';
+import { versePool, dayOfYear } from '../lib/verse.js?v=370';
+import { mountPartsNav } from '../lib/partsnav.js?v=370';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -198,7 +198,7 @@ export async function renderRite(view, id) {
     const art = artSrc ? `<img class="lp-art" src="${artSrc}" alt="" width="72" height="72" loading="lazy">` : '';
     // لون المتكلم على الكارت كله، مش على الشريحة بس
     return `<article class="lp${spKey ? ' lp-' + spKey : ''}" id="${esc(pt.id)}">
-      <div class="lp-head">${sp}<b class="lp-title">${esc(pt.title_ar || '')}</b>${art}</div>
+      <div class="lp-head"><div class="lp-hd">${sp}<b class="lp-title">${esc(pt.title_ar || '')}</b></div>${art}</div>
       ${rub}
       ${pt.text_coptic_arabic && pt.text_ar
         ? `<div class="lp-cols"><p class="lp-ar">${fmtText(pt.text_ar)}</p>${cop}</div>`

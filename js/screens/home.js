@@ -1,10 +1,10 @@
-import { watchHour } from '../lib/clock.js?v=369';
-import { maybeStartTour } from '../lib/tour.js?v=369';
-import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs, needsNameConfirm, confirmName } from '../lib/state.js?v=369';
-import { icon, toast, haptic } from '../lib/ui.js?v=369';
-import { ar, esc, dayKey } from '../lib/format.js?v=369';
-import { verseOfDay, storedVerse } from '../lib/verse.js?v=369';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=369';
+import { watchHour } from '../lib/clock.js?v=370';
+import { maybeStartTour } from '../lib/tour.js?v=370';
+import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs, needsNameConfirm, confirmName } from '../lib/state.js?v=370';
+import { icon, toast, haptic } from '../lib/ui.js?v=370';
+import { ar, esc, dayKey } from '../lib/format.js?v=370';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=370';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=370';
 
 /* الرئيسية = شاشة «الصلاة» اللي المستخدم بعتها بالظبط.
    مفيش حاجة زيادة عليها: صورة فوق، شريط الآية، «صلاتك دلوقتي»، سطر الصلاة،

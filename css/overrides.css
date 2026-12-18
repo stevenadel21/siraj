@@ -170,7 +170,10 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
   linear-gradient(180deg,rgba(34,25,17,.62),rgba(22,16,10,.72))}
 #view .lp.lp-people{background:linear-gradient(180deg,rgba(193,103,148,.195),rgba(193,103,148,.09)),
   linear-gradient(180deg,rgba(34,25,17,.62),rgba(22,16,10,.72))}
-#view .lp-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+/* الرأس: الشريحة والعنوان في بلوك واحد بيتوسّط رأسياً قصاد صورة المتكلم،
+   فمفيش فراغ ميّت تحت العنوان على اليمين */
+#view .lp-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#view .lp-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;min-width:0}
 /* صورة المتكلم: على الحرف الشمال جوه الرأس، مش على حساب عرض النص.
    الحجم ٧٢px، و٦٤ تحت ٣٨٠ عشان الرأس يفضل مرتاح */
 #view .lp-art{flex:none;width:72px;height:72px;border-radius:14px;object-fit:cover;margin-inline-start:auto;
