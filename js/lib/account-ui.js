@@ -2,9 +2,9 @@
   واجهة الحساب: كلها أوراق من التطبيق نفسه بنفس لغة ورقة التأكيد.
   الحساب عايش جوه تقدّمي — مش بوابة على التطبيق.
 */
-import { icon, toast } from './ui.js?v=419';
-import { sheet, formSheet } from './pick.js?v=419';
-import * as auth from './auth.js?v=419';
+import { icon, toast } from './ui.js?v=420';
+import { sheet, formSheet } from './pick.js?v=420';
+import * as auth from './auth.js?v=420';
 
 const USER_RULE = /^[a-z0-9._-]{3,20}$/;
 
@@ -41,20 +41,37 @@ async function copy(text) {
   }
 }
 
-/* كود الاسترجاع: بيبان مرة واحدة، والتحذير جنبه بخط واضح */
+/* كود الاسترجاع: بيبان مرة واحدة، والتحذير جنبه بخط واضح.
+   الورقة دي مش بتتقفل بالغلط: مفيش دوسة بره ولا Esc — لازم «حفظته».
+   ولو قفلها من غير ما ينسخ، بنسأله تاني قبل ما نقفل. */
 export function showRecoveryCode(code) {
   return new Promise((resolve) => {
+    let copied = false;
     sheet({
       title: 'كود الاسترجاع',
       body: 'الكود ده هو طريقك الوحيد للرجوع لحسابك لو نسيت كلمة السر — مفيش إيميل نبعت عليه. اكتبه في مكان أمين دلوقتي.',
       html: `<div class="pk-code" id="rccode">${code}</div>
              <button type="button" class="pk-copy" id="rccopy">${icon('share')} انسخ الكود</button>
-             <p class="pk-note">لو ضاع الكود وكلمة السر، الحساب مش هيرجع. التقدم اللي على الجهاز مش هيضيع برضه.</p>`,
-      ok: 'حفظته',
+             <p class="pk-note">الكود ده مش هيبان تاني — لا إحنا ولا إنت تقدر تشوفه بعد ما تقفل الورقة دي. لو ضاع الكود وكلمة السر، الحساب مش هيرجع (تقدمك اللي على الجهاز مش هيضيع برضه).</p>`,
+      ok: 'حفظته، اقفل',
       cancel: null,
-      mount(box) {
+      dismissable: false,
+      mount(box, close) {
         const b = box.querySelector('#rccopy');
-        if (b) b.onclick = () => copy(code);
+        if (b) b.onclick = async () => { copied = await copy(code); };
+        const okBtn = box.querySelector('.ask-ok');
+        if (okBtn) {
+          okBtn.onclick = async () => {
+            if (copied) { close(true); return; }
+            const sure = await sheet({
+              title: 'الكود اتكتب؟',
+              body: 'لو مقفلت من غير ما تحفظه، مش هتقدر ترجع للحساب لو نسيت كلمة السر. متأكد إنك كتبته؟',
+              ok: 'كتبته',
+              cancel: 'رجّعني للكود',
+            });
+            if (sure === true) close(true);
+          };
+        }
       },
     }).then(() => resolve(true));
   });

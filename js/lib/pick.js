@@ -3,11 +3,11 @@
   ولا بلور + زجاج + حبيبات)، لكن بعجلات وقوائم من التطبيق نفسه.
   مفيش أي ويدجت من نظام التشغيل: لا date picker ولا select.
 */
-import { icon } from './ui.js?v=419';
-import { ar } from './format.js?v=419';
+import { icon } from './ui.js?v=420';
+import { ar } from './format.js?v=420';
 
 /* ---------- الهيكل: كل الأوراق بتتبني عليه ---------- */
-export function sheet({ title = '', body = '', html = '', ok = 'تمام', cancel = 'إلغاء', danger = false, mount = null, okDisabled = false } = {}) {
+export function sheet({ title = '', body = '', html = '', ok = 'تمام', cancel = 'إلغاء', danger = false, mount = null, okDisabled = false, dismissable = true } = {}) {
   return new Promise((resolve) => {
     const wrap = document.createElement('div');
     wrap.className = 'ask-wrap';
@@ -62,9 +62,10 @@ export function sheet({ title = '', body = '', html = '', ok = 'تمام', cance
       wrap.remove();
       resolve(v);
     };
-    const onKey = (e) => { if (e.key === 'Escape') close(null); };
+    const onKey = (e) => { if (e.key === 'Escape' && dismissable) close(null); };
     document.addEventListener('keydown', onKey);
-    scrim.onclick = () => close(null);
+    /* ورقة مش بتتقفل بالغلط: لو محتواها حاجة مش هتيجي تاني، مفيش خروج إلا بالزرار */
+    if (dismissable) scrim.onclick = () => close(null);
     if (noBtn) noBtn.onclick = () => close(null);
     okBtn.onclick = () => { if (!okBtn.disabled) close(true); };
 
