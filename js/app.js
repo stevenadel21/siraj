@@ -1,31 +1,31 @@
-import { initStore, store, applyPrefs, persist } from './lib/state.js?v=361';
-import { icon } from './lib/ui.js?v=361';
-import { esc } from './lib/format.js?v=361';
-import { renderHome } from './screens/home.js?v=361';
-import { renderBible, renderChapters } from './screens/bible.js?v=361';
-import { renderReading } from './screens/reading.js?v=361';
-import { renderLiturgy, renderRite } from './screens/liturgy.js?v=361';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=361';
-import { renderRecorder } from './screens/recorder.js?v=361';
-import { renderNotebook } from './screens/notebook.js?v=361';
-import { renderProgress } from './screens/progress.js?v=361';
-import { renderSettings } from './screens/settings.js?v=361';
-import { renderPlan } from './screens/plan.js?v=361';
-import { renderBackfill } from './screens/backfill.js?v=361';
-import { renderNotify } from './screens/notify.js?v=361';
-import { renderBackup } from './screens/backup.js?v=361';
-import { renderPlans } from './screens/plans.js?v=361';
-import { renderShared } from './screens/shared.js?v=361';
-import { renderExplain } from './screens/explain.js?v=361';
-import { renderSearch, renderFather } from './screens/search.js?v=361';
-import { bootNotify } from './lib/notify.js?v=361';
-import { bootPush } from './lib/push.js?v=361';
-import { syncNative } from './lib/native.js?v=361';
-import { maybeAskNotify } from './lib/notify-ask.js?v=361';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=361';
-import { cfg as notifyCfg } from './lib/notify.js?v=361';
-import { maybeStartTour } from './lib/tour.js?v=361';
-import './lib/stats.js?v=361';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=362';
+import { icon } from './lib/ui.js?v=362';
+import { esc } from './lib/format.js?v=362';
+import { renderHome } from './screens/home.js?v=362';
+import { renderBible, renderChapters } from './screens/bible.js?v=362';
+import { renderReading } from './screens/reading.js?v=362';
+import { renderLiturgy, renderRite } from './screens/liturgy.js?v=362';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=362';
+import { renderRecorder } from './screens/recorder.js?v=362';
+import { renderNotebook } from './screens/notebook.js?v=362';
+import { renderProgress } from './screens/progress.js?v=362';
+import { renderSettings } from './screens/settings.js?v=362';
+import { renderPlan } from './screens/plan.js?v=362';
+import { renderBackfill } from './screens/backfill.js?v=362';
+import { renderNotify } from './screens/notify.js?v=362';
+import { renderBackup } from './screens/backup.js?v=362';
+import { renderPlans } from './screens/plans.js?v=362';
+import { renderShared } from './screens/shared.js?v=362';
+import { renderExplain } from './screens/explain.js?v=362';
+import { renderSearch, renderFather } from './screens/search.js?v=362';
+import { bootNotify } from './lib/notify.js?v=362';
+import { bootPush } from './lib/push.js?v=362';
+import { syncNative } from './lib/native.js?v=362';
+import { maybeAskNotify } from './lib/notify-ask.js?v=362';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=362';
+import { cfg as notifyCfg } from './lib/notify.js?v=362';
+import { maybeStartTour } from './lib/tour.js?v=362';
+import './lib/stats.js?v=362';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -259,6 +259,13 @@ async function boot() {
     await new Promise(r => setTimeout(r, 600));
     try { await initStore(); } catch (e2) { console.error('store init retry', e2); }
   }
+  // مقدرناش نقرا المحفوظ: بنقول له بصراحة ونمنع أي كتابة فوقه، وبنسيبه يجرّب تاني
+  if (store.readFailed) readFailBanner();
+  // الحفظ مش بس كل ٦٠ مللي: لما الصفحة تتقفل أو تتخفي بنكتب على طول
+  window.addEventListener('pagehide', () => { try { flushNow(); } catch (e) {} });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { try { flushNow(); } catch (e) {} }
+  });
   // نطلب من المتصفح إنه مايمسحش التخزين لو الذاكرة اتملت
   if (navigator.storage && navigator.storage.persist) {
     navigator.storage.persist().then(ok => { window.__persistent = ok; }).catch(() => {});
@@ -339,6 +346,27 @@ async function boot() {
       })
       .catch(e => console.warn('sw', e));
   }
+}
+
+/* شريط قراءة البيانات: مش بيوقف التطبيق، بس بيمنع أي كتابة فوق حاجة مش مقروءة */
+function readFailBanner() {
+  document.querySelectorAll('.readfail').forEach(x => x.remove());
+  const el = document.createElement('div');
+  el.className = 'readfail';
+  el.setAttribute('role', 'alert');
+  el.innerHTML = '<span>مش قادرين نقرا بياناتك دلوقتي. متقفلش التطبيق — هنحاول تاني.</span>'
+    + '<button type="button" id="rf-retry">حاول تاني</button>';
+  document.body.appendChild(el);
+  const btn = el.querySelector('#rf-retry');
+  btn.onclick = async () => {
+    btn.disabled = true;
+    btn.textContent = 'بنحاول…';
+    let ok = false;
+    try { ok = await initStore(); } catch (e) { ok = false; }
+    if (ok) { el.remove(); try { await route(); } catch (e) {} return; }
+    btn.disabled = false;
+    btn.textContent = 'حاول تاني';
+  };
 }
 
 boot();

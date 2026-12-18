@@ -14,16 +14,24 @@ type Req = {
   queue?: { budgetMs?: number; maxChapters?: number };
 };
 
-const CORS = {
-  'access-control-allow-origin': '*',
-  'access-control-allow-headers': 'content-type, apikey, authorization',
-  'access-control-allow-methods': 'POST, OPTIONS',
-};
+// الأصول المسموحة: موقع التطبيق بس. تطبيق أندرويد (TWA) بيفتح نفس الأصل،
+// فمش محتاج سطر زيادة. أي أصل تاني المتصفح بيمنعه لوحده.
+const APP_ORIGINS = new Set(['https://stevenadel21.github.io']);
 
-const json = (body: unknown, status = 200) =>
+function corsFor(req: Request) {
+  const origin = req.headers.get('origin') || '';
+  return {
+    'access-control-allow-origin': APP_ORIGINS.has(origin) ? origin : 'https://stevenadel21.github.io',
+    'access-control-allow-headers': 'content-type, apikey, authorization, x-admin-key',
+    'access-control-allow-methods': 'POST, OPTIONS',
+    'vary': 'origin',
+  };
+}
+
+const json = (body: unknown, status = 200, cors: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', ...CORS },
+    headers: { 'content-type': 'application/json; charset=utf-8', ...cors },
   });
 
 // ترتيب القراءة: اللي هو فيه والكتب اللي حواليه الأول، وبعدين باقي الكتاب المقدس بترتيبه
@@ -67,9 +75,11 @@ async function generate(key: string, models: string[], ref: string, text: string
   const tried: { model: string; status: number; detail: string }[] = [];
   // التفكير مطفّي: بيكلّف خمس أضعاف وبيقطع الشرح. الموديلات الصغيرة بترفض الخيار ده،
   // فبنجرب من غيره لو رجّعت «invalid argument».
+  // مهلة لكل محاولة: طلب واحد بيعلّق = التيك كله بيعلّق، والمنصة بتقتله من غير سبب واضح
   const call = (model: string, thinking: boolean) =>
     fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
+      signal: AbortSignal.timeout(20000),
       headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt || PROMPT(ref, text) }] }],
@@ -123,40 +133,127 @@ async function generate(key: string, models: string[], ref: string, text: string
   return { error: allBusy ? 'busy' : 'no_model_answered', tried };
 }
 
+/* ---------- المفتاح الإداري ----------
+   المسارات اللي التطبيق مش محتاجها (تسخين، طابور، فحص، شرح أصحاح كامل)
+   مقفولة بمفتاح في أسرار الدالة: SIRAJ_ADMIN_KEY. */
+function isAdmin(req: Request) {
+  const want = String(Deno.env.get('SIRAJ_ADMIN_KEY') || '');
+  const got = req.headers.get('x-admin-key') || '';
+  if (!want || !got) return false;
+  // مقارنة بطول ثابت عشان الوقت مايفرقش
+  if (want.length !== got.length) return false;
+  let diff = 0;
+  for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ got.charCodeAt(i);
+  return diff === 0;
+}
+
+/* ---------- حد الطلبات ----------
+   صف لكل طلب، والـIP بيتخزن مشفّر. لو الجدول مش موجود الخدمة بتكمل —
+   القفل مش أكتر أمانًا من إن الشرح نفسه يفضل شغال. */
+async function rateOk(sb: any, req: Request, bucket: string, limit: number) {
+  try {
+    const fwd = req.headers.get('x-forwarded-for') || '';
+    const ip = (fwd.split(',')[0] || '').trim() || req.headers.get('cf-connecting-ip') || 'unknown';
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|siraj'));
+    const hash = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const { count, error } = await sb.from('explain_rate')
+      .select('*', { count: 'exact', head: true })
+      .eq('ip_hash', hash).eq('bucket', bucket).gte('at', since);
+    if (error) return true;
+    if ((count || 0) >= limit) return false;
+    await sb.from('explain_rate').insert({ ip_hash: hash, bucket });
+    // تنضيف خفيف من غير ما نعلّق الطلب
+    if (Math.random() < 0.02) {
+      try { await sb.from('explain_rate').delete().lt('at', new Date(Date.now() - 2 * 86400000).toISOString()); } catch { /* مش حرج */ }
+    }
+    return true;
+  } catch {
+    return true;
+  }
+}
+
+/* ---------- نص الآية من بياناتنا إحنا ----------
+   النص اللي بيتبعت من التطبيق بيتشال خالص. النص بيتقرا من ملفات الكتاب
+   اللي التطبيق نفسه بيقرا منها، فمحدش يقدر يزرع شرحًا لنص من عنده. */
+const BIBLE_ORIGIN = 'https://stevenadel21.github.io/siraj/data/bible';
+let countsCache: Map<string, number> | null = null;
+
+async function bookCounts(): Promise<Map<string, number>> {
+  if (countsCache) return countsCache;
+  const map = new Map<string, number>();
+  try {
+    const r = await fetch(`${BIBLE_ORIGIN}/books.json`, { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+    const meta = await r.json();
+    if (Array.isArray(meta)) for (const b of meta) map.set(String(b.id).toUpperCase(), Number(b.chapters) || 0);
+  } catch { /* بنرجع للتحقق من الملف نفسه */ }
+  countsCache = map;
+  return map;
+}
+
+async function chapterVerses(book: string, chapter: number): Promise<string[] | null> {
+  try {
+    const r = await fetch(`${BIBLE_ORIGIN}/books/${book}.json`, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!r.ok) return null;
+    const all = await r.json();
+    const ch = Array.isArray(all) ? all[chapter - 1] : null;
+    if (!Array.isArray(ch)) return null;
+    return ch.map((t: unknown) => String(t || ''));
+  } catch {
+    return null;
+  }
+}
+
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
-  if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
+  const cors = corsFor(req);
+  const out = (b: unknown, st = 200) => json(b, st, cors);
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+  if (req.method !== 'POST') return out({ error: 'POST only' }, 405);
+
+  // سقف حجم الطلب: الطلبات دي كلها كائنات صغيرة
+  const len = Number(req.headers.get('content-length') || 0);
+  if (len > 8192) return out({ error: 'too_large' }, 413);
 
   let body: Req;
-  try { body = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
+  try { body = await req.json(); } catch { return out({ error: 'bad json' }, 400); }
 
-  // المفتاح بيتنضف من كل المسافات والعلامات
-  const rawKey = String(Deno.env.get('GEMINI_API_KEY') || '');
-  const key = rawKey.replace(/[\s,;'"`]+/g, '');
-  if (!key) return json({ error: 'not_configured' }, 503);
+  // المفاتيح: الأساسي ووراه الاحتياطي، كلهم من أسرار الدالة بس — عمرهم ما بيوصلوا للريبو
+  const KEYS = ['GEMINI_API_KEY', 'GEMINI_API_KEY_2', 'GEMINI_API_KEY_3', 'GEMINI_API_KEY_4']
+    .map((name, i) => ({ tag: `k${i + 1}`, key: String(Deno.env.get(name) || '').replace(/[\s,;'"`]+/g, '') }))
+    .filter((k) => k.key.length > 0);
+  const rawKey = KEYS[0] ? KEYS[0].key : '';
+  const key = rawKey;
+  if (!KEYS.length) return out({ error: 'not_configured' }, 503);
 
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
+  const admin = isAdmin(req);
+
   if (body.probe === 'hash') {
+    if (!admin) return out({ error: 'not_found' }, 404);
     const target = '98a1eef3e9de770311a0e75eeb56b5d0bb99bcf051839b44a00ecf75b7527cbe';
     const sha = async (v: string) => {
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
       return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
     };
-    return json({
+    return out({
       rawLen: rawKey.length, cleanLen: key.length,
       matchRaw: (await sha(rawKey)) === target, matchClean: (await sha(key)) === target,
     });
   }
 
   if (body.probe === 'db') {
+    if (!admin) return out({ error: 'not_found' }, 404);
     const w = await sb.from('verse_explanations').upsert(
       { book: 'ZZZ', chapter: 1, verse: 1, body: 'probe', model: 'probe', source: 'probe' },
       { onConflict: 'book,chapter,verse' },
     );
     const r = await sb.from('verse_explanations').select('body').eq('book', 'ZZZ').eq('chapter', 1).eq('verse', 1).maybeSingle();
     await sb.from('verse_explanations').delete().eq('book', 'ZZZ');
-    return json({
+    return out({
       writeError: w.error ? String(w.error.message || w.error) : null,
       readError: r.error ? String(r.error.message || r.error) : null,
       readBack: r.data ? !!r.data.body : false,
@@ -165,11 +262,32 @@ Deno.serve(async (req) => {
 
   const models = MODEL_ORDER(Deno.env.get('GEMINI_MODEL') || undefined);
 
+  // سلسلة المفاتيح: بنجرب الأساسي الأول، ولو قال خلصت الحصة (429 على كل الموديلات)
+  // بنروح للمفتاح اللي بعده. أي خطأ حقيقي بيوقف على طول — ممنوع نلفّ ونخبّي عطل.
+  // كل أصحاح بيتسجل معاه المفتاح اللي عمله في عمود source.
+  const keyStats: Record<string, number> = {};
+  const generateAny = async (ref: string, text: string, prompt?: string) => {
+    let last: { error: string; tried?: unknown[] } = { error: 'no_model_answered' };
+    for (const k of KEYS) {
+      const g = await generate(k.key, models, ref, text, prompt);
+      if (!('error' in g)) {
+        keyStats[k.tag] = (keyStats[k.tag] || 0) + 1;
+        return { ...g, tag: k.tag };
+      }
+      last = { error: g.error, tried: g.tried };
+      const tried = (g.tried || []) as { status?: number }[];
+      const onlyQuota = tried.length > 0 && tried.every((t) => t.status === 429 || t.status === 404);
+      if (!onlyQuota) return { ...g, tag: k.tag }; // عطل حقيقي: ما نلفّش على مفتاح تاني
+    }
+    return last;
+  };
+
   // تسخين أصحاح كامل: بيملا الكاش من غير ما التطبيق يستنى
   if (body.warm) {
+    if (!admin) return out({ error: 'not_found' }, 404);
     const book = String(body.warm.book || '').toUpperCase().slice(0, 4);
     const chapter = Number(body.warm.chapter);
-    if (!book || !chapter) return json({ error: 'warm needs book and chapter' }, 400);
+    if (!book || !chapter) return out({ error: 'warm needs book and chapter' }, 400);
     const budgetMs = Math.min(Math.max(Number(body.warm.budgetMs) || 45000, 5000), 90000);
     const started = Date.now();
 
@@ -179,9 +297,9 @@ Deno.serve(async (req) => {
       const all = await r.json();
       verses = (all?.[chapter - 1] || []).map((t: unknown) => String(t || ''));
     } catch {
-      return json({ error: 'chapter_text_unavailable', book, chapter }, 502);
+      return out({ error: 'chapter_text_unavailable', book, chapter }, 502);
     }
-    if (!verses.length) return json({ error: 'chapter_not_found', book, chapter }, 404);
+    if (!verses.length) return out({ error: 'chapter_not_found', book, chapter }, 404);
 
     const { data: rows } = await sb.from('verse_explanations')
       .select('verse').eq('book', book).eq('chapter', chapter);
@@ -195,15 +313,15 @@ Deno.serve(async (req) => {
       if (Date.now() - started > budgetMs) { nextFrom = v; break; }
       const text = verses[v - 1].trim();
       if (!text) continue;
-      const g = await generate(key, models, `${book} ${chapter}:${v}`, text);
+      const g = await generateAny(`${book} ${chapter}:${v}`, text);
       if ('error' in g) { failed.push(v); if (g.error === 'busy') { nextFrom = v; break; } continue; }
       await sb.from('verse_explanations').upsert(
-        { book, chapter, verse: v, body: g.body, model: g.model, source: 'gemini' },
+        { book, chapter, verse: v, body: g.body, model: g.model, source: `gemini:${(g as { tag?: string }).tag || 'k1'}` },
         { onConflict: 'book,chapter,verse' },
       );
       made.push(v);
     }
-    return json({
+    return out({
       book, chapter, verses: verses.length, alreadyCached: have.size,
       made: made.length, madeVerses: made.slice(0, 60), failed: failed.slice(0, 20),
       nextFrom, ms: Date.now() - started,
@@ -223,29 +341,39 @@ Deno.serve(async (req) => {
     } catch { return { error: 'chapter_text_unavailable' }; }
     if (!verses.length) return { error: 'chapter_not_found' };
     const text = verses.join('\n').slice(0, 12000);
-    const g = await generate(key, models, `${bk} ${ch}`, text, CHAPTER_PROMPT(bk, ch, text));
+    const g = await generateAny(`${bk} ${ch}`, text, CHAPTER_PROMPT(bk, ch, text));
     if ('error' in g) return { error: g.error, tried: (g as { tried?: unknown[] }).tried };
     const u = (g.usage || {}) as { promptTokenCount?: number; candidatesTokenCount?: number };
     await sb.from('chapter_explanations').upsert({
-      book: bk, chapter: ch, body: g.body, model: g.model, source: 'gemini',
+      book: bk, chapter: ch, body: g.body, model: g.model, source: `gemini:${(g as { tag?: string }).tag || 'k1'}`,
       prompt_tokens: u.promptTokenCount || 0, output_tokens: u.candidatesTokenCount || 0,
     }, { onConflict: 'book,chapter' });
-    return { cached: false, body: g.body, model: g.model, usage: g.usage };
+    return { cached: false, body: g.body, model: g.model, key: (g as { tag?: string }).tag || 'k1', usage: g.usage };
   };
 
   if (body.chapterExplain) {
+    if (!admin) return out({ error: 'not_found' }, 404);
     const bk = String(body.chapterExplain.book || '').toUpperCase().slice(0, 4);
     const ch = Number(body.chapterExplain.chapter);
-    if (!bk || !ch) return json({ error: 'chapterExplain needs book and chapter' }, 400);
+    if (!bk || !ch) return out({ error: 'chapterExplain needs book and chapter' }, 400);
     const r = await genChapter(bk, ch);
-    if (r.error) return json(r, r.error === 'busy' ? 503 : 502);
-    return json(r);
+    if (r.error) return out({ error: r.error === 'busy' ? 'busy' : 'unavailable' }, r.error === 'busy' ? 503 : 502);
+    return out({ cached: r.cached, body: r.body, model: (r as { model?: string }).model });
   }
 
   // الطابور: بيمشي على الكتاب المقدس بالترتيب، بيوقف لو جوجل قال خلصت الحصة
   if (body.queue) {
-    const budgetMs = Math.min(Math.max(Number(body.queue.budgetMs) || 50000, 5000), 90000);
-    const maxChapters = Math.min(Math.max(Number(body.queue.maxChapters) || 12, 1), 40);
+    /* الطابور مش من التطبيق. تيك المالك (اللي بيمشي كل ربع ساعة) لسه بيجي
+       من غير مفتاح، فبنسمح له بحدود ضيقة ثابتة وحد طلبات صغير لكل IP:
+       مش هيعمل أكتر من اللي المالك بيعمله، ومش هيقدر ياخد الحصة كلها.
+       أول ما تيك المالك يبعت x-admin-key، اقفل الفرع ده (خلي admin شرط). */
+    if (!admin) {
+      if (!(await rateOk(sb, req, 'queue', 6))) return out({ error: 'rate_limited' }, 429);
+    }
+    const maxBudget = admin ? 90000 : 35000;
+    const maxCount = admin ? 40 : 12;
+    const budgetMs = Math.min(Math.max(Number(body.queue.budgetMs) || 50000, 5000), maxBudget);
+    const maxChapters = Math.min(Math.max(Number(body.queue.maxChapters) || 12, 1), maxCount);
     const started = Date.now();
     const made: string[] = [];
     let quotaHit = false;
@@ -253,21 +381,46 @@ Deno.serve(async (req) => {
     // آخر سبب فشل، بيترجع مع الرد عشان التيك اللي بعده يعرف ليه اللي قبله ماعملش حاجة
     let lastError: { error: string; tried?: unknown[] } | null = null;
     const { count: doneBefore } = await sb.from('chapter_explanations').select('*', { count: 'exact', head: true });
+    // بدل ما كل تيك ينزّل كل كتب العهد القديم من الأول ويسيب اللي خلص،
+    // بنقرا اللي خلص مرة واحدة، وبنعرف عدد الأصحاحات من ملف صغير واحد.
+    const haveByBook = new Map<string, Set<number>>();
+    const { data: allRows } = await sb.from('chapter_explanations').select('book,chapter');
+    for (const row of (allRows || []) as { book: string; chapter: number }[]) {
+      const set = haveByBook.get(row.book) || new Set<number>();
+      set.add(Number(row.chapter));
+      haveByBook.set(row.book, set);
+    }
+    let counts: Map<string, number> = new Map();
+    try {
+      const metaRes = await fetch('https://stevenadel21.github.io/siraj/data/bible/books.json', { cache: 'no-store' });
+      const meta = await metaRes.json();
+      if (Array.isArray(meta)) counts = new Map(meta.map((b: { id: string; chapters: number }) => [b.id, Number(b.chapters)]));
+    } catch { /* لو الملف مش راضي ينزل، نرجع لطريقة الكتب واحدة واحدة */ }
     for (const bk of READING_ORDER) {
       if (Date.now() - started > budgetMs || made.length >= maxChapters || quotaHit) break;
-      let total = 0;
-      try {
-        const r = await fetch(`https://stevenadel21.github.io/siraj/data/bible/books/${bk}.json`, { cache: 'no-store' });
-        const all = await r.json();
-        total = Array.isArray(all) ? all.length : 0;
-      } catch { continue; }
+      let total = counts.get(bk) || 0;
+      if (!total) {
+        try {
+          const r = await fetch(`https://stevenadel21.github.io/siraj/data/bible/books/${bk}.json`, { cache: 'no-store' });
+          const all = await r.json();
+          total = Array.isArray(all) ? all.length : 0;
+        } catch { continue; }
+      }
       if (!total) continue;
-      const { data: rows } = await sb.from('chapter_explanations').select('chapter').eq('book', bk);
-      const have = new Set((rows || []).map((x: { chapter: number }) => Number(x.chapter)));
+      let have = haveByBook.get(bk);
+      if (!have) {
+        const { data: rows } = await sb.from('chapter_explanations').select('chapter').eq('book', bk);
+        have = new Set((rows || []).map((x: { chapter: number }) => Number(x.chapter)));
+        haveByBook.set(bk, have);
+      }
+      // الكتاب اللي خلص بالكامل بيتعدّى من غير أي تنزيل
+      if (have.size >= total) continue;
       for (let ch = 1; ch <= total; ch++) {
         if (have.has(ch)) continue;
         if (Date.now() - started > budgetMs || made.length >= maxChapters) { stoppedAt = `${bk} ${ch}`; break; }
         const r = await genChapter(bk, ch);
+        // لو الأصحاح الواحد خد وقته، نقف هنا بدل ما نسحب التيك كله
+        if (!r.error && Date.now() - started > budgetMs) { made.push(`${bk} ${ch}`); stoppedAt = `${bk} ${ch + 1}`; break; }
         if (r.error) {
           // نقص بيانات في المصدر بس هو اللي بنعديه. أي فشل من الموديل (حصة خلصت، مفيش موديل رد)
           // بيوقف الطابور مكانه — ممنوع نعدّي أصحاح من غير ما نعمله، وإلا الطابور يمشي على الفاضي.
@@ -282,31 +435,44 @@ Deno.serve(async (req) => {
       if (stoppedAt) break;
     }
     const { count: doneAfter } = await sb.from('chapter_explanations').select('*', { count: 'exact', head: true });
-    return json({
-      made: made.length, madeChapters: made, quotaHit, stoppedAt, lastError,
+    return out({
+      made: made.length, madeChapters: made, quotaHit, stoppedAt, lastError, keys: keyStats,
       chaptersDone: doneAfter || 0, total: 1189, startedFrom: doneBefore || 0,
       ms: Date.now() - started,
     });
   }
 
   if (body.probe === 'stats') {
+    if (!admin) return out({ error: 'not_found' }, 404);
     const { count } = await sb.from('chapter_explanations').select('*', { count: 'exact', head: true });
     const { data: rows } = await sb.from('chapter_explanations').select('prompt_tokens, output_tokens');
     let pin = 0, pout = 0;
     for (const r of (rows || []) as { prompt_tokens: number; output_tokens: number }[]) {
       pin += Number(r.prompt_tokens || 0); pout += Number(r.output_tokens || 0);
     }
-    return json({
+    return out({
       chaptersDone: count || 0, total: 1189, promptTokens: pin, outputTokens: pout,
       costUsd: +(pin * 0.30 / 1e6 + pout * 2.50 / 1e6).toFixed(6),
     });
   }
 
-  const book = String(body.book || '').toUpperCase().slice(0, 4);
+  // المسار العام: آية واحدة بس. النص من ملفاتنا، والمرجع من الأرقام.
+  if (!(await rateOk(sb, req, 'verse', 20))) return out({ error: 'rate_limited' }, 429);
+
+  const book = String(body.book || '').toUpperCase();
   const chapter = Number(body.chapter);
   const verse = Number(body.verse);
-  const text = String(body.text || '').trim().slice(0, 800);
-  if (!book || !chapter || !verse || !text) return json({ error: 'book, chapter, verse and text are required' }, 400);
+  if (!CANON.includes(book)) return out({ error: 'bad_ref' }, 400);
+  if (!Number.isInteger(chapter) || chapter < 1) return out({ error: 'bad_ref' }, 400);
+  if (!Number.isInteger(verse) || verse < 1) return out({ error: 'bad_ref' }, 400);
+  const counts = await bookCounts();
+  const totalChapters = counts.get(book) || 0;
+  if (totalChapters && chapter > totalChapters) return out({ error: 'bad_ref' }, 400);
+  const verses = await chapterVerses(book, chapter);
+  if (!verses) return out({ error: 'unavailable' }, 502);
+  if (verse > verses.length) return out({ error: 'bad_ref' }, 400);
+  const text = String(verses[verse - 1] || '').trim().slice(0, 800);
+  if (!text) return out({ error: 'bad_ref' }, 400);
 
   const t0 = Date.now();
   const { data: hit, error: readErr } = await sb
@@ -314,19 +480,20 @@ Deno.serve(async (req) => {
     .select('body, model')
     .eq('book', book).eq('chapter', chapter).eq('verse', verse)
     .maybeSingle();
-  if (hit && hit.body) return json({ body: hit.body, cached: true, model: hit.model, ms: Date.now() - t0 });
-  if (readErr) return json({ error: 'cache_read_failed', detail: String(readErr.message || readErr) }, 500);
+  if (hit && hit.body) return out({ body: hit.body, cached: true, model: hit.model, ms: Date.now() - t0 });
+  if (readErr) return out({ error: 'unavailable' }, 500);
 
-  const ref = String(body.ref || `${book} ${chapter}:${verse}`);
-  const g = await generate(key, models, ref, text);
-  if ('error' in g) return json({ error: g.error, tried: g.tried }, g.error === 'busy' ? 503 : 502);
+  const ref = `${book} ${chapter}:${verse}`;
+  const g = await generateAny(ref, text);
+  // تفاصيل الفشل (الموديلات اللي اتجربت ونص جوجل) بتفضل على السيرفر
+  if ('error' in g) return out({ error: g.error === 'busy' ? 'busy' : 'unavailable' }, g.error === 'busy' ? 503 : 502);
 
   const { error: writeErr } = await sb.from('verse_explanations').upsert(
-    { book, chapter, verse, body: g.body, model: g.model, source: 'gemini' },
+    { book, chapter, verse, body: g.body, model: g.model, source: `gemini:${(g as { tag?: string }).tag || 'k1'}` },
     { onConflict: 'book,chapter,verse' },
   );
-  return json({
+  return out({
     body: g.body, cached: false, model: g.model, usage: g.usage, ms: Date.now() - t0,
-    cacheWrite: writeErr ? String(writeErr.message || writeErr) : 'ok',
+    cacheWrite: writeErr ? 'failed' : 'ok',
   });
 });

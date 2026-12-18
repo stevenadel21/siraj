@@ -9,6 +9,50 @@
 
 const enc = new TextEncoder();
 
+/* ---------- الحدود ----------
+   الـworker بيعمل POSTات من السيرفر لجهاز المستخدم، فممنوع أي حد يحطّ عنوان
+   من عنده ويتخلى السيرفر يبعت له. العنوان لازم يكون من خدمات الإشعارات المعروفة. */
+const APP_ORIGIN = 'https://stevenadel21.github.io';
+const CORS = {
+  'access-control-allow-origin': APP_ORIGIN,
+  'access-control-allow-headers': 'content-type',
+  'access-control-allow-methods': 'POST, OPTIONS',
+  'vary': 'origin',
+};
+const MAX_BODY = 8192;
+const PUSH_HOSTS = [
+  /^fcm\.googleapis\.com$/,
+  /^updates\.push\.services\.mozilla\.com$/,
+  /\.push\.apple\.com$/,
+  /\.notify\.windows\.com$/,
+];
+
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', ...CORS },
+  });
+}
+
+function endpointOk(endpoint) {
+  let u;
+  try { u = new URL(String(endpoint || '')); } catch (e) { return false; }
+  if (u.protocol !== 'https:') return false;
+  const host = u.hostname.toLowerCase();
+  return PUSH_HOSTS.some(re => re.test(host));
+}
+
+function itemOk(it) {
+  if (!it || typeof it !== 'object') return false;
+  if (!Number.isFinite(Date.parse(it.at))) return false;
+  if (String(it.title || '').length > 120) return false;
+  if (String(it.body || '').length > 400) return false;
+  if (it.tag && String(it.tag).length > 40) return false;
+  // اللينك بيفتح جوه التطبيق: مسموح نسبي أو نفس الأصل بس
+  if (it.url && !/^(\.\/|#\/|\/)/.test(String(it.url))) return false;
+  return true;
+}
+
 const b64u = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)))
   .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
@@ -108,20 +152,32 @@ async function sendOne(env, sub, payload) {
 const key = id => `sub:${id}`;
 
 async function handleSubscribe(request, env) {
-  const data = await request.json();
-  if (!data || !data.sub || !data.sub.endpoint || !data.sub.keys) {
-    return new Response(JSON.stringify({ error: 'bad subscription' }), { status: 400 });
+  // الحجم الأول، قبل أي تحليل
+  const declared = Number(request.headers.get('content-length') || 0);
+  if (declared > MAX_BODY) return json({ error: 'too_large' }, 413);
+  let raw = '';
+  try { raw = await request.text(); } catch (e) { return json({ error: 'bad body' }, 400); }
+  if (raw.length > MAX_BODY) return json({ error: 'too_large' }, 413);
+  let data;
+  try { data = JSON.parse(raw); } catch (e) { return json({ error: 'bad json' }, 400); }
+
+  const sub = data && data.sub;
+  if (!sub || !endpointOk(sub.endpoint) || !sub.keys || !sub.keys.p256dh || !sub.keys.auth) {
+    return json({ error: 'bad subscription' }, 400);
   }
-  const id = await sha256(data.sub.endpoint);
-  const items = Array.isArray(data.items) ? data.items.slice(0, 40) : [];
-  await env.SUBS.put(key(id), JSON.stringify({ sub: data.sub, items, updatedAt: Date.now() }));
-  return new Response(JSON.stringify({ ok: true, scheduled: items.length }), { headers: { 'content-type': 'application/json' } });
+  if (String(sub.keys.p256dh).length > 200 || String(sub.keys.auth).length > 100) {
+    return json({ error: 'bad subscription' }, 400);
+  }
+  const id = await sha256(sub.endpoint);
+  const items = (Array.isArray(data.items) ? data.items : []).filter(itemOk).slice(0, 40);
+  await env.SUBS.put(key(id), JSON.stringify({ sub, items, updatedAt: Date.now() }));
+  return json({ ok: true, scheduled: items.length });
 }
 
 async function handleUnsubscribe(request, env) {
-  const data = await request.json().catch(() => ({}));
-  if (data && data.endpoint) await env.SUBS.delete(key(await sha256(data.endpoint)));
-  return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json' } });
+  const data = await request.text().then(t => JSON.parse(t)).catch(() => ({}));
+  if (data && data.endpoint) await env.SUBS.delete(key(await sha256(String(data.endpoint))));
+  return json({ ok: true });
 }
 
 async function sha256(str) {
@@ -172,13 +228,14 @@ async function runDue(env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // الطلب المسبق من المتصفح: من غيره أي POST من التطبيق بيفشل قبل ما يوصل
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (request.method === 'POST' && url.pathname === '/subscribe') return handleSubscribe(request, env);
     if (request.method === 'POST' && url.pathname === '/unsubscribe') return handleUnsubscribe(request, env);
     if (url.pathname === '/health') {
-      return new Response(JSON.stringify({ ok: true, configured: Boolean(env.VAPID_PUBLIC_KEY) }),
-        { headers: { 'content-type': 'application/json' } });
+      return json({ ok: true, configured: Boolean(env.VAPID_PUBLIC_KEY) });
     }
-    return new Response('not found', { status: 404 });
+    return json({ error: 'not found' }, 404);
   },
 
   async scheduled(event, env, ctx) {

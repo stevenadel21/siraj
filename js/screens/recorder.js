@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=361';
-import { ar, esc, duration, withYa } from '../lib/format.js?v=361';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=361';
-import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=361';
-import { publishReflection } from '../lib/reflections.js?v=361';
+import { icon, toast, haptic } from '../lib/ui.js?v=362';
+import { ar, esc, duration, withYa } from '../lib/format.js?v=362';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=362';
+import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=362';
+import { publishReflection } from '../lib/reflections.js?v=362';
 
 export async function renderRecorder(view, bookId, ch, verse = null) {
   const b = bookInfo(bookId);
@@ -219,7 +219,8 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
     const item = await saveReflection(entry);
     haptic(16);
     // بينشر على طول في تأملات الإصحاح، والدفتر بيحتفظ بنسخته
-    const name = anonState ? null : (store.data.name || null);
+    // من غير اسم = بينشر «بدون اسم»؛ وممنوع أي اسم افتراضي يوصل للسيرفر
+    const name = anonState ? null : (String(store.data.name || '').trim() || null);
     const pub = await publishReflection({
       book: bookId, chapter: ch,
       body: text,

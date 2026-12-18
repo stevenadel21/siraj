@@ -1,10 +1,24 @@
-import { icon, toast } from '../lib/ui.js?v=361';
-import { store } from '../lib/state.js?v=361';
-import { ar } from '../lib/format.js?v=361';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=361';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=361';
-import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings, scheduleTest } from '../lib/native.js?v=361';
-import { askNow } from '../lib/notify-ask.js?v=361';
+import { icon, toast } from '../lib/ui.js?v=362';
+import { store } from '../lib/state.js?v=362';
+import { ar, esc } from '../lib/format.js?v=362';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=362';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=362';
+import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings, scheduleTest } from '../lib/native.js?v=362';
+import { askNow } from '../lib/notify-ask.js?v=362';
+
+/* التذكير في المتصفح مش مضمون: بيرتاح على periodicSync اللي مش موجود في كل
+   المتصفحات (ومافيش خالص على iOS)، والنافذة بتخلي الإشعار يتأخر.
+   فبنقول الحقيقة بدل ما نوعد بحاجة مش مضمونة. */
+function remState(inApp) {
+  if (inApp) return { ok: true, text: 'التذكير شغّال' };
+  let periodic = false;
+  try { periodic = 'periodicSync' in ServiceWorkerRegistration.prototype; } catch (e) { periodic = false; }
+  let perm = 'default';
+  try { perm = permission(); } catch (e) {}
+  if (perm !== 'granted') return { ok: false, text: 'التذكير مش شغّال — لازم تسمح بالإشعارات الأول' };
+  if (!periodic) return { ok: false, text: 'المتصفح ده مش بيدعم التذكير في الخلفية — افتح التطبيق وقت وردك' };
+  return { ok: true, text: 'التذكير ممكن يتأخر على متصفحك' };
+}
 
 function parts(v) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
@@ -74,6 +88,10 @@ export async function renderNotify(view) {
       </div>
 
       ${banner}
+
+      <div class="ncard ${remState(inApp).ok ? 'ok' : 'warn'}" id="rem-state" style="margin-top:10px">
+        <b>${icon(remState(inApp).ok ? 'check' : 'bell')} ${esc(remState(inApp).text)}</b>
+      </div>
 
       <div class="switch">
         <span class="lab"><b>آية الصبح</b><span>آية النهار مع مرجعها</span></span>

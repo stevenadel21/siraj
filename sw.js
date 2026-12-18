@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v361';
+const VERSION = 'siraj-v362';
 const SHELL = [
   './',
   'index.html',
@@ -28,6 +28,9 @@ const SHELL = [
   'js/lib/native.js',
   'js/lib/bulk.js',
   'js/lib/offline.js',
+  'js/lib/readings.js',
+  'js/lib/toc.js',
+  'js/lib/partsnav.js',
   'js/screens/home.js',
   'js/screens/bible.js',
   'js/screens/reading.js',
@@ -80,6 +83,37 @@ self.addEventListener('fetch', e => {
   const isDoc = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html');
   const isCode = /\.(js|css|webmanifest)$/.test(url.pathname);
   const isData = url.pathname.includes('/data/');
+  // البيانات والخطوط والصور: من الكاش على طول والتحديث في الخلفية.
+  // الكود والصفحات بيفضلوا «الشبكة الأول» عشان التحديث يوصل.
+  const isStatic = !isDoc && !isCode
+    && (isData || /\.(woff2?|webp|png|jpe?g|svg|json|mp3|m4a)$/.test(url.pathname));
+
+  if (isStatic) {
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      try {
+        const res = await fetch(new Request(req, { cache: 'reload' }));
+        if (res && res.ok) cache.put(req, res.clone());
+        return res;
+      } catch (err) {
+        const fallback = await cache.match('index.html');
+        if (fallback) return fallback;
+        throw err;
+      }
+    })());
+    // التحديث في الخلفية: النسخة اللي في الكاش بتتخدم فورًا، والجديدة بتتحفظ بعدها
+    e.waitUntil((async () => {
+      try {
+        const cache = await caches.open(VERSION);
+        if (!(await cache.match(req, { ignoreSearch: true }))) return;
+        const res = await fetch(new Request(req, { cache: 'reload' }));
+        if (res && res.ok) await cache.put(req, res.clone());
+      } catch (err) {}
+    })());
+    return;
+  }
 
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
@@ -97,7 +131,7 @@ self.addEventListener('fetch', e => {
         throw err;
       }
     }
-    // الملفات الثابتة والنصوص: الشبكة الأول برضه، والكاش لما مفيش نت
+    // أي حاجة تانية (زي ملفات مش معروفة): الشبكة الأول برضه، والكاش لما مفيش نت
     try {
       const res = await fetch(new Request(req, { cache: 'reload' }));
       if (res && res.ok && (isData || /\.(woff2|webp|png|jpg|jpeg|svg|json)$/.test(url.pathname))) {
@@ -120,7 +154,9 @@ self.addEventListener('fetch', e => {
 function idb() {
   return new Promise((resolve) => {
     let req;
-    try { req = indexedDB.open('siraj', 1); } catch (e) { return resolve(null); }
+    // من غير رقم نسخة: لو db.js رفع DB_VER، الفتح برقم قديم كان بيفشل
+    // والتذكيرات بتبطّل من غير ما حد يفهم ليه
+    try { req = indexedDB.open('siraj'); } catch (e) { return resolve(null); }
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => resolve(null);
   });

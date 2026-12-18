@@ -1,3 +1,5 @@
 .secrets/
 .tmp-*
 server/liturgy/source/
+__pycache__/
+*.pyc

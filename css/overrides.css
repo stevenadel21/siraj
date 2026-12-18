@@ -38,9 +38,6 @@
    على قد الشاشة نفسها، مش مربوطة بارتفاع المحتوى ولا بمحاذاة الصورة. */
 html{background:#0B0703}
 body{background-image:none}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(12,8,5,.18),rgba(12,8,5,.42)),
-             url(../assets/scenes/home-bg-clean.webp) top center/cover no-repeat}
 /* الصورة الأصلية فيها كلمة «الصلاة» والشريط والزرارين محروقين جواها، فبتظهر ورا عنوان
    أي شاشة تانية. بنستخدم نسخة مقصوصة من تحت العنوان — نفس الصورة ببيكسل حقيقي */
 .rtop{background:linear-gradient(180deg,rgba(12,8,5,.92),rgba(12,8,5,.55) 72%,rgba(12,8,5,0))!important}
@@ -279,14 +276,16 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 /* ── هيرو واحد لكل الشاشات: نفس الارتفاع، نفس الحواف، نفس التدرّج، نفس مكان العنوان ── */
 #view .hero,#view .ix-hero,#view .ph-hero,#view .lt-hero,#view .nb-top,#view .hour-top,#view .agp-hero,#view .pg-hero{
   position:relative;margin:-10px -20px 0;height:212px;border-radius:0 0 28px 28px;overflow:hidden;
+  /* الصورة بتنتهي بالتدريج في لون الصفحة — مفيش خط فاصل تحت الهيرو */
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
   background-image:
     linear-gradient(180deg,rgba(10,7,4,.10) 0%,rgba(12,8,5,.34) 46%,rgba(18,12,8,.80) 78%,rgba(20,14,9,.97) 100%),
     var(--hero-img,none),
     linear-gradient(180deg,#2E2015 0%,#171009 100%);
   background-position:center,center 20%,center;
   background-size:cover,cover,cover;
-  background-repeat:no-repeat;
-  box-shadow:0 20px 42px -30px rgba(0,0,0,.95)}
+  background-repeat:no-repeat}
 #view .ix-hero{--hero-img:url("../assets/scenes/index-hero-clean.webp")}
 #view .ph-hero{--hero-img:url("../assets/scenes/home-bg-clean.webp")}
 #view .lt-hero{--hero-img:url("../assets/scenes/liturgy/hero.webp")}
@@ -460,21 +459,17 @@ body:has(.ph-hero)::after{display:none}
   filter:blur(.2px)}
 #view .lt-row.lt-off::before{opacity:.35}
 
-/* ══ خلفية كل شاشة: صورتها هي، بس ممتدة على طول السكرول بتغطية واحدة وبلور واحد ══ */
-#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0B0908}
-#bg::before{content:"";position:absolute;inset:-7%;background-image:var(--screen-img,none);
-  background-size:cover;background-position:center 22%;background-repeat:no-repeat;
-  filter:blur(18px) saturate(.92) brightness(.58);transform:scale(1.07)}
-#bg::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(11,9,8,.40) 0%,rgba(11,9,8,.66) 38%,rgba(11,9,8,.84) 72%,rgba(11,9,8,.92) 100%)}
-html[data-screen="home"]{--screen-img:url("../assets/scenes/home-bg-clean.webp")}
-html[data-screen="bible"]{--screen-img:url("../assets/scenes/index-hero-clean.webp")}
-html[data-screen="agpeya"]{--screen-img:url("../assets/scenes/agpeya-hero.webp")}
-html[data-screen="notebook"]{--screen-img:url("../assets/scenes/notebook-hero.webp")}
-html[data-screen="progress"]{--screen-img:url("../assets/scenes/progress-hero.webp")}
-html[data-screen="liturgy"]{--screen-img:url("../assets/scenes/liturgy/hero.webp")}
-html[data-screen="plans"]{--screen-img:url("../assets/scenes/index-hero-clean.webp")}
-html[data-screen="settings"]{--screen-img:url("../assets/scenes/home-bg-clean.webp")}
+/* ══ خلفية الصفحة: لون وتدرّج خفيف بس. الصورة بقت في الهيرو لوحده،
+   فمفيش صورة متبلورة تحت صورة حادة ولا خط فاصل بينهم ══ */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,#0B0908 0%,#120D09 100%)}
+#bg::before,#bg::after{content:none}
+html[data-theme="light"] #bg{background:linear-gradient(180deg,#F6F2E9 0%,#EFE7D6 100%)}
+html[data-theme="light"]{background:#F6F2E9}
+/* النجوم فوق طبقة الخلفية، والمحتوى فوقهم */
+.stars{z-index:1}
+#app{position:relative;z-index:2}
+html[data-theme="light"] .stars{display:none}
 
 /* ══ أيقونة كل صلاة في الأجبية: نفس مقاس ومكان أيقونة السفر في إنجيلي ══ */
 #view .bookitem.agp-row{height:72px;border-radius:24px;padding:0;gap:0;overflow:hidden;
@@ -558,3 +553,64 @@ html[data-screen="settings"]{--screen-img:url("../assets/scenes/home-bg-clean.we
 #view.paged .scripture{orphans:3;widows:3}
 #view .hcard-t,#view .lp-title{break-after:avoid}
 #view .hcard,#view .lp{break-inside:avoid}
+
+/* ══════════════════════════════════════════════════════════════
+   P2-2: سهولة الاستخدام — مقياس الخط، مساحة الدوس، التركيز، والحركة
+   ══════════════════════════════════════════════════════════════ */
+
+/* كل حاجة بتتضغط ليها علامة تركيز واضحة بالكيبورد (كانت ناقصة خالص) */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
+select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--s-gold-bright);outline-offset:2px;border-radius:8px}
+
+/* أصغر خط في التطبيق ١٢px للحاجات اللي بتتقرا فعلًا (أسماء تابات، عدادات، شرايح) */
+.nav a span,.nav a{font-size:12px}
+.tiny,.badge,.switch .lab span,#view .rd-lab span,#view .rd-lab b,
+.est span,.fs-c,.oc-y,.oc-n,.pd-w,.pd-n,.h3-rn i,.cg-rn i,.credit{font-size:12px}
+#view .pnav-chip,#view .rd-chip{font-size:13px}
+
+/* مساحة دوس ٤٤×٤٤ على الأقل */
+.nav a{min-height:44px}
+.rtop .iconbtn,.rtop .fschip,.rtop .btn{min-width:44px;min-height:44px}
+#view .pnav-chip{min-height:40px}
+.bookitem,.ix-row,.lt-row,.ph-row,.agp-row{min-height:56px}
+.switch,.field label{min-height:44px}
+.tgl{min-width:44px;min-height:44px}
+
+/* احترام «قلّل الحركة»: كل الانتقالات والأنيميشن بتتقصر، والنتيجة النهائية بتفضل زي ما هي */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;animation-delay:0ms!important;
+    transition-duration:.001ms!important;transition-delay:0ms!important;
+    scroll-behavior:auto!important}
+  .view{animation:none!important}
+  #splash svg path{animation:none!important;stroke-dashoffset:0!important}
+  #splash{transition:none!important}
+}
+
+/* أجهزة ضعيفة: البلور المتراكم بيتشال وبداله لون أتخن شوية (الشكل واحد) */
+html.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite .nav{background:#120D09}
+html.lite .rtop{background:linear-gradient(180deg,rgba(12,8,5,.97),rgba(12,8,5,.88) 72%,rgba(12,8,5,.55))!important}
+html.lite .pnav,html.lite .hourstrip{background:#0C0805}
+html.lite[data-theme="light"] .nav{background:#F6F2E9}
+html.lite[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,240,.98),rgba(255,250,240,.9) 72%,rgba(255,250,240,.6))!important}
+html.lite[data-theme="light"] .pnav,html.lite[data-theme="light"] .hourstrip{background:#F6F2E9}
+
+/* شريط «مش قادرين نقرا بياناتك»: ثابت تحت، مش بيغطي الشريط، وفيه زرار محاولة تانية */
+.readfail{position:fixed;inset-inline:10px;bottom:calc(var(--nav-h,64px) + 14px + env(safe-area-inset-bottom,0px));
+  z-index:150;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;
+  background:#3A1F16;border:1px solid rgba(226,183,109,.55);color:#F8EEDC;
+  box-shadow:0 18px 40px -20px rgba(0,0,0,.9);font-family:Cairo,Plex,sans-serif;font-size:13px;line-height:1.6}
+.readfail span{flex:1}
+.readfail button{flex:none;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(226,183,109,.6);
+  background:rgba(226,183,109,.16);color:#F3D093;font-family:inherit;font-weight:700;font-size:13px}
+
+/* شرح الذكاء الاصطناعي: العلامة والزرار تحت النص، منفصلين عن كلام الآباء */
+.ex-ai{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(213,182,135,.28)}
+.ex-ai-t{margin:0 0 8px;font-family:Cairo,Plex,sans-serif;font-size:12px;line-height:1.7;color:rgba(241,211,179,.72)}
+.ex-wrong{width:auto!important;min-height:40px}
+/* زرار الإبلاغ على تأمل حد تاني: صغير وهادي، مش بارز زي اللايك */
+.fr-rep{flex:none;margin-inline-start:8px;padding:4px 9px;border-radius:999px;font-family:inherit;font-size:12px;
+  color:rgba(241,211,179,.65);background:transparent;border:1px solid rgba(213,182,135,.24)}
+.fr-rep:active{background:rgba(213,182,135,.14)}

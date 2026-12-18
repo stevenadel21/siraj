@@ -2,10 +2,11 @@
    كل حاجة بتتنفّذ على الجهاز: النص كله موجود في data/bible، والاقتباسات في data/explain.
    العربي بيتطبّع في الاتنين (اللي بيدوّر واللي بيتدوّر فيه) عشان البحث من غير تشكيل يلاقي
    النص المشكّل: بنشيل الحركات والتطويل، ونوحّد الألف والياء والهاء. */
-import { allBooks, getBook, bookInfo } from './bible.js?v=361';
-import { kvGet, kvSet } from './db.js?v=361';
+import { allBooks, getBook, bookInfo } from './bible.js?v=362';
 
-const CORPUS_VERSION = 1;
+import { kvGet, kvSet } from './db.js?v=362';
+
+const CORPUS_VERSION = 2;
 
 /* تطبيع عربي: الحركات والتطويل وأشكال الألف والياء */
 export function norm(s) {
@@ -21,8 +22,11 @@ export function norm(s) {
     .toLowerCase();
 }
 
-let corpus = null;          // [{b, c, v, t, n}]
+let corpus = null;          // [{b, c, v, n}] — النص نفسه بيتجاب وقت العرض
 let corpusBuilding = null;
+// الأسفار اللي فشلت في التنزيل: الفهرس الناقص مايتحفظش على الجهاز،
+// وأول بحث تاني بيحاول ينزّلها تاني بدل ما يفضل ناقص للأبد
+let missingBooks = new Set();
 
 /* بناء فهرس الآيات مرة واحدة، مع تخزينه على الجهاز عشان البحث التاني يبقى فوري */
 export async function buildCorpus(onProgress) {
@@ -38,6 +42,7 @@ export async function buildCorpus(onProgress) {
     } catch (e) {}
     const books = allBooks();
     const rows = [];
+    const failed = new Set();
     // بننزّل الأسفار مع بعض (٦ في المرة) عشان أول بحث ما ياخدش ثواني طويلة
     const PAR = 6;
     let done = 0;
@@ -49,19 +54,22 @@ export async function buildCorpus(onProgress) {
         const id = slice[k].id;
         done += 1;
         if (onProgress) onProgress(done, books.length);
-        if (!book) continue;
+        if (!book) { failed.add(id); continue; }
         for (let ci = 0; ci < book.length; ci++) {
           const verses = book[ci] || [];
           for (let vi = 0; vi < verses.length; vi++) {
             const t = String(verses[vi] || '');
             if (!t) continue;
-            rows.push({ b: id, c: ci + 1, v: vi + 1, t, n: norm(t) });
+            // بنخزّن النص المطبّع بس — النص الأصلي بيتجاب من ملف السفر وقت العرض
+            rows.push({ b: id, c: ci + 1, v: vi + 1, n: norm(t) });
           }
         }
       }
     }
     corpus = rows;
-    try { await kvSet('searchCorpus', { ver: CORPUS_VERSION, rows }); } catch (e) {}
+    missingBooks = failed;
+    // بنحفظ الفهرس بس لو كل الأسفار نزلت — الناقص مايتخزنش
+    if (!failed.size) { try { await kvSet('searchCorpus', { ver: CORPUS_VERSION, rows }); } catch (e) {} }
     return corpus;
   })();
   return corpusBuilding;
@@ -69,11 +77,51 @@ export async function buildCorpus(onProgress) {
 
 export function corpusReady() { return Boolean(corpus); }
 
+/* الأسفار اللي مانزلتش المرة اللي فاتت: بنحاول تاني، وبنضيف اللي نزل */
+async function retryMissing() {
+  if (!corpus || !missingBooks.size) return;
+  const ids = [...missingBooks];
+  missingBooks = new Set();
+  for (const id of ids) {
+    const book = await getBook(id).catch(() => null);
+    if (!book) { missingBooks.add(id); continue; }
+    for (let ci = 0; ci < book.length; ci++) {
+      const verses = book[ci] || [];
+      for (let vi = 0; vi < verses.length; vi++) {
+        const t = String(verses[vi] || '');
+        if (!t) continue;
+        corpus.push({ b: id, c: ci + 1, v: vi + 1, n: norm(t) });
+      }
+    }
+  }
+  if (!missingBooks.size) { try { await kvSet('searchCorpus', { ver: CORPUS_VERSION, rows: corpus }); } catch (e) {} }
+}
+
+/* النص اللي بيتعرض: بيتجاب من ملف السفر وقت العرض بدل ما يتخزن مرتين */
+export async function hydrate(rows) {
+  const byBook = new Map();
+  for (const r of rows) {
+    if (r.t) continue;
+    if (!byBook.has(r.b)) byBook.set(r.b, []);
+    byBook.get(r.b).push(r);
+  }
+  for (const [b, list] of byBook) {
+    const book = await getBook(b).catch(() => null);
+    if (!book) { list.forEach(r => { r.t = ''; }); continue; }
+    for (const r of list) {
+      const verses = book[r.c - 1] || [];
+      r.t = String(verses[r.v - 1] || '');
+    }
+  }
+  return rows;
+}
+
 /* بحث في نص الكتاب: بيرجع آيات، مجمّعة بعدين بالسفر والأصحاح */
 export async function searchBible(q, opts = {}) {
   const needle = norm(q);
   if (needle.length < 2) return { rows: [], total: 0, needle };
   const rows = await buildCorpus(opts.onProgress);
+  if (missingBooks.size) await retryMissing();
   const limit = opts.limit || 300;
   const hits = [];
   for (let i = 0; i < rows.length; i++) {

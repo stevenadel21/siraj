@@ -7,7 +7,13 @@ function getJSON(url) {
   if (mem.has(url)) return mem.get(url);
   const p = fetch(url)
     .then(r => (r && r.ok ? r.json() : null))
-    .catch(() => null);
+    .catch(() => null)
+    .then(v => {
+      // فشل الشبكة مايتخزنش: كان الفشل بيفضل في الكاش طول الجلسة،
+      // فأول ما النت يرجع الصفحة تفضل فاضية
+      if (!v) mem.delete(url);
+      return v;
+    });
   mem.set(url, p);
   return p;
 }

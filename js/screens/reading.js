@@ -1,14 +1,14 @@
-import { dailyLine } from '../lib/voice.js?v=361';
-import { icon, toast, haptic } from '../lib/ui.js?v=361';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=361';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=361';
-import { lukaFor } from '../lib/luka.js?v=361';
-import { fathersFor, feedFor, myLikes, setLike } from '../lib/reflections.js?v=361';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS } from '../lib/state.js?v=361';
-import { shareVerseCard } from '../lib/card.js?v=361';
-import { warmChapter, verbatimFor } from '../lib/explain.js?v=361';
-import { takeFindTarget } from '../lib/search.js?v=361';
-import { mountPartsNav } from '../lib/partsnav.js?v=361';
+import { dailyLine } from '../lib/voice.js?v=362';
+import { icon, toast, haptic } from '../lib/ui.js?v=362';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=362';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=362';
+import { lukaFor } from '../lib/luka.js?v=362';
+import { fathersFor, feedFor, myLikes, setLike, ourAudio, reportReflection } from '../lib/reflections.js?v=362';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS, hideRemoteReflection } from '../lib/state.js?v=362';
+import { shareVerseCard } from '../lib/card.js?v=362';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=362';
+import { takeFindTarget } from '../lib/search.js?v=362';
+import { mountPartsNav } from '../lib/partsnav.js?v=362';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -544,10 +544,12 @@ export async function renderReading(view, bookId, ch) {
           const listEl = pscroll.querySelector('#feed-list');
           if (!listEl) return;
           listEl.innerHTML = list.map(r => {
-            const voice = !!r.audio_url;
+            // الصوت بيتشغّل بس لو من مخزننا إحنا
+            const audio = ourAudio(r.audio_url);
+            const voice = !!audio;
             const textPart = esc(String(r.body || '').slice(0, 220));
             const play = voice
-              ? `<button class="fr-play" type="button" data-audio="${esc(r.audio_url)}" aria-label="اسمع التأمل"><span class="fr-play-i">${icon('play')}</span><span class="fr-play-l">${textPart || 'تسجيل صوتي'}</span></button>`
+              ? `<button class="fr-play" type="button" data-audio="${esc(audio)}" aria-label="اسمع التأمل"><span class="fr-play-i">${icon('play')}</span><span class="fr-play-l">${textPart || 'تسجيل صوتي'}</span></button>`
               : textPart;
             const liked = mine.has(r.id);
             return `<div class="fr-item">
@@ -557,6 +559,7 @@ export async function renderReading(view, bookId, ch) {
                 <button class="fr-like${liked ? ' on' : ''}" type="button" data-id="${esc(r.id)}" aria-label="لايك">
                   <span class="fr-heart">♥</span><span class="fr-n">${ar(Number(r.like_count) || 0)}</span>
                 </button>
+                <button class="fr-rep" type="button" data-rep="${esc(r.id)}" aria-label="إبلاغ عن التأمل">إبلاغ</button>
               </div>
             </div>`;
           }).join('');
@@ -581,6 +584,38 @@ export async function renderReading(view, bookId, ch) {
               b.querySelector('.fr-play-i').innerHTML = icon('pause');
               el.play().catch(() => { toast('التسجيل مش راضي يفتح'); b.querySelector('.fr-play-i').innerHTML = icon('play'); });
               audioNow = { el, btn: b, dataset: { src } };
+            };
+          });
+          // الإبلاغ: سببه بيتسجل على السيرفر، والتأمل بيتخفي عند الجهاز ده على طول
+          listEl.querySelectorAll('.fr-rep').forEach(btn => {
+            btn.onclick = () => {
+              const id = btn.dataset.rep;
+              if (!id) return;
+              const sheet = document.createElement('div');
+              sheet.className = 'cfx';
+              sheet.innerHTML = `<div class="cfx-box">
+                  <b>إبلاغ عن التأمل</b>
+                  <p>اختار السبب — التأمل هيختفي من عندك على طول.</p>
+                  <button class="btn btn-ghost btn-sm" data-why="مسيء">مسيء</button>
+                  <button class="btn btn-ghost btn-sm" data-why="إعلان أو سبام" style="margin-top:8px">إعلان أو سبام</button>
+                  <button class="btn btn-ghost btn-sm" data-why="غير مناسب" style="margin-top:8px">غير مناسب</button>
+                  <button class="btn btn-ghost btn-sm" id="rep-no" style="margin-top:8px">إلغاء</button>
+                </div>`;
+              document.body.appendChild(sheet);
+              const close = () => sheet.remove();
+              sheet.querySelector('#rep-no').onclick = close;
+              sheet.onclick = e => { if (e.target === sheet) close(); };
+              sheet.querySelectorAll('[data-why]').forEach(b => {
+                b.onclick = async () => {
+                  const why = b.dataset.why;
+                  close();
+                  hideRemoteReflection(id);
+                  const item = btn.closest('.fr-item');
+                  if (item) item.remove();
+                  toast('اتبلّغ عنه، شكرًا');
+                  await reportReflection(id, why).catch(() => false);
+                };
+              });
             };
           });
           listEl.querySelectorAll('.fr-like').forEach(btn => {
@@ -879,7 +914,11 @@ export async function renderReading(view, bookId, ch) {
     }
   };
 
+  // الشاشة تفضل صاحية وهو بيقرا (من غير ما يلمسها كل شوية) — لو المتصفح بيدعمها
+  const wake = mountWakeLock();
+
   window.__screenCleanup = () => {
+    try { wake.release(); } catch (e) {}
     window.removeEventListener('resize', fitBookChip);
     document.querySelectorAll('.chfloat').forEach(x => x.remove());
     document.body.classList.remove('paged');
@@ -919,4 +958,33 @@ export async function renderReading(view, bookId, ch) {
   fitBookChip();
   window.addEventListener('resize', fitBookChip);
   restorePos();
+}
+
+/* Wake Lock: بنطلبها على شاشة القراية وبنسيبها أول ما يسيبها.
+   لو المتصفح مش بيدعمها أو رفض، بنكمل عادي من غير أي كلام. */
+function mountWakeLock() {
+  let lock = null;
+  let wanted = true;
+  const ask = async () => {
+    if (!wanted || document.visibilityState !== 'visible') return;
+    try {
+      if (!navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') return;
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', () => { lock = null; });
+    } catch (e) { lock = null; }
+  };
+  const onVis = () => {
+    // المتصفح بيسيب القفل لما الصفحة تتخفي، فبنطلبه تاني لما ترجع
+    if (document.visibilityState === 'visible') ask();
+  };
+  try { document.addEventListener('visibilitychange', onVis); } catch (e) {}
+  ask();
+  return {
+    release() {
+      wanted = false;
+      try { document.removeEventListener('visibilitychange', onVis); } catch (e) {}
+      try { if (lock) lock.release(); } catch (e) {}
+      lock = null;
+    },
+  };
 }

@@ -1,11 +1,11 @@
-import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=361';
-import { esc, ar } from '../lib/format.js?v=361';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=361';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=361';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=361';
-import { isMemoryOnly } from '../lib/db.js?v=361';
-import { startTour } from '../lib/tour.js?v=361';
-import { pushName } from '../lib/stats.js?v=361';
+import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=362';
+import { esc, ar } from '../lib/format.js?v=362';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=362';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=362';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=362';
+import { isMemoryOnly, writeHealth } from '../lib/db.js?v=362';
+import { startTour } from '../lib/tour.js?v=362';
+import { pushName } from '../lib/stats.js?v=362';
 
 /* رقم البناء من نفس الرقم اللي في وسوم السكربت — عشان يبان على الشاشة أي نسخة شغالة */
 const BUILD = (() => {
@@ -28,7 +28,7 @@ export async function renderSettings(view) {
 
     <div class="field">
       <label>اسمك</label>
-      <input id="name" value="${esc(d.name)}" maxlength="24" placeholder="اسمك">
+      <input id="name" value="${esc(d.name)}" maxlength="24" placeholder="صديقي">
     </div>
 
     <div class="field">
@@ -66,6 +66,25 @@ export async function renderSettings(view) {
       <button class="tgl ${d.anon ? 'on' : ''}" id="anon" role="switch" aria-checked="${d.anon}"></button>
     </div>
 
+    <div class="field" style="margin-top:18px">
+      <label>إحصاءات مجهولة</label>
+      <p class="tiny muted" style="margin:6px 0 0;line-height:1.7">
+        بنعدّ فتحات التطبيق عشان نعرف بنستخدمه ولا لأ. مفيش حساب ومفيش رقم تليفون:
+        اللي بيتبعت مفتاح عشوائي على الجهاز، نوع الجهاز، ونسخة التطبيق — والبلد بيتحدد من الطلب نفسه.
+        واسمك مش بيتبعت إلا لو فعّلت الخيار التاني بنفسك.
+      </p>
+    </div>
+
+    <div class="switch">
+      <span class="lab"><b>عدّ الفتحات (مجهول)</b><span>مقفول = مفيش أي حاجة بتتبعت خالص</span></span>
+      <button class="tgl ${d.statsOpen !== false ? 'on' : ''}" id="stats-open" role="switch" aria-checked="${d.statsOpen !== false}"></button>
+    </div>
+
+    <div class="switch">
+      <span class="lab"><b>ابعت اسمي مع الإحصاءات</b><span>الاسم اللي كتبته، عشان أعرف مين بيستخدم التطبيق</span></span>
+      <button class="tgl ${d.statsName === true ? 'on' : ''}" id="stats-name" role="switch" aria-checked="${d.statsName === true}"></button>
+    </div>
+
     <a class="switch" href="#/backup" style="margin-top:4px">
       <span class="lab"><b>النسخة الاحتياطية</b><span>صدّر تقدمك في ملف، واستورده على أي تليفون</span></span>
       <span style="color:var(--dim)">${icon('chevronLeft')}</span>
@@ -87,9 +106,9 @@ export async function renderSettings(view) {
       <span style="color:var(--dim)">${icon('chevronLeft')}</span>
     </a>
 
-    ${isMemoryOnly() ? `<div class="ncard warn" id="storage-warn" style="margin-top:14px">
+    ${(isMemoryOnly() || writeHealth().failed) ? `<div class="ncard warn" id="storage-warn" style="margin-top:14px">
       <b>${icon('trash')} التخزين على الجهاز مش شغال</b>
-      <p>المتصفح رافض يخزّن، فتقدمك وتأملاتك بيفضلوا في الذاكرة بس — لو قفلت الصفحة بيروحوا. جرّب تفتح التطبيق في نافذة عادية (مش تصفح متخفي)، أو صدّر نسخة من تحت.</p>
+      <p>${writeHealth().quota ? 'مساحة الجهاز خلصت، فآخر حاجات كتبتها اتحفظت مؤقتًا بس. امسح حاجات مش محتاجها أو صدّر نسخة من تحت.' : 'المتصفح رافض يخزّن، فتقدمك وتأملاتك بيفضلوا في الذاكرة بس — لو قفلت الصفحة بيروحوا. جرّب تفتح التطبيق في نافذة عادية (مش تصفح متخفي)، أو صدّر نسخة من تحت.'}</p>
     </div>` : ''}
 
     <div class="switch" id="offline-row" style="margin-top:4px;display:none">
@@ -115,7 +134,9 @@ export async function renderSettings(view) {
   let nameTimer = null;
   const saveName = (raw, announce) => {
     const v = String(raw || '').trim();
-    store.data.name = v || 'صديقي';
+    // «صديقي» للنص اللي بيتعرض بس — مش بيتحفظ على إنه اسمه.
+    // الحقل الفاضي معناه إنه مش عايز اسم، وبيتحفظ فاضي فعلًا.
+    store.data.name = v;
     /* الاسم اللي بيكتبه هنا كان بيتحفظ من غير ما يتعلّم إنه كتبه،
        فالعدّاد ما كانش بيبعته. دلوقتي بيتعلّم وبينزل على طول. */
     if (v) store.data.nameSet = true;
@@ -167,6 +188,23 @@ export async function renderSettings(view) {
     anon.classList.toggle('on', store.data.anon);
     anon.setAttribute('aria-checked', String(store.data.anon));
   };
+  const statsOpen = view.querySelector('#stats-open');
+  statsOpen.onclick = () => {
+    store.data.statsOpen = !(store.data.statsOpen !== false);
+    persist();
+    statsOpen.classList.toggle('on', store.data.statsOpen !== false);
+    statsOpen.setAttribute('aria-checked', String(store.data.statsOpen !== false));
+    toast(store.data.statsOpen !== false ? 'بنعدّ الفتحات من غير اسم' : 'مفيش إحصاءات بتتبعت خلاص');
+  };
+  const statsName = view.querySelector('#stats-name');
+  statsName.onclick = () => {
+    store.data.statsName = store.data.statsName !== true;
+    persist();
+    statsName.classList.toggle('on', store.data.statsName === true);
+    statsName.setAttribute('aria-checked', String(store.data.statsName === true));
+    toast(store.data.statsName === true ? 'الاسم هيتبعت مع الإحصاءات' : 'الاسم مش هيتبعت');
+  };
+
   view.querySelectorAll('[data-font]').forEach(btn => {
     btn.onclick = () => {
       store.data.font = btn.dataset.font;

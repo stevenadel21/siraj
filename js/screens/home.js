@@ -1,10 +1,10 @@
-import { watchHour } from '../lib/clock.js?v=361';
-import { maybeStartTour } from '../lib/tour.js?v=361';
-import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs } from '../lib/state.js?v=361';
-import { icon, toast, haptic } from '../lib/ui.js?v=361';
-import { ar, esc, dayKey } from '../lib/format.js?v=361';
-import { verseOfDay, storedVerse } from '../lib/verse.js?v=361';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=361';
+import { watchHour } from '../lib/clock.js?v=362';
+import { maybeStartTour } from '../lib/tour.js?v=362';
+import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs, needsNameConfirm, confirmName } from '../lib/state.js?v=362';
+import { icon, toast, haptic } from '../lib/ui.js?v=362';
+import { ar, esc, dayKey } from '../lib/format.js?v=362';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=362';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=362';
 
 /* الرئيسية = شاشة «الصلاة» اللي المستخدم بعتها بالظبط.
    مفيش حاجة زيادة عليها: صورة فوق، شريط الآية، «صلاتك دلوقتي»، سطر الصلاة،
@@ -250,6 +250,9 @@ export async function renderHome(view) {
           };
           wrap.querySelector('#ob-name-go').onclick = go;
           wrap.querySelector('#ob-skip').onclick = () => {
+            // «دخول من غير اسم» معناه من غير اسم فعلًا — كان بيسيب اسم المطوّر
+            store.data.name = '';
+            store.data.nameConfirmed = true;
             store.data.nameSet = true;
             store.data.onboarded = true;
             delete store.data.onboardStep;
@@ -309,6 +312,9 @@ export async function renderHome(view) {
     ask();
   }
 
+  // اسم المطوّر اللي كان بيتكتب افتراضيًا: بنسأله مرة واحدة بس، وبنحترم جوابه
+  if (needsNameConfirm()) askNameOnce(view);
+
   // كارت الصلاة بيتحرك مع الساعة من غير ما الصفحة تتعاد
   if (view.querySelector('#pray-name')) window.__screenCleanup = watchHour(now => {
     const b = view.querySelector('#pray-name');
@@ -318,4 +324,28 @@ export async function renderHome(view) {
     const a = view.querySelector('.ph-pray');
     if (a) a.setAttribute('href', '#/agpeya/' + now.id);
   });
+}
+
+/* «اسمك ستيفن؟» — سؤال مرة واحدة بس للي كان اسمه متسجّل بالافتراضي القديم.
+   أيوه = يفضل زي ما هو، غيّر الاسم = يفتح الإعدادات، من غير اسم = يتشال خالص. */
+function askNameOnce(view) {
+  document.querySelectorAll('.ob-wrap.nc').forEach(x => x.remove());
+  const wrap = document.createElement('div');
+  wrap.className = 'ob-wrap nc';
+  wrap.innerHTML = `<div class="ob-card ob-name">
+    <b class="ob-q">اسمك ستيفن؟</b>
+    <span class="ob-qs">بنناديك بيه في التطبيق، وبيظهر لو نشرت تأمل. لو مش اسمك، غيّره.</span>
+    <button class="btn btn-gold" id="nc-yes">أيوه</button>
+    <button class="btn btn-ghost" id="nc-change">غيّر الاسم</button>
+    <button class="btn btn-ghost" id="nc-none">من غير اسم</button>
+  </div>`;
+  document.body.appendChild(wrap);
+  const close = () => { wrap.remove(); try { document.body.classList.remove('no-nav'); } catch (e) {} };
+  wrap.querySelector('#nc-yes').onclick = () => { confirmName('yes'); close(); renderHome(view); };
+  wrap.querySelector('#nc-none').onclick = () => { confirmName('none'); close(); renderHome(view); };
+  wrap.querySelector('#nc-change').onclick = () => {
+    confirmName('change');
+    close();
+    location.hash = '#/settings';
+  };
 }

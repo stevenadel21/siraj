@@ -1,8 +1,8 @@
 /* شاشة البحث: الكتاب المقدس، أقوال الآباء، وقايمة الآباء. */
-import { icon } from '../lib/ui.js?v=361';
-import { esc, ar } from '../lib/format.js?v=361';
-import { bookInfo } from '../lib/bible.js?v=361';
-import { searchBible, searchFathers, fatherIndex, goToVerse } from '../lib/search.js?v=361';
+import { icon } from '../lib/ui.js?v=362';
+import { esc, ar } from '../lib/format.js?v=362';
+import { bookInfo } from '../lib/bible.js?v=362';
+import { searchBible, searchFathers, fatherIndex, goToVerse, hydrate } from '../lib/search.js?v=362';
 
 const mark = (text, q) => {
   // بنعلّم الكلمة اللي دوّر عليها في النص المعروض
@@ -100,6 +100,8 @@ export async function renderSearch(view, rawQuery) {
         out.innerHTML = `<p class="small muted center">مفيش نتيجة لـ «${esc(query)}».</p>`;
         return;
       }
+      // نص الآيات بيتجاب من ملفات الأسفار وقت العرض — الفهرس مش بيخزنه
+      await hydrate(res.rows);
       // تجميع بالسفر والأصحاح
       const groups = new Map();
       for (const r of res.rows) {
@@ -157,7 +159,7 @@ export async function renderSearch(view, rawQuery) {
 
 /* شاشة أب واحد: الأصحاحات اللي فيها كلامه */
 export async function renderFather(view, name) {
-  const { chaptersForFather } = await import('../lib/search.js?v=361');
+  const { chaptersForFather } = await import('../lib/search.js?v=362');
   const rows = await chaptersForFather(name);
   const byBook = new Map();
   for (const r of rows) {

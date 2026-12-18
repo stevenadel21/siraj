@@ -1,6 +1,7 @@
-import { kvGet, kvSet, put, del, all, clearAll } from './db.js?v=361';
-import { dayKey, daysAgoKey } from './format.js?v=361';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=361';
+import { kvGet, kvGetStrict, kvSet, put, del, all, clearAll, writeHealth } from './db.js?v=362';
+import { dayKey, daysAgoKey } from './format.js?v=362';
+import { toast } from './ui.js?v=362';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=362';
 
 export const FS = [0.86, 0.94, 1, 1.18, 1.4];
 
@@ -31,8 +32,11 @@ export const FONTS = [
 ];
 
 const DEFAULTS = {
-  name: 'ستيفن',
+  // مفيش اسم افتراضي: اللي يدخل من غير اسم يفضل من غير اسم،
+  // ومينفعش اسم المطوّر يتكتب على إنه اسم المستخدم ولا يتنشر في التأملات.
+  name: '',
   nameSet: false,
+  nameConfirmed: false,
   theme: 'dark',
   fs: 2,
   font: 'naskh',
@@ -51,30 +55,79 @@ const DEFAULTS = {
   },
   notifyLog: {},
   hiddenRefs: [],
+  // الإحصاءات: عدّ الفتحات مجهول (افتراضيًا شغال)، وبعت الاسم (افتراضيًا مقفول)
+  statsOpen: true,
+  statsName: false,
   read: {},
   completed: {},
   startedAt: new Date().toISOString(),
 };
 
-export const store = { data: structuredClone(DEFAULTS), saves: [], reflections: [], ready: false };
+export const store = { data: structuredClone(DEFAULTS), saves: [], reflections: [], ready: false, readFailed: false };
 
 let saveTimer = null;
+let quotaTold = false;
+
+function writeApp() {
+  return kvSet('app', store.data).then(ok => {
+    if (!ok) {
+      const h = writeHealth();
+      if (h.quota && !quotaTold) {
+        quotaTold = true;
+        try { toast('المساحة على الجهاز خلصت — اتحفظ مؤقتًا بس.'); } catch (e) {}
+      }
+    }
+    return ok;
+  }).catch(() => false);
+}
+
 export function persist() {
   // ممنوع نحفظ قبل ما الحالة المحفوظة تتحمّل — أي حفظ بدري بيكتب الافتراضيات
   // فوق اللي متخزّن، وده اللي كان بيرجّع شاشة الاسم وبيضيّع التقدم مع كل فتحة
-  if (!store.ready) return;
+  if (!store.ready || store.readFailed) return;
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => { kvSet('app', store.data); }, 60);
+  saveTimer = setTimeout(async () => {
+    const ok = await writeApp();
+    // محاولة تانية بعد ٣ ثواني: التخزين بيرفض أحيانًا وهو مشغول ويرضى بعد لحظة
+    if (!ok && !store.readFailed) setTimeout(() => { writeApp(); }, 3000);
+  }, 60);
+}
+
+/* حفظ فوري — بيتنادى لما الصفحة تتقفل أو تتخفي، عشان اللي كتبه ما يضيعش */
+export function flushNow() {
+  if (!store.ready || store.readFailed) return Promise.resolve(false);
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  return writeApp();
 }
 
 export async function initStore() {
   // سقف زمني على التحميل كله: لو التخزين علّق، بنكمل بالافتراضيات والتطبيق بيفتح
   await Promise.race([loadMeta().catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
-  const saved = await kvGet('app');
+  // قراءة صارمة: مهلة قصيرة أو خطأ مش معناه «مفيش بيانات».
+  // بنحاول تاني بمهلة أطول، ولو فشلنا برضه بنقفل الكتابة خالص بدل ما نكتب
+  // الافتراضيات فوق تقدمه.
+  let read = await kvGetStrict('app');
+  for (let i = 0; i < 3 && !read.ok; i++) {
+    await new Promise(r => setTimeout(r, 350 * (i + 1)));
+    read = await kvGetStrict('app', 8000);
+  }
+  if (!read.ok) {
+    store.readFailed = true;
+    store.ready = false;
+    return false;
+  }
+  const saved = read.value;
   if (saved && typeof saved === 'object') {
     store.data = Object.assign(structuredClone(DEFAULTS), saved);
     store.data.pos = Object.assign(structuredClone(DEFAULTS.pos), saved.pos || {});
     store.data.plan = Object.assign(structuredClone(DEFAULTS.plan), saved.plan || {});
+    // الإشعارات كانت بتتبني بمزج سطحي: أي مفتاح جديد يضيع من محفوظ قديم.
+    // بنمزج كل فرع لوحده عشان الافتراضيات تفضل موجودة.
+    store.data.notify = Object.assign(structuredClone(DEFAULTS.notify), saved.notify || {});
+    for (const k of ['verse', 'prayer', 'read']) {
+      store.data.notify[k] = Object.assign({}, DEFAULTS.notify[k], (saved.notify && saved.notify[k]) || {});
+    }
     if (!Array.isArray(store.data.plan.week)) store.data.plan.week = [0, 1, 2, 3, 4, 5, 6];
     // هجرة مرة واحدة: الإعدادات كانت بتحفظ الاسم من غير ما تعلّم إنه هو اللي كتبه،
     // فأي اسم متسجل ومش الافتراضي يبقى هو كتبه فعلاً.
@@ -92,7 +145,21 @@ export async function initStore() {
   store.saves = sorted(await all('saves').catch(() => []));
   store.reflections = sorted(await all('reflections').catch(() => []));
   store.ready = true;
+  store.readFailed = false;
   try { applyPrefs(); } catch (e) {}
+  return true;
+}
+
+/* اسم المطوّر اللي اتكتب غلط على إنه اسم المستخدم: بنسأله مرة واحدة بس */
+export function needsNameConfirm() {
+  return store.data.name === 'ستيفن' && !store.data.nameConfirmed;
+}
+export function confirmName(choice) {
+  // choice: 'yes' | 'change' | 'none'
+  if (choice === 'none') store.data.name = '';
+  store.data.nameConfirmed = true;
+  if (choice === 'yes') store.data.nameSet = true;
+  persist();
 }
 
 export function applyPrefs() {
@@ -102,7 +169,8 @@ export function applyPrefs() {
   root.dataset.font = FONTS.some(f => f.id === d.font) ? d.font : 'naskh';
   root.style.setProperty('--fs', String(FS[d.fs] ?? 1));
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', d.theme === 'light' ? '#F6F2E9' : '#070A12');
+  // نفس اللون اللي في index.html والمانيفست — الشريط مايتغيّرش بعد التحميل
+  if (meta) meta.setAttribute('content', d.theme === 'light' ? '#F6F2E9' : '#0B0908');
   // جوه تطبيق أندرويد: بنقول للقشرة الثيم عشان ألوان شريط الحالة والأيقونات
   try {
     const N = window.SirajNative;
@@ -190,7 +258,8 @@ export function isRead(book, ch) {
 export function markRead(book, ch, opts = {}) {
   const key = `${book}.${ch}`;
   const fresh = !store.data.read[key];
-  store.data.read[key] = new Date().toISOString();
+  // تاريخ أول قراية بس هو اللي بيتسجل — إعادة التعليم مابتغيّرش التاريخ الأصلي
+  store.data.read[key] = store.data.read[key] || new Date().toISOString();
   const t = testamentOf(book) === 2 ? 'nt' : 'ot';
   // backfill = بيتحفظ في التقدم بس مش بيتحسب على قراية النهاردة
   if (!opts.backfill) {
@@ -301,10 +370,13 @@ export function advancePlan(t) {
   if (!b) return null;
   if (p.ch < b.chapters) { p.ch += 1; persist(); return { book: p.book, ch: p.ch }; }
   const nb = nextBookId(p.book, t);
-  store.data.completed[p.book] = new Date().toISOString();
-  if (nb) { p.book = nb; p.ch = 1; persist(); return { book: nb, ch: 1, finishedBook: p.book }; }
+  // السفر اللي خلص بيتاخد قبل ما المؤشر يتحرك — كان بيرجع السفر الجديد
+  // فالرسالة كانت بتقول «خلصت X — كمّلنا بـX»
+  const finished = p.book;
+  store.data.completed[finished] = new Date().toISOString();
+  if (nb) { p.book = nb; p.ch = 1; persist(); return { book: nb, ch: 1, finishedBook: finished }; }
   persist();
-  return { finishedBook: p.book, finishedTestament: true };
+  return { finishedBook: finished, finishedTestament: true };
 }
 export function setPlanBook(t, bookId) {
   setPlanPos(t, bookId, 1);

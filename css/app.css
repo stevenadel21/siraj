@@ -1812,7 +1812,7 @@ html[data-font="naskh"]{--read-lh:1.75}
 /* ============================================================
    الرئيسية — شاشة «الصلاة» (تصميم المستخدم، مقاس ٨٧٨ → ٣٩٠)
    ============================================================ */
-.view:has(.ph-hero){padding:0 0 calc(60px + 16px + var(--sab));background:url(../assets/scenes/home-bg.webp) top center/cover no-repeat;
+.view:has(.ph-hero){padding:0 0 calc(60px + 16px + var(--sab));background:none;
   display:flex;flex-direction:column;min-height:100dvh}
 /* «كمّل من حيث وقفت» يقعد فوق الشريط بالظبط زي تصميمه، مهما كان طول الشاشة */
 .view:has(.ph-hero) .ph-cont{margin-top:auto;margin-bottom:10px}

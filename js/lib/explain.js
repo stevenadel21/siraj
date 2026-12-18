@@ -61,21 +61,10 @@ export async function liveExplain(bookId, ch, v, verseText, ref) {
 const warmed = new Set();
 
 export function warmChapter(bookId, ch) {
-  const book = String(bookId || '').toUpperCase();
-  const chapter = Number(ch);
-  if (!LIVE.url || !book || !chapter) return;
-  const tag = `${book}:${chapter}`;
-  if (warmed.has(tag)) return;
-  warmed.add(tag);
-  try {
-    const body = JSON.stringify({ warm: { book, chapter, budgetMs: 60000 } });
-    fetch(LIVE.url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', apikey: LIVE.key },
-      body,
-      keepalive: true,
-    }).catch(() => {});
-  } catch (e) { /* التسخين مش حرج */ }
+  // اتقفل ١٨ ديسمبر ٢٠٢٦: مسار warm بقى مقفول بمفتاح إداري على السيرفر،
+  // لأن أي حد كان يقدر يشغّله ويحرق حصة الموديل. الدالة بتفضل موجودة
+  // عشان الشاشات اللي بتنادي عليها ماتتغيّرش، ومابتكتبش حاجة.
+  return;
 }
 
 /* عنوان قاعدة البيانات نفسه، مشروع سيراج */
@@ -102,6 +91,34 @@ export async function chapterExplainFor(bookId, ch) {
   } catch (e) {
     chapterCache.set(tag, '');
     return '';
+  }
+}
+
+/* «الشرح فيه غلط»: بيسجل ملاحظة على الشرح اللي كتبه الموديل.
+   القراءة مقفولة على الجميع — الكتابة بس. */
+export async function sendExplainFeedback({ book, chapter, verse, kind }) {
+  const dev = (() => {
+    try {
+      let id = localStorage.getItem('siraj-device');
+      if (!id) { id = 'd-' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('siraj-device', id); }
+      return id;
+    } catch (e) { return 'd-anon'; }
+  })();
+  try {
+    const res = await fetch(`${SB}/rest/v1/explain_feedback`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', apikey: LIVE.key, Authorization: 'Bearer ' + LIVE.key, Prefer: 'return=minimal' },
+      body: JSON.stringify([{
+        book: String(book || '').toUpperCase().slice(0, 4),
+        chapter: Number(chapter) || 0,
+        verse: Number(verse) || 0,
+        kind: String(kind || 'verse').slice(0, 12),
+        device: dev,
+      }]),
+    });
+    return res.ok || res.status === 201;
+  } catch (e) {
+    return false;
   }
 }
 

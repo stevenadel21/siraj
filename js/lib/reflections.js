@@ -8,7 +8,9 @@ const SB = 'https://eszjrjtitrmkbjjkdntg.supabase.co';
 const KEY = 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9';
 const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 
-import { store } from './state.js?v=353';
+// نفس رقم نسخة باقي الملفات: أي رقم مختلف = نسخة تانية من الوحدة،
+// وstore بتاعها فاضي فالتأملات المخفية كانت بترجع تاني
+import { store } from './state.js?v=362';
 
 const jsonH = { ...H, 'Content-Type': 'application/json' };
 const devH = () => ({ 'x-device-id': deviceId() });
@@ -169,6 +171,31 @@ export async function setLike(reflectionId, on) {
     if (!res.ok) return false;
     const now = await likedNow(id);
     return now === null ? true : !now;
+  } catch (e) {
+    return false;
+  }
+}
+
+/* ---------- الأمان: صوتنا إحنا بس، والإبلاغ عن تأمل ---------- */
+// رابط الصوت لازم يكون من مخزن المشروع نفسه. أي رابط بره بيتعامل معاملة تأمل مكتوب،
+// عشان صف واحد في الجدول ما يخلّيش كل الأجهزة تنزّل من عنوان حد تاني.
+const AUDIO_PREFIX = `${SB}/storage/v1/object/public/reflections-audio/`;
+
+export function ourAudio(url) {
+  const u = String(url || '');
+  return u.startsWith(AUDIO_PREFIX) ? u : null;
+}
+
+/* إبلاغ عن تأمل: بيتسجل في reflection_reports، والقراءة مقفولة على الجميع */
+export async function reportReflection(id, reason) {
+  if (!id || !reason) return false;
+  try {
+    const res = await fetch(`${SB}/rest/v1/reflection_reports`, {
+      method: 'POST',
+      headers: { ...jsonH, ...devH(), Prefer: 'return=minimal' },
+      body: JSON.stringify([{ reflection_id: String(id), reason: String(reason).slice(0, 40), device: deviceId() }]),
+    });
+    return res.ok || res.status === 201;
   } catch (e) {
     return false;
   }

@@ -10,10 +10,33 @@ let useMemory = false;
 const OPEN_MS = 2500;
 const OP_MS = 2000;
 
+// صحة الكتابة: أول ما كتابة تفشل (مساحة خلصت أو التخزين اتقفل) بنعلّم هنا،
+// والواجهة بتقرا العلامة دي عشان تقول للمستخدم بصراحة إن اللي كتبه مش على الجهاز.
+let writeFailed = false;
+let writeQuota = false;
+
+function noteWriteError(e) {
+  writeFailed = true;
+  const name = String((e && (e.name || e.message)) || '');
+  if (/quota/i.test(name)) writeQuota = true;
+}
+
 function withTimeout(p, ms, fb) {
   return Promise.race([
     p.catch(() => fb),
     new Promise(r => setTimeout(() => r(fb), ms)),
+  ]);
+}
+
+// نسخة بترفض عند المهلة بدل ما ترجع قيمة صامتة — عشان الكتابة الفاشلة توصل للـcatch
+function withDeadline(p, ms) {
+  return Promise.race([
+    p,
+    new Promise((_, rej) => setTimeout(() => {
+      const err = new Error('storage-timeout');
+      err.name = 'TimeoutError';
+      rej(err);
+    }, ms)),
   ]);
 }
 
@@ -57,18 +80,39 @@ export async function kvGet(key, fallback = null) {
   } catch (e) { return fallback; }
 }
 
+/* قراءة صارمة: بتفرّق بين «مفيش حاجة متخزنة» و«مش قادرين نقرا».
+   لو رجعت ok=false يبقى معندناش حق نكتب الافتراضيات فوق أي حاجة. */
+export async function kvGetStrict(key, ms = OP_MS) {
+  let db;
+  try { db = await open(); } catch (e) { return { ok: false, reason: 'open_failed' }; }
+  if (!db || useMemory) {
+    return memory.kv.has(key) ? { ok: true, value: memory.kv.get(key) } : { ok: true, value: undefined };
+  }
+  try {
+    const v = await withDeadline(wrap(tx(db, 'kv', 'readonly').get(key)), ms);
+    return { ok: true, value: v };
+  } catch (e) {
+    return { ok: false, reason: (e && (e.name || e.message)) || 'read_failed' };
+  }
+}
+
+/* بترجّع true لو اتحفظ على الجهاز فعلًا، وfalse لو اتحفظ في الذاكرة بس */
 export async function kvSet(key, value) {
   const db = await open();
-  if (!db || useMemory) { memory.kv.set(key, value); return; }
-  try { await withTimeout(wrap(tx(db, 'kv', 'readwrite').put(value, key)), OP_MS, null); }
-  catch (e) { memory.kv.set(key, value); }
+  if (!db || useMemory) { memory.kv.set(key, value); noteWriteError({ name: 'memory_only' }); return false; }
+  try {
+    await withDeadline(wrap(tx(db, 'kv', 'readwrite').put(value, key)), OP_MS);
+    return true;
+  } catch (e) { noteWriteError(e); memory.kv.set(key, value); return false; }
 }
 
 export async function put(store, value) {
   const db = await open();
-  if (!db || useMemory) { memory[store].set(value.id, value); return; }
-  try { await withTimeout(wrap(tx(db, store, 'readwrite').put(value)), OP_MS, null); }
-  catch (e) { memory[store].set(value.id, value); }
+  if (!db || useMemory) { memory[store].set(value.id, value); noteWriteError({ name: 'memory_only' }); return false; }
+  try {
+    await withDeadline(wrap(tx(db, store, 'readwrite').put(value)), OP_MS);
+    return true;
+  } catch (e) { noteWriteError(e); memory[store].set(value.id, value); return false; }
 }
 
 export async function all(store) {
@@ -80,24 +124,33 @@ export async function all(store) {
 
 export async function del(store, id) {
   const db = await open();
-  if (!db || useMemory) { memory[store].delete(id); return; }
-  try { await withTimeout(wrap(tx(db, store, 'readwrite').delete(id)), OP_MS, null); }
-  catch (e) { memory[store].delete(id); }
+  if (!db || useMemory) { memory[store].delete(id); noteWriteError({ name: 'memory_only' }); return false; }
+  try {
+    await withDeadline(wrap(tx(db, store, 'readwrite').delete(id)), OP_MS);
+    return true;
+  } catch (e) { noteWriteError(e); memory[store].delete(id); return false; }
 }
 
 export async function clear(store) {
   const db = await open();
-  if (!db || useMemory) { memory[store].clear(); return; }
-  try { await withTimeout(wrap(tx(db, store, 'readwrite').clear()), OP_MS, null); }
-  catch (e) { memory[store].clear(); }
+  if (!db || useMemory) { memory[store].clear(); noteWriteError({ name: 'memory_only' }); return false; }
+  try {
+    await withDeadline(wrap(tx(db, store, 'readwrite').clear()), OP_MS);
+    return true;
+  } catch (e) { noteWriteError(e); memory[store].clear(); return false; }
 }
 
 export async function clearAll() {
   const db = await open();
-  if (!db || useMemory) { STORES.forEach(s => memory[s].clear()); return; }
-  try { for (const s of STORES) await wrap(tx(db, s, 'readwrite').clear()); }
-  catch (e) { STORES.forEach(s => memory[s].clear()); }
+  if (!db || useMemory) { STORES.forEach(s => memory[s].clear()); noteWriteError({ name: 'memory_only' }); return false; }
+  try {
+    for (const s of STORES) await withDeadline(wrap(tx(db, s, 'readwrite').clear()), OP_MS);
+    return true;
+  } catch (e) { noteWriteError(e); STORES.forEach(s => memory[s].clear()); return false; }
 }
 
 /* هل التخزين الحقيقي مش شغال؟ لو كده كل حاجة في الذاكرة وبتتمسح مع الصفحة */
 export function isMemoryOnly() { return useMemory; }
+
+/* صحة الكتابة: failed = آخر كتابة (أو أي كتابة) فشلت، quota = الفشل بسبب المساحة */
+export function writeHealth() { return { failed: writeFailed, quota: writeQuota }; }

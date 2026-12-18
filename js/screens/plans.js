@@ -1,10 +1,10 @@
-import { icon } from '../lib/ui.js?v=361';
-import { esc, ar, num, dateLine } from '../lib/format.js?v=361';
+import { icon } from '../lib/ui.js?v=362';
+import { esc, ar, num, dateLine } from '../lib/format.js?v=362';
 
 /* المرجع بيتعرض بأرقام عربية وبفاصلة عربية */
 const refAr = r => num(r).replace(/,/g, '،');
-import { bookInfo } from '../lib/bible.js?v=361';
-import { dateKey, shift, inRange, loadDay, loadMeta, loadSynaxarium, daysBetween, RANGE } from '../lib/church.js?v=361';
+import { bookInfo } from '../lib/bible.js?v=362';
+import { dateKey, shift, inRange, loadDay, loadMeta, loadSynaxarium, daysBetween, RANGE } from '../lib/church.js?v=362';
 
 function longDate(key) {
   const d = new Date(key + 'T12:00:00');
@@ -85,7 +85,7 @@ async function renderDay(view, key) {
         <div class="ttl"><b>خطط</b><span>القطمارس والتقويم</span></div><span style="width:44px"></span>
       </div>
       <div class="ncard warn"><b>القراءات مش متاحة للتاريخ ده</b>
-        <p>البيانات المتاحة من ١ يناير ٢٠٢٦ لحد ٣١ ديسمبر ٢٠٢٧. اختار تاريخ جوه المدى ده.</p></div>
+        <p>البيانات المتاحة من ${esc(longDate(RANGE.from))} لحد ${esc(longDate(RANGE.to))}. اختار تاريخ جوه المدى ده.</p></div>
       <a class="btn btn-ghost" href="#/plans/${today}">النهاردة</a>`;
     return;
   }

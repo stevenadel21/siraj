@@ -1,8 +1,8 @@
-import { explainFor, liveExplain, cachedLive, chapterExplainFor, BUSY } from '../lib/explain.js?v=361';
-import { icon } from '../lib/ui.js?v=361';
-import { esc, ar } from '../lib/format.js?v=361';
-import { bookInfo, getChapter } from '../lib/bible.js?v=361';
-import { fathersFor } from '../lib/reflections.js?v=361';
+import { explainFor, liveExplain, cachedLive, chapterExplainFor, BUSY, sendExplainFeedback } from '../lib/explain.js?v=362';
+import { icon, toast } from '../lib/ui.js?v=362';
+import { esc, ar } from '../lib/format.js?v=362';
+import { bookInfo, getChapter } from '../lib/bible.js?v=362';
+import { fathersFor } from '../lib/reflections.js?v=362';
 
 export async function renderExplain(view, bookId, ch, verseNo) {
   const b = bookInfo(bookId);
@@ -48,11 +48,19 @@ export async function renderExplain(view, bookId, ch, verseNo) {
     <section class="ex-block" id="ex-ch">
       <h2 class="ex-h">شرح الأصحاح</h2>
       <p class="ex-sum" id="ex-ch-body"></p>
+      <div class="ex-ai" id="ex-ch-ai" hidden>
+        <p class="ex-ai-t">شرح مبسّط اتكتب بالذكاء الاصطناعي، مش بديل لإرشاد الكنيسة</p>
+        <button class="btn btn-ghost btn-sm ex-wrong" type="button" data-kind="chapter">الشرح فيه غلط</button>
+      </div>
     </section>
 
     <section class="ex-block" id="ex-live" hidden>
       <h2 class="ex-h">شرح مباشر</h2>
       <p class="ex-sum" id="ex-live-body"></p>
+      <div class="ex-ai" id="ex-live-ai" hidden>
+        <p class="ex-ai-t">شرح مبسّط اتكتب بالذكاء الاصطناعي، مش بديل لإرشاد الكنيسة</p>
+        <button class="btn btn-ghost btn-sm ex-wrong" type="button" data-kind="verse">الشرح فيه غلط</button>
+      </div>
     </section>
 
     <section class="ex-block">
@@ -74,6 +82,8 @@ export async function renderExplain(view, bookId, ch, verseNo) {
     const box = view.querySelector('#ex-live');
     const txt = view.querySelector('#ex-live-body');
     if (!box || !txt || !body) return;
+    const ai = view.querySelector('#ex-live-ai');
+    if (ai) ai.hidden = false;
     if (body === BUSY) {
       txt.textContent = 'جوجل مشغول دلوقتي، جرّب تاني بعد شوية.';
       txt.classList.add('muted');
@@ -86,9 +96,14 @@ export async function renderExplain(view, bookId, ch, verseNo) {
   // الأرضية: أي حد يدوس على آية لازم يلاقي شرح. الترتيب:
   // آية محفوظة ← شرح الأصحاح المحفوظ ← كلام التطبيق نفسه ← نداء مباشر فوقهم
   const chBody = view.querySelector('#ex-ch-body');
-  const paintChapter = (txt) => { if (chBody && txt) chBody.textContent = txt; };
+  const chAi = view.querySelector('#ex-ch-ai');
+  const paintChapter = (txt, ai) => {
+    if (chBody && txt) chBody.textContent = txt;
+    // العلامة بتظهر بس على النص اللي الموديل كتبه — كلام الآباء بيفضل من غيرها
+    if (chAi) chAi.hidden = !ai;
+  };
   chapterExplainFor(bookId, chNum).then((txt) => {
-    if (txt) { paintChapter(txt); return; }
+    if (txt) { paintChapter(txt, true); return; }
     // مفيش شرح أصحاح محفوظ: بنعرض كلام التطبيق على الأصحاح بدل شاشة فاضية
     fathersFor(bookId, chNum).then((f) => {
       if (f && f.text) paintChapter(f.text);
@@ -109,4 +124,14 @@ export async function renderExplain(view, bookId, ch, verseNo) {
     }
   }
   liveExplain(bookId, chNum, vNum, verse, ref).then(paintLive).catch(() => {});
+
+  view.querySelectorAll('.ex-wrong').forEach(btn => {
+    btn.onclick = async () => {
+      if (btn.disabled) return;
+      btn.disabled = true;
+      const ok = await sendExplainFeedback({ book: bookId, chapter: chNum, verse: vNum, kind: btn.dataset.kind }).catch(() => false);
+      toast(ok ? 'وصلنا — شكرًا، هنراجعه' : 'ماعرفتش أبعت، جرّب تاني بعد شوية');
+      if (!ok) btn.disabled = false;
+    };
+  });
 }
