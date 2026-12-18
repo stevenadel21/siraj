@@ -163,13 +163,12 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 
 /* لون المتكلم على الكارت: غسلة خفيفة فوق نفس الخلفية — الحواف والحدود والظل زي ما هما.
    الشفافية محسوبة عشان النص يفضل مقروء: أقل تباين في الكارت ٦.٩:١ (السطر القبطي) */
-#view .lp.lp-priest{background:linear-gradient(180deg,rgba(224,179,106,.16),rgba(224,179,106,.07)),
+#view .lp.lp-priest{background:linear-gradient(180deg,rgba(193,160,103,.155),rgba(193,160,103,.075)),
   linear-gradient(180deg,rgba(34,25,17,.62),rgba(22,16,10,.72))}
-/* الأزرق كان أضعف من الاتنين: نفس الوزن القياسي (L* ٢٠٫٢ قصاد ١٩٫٤ للدهبي و١٦٫٧ للموف)
-   بلون أزهى شوية، وأقل تباين في الكارت لسه ٦٫٧:١ */
-#view .lp.lp-deacon{background:linear-gradient(180deg,rgba(95,160,210,.22),rgba(95,160,210,.11)),
+/* التلاتة عيلة واحدة: نفس الوزن (L* ١٧٫٣ / ١٧٫٧ / ١٦٫٨) ونفس الهدوء، والفرق في الدرجة بس */
+#view .lp.lp-deacon{background:linear-gradient(180deg,rgba(94,148,201,.195),rgba(94,148,201,.09)),
   linear-gradient(180deg,rgba(34,25,17,.62),rgba(22,16,10,.72))}
-#view .lp.lp-people{background:linear-gradient(180deg,rgba(185,138,164,.16),rgba(185,138,164,.07)),
+#view .lp.lp-people{background:linear-gradient(180deg,rgba(193,103,148,.195),rgba(193,103,148,.09)),
   linear-gradient(180deg,rgba(34,25,17,.62),rgba(22,16,10,.72))}
 #view .lp-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 /* صورة المتكلم: على الحرف الشمال جوه الرأس، مش على حساب عرض النص.
