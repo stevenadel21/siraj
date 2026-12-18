@@ -193,7 +193,7 @@ export async function reportReflection(id, reason) {
     const res = await fetch(`${SB}/rest/v1/reflection_reports`, {
       method: 'POST',
       headers: { ...jsonH, ...devH(), Prefer: 'return=minimal' },
-      body: JSON.stringify([{ reflection_id: String(id), reason: String(reason).slice(0, 40), device: deviceId() }]),
+      body: JSON.stringify([{ reflection_id: String(id), reason: String(reason).slice(0, 40), device_id: deviceId() }]),
     });
     return res.ok || res.status === 201;
   } catch (e) {
