@@ -1,10 +1,10 @@
-import { icon, toast } from '../lib/ui.js?v=417';
-import { store } from '../lib/state.js?v=417';
-import { ar, esc } from '../lib/format.js?v=417';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=417';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=417';
-import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings, scheduleTest } from '../lib/native.js?v=417';
-import { askNow } from '../lib/notify-ask.js?v=417';
+import { icon, toast } from '../lib/ui.js?v=418';
+import { store } from '../lib/state.js?v=418';
+import { ar, esc } from '../lib/format.js?v=418';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=418';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=418';
+import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings, scheduleTest } from '../lib/native.js?v=418';
+import { askNow } from '../lib/notify-ask.js?v=418';
 
 /* التذكير في المتصفح مش مضمون: بيرتاح على periodicSync اللي مش موجود في كل
    المتصفحات (ومافيش خالص على iOS)، والنافذة بتخلي الإشعار يتأخر.

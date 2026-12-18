@@ -1121,6 +1121,12 @@ html[data-theme="light"] .kpi b{color:#3A2711}
 html[data-theme="light"] .kpi span{color:rgba(58,39,17,.66)}
 html[data-theme="light"] .cal i{background:rgba(138,90,24,.08);border:1px solid rgba(138,90,24,.12)}
 html[data-theme="light"] .cal i.on{background:linear-gradient(180deg,#E8B968,#C88C34);border-color:transparent}
+/* شبكة ٣٠ يوم في الداكن: الخلايا الفاضية كانت بنفس قيمة الكارت، فالشبكة كانت
+   بتسيح في الكارت. رفعناها درجة وخط دهبي رفيع عشان الثلاثين مربع يبانوا. */
+html[data-theme="dark"] #view:has(.pgx-more) .cal i:not(.on){background:rgba(255,255,255,.075);border-color:rgba(213,182,135,.16)}
+/* واليوم المقروء لازم يبان دهبي على الخلفية المرفوعة، مش أغمق منها */
+html[data-theme="dark"] #view:has(.pgx-more) .cal i.on{background:linear-gradient(180deg,rgba(237,187,104,.46),rgba(216,169,79,.34));border-color:rgba(237,187,104,.52)}
+html[data-theme="dark"] #view:has(.pgx-more) .cal i.today{box-shadow:0 0 0 1.5px var(--gold)}
 /* المرآة والتفاصيل */
 .pgx-cam{inset-inline-start:auto;inset-inline-end:-2px;left:-2px;right:auto}
 .pgx-chev{width:38px;height:38px}
