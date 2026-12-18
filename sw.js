@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v438';
+const VERSION = 'siraj-v439';
 const SHELL = [
   './',
   'index.html',
@@ -8,7 +8,10 @@ const SHELL = [
   'fonts/notonaskh-700.woff2',
   'fonts/cairo-400.woff2',
   'fonts/cinzel-500.woff2',
-  'assets/scenes/home-bg-clean.webp'
+  'fonts/plex-400.woff2',
+  'fonts/plex-700.woff2',
+  'assets/scenes/home-bg-clean.webp',
+  'assets/scenes/verse-art.webp'
 ];
 
 self.addEventListener('install', e => {
