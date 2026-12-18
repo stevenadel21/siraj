@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=374';
-import { esc, ar } from '../lib/format.js?v=374';
-import { tocButton, openToc } from '../lib/toc.js?v=374';
-import { mountReadingsBar } from '../lib/readings.js?v=374';
-import { versePool, dayOfYear } from '../lib/verse.js?v=374';
-import { mountPartsNav } from '../lib/partsnav.js?v=374';
+import { icon, toast } from '../lib/ui.js?v=375';
+import { esc, ar } from '../lib/format.js?v=375';
+import { tocButton, openToc } from '../lib/toc.js?v=375';
+import { mountReadingsBar } from '../lib/readings.js?v=375';
+import { versePool, dayOfYear } from '../lib/verse.js?v=375';
+import { mountPartsNav } from '../lib/partsnav.js?v=375';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -15,14 +15,45 @@ export const PARTS = [
 
 
 /* الأرقام بين قوسين لازم تفضل في مكانها وسط العربي: نعزلها بـbdi،
+/* فراغ الاسم: خط ذهبي منقّط، مش أقواس. التسمية بتتغيّر حسب صاحب الاسم.
    والنجمة اللي في المصدر بتتشال لأنها علامة تحرير مش نص. */
-function fmtText(t, nameLabel, blankEllipsis) {
-  let s = esc(String(t || ''));
-  /* القبطي بيحمل نفس الاسم كـ«(...)»: بنحوّله لنفس الفراغ، بس للأجزاء اللي
-     عربيها فيه {{NAME}} — مش بمطابقة الشكل، عشان محوّلش نقط تحريرية لفراغ اسم */
-  if (blankEllipsis) s = s.replace(/\(\s*(?:\.\.\.|…)\s*\)/, `<span class="nm" role="text" aria-label="${esc(nameLabel || 'اسم البطريرك')}"></span>`);
-  return s
-    .replace(/\{\{NAME\}\}/g, `<span class="nm" role="text" aria-label="${esc(nameLabel || 'اسم البطريرك')}"></span>`)
+function nameBlank(label) {
+  return `<span class="nm" role="text" aria-label="${esc(label)}"></span>`;
+}
+function nameLabelsOf(pt) {
+  const main = pt.id === 'basili-164' ? 'اسمك' : 'اسم البطريرك';
+  const out = [];
+  String(pt.text_ar || '').replace(/\{\{(NAME|NAME_BISHOP)\}\}/g, (m, k) => {
+    out.push(k === 'NAME_BISHOP' ? 'اسم الأسقف' : main);
+    return m;
+  });
+  return { main, order: out };
+}
+/* العربي: الرمز نفسه بيقول صاحبه */
+function fmtAr(t, pt) {
+  const L = nameLabelsOf(pt);
+  return esc(String(t || ''))
+    .replace(/\{\{NAME_BISHOP\}\}/g, () => nameBlank('اسم الأسقف'))
+    .replace(/\{\{NAME\}\}/g, () => nameBlank(L.main))
+    .replace(/\*/g, '')
+    .replace(/&quot;([^&]*?)&quot;/g, '<bdi>«$1»</bdi>')
+    .replace(/&quot;/g, '\u00AB')
+    .replace(/\((\d+)\)/g, '<bdi>($1)</bdi>');
+}
+/* القبطي: «(...)» بياخد نفس الفراغات بالترتيب، وبس لو العربي فيه رموز أسماء */
+function fmtCop(t, pt) {
+  const L = nameLabelsOf(pt);
+  const base = esc(String(t || ''))
+    .replace(/\*/g, '')
+    .replace(/&quot;([^&]*?)&quot;/g, '<bdi>«$1»</bdi>')
+    .replace(/&quot;/g, '\u00AB')
+    .replace(/\((\d+)\)/g, '<bdi>($1)</bdi>');
+  if (!L.order.length) return base;
+  let i = 0;
+  return base.replace(/\(\s*(?:\.{2,}|…)\s*\)/g, () => nameBlank(L.order[Math.min(i++, L.order.length - 1)]));
+}
+function fmtText(t) {
+  return esc(String(t || ''))
     .replace(/\*/g, '')
     .replace(/&quot;([^&]*?)&quot;/g, '<bdi>«$1»</bdi>')
     .replace(/&quot;/g, '\u00AB')
@@ -194,18 +225,16 @@ export async function renderRite(view, id) {
     // اسم كلاس المتكلم هو اللي الستايل بيعرفه. مفتاح الشعب في البيانات «congregation»
     // والستايل عنده «people»، فبنترجم بينهم هنا بدل ما نعيد تسمية الستايل.
     const spKey = pt.speaker_key === 'congregation' ? 'people' : pt.speaker_key;
-    /* اسم في نص الصلاة: ١٤ موضع بيبقى اسم البطريرك، وbasili-164 اسم الكاهن نفسه */
-    const nameLabel = pt.id === 'basili-164' ? 'اسمك' : 'اسم البطريرك';
     const sp = pt.speaker_key ? `<span class="lp-sp sp-${spKey}">${esc(pt.speaker || '')}</span>` : '';
     // لو عنوان الجزء هو نفسه إشارة المتكلم، مش بنكررها مرتين في نفس الكارت
     const rub = (pt.rubric_ar && pt.rubric_ar.trim() !== (pt.title_ar || '').trim())
-      ? `<p class="lp-rubric">${fmtText(pt.rubric_ar, nameLabel)}</p>` : '';
+      ? `<p class="lp-rubric">${fmtText(pt.rubric_ar)}</p>` : '';
     /* الموسم: نسختين من نفس الأوشية (بابه/طوبه وطوبه/بؤونه) بيتفرّقوا بالسطر ده،
        وبيغني عن سطر الإرشاد لأنه هو هو نفس المعلومة */
     const sub = pt.season_ar
-      ? `<p class="lp-rubric lp-season">${fmtText(pt.season_ar, nameLabel)}</p>`
+      ? `<p class="lp-rubric lp-season">${fmtText(pt.season_ar)}</p>`
       : rub;
-    const cop = pt.text_coptic_arabic ? `<p class="lp-cop">${fmtText(pt.text_coptic_arabic, nameLabel, /\{\{NAME\}\}/.test(pt.text_ar || ''))}</p>` : '';
+    const cop = pt.text_coptic_arabic ? `<p class="lp-cop">${fmtCop(pt.text_coptic_arabic, pt)}</p>` : '';
     /* عنوان اتحطّ في خانة النص في المصدر: بيتعرض كعنوان مش كنص صلاة،
        ولو هو نفسه عنوان الكارت مش بنكرره */
     const isHead = pt.kind === 'heading';
@@ -217,10 +246,10 @@ export async function renderRite(view, id) {
       <div class="lp-head"><div class="lp-hd">${sp}<b class="lp-title">${esc(pt.title_ar || '')}</b></div>${art}</div>
       ${sub}
       ${isHead
-        ? (sameAsTitle ? '' : `<p class="lp-heading">${fmtText(pt.text_ar, nameLabel)}</p>`) + cop
+        ? (sameAsTitle ? '' : `<p class="lp-heading">${fmtAr(pt.text_ar, pt)}</p>`) + cop
         : (pt.text_coptic_arabic && pt.text_ar
-          ? `<div class="lp-cols"><p class="lp-ar">${fmtText(pt.text_ar, nameLabel)}</p>${cop}</div>`
-          : `<p class="lp-ar">${fmtText(pt.text_ar, nameLabel)}</p>${cop}`)}
+          ? `<div class="lp-cols"><p class="lp-ar">${fmtAr(pt.text_ar, pt)}</p>${cop}</div>`
+          : `<p class="lp-ar">${fmtAr(pt.text_ar, pt)}</p>${cop}`)}
     </article>`;
   }).join('');
 

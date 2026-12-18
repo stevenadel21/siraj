@@ -1487,7 +1487,7 @@
    "speaker_key": "priest",
    "speaker_source": "trilingual_label",
    "rubric_ar": "أوشيه الآباء",
-   "text_ar": "أذكر يا رب بطريركنا الآب المركم رئيس الكهنة البابا الأنبا (..)",
+   "text_ar": "أذكر يا رب بطريركنا الآب المركم رئيس الكهنة البابا الأنبا {{NAME}}",
    "text_coptic_arabic": "أرى أفميفئى إبشويس إم بين بطريارشيس إنيوت إتطايوت إن أرشى إيرفس بابا آفا (.....)",
    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
    "speaker_confidence": "explicit"
