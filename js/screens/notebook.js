@@ -1,10 +1,10 @@
-import { dailyLine } from '../lib/voice.js?v=409';
-import { icon, toast, emptyState } from '../lib/ui.js?v=409';
-import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=409';
-import { store, removeSave, removeReflection, hideRemoteReflection, planFor, enabledTestaments } from '../lib/state.js?v=409';
-import { deleteRemoteReflection } from '../lib/reflections.js?v=409';
-import { bookInfo, refName } from '../lib/bible.js?v=409';
-import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=409';
+import { dailyLine } from '../lib/voice.js?v=410';
+import { icon, toast, emptyState, askSheet } from '../lib/ui.js?v=410';
+import { ar, esc, dateLine, duration, withYa, ya } from '../lib/format.js?v=410';
+import { store, removeSave, removeReflection, hideRemoteReflection, planFor, enabledTestaments } from '../lib/state.js?v=410';
+import { deleteRemoteReflection } from '../lib/reflections.js?v=410';
+import { bookInfo, refName } from '../lib/bible.js?v=410';
+import { payloadOf, linkFor, fitsLink, shareCard } from '../lib/share.js?v=410';
 
 const COLORS = { g: '#C89A3E', gr: '#4E7A57', b: '#3E6486', w: '#8A7A63' };
 
@@ -48,7 +48,8 @@ function openShare(refl) {
       await navigator.clipboard.writeText(link);
       toast('اللينك اتنسخ');
     } catch (e) {
-      window.prompt('انسخ اللينك:', link);
+      const ok = await askSheet({ title: 'لينك التأمل', body: link, ok: 'انسخ', cancel: 'خلاص لا' });
+      if (ok) { try { await navigator.clipboard.writeText(link); toast('اللينك اتنسخ'); } catch (e2) {} }
     }
   };
 }
@@ -140,7 +141,9 @@ view.querySelectorAll('.audioslot').forEach(slot => {
     view.querySelectorAll('.del').forEach(btn => {
       btn.onclick = async () => {
         const { kind, id } = btn.dataset;
-        const ok = window.confirm(kind === 'save' ? 'تمسح الآية من الدفتر؟' : 'تمسح التأمل ده؟');
+        const ok = kind === 'save'
+          ? await askSheet({ title: 'تمسح الآية من الدفتر؟', body: 'الآية هتخرج من دفترك، ومش هترجع لوحدها.', ok: 'امسح', cancel: 'خلاص لا', danger: true })
+          : await askSheet({ title: 'تمسح التأمل ده؟', body: 'التأمل هيتشال من دفترك ومن تأملات الإصحاح، ومش هينفع ترجّعه تاني.', ok: 'امسح', cancel: 'خلاص لا', danger: true });
         if (!ok) return;
         if (kind === 'save') await removeSave(id);
         else {

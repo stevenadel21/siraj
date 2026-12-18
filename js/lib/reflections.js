@@ -10,7 +10,7 @@ const H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
 
 // نفس رقم نسخة باقي الملفات: أي رقم مختلف = نسخة تانية من الوحدة،
 // وstore بتاعها فاضي فالتأملات المخفية كانت بترجع تاني
-import { store } from './state.js?v=409';
+import { store } from './state.js?v=410';
 
 const jsonH = { ...H, 'Content-Type': 'application/json' };
 const devH = () => ({ 'x-device-id': deviceId() });

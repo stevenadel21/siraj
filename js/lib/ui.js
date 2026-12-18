@@ -1,4 +1,4 @@
-import { esc, ar } from './format.js?v=409';
+import { esc, ar } from './format.js?v=410';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
@@ -164,4 +164,62 @@ export function themeWipe(apply) {
     cells.forEach(c => c.classList.remove('on'));
   }, 300);
   setTimeout(() => wrap.remove(), 640);
+}
+
+/* ── ورقة تأكيد داخل التطبيق بدل نافذة المتصفح ──
+   بتطلع من تحت على خلفية متعتمة ومبلورة، والسؤال هو العنوان، وتحته سطر
+   بيقول اللي هيروح وإنه مش هيرجع. زرار الخطر مش هو الافتراضي، وبيتقفل
+   بالخلفية وبـ Esc وبالزرار الهادي. */
+export function askSheet({ title, body = '', ok = 'تمام', cancel = 'خلاص لا', danger = false } = {}) {
+  return new Promise((resolve) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'ask-wrap';
+    const scrim = document.createElement('div');
+    scrim.className = 'ask-scrim';
+    const sheet = document.createElement('div');
+    sheet.className = 'ask-sheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+
+    const t = document.createElement('b');
+    t.className = 'ask-t';
+    t.textContent = title || '';
+    sheet.appendChild(t);
+    if (body) {
+      const p = document.createElement('p');
+      p.className = 'ask-b';
+      p.textContent = body;
+      sheet.appendChild(p);
+    }
+    const row = document.createElement('div');
+    row.className = 'ask-row';
+    const okBtn = document.createElement('button');
+    okBtn.className = 'ask-ok' + (danger ? ' danger' : '');
+    okBtn.textContent = ok;
+    if (danger) { okBtn.disabled = true; setTimeout(() => { okBtn.disabled = false; }, 320); }
+    const noBtn = document.createElement('button');
+    noBtn.className = 'ask-no';
+    noBtn.textContent = cancel;
+    row.appendChild(okBtn);
+    row.appendChild(noBtn);
+    sheet.appendChild(row);
+    wrap.appendChild(scrim);
+    wrap.appendChild(sheet);
+    document.body.appendChild(wrap);
+
+    let done = false;
+    const close = (v) => {
+      if (done) return;
+      done = true;
+      document.removeEventListener('keydown', onKey);
+      wrap.remove();
+      resolve(v);
+    };
+    const onKey = (e) => { if (e.key === 'Escape') close(false); };
+    document.addEventListener('keydown', onKey);
+    scrim.onclick = () => close(false);
+    noBtn.onclick = () => close(false);
+    okBtn.onclick = () => { if (!okBtn.disabled) close(true); };
+    setTimeout(() => { try { noBtn.focus(); } catch (e) {} }, 40);
+  });
 }

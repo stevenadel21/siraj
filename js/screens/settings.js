@@ -1,11 +1,11 @@
-import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=409';
-import { esc, ar } from '../lib/format.js?v=409';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=409';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=409';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=409';
-import { isMemoryOnly, writeHealth } from '../lib/db.js?v=409';
-import { startTour } from '../lib/tour.js?v=409';
-import { pushName } from '../lib/stats.js?v=409';
+import { icon, toast, themeWipe, haptic, askSheet } from '../lib/ui.js?v=410';
+import { esc, ar } from '../lib/format.js?v=410';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=410';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=410';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=410';
+import { isMemoryOnly, writeHealth } from '../lib/db.js?v=410';
+import { startTour } from '../lib/tour.js?v=410';
+import { pushName } from '../lib/stats.js?v=410';
 
 /* رقم البناء من نفس الرقم اللي في وسوم السكربت — عشان يبان على الشاشة أي نسخة شغالة */
 const BUILD = (() => {
@@ -225,7 +225,12 @@ export async function renderSettings(view) {
   }
 
   view.querySelector('#reset').onclick = async () => {
-    if (!window.confirm('ده هيمسح كل حاجة: قرايتك، دفترك، وتأملاتك. متأكد؟')) return;
+    const sure = await askSheet({
+      title: 'ده هيمسح كل حاجة',
+      body: 'قرايتك ودفترك وتأملاتك هيروحوا من الجهاز، ومش هينفع ترجّعهم.',
+      ok: 'امسح كل حاجة', cancel: 'خلاص لا', danger: true,
+    });
+    if (!sure) return;
     await resetAll();
     toast('اتمسح كله');
     location.hash = '#/';

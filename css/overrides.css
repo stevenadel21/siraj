@@ -938,3 +938,36 @@ html[data-theme="light"] #view:has(.pg-hero) .hero-txt h1{color:#3A2711;text-sha
   background:#1A1206 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E2B76D' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='3.4' y='6.6' width='17.2' height='13' rx='3'/%3E%3Ccircle cx='12' cy='13' r='3.2'/%3E%3C/svg%3E") center/12px no-repeat;
   border:1px solid rgba(226,183,109,.6)}
 html[data-theme="light"] #view .pg-ava::after{background-color:#FFF8EC}
+
+/* ══ ورقة التأكيد داخل التطبيق: زجاج وحبيبات زي الكروت، مش نافذة متصفح ══ */
+.ask-wrap{position:fixed;inset:0;z-index:220;display:grid;align-items:end}
+.ask-scrim{position:absolute;inset:0;background:rgba(8,6,4,.62);-webkit-backdrop-filter:blur(7px) saturate(120%);backdrop-filter:blur(7px) saturate(120%);
+  animation:ask-fade .22s ease-out both}
+.ask-sheet{position:relative;margin:0 10px calc(10px + env(safe-area-inset-bottom,0px));padding:20px 18px 16px;
+  border-radius:24px;border:1px solid rgba(213,182,135,.22);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,rgba(52,39,25,.96) 0%,rgba(26,19,12,.98) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,242,216,.12), 0 30px 70px -30px rgba(0,0,0,.95);
+  animation:ask-rise .26s cubic-bezier(.2,.7,.25,1) both;
+  font-family:Cairo,Plex,sans-serif}
+html[data-theme="light"] .ask-sheet{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),
+  linear-gradient(180deg,#FFFDF8 0%,#FBF1DF 100%);
+  border-color:rgba(138,90,24,.2);box-shadow:inset 0 1px 0 #fff, 0 30px 60px -34px rgba(96,60,18,.6)}
+.ask-t{display:block;font-size:16px;line-height:1.5;color:#F6E7CE;font-weight:700;text-align:right}
+html[data-theme="light"] .ask-t{color:#3A2711}
+.ask-b{margin:8px 0 0;font-size:12.5px;line-height:1.85;color:rgba(241,211,179,.78);text-align:right;word-break:break-all}
+html[data-theme="light"] .ask-b{color:rgba(58,39,17,.72)}
+.ask-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ask-row button{min-height:46px;border-radius:14px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ask-ok{border:1px solid rgba(226,183,109,.55);background:linear-gradient(180deg,rgba(226,183,109,.22),rgba(226,183,109,.10));color:#F3D093}
+.ask-ok.danger{border-color:rgba(214,106,84,.62);background:linear-gradient(180deg,rgba(214,106,84,.24),rgba(214,106,84,.10));color:#FFC9BB}
+.ask-ok:disabled{opacity:.45}
+html[data-theme="light"] .ask-ok{color:#8A5510;border-color:rgba(138,90,24,.4);background:linear-gradient(180deg,rgba(226,183,109,.28),rgba(226,183,109,.14))}
+html[data-theme="light"] .ask-ok.danger{color:#9B3B28;border-color:rgba(155,59,40,.4);background:linear-gradient(180deg,rgba(214,106,84,.2),rgba(214,106,84,.1))}
+.ask-no{border:1px solid rgba(213,182,135,.24);background:rgba(255,255,255,.04);color:rgba(244,232,214,.86)}
+html[data-theme="light"] .ask-no{background:#fff;color:#3A2711;border-color:rgba(138,90,24,.2)}
+@keyframes ask-rise{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes ask-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ask-sheet,.ask-scrim{animation:none}}
