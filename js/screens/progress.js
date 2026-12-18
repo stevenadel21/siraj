@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=410';
-import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=410';
-import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=410';
-import { openBulk } from '../lib/bulk.js?v=410';
-import { covenantSection } from '../lib/covenant.js?v=410';
+import { icon, toast, haptic } from '../lib/ui.js?v=412';
+import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=412';
+import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=412';
+import { openBulk } from '../lib/bulk.js?v=412';
+import { covenantSection } from '../lib/covenant.js?v=412';
 
 /* ── كتل بروفايل تقدمي: الهوية، القداس والاعتراف، البيانات، الحساب، الدعوة ──
    كلها اختيارية، وكلها على الجهاز — مفيش حساب ولا سيرفر في أي واحدة منهم. */
@@ -76,21 +76,84 @@ function rowsBlock() {
   </div>`;
 }
 
+
+/* كرتان جنب بعض: القداس والاعتراف — نفس الوزن، والاعتراف فيه زراره */
+function twoCards() {
+  const d = store.data;
+  const md = d.massDay;
+  const massVal = (md === null || md === undefined) ? 'اختار اليوم' : WEEKDAYS[md];
+  const lc = d.lastConfession;
+  let confVal = '٠';
+  if (lc) {
+    const days = Math.max(0, Math.floor((Date.now() - new Date(lc + 'T12:00:00').getTime()) / 86400000));
+    confVal = ar(Math.max(0, Math.floor(days / 7)));
+  }
+  return `<div class="pgx-two">
+    <button class="pgx-card" id="pg-mass" type="button">
+      <span class="pgx-ic">${icon('calendar')}</span>
+      <b>اختار يوم للقداس</b>
+      <span class="pgx-v">${esc(massVal)}</span>
+      <span class="pgx-s">سيتم تذكيرك قبل اليوم بيوم</span>
+    </button>
+    <div class="pgx-card">
+      <span class="pgx-ic">${icon('pray')}</span>
+      <b>أب اعتراف</b>
+      <span class="pgx-v">${esc(confVal)}</span>
+      <button class="pgx-btn" id="pg-conf" type="button">${lc ? 'سجل' : 'سجّل'}</button>
+    </div>
+  </div>`;
+}
+
+/* معلوماتك الشخصية: ثلاث خانات، والاسم والتاريخ القبطي مكانهم الهيدر بس */
+function personalBlock() {
+  const d = store.data;
+  const bd = bdLine(d.birthday);
+  const saint = String(d.saint || '').trim();
+  const conf = String(d.confFather || '').trim();
+  return `<section class="pgx-panel">
+    <div class="pgx-pt">
+      <div>
+        <b>معلوماتك الشخصية</b>
+        <span>للاستخدام في التطبيق</span>
+      </div>
+      <button class="pgx-pava${d.photo ? '' : ' empty'}" id="pg-photo" type="button" aria-label="غيّر الصورة">
+        ${d.photo ? `<img src="${esc(d.photo)}" alt="">` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M4.5 20c1.6-3.6 4.4-5.4 7.5-5.4s5.9 1.8 7.5 5.4"/></svg>`}
+        <i class="pgx-cam" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="pgx-cols">
+      <button class="pgx-col" id="pg-bd" type="button"><span>عيد ميلادك</span><b>${bd ? esc(bd) : 'ضيف'}</b></button>
+      <button class="pgx-col" id="pg-saint" type="button"><span>قديسك الشفيع</span><b>${saint ? esc(saint) : 'ضيف'}</b></button>
+      <button class="pgx-col" id="pg-conf-f" type="button"><span>أب الاعتراف</span><b>${conf ? esc(conf) : 'ضيف'}</b></button>
+    </div>
+  </section>`;
+}
+
 function accountBlock() {
-  return `<div class="pg-sec">الحساب</div>
-    <div class="pg-card pg-acct">
-      <p>مش لازم تسجّل عشان تصلي — كل حاجة شغالة من غير حساب. الحساب بس لو عايز تنشر تأمل أو تبقى مع أصحابك في مجموعة.</p>
-      <button class="pg-door" id="pg-google">${icon('search')} سجّل بجوجل</button>
-      <button class="pg-door" id="pg-user">${icon('pen')} اسم وكلمة سر</button>
-    </div>`;
+  return `<section class="pgx-acct">
+    <div class="pgx-g">
+      <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#4285F4" d="M45 24c0-1.6-.1-2.7-.4-4H24v8h12c-.2 2-1.6 5-4.5 7l7 5.4C42.7 36.6 45 31 45 24z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7-5.4C29.6 36.6 27 37.5 24 37.5c-5.7 0-10.6-3.8-12.3-9l-7.3 5.6C8 41.6 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.3-5.6C2.9 17 2 20.4 2 24s.9 7 2.4 10.1l7.3-5.6z"/><path fill="#EA4335" d="M24 10.5c3.2 0 6 1.1 8.2 3.2l6.1-6.1C34.9 4.2 30 2 24 2 15.4 2 8 6.4 4.7 13.9l7.3 5.6c1.7-5.2 6.6-9 12-9z"/></svg>
+      <div class="pgx-gt"><b>حسابك</b><span>محتاج تسجل اشتراك او الانضمام لمجموعة</span></div>
+    </div>
+    <div class="pgx-grow">
+      <button class="pgx-gb" id="pg-google" type="button">سجل بجوجل</button>
+      <button class="pgx-gb quiet" id="pg-user" type="button">اسم وكلمة سر</button>
+    </div>
+  </section>`;
 }
 
 function inviteBlock() {
-  return `<div class="pg-card pg-invite">
-    <b>ابعت اللينك لصحابك</b>
-    <p>اللي يدخل منه يبانلك هنا — ولو عملت مجموعة تشوفوا تأملات بعض.</p>
-    <div class="pg-link"><span>هيتفعّل مع الحساب</span><em>قريب</em></div>
-  </div>`;
+  return `<section class="pgx-inv">
+    <div class="pgx-invt">
+      <b>رابط دعوتك للأصحاب</b>
+      <span>انضم من خلاله: ${ar(0)} شخص</span>
+    </div>
+    <div class="pgx-invf">
+      <code dir="ltr">siraj.app/invite/…</code>
+      <button class="pgx-copy" type="button" aria-label="انسخ الرابط">${icon('share')}</button>
+    </div>
+    <span class="pgx-ic pgx-invic">${icon('share')}</span>
+  </section>`;
 }
 
 export async function renderProgress(view) {
@@ -122,23 +185,42 @@ export async function renderProgress(view) {
     cells.push(`<i class="${on ? 'on' : ''} ${i === 0 ? 'today' : ''}"></i>`);
   }
 
+  const nm = String(d.name || '').trim();
+
   view.innerHTML = `
     <div class="pg-bg" aria-hidden="true"><i class="pg-grain"></i></div>
 
-    <div class="pg-hero hero">
-      <a class="hero-btn hero-home" href="#/" aria-label="الرئيسية">${icon('home')}</a>
-      <div class="hero-txt">
-        <h1>تقدمي</h1>
-        <p>قدّيسك اليومي · قرايتك على مدار السنة</p>
+    <header class="pgx-head">
+      <a class="pgx-gear" href="#/settings" aria-label="الإعدادات">${icon('gear')}</a>
+      <div class="pgx-tt">
+        <h1>تقدّمي</h1>
+        <p>نهارك مع الرب · خطوة كل يوم</p>
       </div>
-    </div>
-
-    ${identityBlock()}
+      <div class="pgx-orn" aria-hidden="true"><i></i>${icon('cross')}<i></i></div>
+      <div class="pgx-prof">
+        <button class="pgx-ava${d.photo ? '' : ' empty'}" id="pg-photo" type="button" aria-label="غيّر الصورة">
+          ${d.photo ? `<img src="${esc(d.photo)}" alt="">` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M4.5 20c1.6-3.6 4.4-5.4 7.5-5.4s5.9 1.8 7.5 5.4"/></svg>`}
+          <i class="pgx-cam" aria-hidden="true"></i>
+        </button>
+        <div class="pgx-nm">
+          <b>${nm ? esc(nm) : 'أهلاً بيك'}</b>
+          <span id="pg-cop">…</span>
+        </div>
+        <a class="pgx-chev" href="#/settings" aria-label="الملف">${icon('chevronLeft')}</a>
+      </div>
+    </header>
 
     ${covenantSection()}
 
-    ${rowsBlock()}
+    ${twoCards()}
 
+    ${personalBlock()}
+
+    ${accountBlock()}
+
+    ${inviteBlock()}
+
+    <div class="pgx-more">
     <section class="bulk-card" style="margin-bottom:16px">
       <h3>علّم على اللي قريته قبل كده</h3>
       <p>عشان يفضل محسوب في تقدمك. اختار السفر أو الإصحاحات اللي قريتها من زمان، وهنحسبهم لك من أول يوم — مفيش حاجة بتضيع.</p>
@@ -173,12 +255,11 @@ export async function renderProgress(view) {
       <p class="tiny muted" style="margin:12px 0 0">كل مربع يوم. اليوم اللي قريت فيه إصحاح واحد على الأقل بيتلوّن دهبي. مفيش عقاب لو غبت — الشجرة مبتذبلش.</p>
     </section>
 
-    ${accountBlock()}
-    ${inviteBlock()}
+    </div>
   `;
 
   /* التاريخ القبطي من ملفات الكنيسة — بيتحمّل بعد الرسم عشان مايعطّلش الشاشة */
-  import('../lib/church.js?v=410').then(m => m.loadDay(m.dateKey()))
+  import('../lib/church.js?v=412').then(m => m.loadDay(m.dateKey()))
     .then(day => { const el = view.querySelector('#pg-cop'); if (el && day && day.c) el.textContent = day.c; })
     .catch(() => {});
 
