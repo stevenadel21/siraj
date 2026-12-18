@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=372';
-import { esc, ar } from '../lib/format.js?v=372';
-import { tocButton, openToc } from '../lib/toc.js?v=372';
-import { mountReadingsBar } from '../lib/readings.js?v=372';
-import { versePool, dayOfYear } from '../lib/verse.js?v=372';
-import { mountPartsNav } from '../lib/partsnav.js?v=372';
+import { icon, toast } from '../lib/ui.js?v=373';
+import { esc, ar } from '../lib/format.js?v=373';
+import { tocButton, openToc } from '../lib/toc.js?v=373';
+import { mountReadingsBar } from '../lib/readings.js?v=373';
+import { versePool, dayOfYear } from '../lib/verse.js?v=373';
+import { mountPartsNav } from '../lib/partsnav.js?v=373';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -190,6 +190,8 @@ export async function renderRite(view, id) {
     // اسم كلاس المتكلم هو اللي الستايل بيعرفه. مفتاح الشعب في البيانات «congregation»
     // والستايل عنده «people»، فبنترجم بينهم هنا بدل ما نعيد تسمية الستايل.
     const spKey = pt.speaker_key === 'congregation' ? 'people' : pt.speaker_key;
+    /* اسم في نص الصلاة: ١٤ موضع بيبقى اسم البطريرك، وbasili-164 اسم الكاهن نفسه */
+    const nameLabel = pt.id === 'basili-164' ? 'اسمك' : 'اسم البطريرك';
     const sp = pt.speaker_key ? `<span class="lp-sp sp-${spKey}">${esc(pt.speaker || '')}</span>` : '';
     // لو عنوان الجزء هو نفسه إشارة المتكلم، مش بنكررها مرتين في نفس الكارت
     const rub = (pt.rubric_ar && pt.rubric_ar.trim() !== (pt.title_ar || '').trim())
@@ -202,8 +204,6 @@ export async function renderRite(view, id) {
     const cop = pt.text_coptic_arabic ? `<p class="lp-cop">${fmtText(pt.text_coptic_arabic, nameLabel)}</p>` : '';
     /* عنوان اتحطّ في خانة النص في المصدر: بيتعرض كعنوان مش كنص صلاة،
        ولو هو نفسه عنوان الكارت مش بنكرره */
-    /* اسم في نص الصلاة: ١٤ موضع بيبقى اسم البطريرك، وbasili-164 اسم الكاهن نفسه */
-    const nameLabel = pt.id === 'basili-164' ? 'اسمك' : 'اسم البطريرك';
     const isHead = pt.kind === 'heading';
     const sameAsTitle = String(pt.text_ar || '').trim() === String(pt.title_ar || '').trim();
     const artSrc = SPEAKER_ART_READY && spKey ? SPEAKER_ART[spKey] : null;
