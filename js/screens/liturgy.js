@@ -1,10 +1,10 @@
-import { icon, toast } from '../lib/ui.js?v=426';
-import { esc, ar } from '../lib/format.js?v=426';
-import { tocButton, openToc } from '../lib/toc.js?v=426';
-import { todayReadings, todayGospel, liturgicalNow, openReading, openAllSheet } from '../lib/readings.js?v=426';
-import { goToVerse } from '../lib/search.js?v=426';
-import { versePool, dayOfYear } from '../lib/verse.js?v=426';
-import { mountPartsNav } from '../lib/partsnav.js?v=426';
+import { icon, toast } from '../lib/ui.js?v=427';
+import { esc, ar } from '../lib/format.js?v=427';
+import { tocButton, openToc } from '../lib/toc.js?v=427';
+import { todayReadings, todayGospel, liturgicalNow, openReading, openAllSheet } from '../lib/readings.js?v=427';
+import { goToVerse } from '../lib/search.js?v=427';
+import { versePool, dayOfYear } from '../lib/verse.js?v=427';
+import { mountPartsNav } from '../lib/partsnav.js?v=427';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [

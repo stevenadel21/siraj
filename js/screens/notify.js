@@ -1,11 +1,11 @@
-import { icon, toast } from '../lib/ui.js?v=426';
-import { timeSheet } from '../lib/pick.js?v=426';
-import { store } from '../lib/state.js?v=426';
-import { ar, esc } from '../lib/format.js?v=426';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=426';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=426';
-import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings, scheduleTest } from '../lib/native.js?v=426';
-import { askNow } from '../lib/notify-ask.js?v=426';
+import { icon, toast } from '../lib/ui.js?v=427';
+import { timeSheet } from '../lib/pick.js?v=427';
+import { store } from '../lib/state.js?v=427';
+import { ar, esc } from '../lib/format.js?v=427';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=427';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=427';
+import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings, scheduleTest } from '../lib/native.js?v=427';
+import { askNow } from '../lib/notify-ask.js?v=427';
 
 /* التذكير في المتصفح مش مضمون: بيرتاح على periodicSync اللي مش موجود في كل
    المتصفحات (ومافيش خالص على iOS)، والنافذة بتخلي الإشعار يتأخر.
