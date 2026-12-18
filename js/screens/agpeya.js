@@ -1,9 +1,10 @@
-import { mountPartsNav } from '../lib/partsnav.js?v=378';
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=378';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=378';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=378';
-import { watchHour } from '../lib/clock.js?v=378';
-import { tocButton, openToc } from '../lib/toc.js?v=378';
+import { mountPartsNav } from '../lib/partsnav.js?v=379';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=379';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=379';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=379';
+import { watchHour } from '../lib/clock.js?v=379';
+import { tocButton, openToc } from '../lib/toc.js?v=379';
+import { isKept, keep, audioUrl, nextHour as nextAudioHour } from '../lib/audio-cache.js?v=379';
 
 /* التسجيلات: شباب الأنبا رويس، من tasbeha.org — ملفات على Release في نفس المستودع */
 const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';
@@ -216,7 +217,7 @@ export async function renderHour(view, hourId) {
           <i id="hl-fill"></i><b id="hl-knob"></b>
         </div>
         <div class="hl-times"><span><bdi id="hl-cur">٠:٠٠</bdi></span><span><bdi id="hl-dur">٠:٠٠</bdi></span></div>
-        <audio id="hl-audio" preload="metadata" src="${AUDIO_BASE}${hourId}.opus"></audio>
+        <audio id="hl-audio" preload="metadata"></audio>
       </div>` : ''}
     </div>
 
@@ -250,6 +251,40 @@ export async function renderHour(view, hourId) {
   const hlBtn = view.querySelector('#hl-play');
   const hlAudio = view.querySelector('#hl-audio');
   const hlSub = view.querySelector('#hl-sub');
+  /* الصوت محفوظ على الجهاز: بنشغّله من الكاش، وأول مرة بننزّله بنقوله «بيتحمل»
+     بدل ما يبان جاهز وهو مش جاهز */
+  let audioReady = false;
+  const setSub = (t) => { if (hlSub) hlSub.textContent = t; };
+  const markReady = () => {
+    audioReady = true;
+    hlAudio.src = audioUrl(hourId);
+    hlBtn.removeAttribute('aria-busy');
+    hlBtn.classList.remove('is-loading');
+    setSub('محفوظ على الجهاز · يشتغل من غير نت');
+  };
+  if (hlAudio && AUDIO_HOURS[hourId]) {
+    hlBtn.setAttribute('aria-busy', 'true');
+    hlBtn.classList.add('is-loading');
+    isKept(hourId).then(async (had) => {
+      if (had) { markReady(); return; }
+      setSub('بيتحمل على الجهاز…');
+      try {
+        await keep(hourId);
+        if (!hlAudio.isConnected) return;
+        markReady();
+        const nx = nextAudioHour(hourId);
+        if (nx) keep(nx).catch(() => {});
+      } catch (e) {
+        if (!hlAudio.isConnected) return;
+        // مفيش نت: نرجّع السلوك القديم (بث) بدل ما الزرار يفضل ميت
+        audioReady = true;
+        hlAudio.src = audioUrl(hourId);
+        hlBtn.removeAttribute('aria-busy');
+        hlBtn.classList.remove('is-loading');
+        setSub('مش قادر يحفظ التسجيل دلوقتي · هيشتغل بالبث');
+      }
+    }).catch(() => {});
+  }
   if (hlBtn && hlAudio) {
     const bar = view.querySelector('#hl-bar');
     const fill = view.querySelector('#hl-fill');
@@ -291,6 +326,7 @@ export async function renderHour(view, hourId) {
     if (back) back.onclick = () => jump(-15);
     if (fwd) fwd.onclick = () => jump(15);
     hlBtn.onclick = () => {
+      if (!audioReady) { setSub('بيتحمل على الجهاز… استنى ثانية'); return; }
       if (hlAudio.paused) {
         hlAudio.play().then(() => {
           hlBtn.innerHTML = icon('pause');

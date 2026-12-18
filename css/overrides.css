@@ -458,6 +458,9 @@ body:has(.ph-hero)::after{display:none}
 #view .lg-open{width:100%;height:38px;border-radius:13px;border:1px solid rgba(var(--s-gold-rgb),.3);
   background:rgba(var(--s-gold-rgb),.08);color:var(--s-gold);font:inherit;font-size:12.5px;font-weight:700}
 #view .lg-open:active{background:rgba(var(--s-gold-rgb),.18)}
+/* زرار السماع وهو بينزّل التسجيل: باين إنه مش جاهز بعد، من غير ما يبان معطّل */
+#view .hl-main.is-loading{opacity:.55;animation:hlpulse 1.4s ease-in-out infinite}
+@keyframes hlpulse{0%,100%{opacity:.45}50%{opacity:.85}}
 #view .rd-block[hidden]{display:none}
 #view .rd-lab{display:flex;align-items:baseline;gap:8px;padding:0 20px 6px}
 #view .rd-lab b{color:var(--s-gold);font-size:11.5px;font-weight:700;letter-spacing:.4px}

@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v378';
+const VERSION = 'siraj-v379';
 const SHELL = [
   './',
   'index.html',
@@ -29,6 +29,7 @@ const SHELL = [
   'js/lib/bulk.js',
   'js/lib/offline.js',
   'js/lib/readings.js',
+  'js/lib/audio-cache.js',
   'js/lib/toc.js',
   'js/lib/partsnav.js',
   'js/screens/home.js',
@@ -66,10 +67,15 @@ self.addEventListener('install', e => {
   })());
 });
 
+/* كاش صوت الأجبية: بيفضل بين الإصدارات — الملفات نزلت مرة على جهاز المستخدم
+   ومش منطقي نمسحها مع كل تحديث كود. */
+const AUDIO_CACHE = 'siraj-audio-v1';
+const AUDIO_RE = /^https:\/\/github\.com\/stevenadel21\/siraj\/releases\/download\/agpeya-audio-v1\//;
+
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k !== VERSION && k !== AUDIO_CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -77,6 +83,19 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+
+  /* صوت الأجبية: كاش الأول على طول — لو مشينا على الشبكة الأول يبقى مفيش فايدة
+     من إن الملف محفوظ، والمستخدم هيستنى نفس الانتظار كل مرة. */
+  if (AUDIO_RE.test(req.url)) {
+    e.respondWith((async () => {
+      const cache = await caches.open(AUDIO_CACHE);
+      const hit = await cache.match(req.url, { ignoreVary: true });
+      if (hit) return hit;
+      return fetch(req);
+    })());
+    return;
+  }
+
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
