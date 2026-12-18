@@ -1,10 +1,10 @@
-import { watchHour } from '../lib/clock.js?v=387';
-import { maybeStartTour } from '../lib/tour.js?v=387';
-import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs, needsNameConfirm, confirmName } from '../lib/state.js?v=387';
-import { icon, toast, haptic } from '../lib/ui.js?v=387';
-import { ar, esc, dayKey } from '../lib/format.js?v=387';
-import { verseOfDay, storedVerse } from '../lib/verse.js?v=387';
-import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=387';
+import { watchHour } from '../lib/clock.js?v=389';
+import { maybeStartTour } from '../lib/tour.js?v=389';
+import { store, planFor, currentHour, isRead, markRead, unmarkRead, advancePlanPastRead, restorePlanPos, persist, enabledTestaments, setPlanPos, applyPrefs, needsNameConfirm, confirmName } from '../lib/state.js?v=389';
+import { icon, toast, haptic, themeWipe } from '../lib/ui.js?v=389';
+import { ar, esc, dayKey } from '../lib/format.js?v=389';
+import { verseOfDay, storedVerse } from '../lib/verse.js?v=389';
+import { refName, bookInfo, nextBookId } from '../lib/bible.js?v=389';
 
 /* الرئيسية = شاشة «الصلاة» اللي المستخدم بعتها بالظبط.
    مفيش حاجة زيادة عليها: صورة فوق، شريط الآية، «صلاتك دلوقتي»، سطر الصلاة،
@@ -72,7 +72,8 @@ export async function renderHome(view) {
 
   view.innerHTML = `
     <section class="ph-hero">
-      <a class="ph-hit ph-hit-set" id="ph-set" href="#/settings" aria-label="الإعدادات"></a>
+      <button class="hero-btn ph-theme" id="ph-theme" aria-label="غيّر المظهر">${icon(d.theme === 'light' ? 'moon' : 'sun')}</button>
+      <a class="hero-btn ph-set" id="ph-set" href="#/settings" aria-label="الإعدادات">${icon('gear')}</a>
       <a class="ph-hit ph-hit-bell" href="#/notify" aria-label="الإشعارات"></a>
       <div class="hero-txt">
         <h1>الصلاة</h1>
@@ -168,7 +169,13 @@ export async function renderHome(view) {
     };
   });
 
-  // الترس بيروح للإعدادات — المظهر ليه صف جوه الإعدادات، فمش محتاجين زرار تالت في الهيرو
+  // زرار المظهر في الهيرو: بيدوّر بين الداكن والفاتح بنفس مسحة الإعدادات
+  const themeBtn = view.querySelector('#ph-theme');
+  if (themeBtn) themeBtn.onclick = () => {
+    const next = (store.data.theme === 'light') ? 'dark' : 'light';
+    try { haptic(6); } catch (e) {}
+    themeWipe(() => { store.data.theme = next; applyPrefs(); persist(); renderHome(view); });
+  };
 
   // آية اليوم: المحفوظ بيتعرض على طول، والمجموع بيتنزّل بعد الرسم وبيملا الشريط في مكانه
 

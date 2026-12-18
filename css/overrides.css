@@ -92,6 +92,12 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 /* ===== هيرو الرئيسية: ما يدخلش تحت شريط الحالة ===== */
 .ph-hero{margin-top:env(safe-area-inset-top,0px)}
 .ph-hit-set,.ph-hit-bell{min-width:44px;min-height:44px}
+/* الإعدادات والمظهر زراير ظاهرة فوق الهيرو — كانوا مناطق لمس شفافة بعد ما الصورة
+   النضيفة شالت الأيقونات اللي كانت مرسومة فيها، فبقوا مش باينين خالص */
+#view .ph-hero .hero-btn{top:calc(12px + env(safe-area-inset-top,0px))}
+#view .ph-theme{left:14px}
+#view .ph-set{left:68px}
+#view .ph-theme:active,#view .ph-set:active{background:rgba(var(--s-gold-rgb),.2)}
 
 /* ===== الأجبية: كل جزء في صندوق بعنوانه وأيقونته (قالب واحد لكل الساعات السبع) ===== */
 #view .rtop-hour .iconbtn{border:1px solid rgba(213,182,135,.55);background:rgba(26,18,12,.55);color:var(--s-gold)}
