@@ -451,10 +451,16 @@ body:has(.ph-hero)::after{display:none}
 #view .lg-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
 #view .lg-lab{font-size:12px;font-weight:700;color:var(--s-gold)}
 #view .lg-ref{font-size:12.5px;color:#D8C4A6}
-#view .lg-v{font-family:var(--read-font);font-size:calc(var(--read-size) * var(--fs,1) * .9);
-  line-height:1.95;color:#F6EBD8;margin:0 0 10px;text-align:right}
+/* سطر أضيق من نص الصلاة: ده مقتطف في كارت فوق الليستة، والليستة لازم تفضل على الشاشة */
+#view .lg-v{font-family:var(--read-font);font-size:calc(var(--read-size) * var(--fs,1) * .88);
+  line-height:1.78;color:#F6EBD8;margin:0 0 8px;text-align:right}
 #view .lg-v b{color:var(--s-gold);font-weight:700;margin-inline-end:.32em;font-size:.78em}
 #view .lg-more{color:#D8C4A6}
+#view .lg-more-line{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 10px;padding:0;
+  background:none;border:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--s-gold);
+  font-family:Cairo,Plex,sans-serif}
+#view .lg-more-line span{font-size:13px;opacity:.85}
+#view .lg-more-line:active{opacity:.7}
 #view .lg-open{width:100%;height:38px;border-radius:13px;border:1px solid rgba(var(--s-gold-rgb),.3);
   background:rgba(var(--s-gold-rgb),.08);color:var(--s-gold);font:inherit;font-size:12.5px;font-weight:700}
 #view .lg-open:active{background:rgba(var(--s-gold-rgb),.18)}

@@ -1,10 +1,10 @@
-import { mountPartsNav } from '../lib/partsnav.js?v=380';
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=380';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=380';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=380';
-import { watchHour } from '../lib/clock.js?v=380';
-import { tocButton, openToc } from '../lib/toc.js?v=380';
-import { isKept, keep, audioUrl, nextHour as nextAudioHour } from '../lib/audio-cache.js?v=380';
+import { mountPartsNav } from '../lib/partsnav.js?v=382';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=382';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=382';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=382';
+import { watchHour } from '../lib/clock.js?v=382';
+import { tocButton, openToc } from '../lib/toc.js?v=382';
+import { isKept, keep, audioUrl, nextHour as nextAudioHour } from '../lib/audio-cache.js?v=382';
 
 /* التسجيلات: شباب الأنبا رويس، من tasbeha.org — ملفات على Release في نفس المستودع */
 const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';

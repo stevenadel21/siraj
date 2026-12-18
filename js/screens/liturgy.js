@@ -1,10 +1,10 @@
-import { icon, toast } from '../lib/ui.js?v=380';
-import { esc, ar } from '../lib/format.js?v=380';
-import { tocButton, openToc } from '../lib/toc.js?v=380';
-import { mountReadingsBar, todayGospel, liturgicalNow } from '../lib/readings.js?v=380';
-import { goToVerse } from '../lib/search.js?v=380';
-import { versePool, dayOfYear } from '../lib/verse.js?v=380';
-import { mountPartsNav } from '../lib/partsnav.js?v=380';
+import { icon, toast } from '../lib/ui.js?v=382';
+import { esc, ar } from '../lib/format.js?v=382';
+import { tocButton, openToc } from '../lib/toc.js?v=382';
+import { mountReadingsBar, todayGospel, liturgicalNow } from '../lib/readings.js?v=382';
+import { goToVerse } from '../lib/search.js?v=382';
+import { versePool, dayOfYear } from '../lib/verse.js?v=382';
+import { mountPartsNav } from '../lib/partsnav.js?v=382';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -152,23 +152,35 @@ export function renderLiturgy(view) {
 }
 
 
-/* إنجيل النهاردة: المقطع اللي الطقس عيّنه بنصه كامل — مش الإصحاح كله ومش أول آيتين.
-   والدوسة بتفتح القارئ على أول آية في المقطع نفسه. */
+/* إنجيل النهاردة: المقطع اللي الطقس عيّنه بنصه كامل — مش الإصحاح كله.
+   الكارت بيبدأ مطوي على أول أربع آيات عشان ليستة القداسات تفضل على الشاشة،
+   والباقي متولّد في الصفحة زي ما هو ومستخبي — مش محذوف. */
+const GOSPEL_FOLDED = 4;
 async function mountGospelCard(view) {
   const box = view.querySelector('#lt-gospel');
   if (!box) return;
   let g;
   try { g = await todayGospel(liturgicalNow()); } catch (e) { g = null; }
   if (!box.isConnected || !g) return;
-  const shown = g.verses || [];
+  const all = g.verses || [];
+  const head = all.slice(0, GOSPEL_FOLDED);
+  const rest = all.slice(GOSPEL_FOLDED);
+  const vs = v => `<b>${ar(v[0])}</b> ${esc(v[1])}`;
   box.innerHTML = `
     <div class="lg-head">
       <span class="lg-lab">إنجيل النهاردة</span>
       <span class="lg-ref">${esc(ar(g.display || ''))}</span>
     </div>
-    ${shown.length ? `<p class="lg-v">${shown.map(v => `<b>${ar(v[0])}</b> ${esc(v[1])}`).join(' ')}</p>` : ''}
+    ${all.length ? `<p class="lg-v">${head.map(vs).join(' ')}${rest.length ? ` <span id="lg-rest" hidden>${rest.map(vs).join(' ')}</span>` : ''}</p>` : ''}
+    ${rest.length ? `<button class="lg-more-line" id="lg-more">اقرأ المقطع كامل <span aria-hidden="true">⌄</span></button>` : ''}
     <button class="lg-open" id="lg-open">افتح في الإنجيل</button>`;
   box.hidden = false;
+  const moreBtn = box.querySelector('#lg-more');
+  if (moreBtn) moreBtn.onclick = () => {
+    const r = box.querySelector('#lg-rest');
+    if (r) r.hidden = false;
+    moreBtn.remove();
+  };
   const b = box.querySelector('#lg-open');
   if (b) b.onclick = () => { goToVerse(g.book, g.ch, g.from || 1); };
 }
