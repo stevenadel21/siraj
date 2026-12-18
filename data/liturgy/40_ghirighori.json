@@ -14,13 +14,13 @@
  },
  "intro_note_ar": "للقديس غريغوريوس الناطق بالإلهيات بعد صلاة باكر يبتدئ الكاهن كما جاء في قداس القديس باسيليوس بسري الاستعداد وتقديم الحمل إلى ما بعد قراءة إنجيل القداس، ما عدا التحليل للإبن الذي قبل تحليل الخدام فإنه يستبدل بتحليل الآب الذي كتب في قداس القديس باسيليوس ما قبل التوزيع ثم يقول صلاة الحجاب سراً: أيها الرب الإله ضابط الكل العارف أفكار البشر والفاحص القلوب والكلي إذ وأنا غير مستحق دعوتني إلى خدمتك المقدسة هذه لا ترذلني ولا تصرف وجهك عني بل أمح جميع سيئاتي وإغسل عيب جسدي ودنس نفسي وطهرني كاملاً لكي لا أطلب من صلاحك أن تعطي غفران الخطايا لآخرين وأكون أنا غير مستحق نعم يا رب لا تردني ذليلاً مخزياً بل أرسل على نعمة روحك القدوس، وإجعلني مستحقاً أن أقف على مذبحك المقدس بغير وقوع في دينونة وأقرب لك الذبيحة الناطقة غير الدموية بسريرة نقية صفحاً لخطاياي وسيئاتي وغفراناً لجهالات شعبك ، ونياحة وراحة لآبائنا وإخوتنا الذين سبقوا فرقدوا في الإيمان الأرثوذكسي وبنياناً لشعبك أجمع ومجداً لك ولابنك الوحيد والروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور آمين\"",
  "coverage": {
-  "parts": 68,
+  "parts": 71,
   "with_coptic_arabic": 24,
   "speaker_from_rubric": 68,
   "by_speaker": {
-   "أبونا": 46,
+   "أبونا": 47,
    "الشماس": 10,
-   "الشعب": 12
+   "الشعب": 14
   },
   "cross_check": {
    "agree": 37,
@@ -498,13 +498,13 @@
   },
   {
    "id": "ghirighori-028",
-   "order": 28,
+   "order": 28.0,
    "title_ar": "يضع الكاهن يده على حافة الكأس ويقول:",
    "speaker": "أبونا",
    "speaker_key": "priest",
    "speaker_source": "rubric",
    "rubric_ar": "يضع الكاهن يده على حافة الكأس ويقول:",
-   "text_ar": "\"هكذا أيضاً بعد أن أكلوا أخذت كأساً ومزجتها من ثمرة الكرمة والماء (يرشم الكاهن الكأس ثلاثة رشوم وفي كل رشم يقول) وشكرت وباركتها وقدستها (ويقول الشعب في كل رشم : آمين ، وبعد آخر مرة يقولون : وأيضاً: \"نؤمن ونعترف ونمجد\" ثم يمسك الكاهن حافة الكأس ويميلها للأربع جهات مثال الصليب وينفخ نفخة الروح القدس ويقول: \"وذقت وأعطيتها أيضاً لتلاميذك المكرمين القديسين ورسلك الأطهار قائلاً : خذوا إشربوا منها كلكم لأن هذا هو دمي الذي للعهد الجديد الذي يسفك عنكم وعن كثيرين يعطي لمغفرة الخطايا هذا إصنعوه لذكري\"",
+   "text_ar": "هكذا أيضاً بعد أن أكلوا أخذت كأساً ومزجتها من ثمرة الكرمة والماء وشكرت وباركتها وقدستها",
    "text_coptic_arabic": null,
    "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
    "cross_check": {
@@ -512,6 +512,60 @@
     "agreement": "agree",
     "ratio": 0.93
    }
+  },
+  {
+   "id": "ghirighori-028b",
+   "order": 28.1,
+   "title_ar": "",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "manual_split",
+   "rubric_ar": "يضع الكاهن يده على حافة الكأس ويقول:",
+   "text_ar": "آمين",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-012-Akhathta-Ka2san.html",
+    "agreement": "agree",
+    "ratio": 0.93
+   },
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "ghirighori-028c",
+   "order": 28.2,
+   "title_ar": "",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "manual_split",
+   "rubric_ar": "يضع الكاهن يده على حافة الكأس ويقول:",
+   "text_ar": "نؤمن ونعترف ونمجد",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-012-Akhathta-Ka2san.html",
+    "agreement": "agree",
+    "ratio": 0.93
+   },
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "ghirighori-028d",
+   "order": 28.3,
+   "title_ar": "يضع الكاهن يده على حافة الكأس ويقول:",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "manual_split",
+   "rubric_ar": "يضع الكاهن يده على حافة الكأس ويقول:",
+   "text_ar": "وذقت وأعطيتها أيضاً لتلاميذك المكرمين القديسين ورسلك الأطهار قائلاً : خذوا إشربوا منها كلكم لأن هذا هو دمي الذي للعهد الجديد الذي يسفك عنكم وعن كثيرين يعطي لمغفرة الخطايا هذا إصنعوه لذكري",
+   "text_coptic_arabic": null,
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
+   "cross_check": {
+    "st_takla_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-012-Akhathta-Ka2san.html",
+    "agreement": "agree",
+    "ratio": 0.93
+   },
+   "speaker_confidence": "explicit"
   },
   {
    "id": "ghirighori-029",
@@ -1177,7 +1231,7 @@
    "speaker_key": "congregation",
    "speaker_source": "rubric",
    "rubric_ar": "يقول الشعب: يا رب إرحم",
-   "text_ar": "ثم يرد الشعب بما يوافق الألحان كما توضح بالقداس الباسيلي وبعد ذلك يقول: صلاة الشكر بعد التناول نشكرك أيها السيد المسيح إلهنا الكلمة الحقيقي الذي هو من جوهر الآب غير الدنس القدوس لأنك أحببتنا وبذلت ذاتك للذبح عن خطايانا شفيتنا بضرباتك وأبرأتنا بجراحاتك وأنعمت علينا بالحياة من قبل جسدك المقدس ودمك الكريم اللذين جعلتنا مستحقين الآن أن نتناول منهما ومن أجل هذا نشكرك يا الله محب جبلته ونرسل لك إلى فوق المجد والكرامة والسجود مع أبيك الصالح والروح القدس المنحيي المساوي لك الآن وكل أوان .. الخ )",
+   "text_ar": "نشكرك أيها السيد المسيح إلهنا الكلمة الحقيقي الذي هو من جوهر الآب غير الدنس القدوس لأنك أحببتنا وبذلت ذاتك للذبح عن خطايانا شفيتنا بضرباتك وأبرأتنا بجراحاتك وأنعمت علينا بالحياة من قبل جسدك المقدس ودمك الكريم اللذين جعلتنا مستحقين الآن أن نتناول منهما ومن أجل هذا نشكرك يا الله محب جبلته ونرسل لك إلى فوق المجد والكرامة والسجود مع أبيك الصالح والروح القدس المنحيي المساوي لك الآن وكل أوان",
    "text_coptic_arabic": null,
    "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1842&id=1409&lang=ar&option=com_content&view=article",
    "cross_check": {
