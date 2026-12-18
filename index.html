@@ -35,11 +35,12 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
     linear-gradient(180deg,#0B0908 0%,#171009 52%,#0B0908 100%)}
 #splash .sp-inner{position:relative;display:grid;place-items:center;gap:26px}
 #splash .sp-cross{filter:drop-shadow(0 0 22px rgba(226,183,109,.45))}
-#splash .sp-cross path,#splash .sp-cross polygon{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+#splash .sp-cross path,#splash .sp-cross circle.ring{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
   animation:sp-draw .46s cubic-bezier(.35,.05,.4,1) forwards}
 #splash .sp-cross .v{animation-delay:.04s}
 #splash .sp-cross .h{animation-duration:.36s;animation-delay:.34s}
-#splash .sp-cross .tip{animation-duration:.26s;animation-delay:.62s;opacity:0;animation-name:sp-tip}
+#splash .sp-cross .ring{animation-duration:.28s;animation-delay:.64s}
+#splash .sp-cross .tips{opacity:0;animation:sp-tips .3s ease-out .66s forwards}
 #splash .sp-bloom{transform-origin:50% 50%;animation:sp-bloom 2.6s ease-out forwards}
 /* الكلمة: كل حرف بيطلع لوحده بفرق بسيط، فبتبان مكتوبة مش مطبوعة */
 #splash .sp-word{position:relative;display:flex;direction:ltr;font-family:Cinzel,serif;font-weight:500;
@@ -63,15 +64,16 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
 @keyframes sp-letter{to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes sp-breath{0%{opacity:0;transform:scale(.86)}40%{opacity:.5}100%{opacity:0;transform:scale(1.16)}}
 @media (prefers-reduced-motion: reduce){
-  #splash .sp-cross path,#splash .sp-cross polygon{animation:none;stroke-dashoffset:0;opacity:1}
+  #splash .sp-cross path,#splash .sp-cross circle{animation:none;stroke-dashoffset:0;opacity:1}
+  #splash .sp-cross .tips{animation:none;opacity:1}
   #splash .sp-bloom{animation:none;opacity:.58}
   #splash .sp-word .l{animation:none;opacity:1;transform:none;filter:none}
   #splash .sp-word .sp-breath{animation:none;opacity:0}
 }
 </style>
 <link rel="preload" href="fonts/cinzel-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=423">
-  <link rel="stylesheet" href="css/overrides.css?v=423">
+<link rel="stylesheet" href="css/app.css?v=424">
+  <link rel="stylesheet" href="css/overrides.css?v=424">
 <script>
   // بنمسك دعوة التثبيت بدري قبل ما أي حاجة تتنفّذ
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installPrompt = e; });
@@ -108,16 +110,24 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
 
     <circle class="sp-bloom" cx="24" cy="28" r="26" fill="url(#spg)"/>
 
-    <!-- العمود: طويل، بيتحرش من فوق لتحت -->
-    <path class="v" d="M24 7.2 V52.8" stroke="url(#spgold)" stroke-width="3.6" stroke-linecap="butt" style="--len:46"/>
-    <!-- العرضي: في التلت العلوي، بيتحرش من اليمين للشمال -->
-    <path class="h" d="M40.4 19.6 H7.6" stroke="url(#spgold)" stroke-width="3.6" stroke-linecap="butt" style="--len:33"/>
+    <!-- العمود: بيتحرش من فوق لتحت -->
+    <path class="v" d="M24 9.4 V50.6" stroke="url(#spgold)" stroke-width="3" stroke-linecap="round" style="--len:42"/>
+    <!-- العرضي: بيتحرش من اليمين للشمال -->
+    <path class="h" d="M38.6 20 H9.4" stroke="url(#spgold)" stroke-width="3" stroke-linecap="round" style="--len:30"/>
+    <!-- الدايرة: صغيرة وجوه الأذرع، وبتتقفل في الآخر -->
+    <circle class="ring" cx="24" cy="20" r="3.4" stroke="url(#spgold)" stroke-width="1.3" style="--len:21.4"/>
 
-    <!-- الأربع أطراف: مربعة وبتتفتح سنة لبرّه — صليب الكنيسة، مش سنان ولا معيّنات -->
-    <polygon class="tip" points="20.4,7.2 27.6,7.2 28.7,2.9 19.3,2.9" fill="url(#spgold)" style="--len:20"/>
-    <polygon class="tip" points="20.4,52.8 27.6,52.8 28.7,57.1 19.3,57.1" fill="url(#spgold)" style="--len:20"/>
-    <polygon class="tip" points="7.6,15.5 7.6,23.7 3.3,24.6 3.3,14.6" fill="url(#spgold)" style="--len:20"/>
-    <polygon class="tip" points="40.4,15.5 40.4,23.7 44.7,24.6 44.7,14.6" fill="url(#spgold)" style="--len:20"/>
+    <!-- الأربع أطراف: تلات فصوص لكل طرف — الأب والابن والروح القدس، ١٢ فص للرسل -->
+    <g class="tips" fill="url(#spgold)">
+      <polygon points="22.5,9.8 25.5,9.8 24,6.8"/>
+      <circle cx="24" cy="4.6" r="2.5"/><circle cx="20.7" cy="7.1" r="2.15"/><circle cx="27.3" cy="7.1" r="2.15"/>
+      <polygon points="22.5,50.2 25.5,50.2 24,53.2"/>
+      <circle cx="24" cy="55.4" r="2.5"/><circle cx="20.7" cy="52.9" r="2.15"/><circle cx="27.3" cy="52.9" r="2.15"/>
+      <polygon points="38.2,18.5 38.2,21.5 41.2,20"/>
+      <circle cx="43.4" cy="20" r="2.5"/><circle cx="40.9" cy="16.7" r="2.15"/><circle cx="40.9" cy="23.3" r="2.15"/>
+      <polygon points="9.8,18.5 9.8,21.5 6.8,20"/>
+      <circle cx="4.6" cy="20" r="2.5"/><circle cx="7.1" cy="16.7" r="2.15"/><circle cx="7.1" cy="23.3" r="2.15"/>
+    </g>
   </svg>
   <div class="sp-word" role="img" aria-label="SIRAJ"><span class="sp-breath"></span><span class="l" style="--i:0">S</span><span class="l" style="--i:1">I</span><span class="l" style="--i:2">R</span><span class="l" style="--i:3">A</span><span class="l" style="--i:4">J</span></div>
   </div>
@@ -158,6 +168,6 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
   }, 1000);
 })();
 </script>
-<script type="module" src="js/app.js?v=423"></script>
+<script type="module" src="js/app.js?v=424"></script>
 </body>
 </html>
