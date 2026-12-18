@@ -1,14 +1,14 @@
-import { dailyLine } from '../lib/voice.js?v=396';
-import { icon, toast, haptic } from '../lib/ui.js?v=396';
-import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=396';
-import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=396';
-import { lukaFor } from '../lib/luka.js?v=396';
-import { fathersFor, feedFor, myLikes, setLike, ourAudio, reportReflection } from '../lib/reflections.js?v=396';
-import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS, hideRemoteReflection } from '../lib/state.js?v=396';
-import { shareVerseCard } from '../lib/card.js?v=396';
-import { warmChapter, verbatimFor } from '../lib/explain.js?v=396';
-import { takeFindTarget } from '../lib/search.js?v=396';
-import { mountPartsNav } from '../lib/partsnav.js?v=396';
+import { dailyLine } from '../lib/voice.js?v=397';
+import { icon, toast, haptic } from '../lib/ui.js?v=397';
+import { ar, esc, ordinal, noTashkeel, ya } from '../lib/format.js?v=397';
+import { bookInfo, booksByTestament, getChapter, loadMeta, refName } from '../lib/bible.js?v=397';
+import { lukaFor } from '../lib/luka.js?v=397';
+import { fathersFor, feedFor, myLikes, setLike, ourAudio, reportReflection } from '../lib/reflections.js?v=397';
+import { store, isRead, markRead, unmarkRead, advancePlan, advancePlanPastRead, saveVerse, findSave, persist, applyPrefs, FONTS, hideRemoteReflection } from '../lib/state.js?v=397';
+import { shareVerseCard } from '../lib/card.js?v=397';
+import { warmChapter, verbatimFor } from '../lib/explain.js?v=397';
+import { takeFindTarget } from '../lib/search.js?v=397';
+import { mountPartsNav } from '../lib/partsnav.js?v=397';
 
 function coversText(covers) {
   const c = [...(covers || [])].map(Number).filter(n => n >= 1).sort((a, b) => a - b);
@@ -226,12 +226,11 @@ export async function renderReading(view, bookId, ch) {
             <div id="fathers-slot"></div>
             <div id="feed-slot"></div>
             <div class="myrefs feed" id="rd-refs">
-              <div class="myrefs-h" id="feed-h">تأملاتك وتأملات الناس${chapterRefs.length ? ` · ${ar(chapterRefs.length)}` : ''}</div>
+              <div class="myrefs-h" id="feed-h">تأملاتك${chapterRefs.length ? ` · ${ar(chapterRefs.length)}` : ''}</div>
               ${chapterRefs.map(r => `<a class="myref own" href="#/rec/${bookId}/${ch}${r.verse ? '/' + r.verse : ''}">
                 <span class="fr-item-t">${r.kind === 'voice' ? 'تسجيل صوتي' + (r.dur ? ` · ${Math.round(r.dur)} ث` : '') : esc((r.text || '').slice(0, 220))}</span>
                 <span class="fr-item-f"><span class="fr-name">أنت${r.verse ? ' · ' + esc(refName(bookId, ch, r.verse)) : ''}</span></span>
               </a>`).join('')}
-              <div id="feed-list"></div>
               <a class="myref-add" href="#/rec/${bookId}/${ch}">${icon('pen')} اكتب أو سجّل تأملك على الإصحاح ده</a>
             </div>
             <div class="chapend chapend-quiz">
@@ -459,7 +458,9 @@ export async function renderReading(view, bookId, ch) {
     // تأمل الآباء (مثبّت فوق) + تأملات الناس مرتبة باللايكات
     {
       const fs = pscroll.querySelector('#fathers-slot');
-      const fd = pscroll.querySelector('#feed-slot');
+      // القايمة العامة لتأملات الناس اتشالت: التأملات على الجهاز وبس،
+      // فمفيش تأمل حد تاني يظهر هنا ولا لايكات ولا إبلاغ
+      const fd = null;
 
       const openFather = (f) => {
         document.querySelectorAll('.fr-sheet-wrap').forEach(x => x.remove());

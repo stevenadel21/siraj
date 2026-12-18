@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=396';
-import { ar, esc, duration, withYa } from '../lib/format.js?v=396';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=396';
-import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=396';
-import { publishReflection } from '../lib/reflections.js?v=396';
+import { icon, toast, haptic } from '../lib/ui.js?v=397';
+import { ar, esc, duration, withYa } from '../lib/format.js?v=397';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=397';
+import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=397';
+
 
 export async function renderRecorder(view, bookId, ch, verse = null) {
   const b = bookInfo(bookId);
@@ -218,20 +218,10 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
     if (kind === 'voice' && recBlob) entry.audio = recBlob;
     const item = await saveReflection(entry);
     haptic(16);
-    // بينشر على طول في تأملات الإصحاح، والدفتر بيحتفظ بنسخته
-    // من غير اسم = بينشر «بدون اسم»؛ وممنوع أي اسم افتراضي يوصل للسيرفر
-    const name = anonState ? null : (String(store.data.name || '').trim() || null);
-    const pub = await publishReflection({
-      book: bookId, chapter: ch,
-      body: text,
-      displayName: name,
-      audioBlob: kind === 'voice' ? recBlob : null,
-    }).catch(() => ({ ok: false }));
-    // بنربط صف الدفتر بصف السيرفر عشان لو مسح التأمل يلاقي نسخته المنشورة
-    if (item && pub && pub.id) await setReflectionRemote(item.id, pub.id, pub.audioUrl).catch(() => {});
+    // التأمل بيتحفظ على الجهاز وبس — مفيش أي حاجة بتطلع للسيرفر،
+    // فمفيش حد تاني يقدر يشوفه، لا من قايمة ولا من غيرها
     const who = (store.data.name || '').trim();
-    const thanks = who ? `شكرًا يا ${who} على تأملك، ومستنيين منك تاني` : 'شكرًا على تأملك، ومستنيين منك تاني';
-    toast(pub && pub.ok ? thanks : 'اتحفظ في دفترك — النشر ماحصلش');
+    toast(who ? `اتحفظ في دفترك يا ${who}` : 'اتحفظ في دفترك');
     cleanup();
     window.__screenCleanup = null;
     location.hash = `#/read/${bookId}/${ch}`;
