@@ -1,9 +1,10 @@
-import { icon, toast } from '../lib/ui.js?v=379';
-import { esc, ar } from '../lib/format.js?v=379';
-import { tocButton, openToc } from '../lib/toc.js?v=379';
-import { mountReadingsBar, todayGospel, liturgicalNow } from '../lib/readings.js?v=379';
-import { versePool, dayOfYear } from '../lib/verse.js?v=379';
-import { mountPartsNav } from '../lib/partsnav.js?v=379';
+import { icon, toast } from '../lib/ui.js?v=380';
+import { esc, ar } from '../lib/format.js?v=380';
+import { tocButton, openToc } from '../lib/toc.js?v=380';
+import { mountReadingsBar, todayGospel, liturgicalNow } from '../lib/readings.js?v=380';
+import { goToVerse } from '../lib/search.js?v=380';
+import { versePool, dayOfYear } from '../lib/verse.js?v=380';
+import { mountPartsNav } from '../lib/partsnav.js?v=380';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -151,27 +152,25 @@ export function renderLiturgy(view) {
 }
 
 
-/* إنجيل النهاردة: المرجع + أول تلات آيات بنصها، والدوسة بتفتح الإصحاح في القارئ.
-   مش بنطول: الكارت بيقعد فوق ليستة القداسات ومش عايزين نزقها لتحت. */
-const GOSPEL_PREVIEW = 2;
+/* إنجيل النهاردة: المقطع اللي الطقس عيّنه بنصه كامل — مش الإصحاح كله ومش أول آيتين.
+   والدوسة بتفتح القارئ على أول آية في المقطع نفسه. */
 async function mountGospelCard(view) {
   const box = view.querySelector('#lt-gospel');
   if (!box) return;
   let g;
   try { g = await todayGospel(liturgicalNow()); } catch (e) { g = null; }
   if (!box.isConnected || !g) return;
-  const shown = (g.verses || []).slice(0, GOSPEL_PREVIEW);
-  const more = (g.verses || []).length > shown.length;
+  const shown = g.verses || [];
   box.innerHTML = `
     <div class="lg-head">
       <span class="lg-lab">إنجيل النهاردة</span>
       <span class="lg-ref">${esc(ar(g.display || ''))}</span>
     </div>
-    ${shown.length ? `<p class="lg-v">${shown.map(v => `<b>${ar(v[0])}</b> ${esc(v[1])}`).join(' ')}${more ? ' <span class="lg-more">…</span>' : ''}</p>` : ''}
-    <button class="lg-open" id="lg-open">اقرأ الإصحاح كامل</button>`;
+    ${shown.length ? `<p class="lg-v">${shown.map(v => `<b>${ar(v[0])}</b> ${esc(v[1])}`).join(' ')}</p>` : ''}
+    <button class="lg-open" id="lg-open">افتح في الإنجيل</button>`;
   box.hidden = false;
   const b = box.querySelector('#lg-open');
-  if (b) b.onclick = () => { location.hash = `#/read/${g.book}/${g.ch}`; };
+  if (b) b.onclick = () => { goToVerse(g.book, g.ch, g.from || 1); };
 }
 
 /* معلومات عن القداس: بس اللي إحنا شايلينه فعلاً — الأربع صلوات ووصف كل واحدة بترتيبها.
