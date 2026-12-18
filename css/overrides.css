@@ -188,7 +188,7 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .lp-season{color:#E4C89C}
 #view .lp-season::before{content:'✦';font-size:10px;margin-inline-end:6px;color:var(--s-gold)}
 /* اسم لازم يتقال بصوت عالي: فراغ بخط منقّط، مش أقواس {{ }} */
-#view .nm{display:inline-block;min-width:6.5ch;height:.92em;vertical-align:-.1em;margin:0 .18em;
+#view .nm-blank{display:inline-block;min-width:6.5ch;height:.92em;vertical-align:-.1em;margin:0 .18em;
   border-bottom:1px dotted rgba(var(--s-gold-rgb),.55);border-radius:2px;
   background:linear-gradient(180deg,rgba(var(--s-gold-rgb),.10),rgba(var(--s-gold-rgb),.03))}
 /* عنوان من المصدر (مش نص صلاة): ذهبي وأثقل من النص، بلا تباعد الأسطر الطويل */

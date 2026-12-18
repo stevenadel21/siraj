@@ -1,10 +1,10 @@
-import { icon, toast } from '../lib/ui.js?v=385';
-import { esc, ar } from '../lib/format.js?v=385';
-import { tocButton, openToc } from '../lib/toc.js?v=385';
-import { todayReadings, todayGospel, liturgicalNow, openReading, openAllSheet } from '../lib/readings.js?v=385';
-import { goToVerse } from '../lib/search.js?v=385';
-import { versePool, dayOfYear } from '../lib/verse.js?v=385';
-import { mountPartsNav } from '../lib/partsnav.js?v=385';
+import { icon, toast } from '../lib/ui.js?v=386';
+import { esc, ar } from '../lib/format.js?v=386';
+import { tocButton, openToc } from '../lib/toc.js?v=386';
+import { todayReadings, todayGospel, liturgicalNow, openReading, openAllSheet } from '../lib/readings.js?v=386';
+import { goToVerse } from '../lib/search.js?v=386';
+import { versePool, dayOfYear } from '../lib/verse.js?v=386';
+import { mountPartsNav } from '../lib/partsnav.js?v=386';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -19,7 +19,7 @@ export const PARTS = [
 /* فراغ الاسم: خط ذهبي منقّط، مش أقواس. التسمية بتتغيّر حسب صاحب الاسم.
    والنجمة اللي في المصدر بتتشال لأنها علامة تحرير مش نص. */
 function nameBlank(label) {
-  return `<span class="nm" role="text" aria-label="${esc(label)}"></span>`;
+  return `<span class="nm-blank" role="text" aria-label="${esc(label)}"></span>`;
 }
 function nameLabelsOf(pt) {
   const main = pt.id === 'basili-164' ? 'اسمك' : 'اسم البطريرك';
