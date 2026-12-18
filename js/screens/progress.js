@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=412';
-import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=412';
-import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=412';
-import { openBulk } from '../lib/bulk.js?v=412';
-import { covenantSection } from '../lib/covenant.js?v=412';
+import { icon, toast, haptic } from '../lib/ui.js?v=413';
+import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=413';
+import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=413';
+import { openBulk } from '../lib/bulk.js?v=413';
+import { covenantSection } from '../lib/covenant.js?v=413';
 
 /* ── كتل بروفايل تقدمي: الهوية، القداس والاعتراف، البيانات، الحساب، الدعوة ──
    كلها اختيارية، وكلها على الجهاز — مفيش حساب ولا سيرفر في أي واحدة منهم. */
@@ -259,7 +259,7 @@ export async function renderProgress(view) {
   `;
 
   /* التاريخ القبطي من ملفات الكنيسة — بيتحمّل بعد الرسم عشان مايعطّلش الشاشة */
-  import('../lib/church.js?v=412').then(m => m.loadDay(m.dateKey()))
+  import('../lib/church.js?v=413').then(m => m.loadDay(m.dateKey()))
     .then(day => { const el = view.querySelector('#pg-cop'); if (el && day && day.c) el.textContent = day.c; })
     .catch(() => {});
 
