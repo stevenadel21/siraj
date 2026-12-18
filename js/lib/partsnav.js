@@ -57,6 +57,20 @@ export function mountPartsNav(view, items, opts = {}) {
     if (idx !== cur) setActive(idx);
   };
 
+  /* الارتفاع اللي بيتشال فوق الجزء لازم يشمل كل الشرائط الثابتة فوق شريط الأجزاء،
+     مش شريط الأجزاء لوحده: في الأجبية شريط عنوان الساعة ثابت فوقه بـ44px،
+     وكان الجزء بيتوقف تحته فالسطر الأول من الكارت بيتخبّى ورا الشريط. */
+  const stickyAbove = () => {
+    let h = 0;
+    let prev = bar.previousElementSibling;
+    while (prev) {
+      const cs = getComputedStyle(prev);
+      if (cs.position === 'sticky' || cs.position === 'fixed') h += prev.getBoundingClientRect().height;
+      prev = prev.previousElementSibling;
+    }
+    return h;
+  };
+
   chips.forEach((c) => {
     c.onclick = () => {
       const i = Number(c.dataset.i);
@@ -64,11 +78,12 @@ export function mountPartsNav(view, items, opts = {}) {
       if (!el) return;
       lock = Date.now() + 700;      // مانخليش المراقب يرجّعنا لعنصر تاني وإحنا بنتحرك
       setActive(i);
+      const off = bar.offsetHeight + stickyAbove() + 10;
       if (scroller) {
-        const dy = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - bar.offsetHeight - 10;
+        const dy = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - off;
         try { scroller.scrollTo({ top: Math.max(0, dy), behavior: 'smooth' }); } catch (e) { scroller.scrollTop = Math.max(0, dy); }
       } else {
-        const y = window.scrollY + el.getBoundingClientRect().top - bar.offsetHeight - 10;
+        const y = window.scrollY + el.getBoundingClientRect().top - off;
         try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
       }
       // بعد ما التمرير يهدى، بنخلي التحديد يتبع المكان اللي وقفنا فيه فعلاً
