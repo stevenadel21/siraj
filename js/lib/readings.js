@@ -1,10 +1,19 @@
-import { esc, ar } from './format.js?v=376';
-import { icon } from './ui.js?v=376';
-import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=376';
-import { bookInfo, loadMeta } from './bible.js?v=376';
+import { esc, ar } from './format.js?v=377';
+import { icon } from './ui.js?v=377';
+import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=377';
+import { bookInfo, loadMeta, getChapter } from './bible.js?v=377';
+
+/* يوم القداس: من ٥ العصر بيبقى بكرة — عشية اليوم اللي جاي بتتصلّى المسا،
+   والقطمارس بيحط العشية مع باكر والقداس تحت نفس اليوم القبطي. */
+export const DAY_STARTS_AT = 17;
+export function liturgicalNow(now = new Date()) {
+  const d = new Date(now.getTime());
+  if (d.getHours() >= DAY_STARTS_AT) d.setDate(d.getDate() + 1);
+  return d;
+}
 
 /* قراءات النهاردة: بنقرا ملف السنة الحالية بس، وبعد الرسم — مش قبل أول شاشة. */
-export async function todayReadings(date = new Date()) {
+export async function todayReadings(date = liturgicalNow()) {
   const key = dateKey(date);
   if (!inRange(key)) return null;
   const d = await loadDay(key);
@@ -165,7 +174,32 @@ export async function openReading(item) {
   return openExtra(item);
 }
 
-export async function mountReadingsBar(view, date = new Date()) {
+/* إنجيل اليوم بنصه: بنجيب أول verses من الإصحاح من ملفات الكتاب نفسها */
+export async function todayGospel(date = liturgicalNow()) {
+  const key = dateKey(date);
+  if (!inRange(key)) return null;
+  const d = await loadDay(key);
+  if (!d || !Array.isArray(d.r)) return null;
+  const g = d.r.find(r => r[0] === 'liturgy_gospel')
+    || d.r.find(r => /gospel/.test(String(r[0])) && ((r[4] || {}).svc === 'قداس'));
+  if (!g) return null;
+  const p = (g[3] || [])[0];
+  if (!p) return null;
+  const [book, ch, ref, inBible] = p;
+  const m = String(ref || '').match(/^\d+\s*:\s*(\d+)(?:\s*-\s*(\d+))?/);
+  const from = m ? Number(m[1]) : 1;
+  const to = m && m[2] ? Number(m[2]) : from;
+  let verses = [];
+  if (inBible === 1) {
+    try {
+      const all = await getChapter(book, ch);
+      verses = all.slice(from - 1, to).map((t, i) => [from + i, t]);
+    } catch (e) { verses = []; }
+  }
+  return { book, ch, from, to, display: g[2] || '', verses, coptic: d.c || '', weekday: d.w || '' };
+}
+
+export async function mountReadingsBar(view, date = liturgicalNow()) {
   const bar = view.querySelector('#rd-bar');
   const block = view.querySelector('#rd-block');
   const lab = view.querySelector('#rd-lab');

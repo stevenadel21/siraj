@@ -11,15 +11,15 @@
   "congregation": "الشعب"
  },
  "coverage": {
-  "parts": 133,
-  "with_coptic_arabic": 111,
-  "arabic_only": 22,
-  "speaker_explicit": 100,
+  "parts": 138,
+  "with_coptic_arabic": 114,
+  "arabic_only": 24,
+  "speaker_explicit": 105,
   "speaker_inferred": 33,
   "by_speaker": {
-   "أبونا": 52,
-   "الشماس": 24,
-   "الشعب": 57
+   "أبونا": 53,
+   "الشماس": 26,
+   "الشعب": 59
   }
  },
  "outline": [
@@ -1375,6 +1375,34 @@
    "speaker_confidence": "explicit"
   },
   {
+   "id": "bakour-gospel-resp-1",
+   "order": 82.3,
+   "title_ar": "مرد الإنجيل",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "rubric_extract",
+   "speaker_confidence": "explicit",
+   "rubric_ar": null,
+   "text_ar": "ربنا وإلهنا ومخلصنا وملكنا كلنا يسوع المسيح ابن الله الحي له المجد دائماً",
+   "text_coptic_arabic": "",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1841&id=1408&lang=ar&option=com_content&view=article",
+   "provenance": "rubric_extract"
+  },
+  {
+   "id": "bakour-gospel-resp-2",
+   "order": 82.4,
+   "title_ar": "مرد الإنجيل",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "rubric_extract",
+   "speaker_confidence": "explicit",
+   "rubric_ar": null,
+   "text_ar": "والمجد لله دائماً ",
+   "text_coptic_arabic": "",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1841&id=1408&lang=ar&option=com_content&view=article",
+   "provenance": "rubric_extract"
+  },
+  {
    "id": "bakour-084",
    "order": 83,
    "title_ar": "أوشيه السلامة",
@@ -1608,6 +1636,49 @@
    "text_coptic_arabic": "طوفه ايجين اب جين موشى أى ابشوى انتى نى يارؤو أم موؤو خين تاى رومبى ثاى هينا انتى بى اخرستوس بيننوتى ازمو ايروؤو انتيف اينو ائبشوى كاطانوشى انتيفتى أم إبؤونوف ام ابهو ام ابكاهى انتيف شانو شتين خانيشيرى انتى نى رومى انتيفتى ام افنوهيم ان نيتيفنوؤوى، انتيف كانين نوفى نان إيفول كيريه إليسون",
    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-029-Oosheat-Al-Meiah.html",
    "speaker_confidence": "inferred"
+  },
+  {
+   "id": "bakour-zoroo-1",
+   "order": 100.1,
+   "title_ar": "أوشية الزروع",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "reference_label",
+   "speaker_confidence": "explicit",
+   "rubric_ar": null,
+   "text_ar": "تفضل يا رب الزروع والعشب ونبات الحقل في هذه السنة باركها",
+   "text_coptic_arabic": "أرى كاطاكسين إبشويس نيسيتى نيم نى سيم نيم نى روت إنتى إتكوىإيت خين طاى رومبى ثاى إزمو إيروؤو.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1841&id=1408&lang=ar&option=com_content&view=article",
+   "condition_ar": "ومن 10 بابه إلى 10 طوبه تقال أوشية الزروع",
+   "season_ar": "من ١٠ بابه إلى ١٠ طوبه"
+  },
+  {
+   "id": "bakour-zoroo-2",
+   "order": 100.2,
+   "title_ar": "أوشية الزروع",
+   "speaker": "الشماس",
+   "speaker_key": "deacon",
+   "speaker_source": "reference_label",
+   "speaker_confidence": "explicit",
+   "rubric_ar": null,
+   "text_ar": "أطلبوا عن الزروع والعشب ونبات الحقل في هذه النسة لكي يباركها المسيح إلهنا لتنمو و تكثر إلى أن تكمل بثمرة عظيمة ويتحنن على جبلته التي صنعتها بداه ويغفر لنا خطايانا",
+   "text_coptic_arabic": "طفه إيجين نى ستين نيم سيم نيم نى روت إنتى إتكوى خين تاى رومبى ثاى هينا إنتى بى إخرستوس بننوتى إزمو إيرؤو إنتو آى آى.. أووه إنتو آشاى شا إنتو جوك إيفول خين او نشتى إن كربوس أووه إنتيف شينهيت خابيف إبلازما إيتانيف جيج ثاميوف إنتيف كانين نوفى نان إيفول.",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1841&id=1408&lang=ar&option=com_content&view=article",
+   "condition_ar": "ومن 10 بابه إلى 10 طوبه تقال أوشية الزروع"
+  },
+  {
+   "id": "bakour-zoroo-3",
+   "order": 100.3,
+   "title_ar": "أوشية الزروع",
+   "speaker": "الشعب",
+   "speaker_key": "congregation",
+   "speaker_source": "reference_label",
+   "speaker_confidence": "explicit",
+   "rubric_ar": null,
+   "text_ar": "يا رب إرحم 3مرات",
+   "text_coptic_arabic": "كيريى إليسون 3 مرات",
+   "source_url": "https://www.st-mary-alsourian.com/index.php?Itemid=1841&id=1408&lang=ar&option=com_content&view=article",
+   "condition_ar": "ومن 10 بابه إلى 10 طوبه تقال أوشية الزروع"
   },
   {
    "id": "bakour-102",
@@ -2025,288 +2096,6 @@
    "title_ar": "أوشية الزروع",
    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-043-Ochiet-Al-Zorooa.html",
    "reason": "لا يوجد في المصدر تنسيق ثنائي العمود لهذه الصفحة؛ النص معروض كإرشادات طقسية متصلة غير مقسمة"
-  }
- ],
- "unresolved_blocks": [
-  {
-   "title_ar": "اليسون إيماس / أرحمنا",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-001-Eleison-Imas.html",
-   "rubric": "Raising of Insense"
-  },
-  {
-   "title_ar": "أوشية الراقدين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية الراقدين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
-   "rubric": "Deacon"
-  },
-  {
-   "title_ar": "أوشية الراقدين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية الراقدين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية الراقدين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية الراقدين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-005-Osheyet-El-Rakedeen.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية المرضي",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
-   "rubric": ""
-  },
-  {
-   "title_ar": "أوشية المرضي",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
-   "rubric": "The priest stands in front of the sanctuary facing the east while holding the ce"
-  },
-  {
-   "title_ar": "أوشية المرضي",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
-   "rubric": "Deacon"
-  },
-  {
-   "title_ar": "أوشية المرضي",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
-   "rubric": "The priest looks towards the congregation and says"
-  },
-  {
-   "title_ar": "أوشية المرضي",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية المرضي",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
-   "rubric": "The priest stands before the sanctuary, looks towards the east and says"
-  },
-  {
-   "title_ar": "أوشية المرضي",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
-   "rubric": "Deacon"
-  },
-  {
-   "title_ar": "أوشية المرضي",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية المرضي",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية المرضي",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-006-Osheyat-Al-Marda.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية المسافرين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
-   "rubric": ""
-  },
-  {
-   "title_ar": "أوشية المسافرين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية المسافرين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
-   "rubric": "Deacon"
-  },
-  {
-   "title_ar": "أوشية المسافرين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية المسافرين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية المسافرين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-007-Oushiat-Al-Mosafereen.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "Deacon"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "The prayer of the oblations is said in the Matins Incense instead of that of the"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "Deacon"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية القرابين",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-008-Oshiat-El-Karabeen.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "ذكصولوجيه القديسه مريم",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-152-Doxologies-Mary-_O-Oniaty-Entho.html",
-   "rubric": "Matins Doxology for the Virgin"
-  },
-  {
-   "title_ar": "اللهم ارحمنا / افنوتى ناينان",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-021-Efnooty-Nainan.html",
-   "rubric": "The priest signs the congregation with the sign of the cross three times. Then h"
-  },
-  {
-   "title_ar": "أوشية الإنجيل",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-023-Oushiat-Al-Engeel.html",
-   "rubric": ""
-  },
-  {
-   "title_ar": "أوشيه السلامة",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشيه السلامة",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
-   "rubric": "Deacon"
-  },
-  {
-   "title_ar": "أوشيه السلامة",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-026-Ushiat-Al-Salama.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية الآباء",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية الآباء",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
-   "rubric": "Deacon"
-  },
-  {
-   "title_ar": "أوشية الآباء",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية الآباء",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية الآباء",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
-   "rubric": "The deacon holds up the censer, and the priest adds a scoop of incense and says"
-  },
-  {
-   "title_ar": "أوشية الآباء",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-027-Usheyat-Al-Abaa2.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية الموضع",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/3-St-Gregory-Liturgy/St-Ghrighorious-Mass-022-Khalas-Al-Mawde3.html",
-   "rubric": ""
-  },
-  {
-   "title_ar": "أوشية الأهوية والثمار",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
-   "rubric": ""
-  },
-  {
-   "title_ar": "أوشية الأهوية والثمار",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية الأهوية والثمار",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
-   "rubric": "Deacon"
-  },
-  {
-   "title_ar": "أوشية الأهوية والثمار",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "أوشية الأهوية والثمار",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
-   "rubric": "Priest"
-  },
-  {
-   "title_ar": "أوشية الأهوية والثمار",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
-   "rubric": "Congregation"
-  },
-  {
-   "title_ar": "التحليل",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
-   "rubric": ""
-  },
-  {
-   "title_ar": "التحليل",
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-033-Al-Tahaleel.html",
-   "rubric": "يرشم على الشعب أولًا وثانيًا قائلًا:"
   }
  ],
  "proofing_note": {

@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=376';
-import { esc, ar } from '../lib/format.js?v=376';
-import { tocButton, openToc } from '../lib/toc.js?v=376';
-import { mountReadingsBar } from '../lib/readings.js?v=376';
-import { versePool, dayOfYear } from '../lib/verse.js?v=376';
-import { mountPartsNav } from '../lib/partsnav.js?v=376';
+import { icon, toast } from '../lib/ui.js?v=377';
+import { esc, ar } from '../lib/format.js?v=377';
+import { tocButton, openToc } from '../lib/toc.js?v=377';
+import { mountReadingsBar, todayGospel, liturgicalNow } from '../lib/readings.js?v=377';
+import { versePool, dayOfYear } from '../lib/verse.js?v=377';
+import { mountPartsNav } from '../lib/partsnav.js?v=377';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -109,6 +109,9 @@ export function renderLiturgy(view) {
       <div class="rd-bar" id="rd-bar"></div>
     </div>
 
+    <!-- إنجيل النهاردة: نص مقروء جوه الشاشة، ودوسة تفتح الإصحاح كامل -->
+    <section class="lt-gospel" id="lt-gospel" hidden></section>
+
     <div class="lt-list">
       ${PARTS.map(p => `
         <a class="lt-row" href="#/liturgy/${p.id}" data-p="${p.id}">
@@ -128,6 +131,7 @@ export function renderLiturgy(view) {
 
   // قراءات النهاردة: فوق الليستة على طول، وبتترسم بعد الرسم عشان اليوم ميتأخرش
   mountReadingsBar(view);
+  mountGospelCard(view);
 
   // آية اليوم: من نفس مصدر آية الرئيسية، بس باختيار تاني عشان متتكررش بنفس الكلمات
   versePool().then((list) => {
@@ -146,6 +150,29 @@ export function renderLiturgy(view) {
   // صف «معلومات عن القداس» مش جاهز: مش زرار ومش بيعمل حاجة لما تدوس عليه
 }
 
+
+/* إنجيل النهاردة: المرجع + أول تلات آيات بنصها، والدوسة بتفتح الإصحاح في القارئ.
+   مش بنطول: الكارت بيقعد فوق ليستة القداسات ومش عايزين نزقها لتحت. */
+const GOSPEL_PREVIEW = 3;
+async function mountGospelCard(view) {
+  const box = view.querySelector('#lt-gospel');
+  if (!box) return;
+  let g;
+  try { g = await todayGospel(liturgicalNow()); } catch (e) { g = null; }
+  if (!box.isConnected || !g) return;
+  const shown = (g.verses || []).slice(0, GOSPEL_PREVIEW);
+  const more = (g.verses || []).length > shown.length;
+  box.innerHTML = `
+    <div class="lg-head">
+      <span class="lg-lab">إنجيل النهاردة</span>
+      <span class="lg-ref">${esc(ar(g.display || ''))}</span>
+    </div>
+    ${shown.length ? `<p class="lg-v">${shown.map(v => `<b>${ar(v[0])}</b> ${esc(v[1])}`).join(' ')}${more ? ' <span class="lg-more">…</span>' : ''}</p>` : ''}
+    <button class="lg-open" id="lg-open">اقرأ الإصحاح كامل</button>`;
+  box.hidden = false;
+  const b = box.querySelector('#lg-open');
+  if (b) b.onclick = () => { location.hash = `#/read/${g.book}/${g.ch}`; };
+}
 
 /* معلومات عن القداس: بس اللي إحنا شايلينه فعلاً — الأربع صلوات ووصف كل واحدة بترتيبها.
    مفيش مواعيد ولا شروح من عندنا. */
