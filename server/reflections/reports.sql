@@ -5,6 +5,9 @@
 
 alter table public.reflection_reports enable row level security;
 
+-- التطبيق بيكتب بمفتاح anon، فلازم صلاحية إدخال صريحة
+grant insert on public.reflection_reports to anon;
+
 -- التطبيق (مفتاح anon) بيكتب بلاغ وبس. مفيش قراءة لأي حد —
 -- ولا حتى صاحب البلاغ، عشان محدش يعرف مين اتبلّغ عنه ولا مين بلّغ.
 drop policy if exists reports_insert on public.reflection_reports;

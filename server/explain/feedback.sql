@@ -16,6 +16,9 @@ create index if not exists explain_feedback_book_idx
 
 alter table public.explain_feedback enable row level security;
 
+-- التطبيق بيكتب بمفتاح anon، فلازم صلاحية إدخال صريحة
+grant insert on public.explain_feedback to anon;
+
 drop policy if exists feedback_insert on public.explain_feedback;
 create policy feedback_insert on public.explain_feedback
   for insert to anon with check (
