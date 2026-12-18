@@ -1,7 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=424';
-import { ar, esc, duration, withYa } from '../lib/format.js?v=424';
-import { bookInfo, getChapter, refName } from '../lib/bible.js?v=424';
-import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=424';
+import { icon, toast, haptic, pickSheet } from '../lib/ui.js?v=425';
+import { ar, esc, duration, withYa } from '../lib/format.js?v=425';
+import { bookInfo, getChapter, refName } from '../lib/bible.js?v=425';
+import { store, saveReflection, persist, setReflectionRemote } from '../lib/state.js?v=425';
+import { publishPublic, publishGroup, createGroup, groupInfo, groupCodePretty } from '../lib/reflections.js?v=425';
 
 
 export async function renderRecorder(view, bookId, ch, verse = null) {
@@ -206,6 +207,151 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
     toast('اتمسح');
   };
 
+  function addGroup(code, label) {
+    const list = Array.isArray(store.data.groups) ? store.data.groups.slice() : [];
+    if (!list.some(g => g.code === code)) list.push({ code, label: label || 'مجموعة' });
+    store.data.groups = list;
+    persist();
+  }
+
+  /* شيت بيعرض الكود: ده المفتاح، وبنقوله بالراحة من غير لف */
+  function codeSheet(code) {
+    return new Promise(resolve => {
+      const wrap = document.createElement('div');
+      wrap.className = 'ask-wrap';
+      const scrim = document.createElement('div');
+      scrim.className = 'ask-scrim';
+      const sheet = document.createElement('div');
+      sheet.className = 'ask-sheet';
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      const t = document.createElement('b');
+      t.className = 'ask-t';
+      t.textContent = 'كود المجموعة';
+      const b = document.createElement('p');
+      b.className = 'ask-b';
+      b.textContent = 'الكود ده هو مفتاح المجموعة: اللي معاه الكود بس يقدر يقرا تأملاتها. ابعته للي معاك، ولو ضاع مفيش استرجاع.';
+      const codeEl = document.createElement('div');
+      codeEl.textContent = groupCodePretty(code);
+      codeEl.dir = 'ltr';
+      codeEl.style.cssText = 'font-size:15px;letter-spacing:.5px;text-align:center;padding:12px;border-radius:14px;border:1px solid rgba(213,182,135,.28);margin:4px 0 12px;word-break:break-all';
+      const row = document.createElement('div');
+      row.className = 'ask-row';
+      const cp = document.createElement('button');
+      cp.className = 'ask-ok';
+      cp.textContent = 'انسخ الكود';
+      const no = document.createElement('button');
+      no.className = 'ask-no';
+      no.textContent = 'تمام';
+      row.appendChild(cp); row.appendChild(no);
+      sheet.appendChild(t); sheet.appendChild(b); sheet.appendChild(codeEl); sheet.appendChild(row);
+      wrap.appendChild(scrim); wrap.appendChild(sheet);
+      document.body.appendChild(wrap);
+      const close = () => { wrap.remove(); resolve(); };
+      scrim.onclick = close;
+      no.onclick = close;
+      cp.onclick = async () => {
+        try { await navigator.clipboard.writeText(groupCodePretty(code)); toast('اتنسخ'); } catch (e) { toast('انسخه بإيدك'); }
+      };
+    });
+  }
+
+  /* إدخال كود مجموعة موجودة */
+  function codeInputSheet() {
+    return new Promise(resolve => {
+      const wrap = document.createElement('div');
+      wrap.className = 'ask-wrap';
+      const scrim = document.createElement('div');
+      scrim.className = 'ask-scrim';
+      const sheet = document.createElement('div');
+      sheet.className = 'ask-sheet';
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      const t = document.createElement('b');
+      t.className = 'ask-t';
+      t.textContent = 'اكتب كود المجموعة';
+      const b = document.createElement('p');
+      b.className = 'ask-b';
+      b.textContent = 'الكود هو المفتاح — من غيره مفيش حد يقدر يقرا تأملات المجموعة.';
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.dir = 'ltr';
+      inp.autocapitalize = 'off';
+      inp.autocomplete = 'off';
+      inp.spellcheck = false;
+      inp.placeholder = 'XXXXX XXXXX XXXXX';
+      inp.style.cssText = 'width:100%;box-sizing:border-box;font-size:15px;padding:12px;border-radius:14px;border:1px solid rgba(213,182,135,.28);background:transparent;color:inherit;text-align:center;margin:4px 0 12px';
+      const row = document.createElement('div');
+      row.className = 'ask-row';
+      const ok = document.createElement('button');
+      ok.className = 'ask-ok';
+      ok.textContent = 'افتح';
+      const no = document.createElement('button');
+      no.className = 'ask-no';
+      no.textContent = 'خلاص لا';
+      row.appendChild(ok); row.appendChild(no);
+      sheet.appendChild(t); sheet.appendChild(b); sheet.appendChild(inp); sheet.appendChild(row);
+      wrap.appendChild(scrim); wrap.appendChild(sheet);
+      document.body.appendChild(wrap);
+      const close = v => { wrap.remove(); resolve(v); };
+      scrim.onclick = () => close(null);
+      no.onclick = () => close(null);
+      ok.onclick = () => close(inp.value || null);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') close(inp.value || null); });
+      setTimeout(() => { try { inp.focus(); } catch (e) {} }, 40);
+    });
+  }
+
+  /* بعد الحفظ: التأمل يبان فين؟ خاص / عام / لمجموعة */
+  async function publishFlow(item) {
+    const text = String(item.text || '').trim();
+    if (!text) return;
+    const where = await pickSheet({
+      title: 'تأملك ده يبان فين؟',
+      body: '«خاص» بيفضل على جهازك لوحده. «عام» بيتحفظ في التطبيق وبيبان لأي حد بيستخدم سراج، باسمك أو «بدون اسم».',
+      options: [
+        { label: 'خاص — على جهازي بس', value: 'private' },
+        { label: 'عام — لكل الناس', value: 'public' },
+        { label: 'لمجموعة — بالكود', value: 'group' },
+        { label: 'خلاص لا', value: null, cancel: true },
+      ],
+    });
+    if (!where || where === 'private') return;
+    const nm = anonState ? '' : String(store.data.name || '').trim();
+    if (where === 'public') {
+      const r = await publishPublic({ book: bookId, chapter: ch, body: text, displayName: nm });
+      if (r.ok) {
+        await setReflectionRemote(item.id, r.id, null);
+        toast('اتنشر — أي حد بيستخدم سراج يقدر يقراه');
+      } else toast('ماعرفتش أنشر دلوقتي');
+      return;
+    }
+    const groups = Array.isArray(store.data.groups) ? store.data.groups : [];
+    const opts = groups.map(g => ({ label: g.label || 'مجموعة', value: g.code }));
+    opts.push({ label: 'مجموعة جديدة', value: '__new' });
+    opts.push({ label: 'عندي كود', value: '__join' });
+    opts.push({ label: 'خلاص لا', value: null, cancel: true });
+    const pick = await pickSheet({ title: 'تنشر في أي مجموعة؟', options: opts });
+    if (!pick) return;
+    let code = pick;
+    if (pick === '__new') {
+      const g = await createGroup('مجموعتي');
+      if (!g.ok) { toast('ماعرفتش أعمل المجموعة'); return; }
+      code = g.code;
+      addGroup(g.code, g.label);
+      await codeSheet(g.code);
+    } else if (pick === '__join') {
+      const entered = await codeInputSheet();
+      if (!entered) return;
+      const info = await groupInfo(entered);
+      if (!info) { toast('الكود مش مظبوط'); return; }
+      code = info.code;
+      addGroup(info.code, info.label);
+    }
+    const r = await publishGroup({ code, book: bookId, chapter: ch, body: text, displayName: nm });
+    toast(r.ok ? 'اتنشر في المجموعة' : 'ماعرفتش أنشر دلوقتي');
+  }
+
   async function save() {
     const text = view.querySelector('#reftxt').value.trim();
     const kind = mode === 'text' ? 'text' : (recBlob ? 'voice' : 'text');
@@ -224,6 +370,7 @@ export async function renderRecorder(view, bookId, ch, verse = null) {
     toast(who ? `اتحفظ في دفترك يا ${who}` : 'اتحفظ في دفترك');
     cleanup();
     window.__screenCleanup = null;
+    await publishFlow(item);
     location.hash = `#/read/${bookId}/${ch}`;
   }
   view.querySelector('#save').onclick = save;
