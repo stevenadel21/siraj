@@ -128,6 +128,8 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .hcard .prayer{text-align:center;color:#F6EBD8;font-size:calc(var(--read-size) * var(--fs));line-height:var(--read-lh);margin:0}
 #view .hcard .prayer + .prayer{margin-top:12px}
 #view .hcard .prayer.psalm{color:#F8F0E2}
+/* «هللويا» في آخر المزمور: سطر هادي بوزن عناوين المزامير، مش بجسم الآية */
+#view .hcard .prayer.hallel{margin:6px 0 0;font-size:13px;line-height:1.5;color:rgba(var(--s-gold-rgb),.78);letter-spacing:.2px}
 #view .hcard .prayer.lead{color:#E6D3B6}
 #view .hsep{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 0;color:var(--s-gold);font-size:13px}
 #view .hsep i{display:block;width:64px;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--s-gold-rgb),.75),transparent)}

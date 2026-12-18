@@ -1,10 +1,10 @@
-import { mountPartsNav } from '../lib/partsnav.js?v=389';
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=389';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=389';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=389';
-import { watchHour } from '../lib/clock.js?v=389';
-import { tocButton, openToc } from '../lib/toc.js?v=389';
-import { isKept, keep, audioUrl, nextHour as nextAudioHour, audioStatus, clearAudio, prefetchAudio, audioMetered, AUDIO_TOTAL_BYTES } from '../lib/audio-cache.js?v=389';
+import { mountPartsNav } from '../lib/partsnav.js?v=393';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=393';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=393';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=393';
+import { watchHour } from '../lib/clock.js?v=393';
+import { tocButton, openToc } from '../lib/toc.js?v=393';
+import { isKept, keep, audioUrl, nextHour as nextAudioHour, audioStatus, clearAudio, prefetchAudio, audioMetered, AUDIO_TOTAL_BYTES } from '../lib/audio-cache.js?v=393';
 
 /* التسجيلات: شباب الأنبا رويس، من tasbeha.org — ملفات على Release في نفس المستودع */
 const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';
@@ -255,8 +255,20 @@ export async function renderHour(view, hourId) {
     });
     blocks.push(cur);
   });
+  /* خاتمة المزمور «هللويا» بتتطبع سطر لوحده — ردّ، مش آخر آية.
+     النص في البيانات بيسيبها في آخره، والريندرر هو اللي بيفصلها. */
+  const partHtml = (it) => {
+    let t = String(it.t || '');
+    let tail = '';
+    if (it.k === 'psalm') {
+      const m = t.match(/\s*هللويا\.?\s*$/);
+      if (m) { tail = 'هللويا.'; t = t.slice(0, m.index).trim(); }
+    }
+    const head = `<p class="prayer ${it.k === 'psalm' ? 'psalm' : ''}">${bodyText(t)}</p>`;
+    return tail ? head + `<p class="prayer hallel">${tail}</p>` : head;
+  };
   const sections = blocks.map((s, i) => {
-    const body = s.items.map(it => `<p class="prayer ${it.k === 'psalm' ? 'psalm' : ''}">${bodyText(it.t)}</p>`).join('');
+    const body = s.items.map(partHtml).join('');
     return sec(s.title, body, 'hsec-' + i);
   }).join('<div class="hsep"><i></i><b>✝</b><i></i></div>');
   /* الأقسام اللي مالهاش عنوان مش بتتحط في الفهرس — مكانها فاصل، مش قسم */
