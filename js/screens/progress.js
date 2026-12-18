@@ -1,8 +1,8 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=408';
-import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=408';
-import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=408';
-import { openBulk } from '../lib/bulk.js?v=408';
-import { covenantSection } from '../lib/covenant.js?v=408';
+import { icon, toast, haptic } from '../lib/ui.js?v=409';
+import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=409';
+import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=409';
+import { openBulk } from '../lib/bulk.js?v=409';
+import { covenantSection } from '../lib/covenant.js?v=409';
 
 /* ── كتل بروفايل تقدمي: الهوية، القداس والاعتراف، البيانات، الحساب، الدعوة ──
    كلها اختيارية، وكلها على الجهاز — مفيش حساب ولا سيرفر في أي واحدة منهم. */
@@ -27,9 +27,9 @@ function identityBlock() {
   const ph = String(d.photo || '').trim();
   const bd = bdLine(d.birthday);
   return `<section class="pg-id">
-    <div class="pg-ava${ph ? '' : ' empty'}">${ph
+    <button class="pg-ava${ph ? '' : ' empty'}" id="pg-photo" type="button" aria-label="غيّر الصورة">${ph
       ? `<img src="${esc(ph)}" alt="">`
-      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3.4" y="6.6" width="17.2" height="13" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8.6 6.6 10 4.4h4l1.4 2.2"/></svg>`}</div>
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3.4" y="6.6" width="17.2" height="13" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8.6 6.6 10 4.4h4l1.4 2.2"/></svg>`}</button>
     <div class="pg-idtx">
       <b>${nm ? esc(nm) : 'أهلاً بيك'}</b>
       <span class="pg-idbd">
@@ -178,12 +178,46 @@ export async function renderProgress(view) {
   `;
 
   /* التاريخ القبطي من ملفات الكنيسة — بيتحمّل بعد الرسم عشان مايعطّلش الشاشة */
-  import('../lib/church.js?v=408').then(m => m.loadDay(m.dateKey()))
+  import('../lib/church.js?v=409').then(m => m.loadDay(m.dateKey()))
     .then(day => { const el = view.querySelector('#pg-cop'); if (el && day && day.c) el.textContent = day.c; })
     .catch(() => {});
 
   /* الحركة: الخاتم بيرسم نفسه، والرقم بيعدّ، والكتل بتطلع مكانها — مرة واحدة عند الفتح */
   initMotion(view);
+
+  /* الصورة: اختيار من الجهاز، وتقصير مربّع ٢٤٠×٢٤٠ قبل التخزين — الصورة الكبيرة بتاكل مساحة الحفظ */
+  const phBtn = view.querySelector('#pg-photo');
+  if (phBtn) phBtn.onclick = () => {
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.onchange = () => {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      const fr = new FileReader();
+      fr.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const S = 240;
+            const cv = document.createElement('canvas');
+            cv.width = S; cv.height = S;
+            const ctx = cv.getContext('2d');
+            const side = Math.min(img.width, img.height);
+            ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
+            store.data.photo = cv.toDataURL('image/jpeg', 0.82);
+            persist();
+            try { haptic(6); } catch (e) {}
+            renderProgress(view);
+          } catch (e) { try { toast('الصورة دي مش راضية تتقرا'); } catch (x) {} }
+        };
+        img.onerror = () => { try { toast('الصورة دي مش راضية تتقرا'); } catch (x) {} };
+        img.src = String(fr.result || '');
+      };
+      fr.readAsDataURL(f);
+    };
+    inp.click();
+  };
 
   /* عيد الميلاد: ورقة تاريخ بسيطة، وبيتحفظ على الجهاز */
   const bd = view.querySelector('#pg-bd');

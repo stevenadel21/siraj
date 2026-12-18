@@ -926,3 +926,15 @@ html[data-theme="light"] #view .pg-date{background:#fff;color:#2E2113;border-col
 /* شريط أيام الصلاة: الشارة كانت بتنزل على أول عمود */
 #view:has(.pg-hero) .pray-days .card-head{margin-bottom:20px}
 #view:has(.pg-hero) .pray-days .badge{flex:none}
+
+/* الوضع الفاتح: «أهلاً بيك» والاسم ببني دافي ووزن، مش شبح — وسطر الهيرو معاهم */
+html[data-theme="light"] #view:has(.pg-hero) .pg-idtx b{color:#3A2711;font-weight:700}
+html[data-theme="light"] #view:has(.pg-hero) .hero-txt p{color:#8A5510;font-weight:600}
+html[data-theme="light"] #view:has(.pg-hero) .hero-txt h1{color:#3A2711;text-shadow:0 1px 10px rgba(255,250,240,.55)}
+/* زر الصورة: نفس المقاس ونفس الحلقة، والفعل واضح بس هادي */
+#view .pg-ava{padding:0;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+#view .pg-ava:active{transform:scale(.97)}
+#view .pg-ava::after{content:"";position:absolute;inset-inline-end:-2px;bottom:-2px;width:19px;height:19px;border-radius:50%;
+  background:#1A1206 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E2B76D' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='3.4' y='6.6' width='17.2' height='13' rx='3'/%3E%3Ccircle cx='12' cy='13' r='3.2'/%3E%3C/svg%3E") center/12px no-repeat;
+  border:1px solid rgba(226,183,109,.6)}
+html[data-theme="light"] #view .pg-ava::after{background-color:#FFF8EC}
