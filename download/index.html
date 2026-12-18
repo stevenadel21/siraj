@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سراج — نزّل التطبيق</title>
+<meta name="description" content="سراج: الكتاب المقدس كامل، الأجبية، القداس، تفسير الآباء، وتأملاتك — تطبيق مجاني يشتغل من غير نت، ومن غير حساب.">
+<meta name="theme-color" content="#120D08">
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+  /* صفحة التنزيل: قائمة بذاتها — مفيش أي حاجة من التطبيق نفسه عليها */
+  :root{
+    --ink:#F6E7CE; --ink-2:rgba(246,231,206,.72); --ink-3:rgba(246,231,206,.5);
+    --gold:#EDB863; --gold-2:#F8D493; --gold-deep:#B87C2A;
+    --line:rgba(213,182,135,.20);
+    --bg:#100B07;
+    --card:linear-gradient(180deg,rgba(48,36,23,.72),rgba(24,17,11,.86));
+    --shadow:0 24px 60px -34px rgba(0,0,0,.95);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(120% 60% at 70% -10%, rgba(237,184,99,.20), transparent 60%),
+      radial-gradient(90% 50% at 20% 0%, rgba(120,72,30,.28), transparent 70%),
+      linear-gradient(180deg,#1A120B 0%,#120D08 42%,#0C0906 100%);
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+
+  /* ── الهيرو ── */
+  .hero{position:relative;overflow:hidden;padding:44px 0 18px}
+  .hero-art{
+    position:absolute; inset:0; z-index:0; opacity:.55;
+    background:url("../assets/scenes/progress-hero.webp") center top/cover no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%);
+  }
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:center}
+  .brand{text-align:right}
+  .brand .mark{width:112px;height:112px;border-radius:30px;box-shadow:0 18px 40px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,242,216,.16);display:block;margin-inline-start:auto}
+  .brand h1{
+    margin:16px 0 4px; font-size:54px; letter-spacing:.06em; line-height:1;
+    font-family:Georgia,"Times New Roman",serif; font-weight:700;
+    background:linear-gradient(180deg,#FFF3D6 0%,#EDB863 52%,#B87C2A 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 6px 18px rgba(237,184,99,.28));
+  }
+  .brand p{margin:10px 0 0;font-size:16.5px;color:var(--ink-2);letter-spacing:.01em}
+  .brand .sweep{height:1px;margin:14px 0 0;background:linear-gradient(90deg,transparent,rgba(237,184,99,.55),transparent)}
+
+  /* موبايل بإطار */
+  .phone{
+    justify-self:center; width:216px; aspect-ratio:390/844; border-radius:26px; padding:6px;
+    background:linear-gradient(180deg,#3A2A1A,#1A120C); border:1px solid rgba(213,182,135,.28);
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,242,216,.18);
+    transform:rotate(-3deg);
+  }
+  .phone img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
+
+  /* ── عنوان المميزات ── */
+  .pill{
+    display:flex;align-items:center;gap:14px;margin:26px 0 18px;
+  }
+  .pill::before,.pill::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(237,184,99,.45))}
+  .pill::after{background:linear-gradient(90deg,rgba(237,184,99,.45),transparent)}
+  .pill b{
+    display:inline-block;padding:9px 22px;border-radius:999px;font-size:17px;white-space:nowrap;
+    color:#2A1B0C; background:linear-gradient(180deg,#FBE2AE,#EDB863 55%,#D8A34F);
+    box-shadow:0 10px 26px -14px rgba(237,184,99,.75), inset 0 1px 0 rgba(255,255,255,.45);
+  }
+
+  /* ── المميزات ── */
+  .feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-auto-rows:1fr}
+  .f{
+    display:flex;gap:12px;align-items:center;padding:15px 14px;border-radius:18px;
+    background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
+  }
+  .f .ic{
+    flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(180deg,rgba(237,184,99,.20),rgba(237,184,99,.07));
+    border:1px solid rgba(237,184,99,.28); color:var(--gold-2);
+  }
+  .f .ic svg{width:20px;height:20px;display:block}
+  .f b{display:block;font-size:14.5px;color:#FFF1D4;font-weight:700;line-height:1.45;margin-bottom:2px}
+  .f span{display:block;font-size:12px;color:var(--ink-3);line-height:1.55}
+
+  /* ── التنزيل ── */
+  .get{margin:26px 0 6px;text-align:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;
+    min-height:62px;border-radius:20px;text-decoration:none;font-family:inherit;font-size:19px;font-weight:700;
+    color:#2A1B0C; background:linear-gradient(180deg,#FFE9BE,#EDB863 52%,#CE953D);
+    border:1px solid rgba(255,236,196,.55);
+    box-shadow:0 22px 44px -20px rgba(237,184,99,.8), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn svg{width:24px;height:24px}
+  .note{font-size:12px;color:var(--ink-3);margin:12px auto 0;max-width:520px}
+  .quiet{
+    margin:20px auto 0;max-width:560px;font-size:12.5px;color:var(--ink-2);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);
+  }
+  .quiet b{color:#FFEFD0}
+  .browser{display:block;margin-top:10px;color:var(--gold-2);text-decoration:none;font-size:13px;font-weight:700}
+  .browser:hover{text-decoration:underline}
+
+  /* ── الفوتر ── */
+  footer{text-align:center;padding:56px 18px 58px;color:var(--ink-2)}
+  footer .v{font-size:30px;font-weight:700;line-height:1.7;letter-spacing:.01em;max-width:640px;margin:0 auto;
+    background:linear-gradient(180deg,#FFF3D6,#EDB863 60%,#C08A38);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 8px 26px rgba(237,184,99,.22))}
+  footer .r{font-size:13px;color:var(--ink-3);margin-top:12px;letter-spacing:.08em}
+  footer .cr{font-size:11px;color:rgba(246,231,206,.32);margin-top:22px}
+
+
+  /* ── الحركة: كلها CSS، مفيش JS، ومفيش حاجة بتشتغل على الفريم ── */
+  .hero::before{ /* نور الصليب: بيتنفّس ببطء ورا الأيقونة */
+    content:""; position:absolute; z-index:0; top:-40px; inset-inline-start:50%;
+    width:min(520px,120%); aspect-ratio:1; transform:translateX(50%);
+    background:radial-gradient(circle,rgba(255,214,150,.34) 0%,rgba(237,184,99,.16) 38%,rgba(237,184,99,0) 68%);
+    animation:breathe 9s ease-in-out infinite; pointer-events:none;
+  }
+  .hero::after{ /* أشعة بتنزلق ببطء في سما الهيرو */
+    content:""; position:absolute; inset:-20% -40%; z-index:0; pointer-events:none; opacity:.16;
+    background:repeating-linear-gradient(102deg,rgba(255,231,190,.55) 0 2px,rgba(255,231,190,0) 2px 46px);
+    animation:rays 34s linear infinite;
+    -webkit-mask-image:radial-gradient(60% 70% at 50% 20%,#000,transparent 72%);
+    mask-image:radial-gradient(60% 70% at 50% 20%,#000,transparent 72%);
+  }
+  @keyframes breathe{0%,100%{opacity:.55;transform:translateX(50%) scale(.94)}50%{opacity:1;transform:translateX(50%) scale(1.06)}}
+  @keyframes rays{from{transform:translate3d(0,0,0)}to{transform:translate3d(-46px,0,0)}}
+
+  .brand .mark{position:relative;overflow:hidden}
+  .brand .mark::after{ /* لمعان بيمرّ على الأيقونة كل شوية */
+    content:""; position:absolute; inset:-40% -60%;
+    background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);
+    transform:translateX(-120%); animation:sheen 7.5s ease-in-out infinite;
+  }
+  @keyframes sheen{0%,72%{transform:translateX(-120%)}86%,100%{transform:translateX(120%)}}
+
+  .btn{position:relative;overflow:hidden}
+  .btn::after{ /* شعاع دهبي بيمرّ على الزرار */
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.42) 50%,transparent 60%);
+    transform:translateX(-130%); animation:sweep 5.5s ease-in-out infinite;
+  }
+  @keyframes sweep{0%,64%{transform:translateX(-130%)}84%,100%{transform:translateX(130%)}}
+
+  /* الصفوف بتوصل مرة واحدة وهي بتظهر — scroll-driven، ومفيش مستمع سكرول */
+  /* الصفوف بتظهر مرة واحدة عند التحميل بتتابع بسيط — مفيش مستمع سكرول،
+     ومفيش اعتماد على خصائص مش موجودة في كل المتصفحات */
+  @media (prefers-reduced-motion: no-preference) {
+    .f{animation:rowIn .45s cubic-bezier(.2,.7,.25,1) both}
+    .f:nth-child(1){animation-delay:.02s}.f:nth-child(2){animation-delay:.04s}
+    .f:nth-child(3){animation-delay:.06s}.f:nth-child(4){animation-delay:.08s}
+    .f:nth-child(5){animation-delay:.10s}.f:nth-child(6){animation-delay:.12s}
+    .f:nth-child(7){animation-delay:.14s}.f:nth-child(8){animation-delay:.16s}
+    .f:nth-child(9){animation-delay:.18s}.f:nth-child(10){animation-delay:.20s}
+    .f:nth-child(11){animation-delay:.22s}.f:nth-child(12){animation-delay:.24s}
+    .f:nth-child(13){animation-delay:.26s}.f:nth-child(14){animation-delay:.28s}
+    @keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+
+  /* اللي بيطلب حركة أقل: كل حاجة تقف */
+  @media (prefers-reduced-motion: reduce){
+    .hero::before,.hero::after,.brand .mark::after,.btn::after{animation:none}
+    .hero::after{opacity:.08}
+    .hero-in,.feats,.get{animation:none}
+  }
+
+
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:0 auto}
+  .pair .btn{max-width:none;font-size:17.5px;min-height:64px;border-radius:18px}
+  .btn.ghost{
+    color:#F6E7CE;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+    border:1px solid rgba(213,182,135,.34);box-shadow:inset 0 1px 0 rgba(255,242,216,.12);
+  }
+  .btn.ghost::after{display:none}
+  .btn.ghost svg{color:var(--gold-2)}
+  .sheet-wrap{position:fixed;inset:0;z-index:50;display:grid;align-items:end}
+  .sheet-wrap[hidden]{display:none}
+  .sheet-scrim{position:absolute;inset:0;background:rgba(8,6,4,.62);-webkit-backdrop-filter:blur(7px) saturate(120%);backdrop-filter:blur(7px) saturate(120%)}
+  .sheet{
+    position:relative;margin:0 10px calc(10px + env(safe-area-inset-bottom,0px));padding:20px 18px 16px;border-radius:24px;
+    border:1px solid rgba(213,182,135,.22);
+    background:linear-gradient(180deg,rgba(52,39,25,.97),rgba(26,19,12,.99));
+    box-shadow:inset 0 1px 0 rgba(255,242,216,.12),0 30px 70px -30px rgba(0,0,0,.95);
+  }
+  .sheet b{display:block;font-size:16px;color:#FFEFD0}
+  .sheet ol{margin:10px 0 14px;padding-inline-start:18px;font-size:13px;color:var(--ink-2);line-height:1.9}
+  .sheet ol b{display:inline;font-size:13px;color:#FFEFD0}
+  .sheet .btn{max-width:none;width:100%;font-size:16px;min-height:52px}
+  .sheet-no{width:100%;margin-top:8px;min-height:44px;border-radius:14px;border:1px solid rgba(213,182,135,.22);
+    background:rgba(255,255,255,.04);color:var(--ink-2);font-family:inherit;font-size:13px;cursor:pointer}
+
+  @media (max-width:620px){
+    .hero-in{grid-template-columns:1fr;gap:14px}
+    .brand{text-align:center}
+    .brand .mark{margin:0 auto}
+    .brand h1{font-size:40px}
+    .phone{width:168px;transform:none}
+    .feats{grid-template-columns:1fr 1fr;gap:8px}
+    .f{padding:10px}
+    .f .ic{width:34px;height:34px}
+    .f b{font-size:13px}
+    .f span{font-size:11.5px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .hero-in,.feats,.get{animation:rise .5s cubic-bezier(.2,.7,.25,1) both}
+    .feats{animation-delay:.08s}
+    .get{animation-delay:.16s}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-art" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="brand">
+      <img class="mark" src="../icons/icon-512.png" alt="أيقونة تطبيق سراج" width="96" height="96">
+      <h1>SIRAJ</h1>
+      <p>معك في كل طريق .. نور كلمة الله</p>
+      <div class="sweep" aria-hidden="true"></div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <img src="img/app-progress.jpg" alt="" width="390" height="844" loading="lazy">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="pill"><b>مميزات التطبيق</b></div>
+
+  <section class="feats" aria-label="مميزات التطبيق">
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v13"/><path d="M7 3h10v4H7z"/><path d="M9 9h6"/></svg></span>
+      <div><b>تفسير الآباء على كل إصحاح</b><span>دوس على الآية تفتحه.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+      <div><b>قراءة يومية</b><span>سفر من العهد القديم وسفر من الجديد، وإصحاح كل يوم.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 21s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 12c0 4.7-7 9-7 9z"/></svg></span>
+      <div><b>الأجبية كاملة</b><span>الصلوات السبع، ومعاها الصوت.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 10l5 2-5 2z"/></svg></span>
+      <div><b>فيديو الأب لوقا ماهر</b><span>على كل إصحاح.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 16l4-4 3 2 5-6"/></svg></span>
+      <div><b>تأملاتك</b><span>على كل إصحاح، وتقدر تشاركها.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v5a4 4 0 0 1-8 0z"/><path d="M12 12v6"/><path d="M8 21h8"/></svg></span>
+      <div><b>القداس</b><span>قراءات القداس اليوم.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg></span>
+      <div><b>آية اليوم</b><span>آية تبدأ بيها يومك.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4"/><path d="M9 13h7M9 17h5"/></svg></span>
+      <div><b>الآيات المحفوظة والملونة</b><span>احفظ الآية ولوّنها زي ما تحب.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg></span>
+      <div><b>كروت مشاركة للآية</b><span>مربع وستوري.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+      <div><b>بحث في كل الكتاب</b><span>كلمة واحدة تلاقيها في ١١٨٩ إصحاح.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 6-3 7-3 7h18s-3-1-3-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg></span>
+      <div><b>تنبيهات باسمك</b><span>تشجيع في وقته، من غير أوامر.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 11l3 3 5-5"/></svg></span>
+      <div><b>أسئلة بعد كل إصحاح</b><span>تتأكد إنك فهمت.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+      <div><b>تقدّمك محسوب</b><span>كام إصحاح من ١١٨٩.</span></div></div>
+
+    <div class="f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A15 15 0 0 1 21 8.5"/><path d="M6.5 12.5a10 10 0 0 1 11 0"/><path d="M10 16.5a5 5 0 0 1 4 0"/><path d="M12 20h.01"/><path d="M3 3l18 18"/></svg></span>
+      <div><b>يشتغل من غير نت</b><span>نزّل الكتاب مرة، واقرا في أي وقت.</span></div></div>
+
+  </section>
+
+  <section class="get">
+    <div class="pair">
+      <a class="btn" id="apk" href="siraj-1.1.6.apk" download="SIRAJ-1.1.6.apk" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+        تثبيت على أندرويد
+      </a>
+      <button class="btn ghost" id="ios" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 19h2"/></svg>
+        للآيفون
+      </button>
+    </div>
+    <p class="note">أندرويد: الملف بيتنزّل ويتثبّت كتطبيق حقيقي على الشاشة، من غير شريط المتصفح.</p>
+
+    <div class="quiet">
+      <b>مجاني، ومن غير حساب.</b> كل حاجة في التطبيق شغالة من غير ما تسجّل. الحساب اختياري، بيفيدك في الدعوة والتأملات بس.
+      <br>
+      على الآيفون مفيش تثبيت من برّه App Store، فبتضيفه للشاشة الرئيسية من سفاري: زرار المشاركة ← «إضافة إلى الشاشة الرئيسية». شغّال بنفس الشكل، بس مش ملف تثبيت.
+      <br>
+      وأول ما تفتح ملف الأندرويد، النظام هيقولك إنه من برّه المتجر — ده طبيعي لأي تطبيق مش منشور على المتجر.
+      <a class="browser" href="../">أو افتح التطبيق في المتصفح من غير تثبيت ←</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="v">«سِرَاجٌ لِرِجْلِي كَلاَمُكَ وَنُورٌ لِسَبِيلِي»</div>
+  <div class="r">(مزمور ١١٩:١٠٥)</div>
+  <div class="cr">سراج — تطبيق مجاني لقراءة الكتاب المقدس والصلاة</div>
+</footer>
+
+<div class="sheet-wrap" id="ios-sheet" hidden>
+  <div class="sheet-scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ios-t">
+    <b id="ios-t">تثبيت على الآيفون</b>
+    <ol>
+      <li>افتح التطبيق في <b>سفاري</b>.</li>
+      <li>دوس على زرار <b>المشاركة</b> تحت (المربع اللي طالع منه سهم)، وبعدين <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+    </ol>
+    <a class="btn" id="ios-go" href="../">افتح التطبيق في سفاري</a>
+    <button class="sheet-no" type="button" data-close>تمام</button>
+  </div>
+</div>
+
+<script>
+  /* ورقة الآيفون: فتح وقفل، مفيش أي حركة برمجية */
+  (function () {
+    var w = document.getElementById('ios-sheet'), o = document.getElementById('ios');
+    if (!w || !o) return;
+    o.addEventListener('click', function () { w.hidden = false; });
+    w.addEventListener('click', function (e) {
+      if (e.target && e.target.hasAttribute('data-close')) w.hidden = true;
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') w.hidden = true; });
+  })();
+
+  /* لو الملف لسه مش مرفوع، الزرار بيقول الحقيقة بدل ما ينزّل صفحة ٤٠٤ */
+  (function () {
+    var a = document.getElementById('apk');
+    if (!a) return;
+    fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+      if (!r.ok) {
+        a.textContent = 'ملف الأندرويد لسه بيتجهّز';
+        a.removeAttribute('href');
+        a.style.opacity = '.55';
+        a.style.pointerEvents = 'none';
+      }
+    }).catch(function () {});
+  })();
+</script>
+</body>
+</html>
