@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v418';
+const VERSION = 'siraj-v419';
 const SHELL = [
   './',
   'index.html',
@@ -27,6 +27,9 @@ const SHELL = [
   'js/lib/reflections.js',
   'js/lib/native.js',
   'js/lib/bulk.js',
+  'js/lib/pick.js',
+  'js/lib/auth.js',
+  'js/lib/account-ui.js',
   'js/lib/offline.js',
   'js/lib/readings.js',
   'js/lib/audio-cache.js',

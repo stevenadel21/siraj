@@ -1,10 +1,11 @@
 /* تحديد بالجملة: سفر كامل، أو كذا سفر مرة واحدة، أو من إصحاح لإصحاح.
    الشيت بيتبني مرة واحدة، وأي دوسة بتغيّر الحالة بس — مفيش إعادة رسم،
    علشان السكرول ما ينطّش لفوق والكتابة في الخانات ما تضيعش. */
-import { icon, toast, haptic } from './ui.js?v=418';
-import { ar, esc } from './format.js?v=418';
-import { booksByTestament, bookInfo } from './bible.js?v=418';
-import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=418';
+import { icon, toast, haptic } from './ui.js?v=419';
+import { ar, esc } from './format.js?v=419';
+import { booksByTestament, bookInfo } from './bible.js?v=419';
+import { isRead, markChapters, unmarkChapters, advancePlanPastRead } from './state.js?v=419';
+import { listSheet } from './pick.js?v=419';
 
 // قائمة الأسفار بتتحسب وقت الضغط، مش وقت تحميل الموديول — كتب الكتاب المقدس
 // بتوصل بعد كده، فحسابها بدري كان بيرجّع قائمة فاضية.
@@ -87,9 +88,7 @@ export function openBulk(opts = {}) {
         </div>
         <div class="bk-pane" data-pane="range">
           <label class="bk-lab">السفر</label>
-          <select class="bk-sel" id="bk-book">
-            ${[1, 2].map(t => `<optgroup label="${t === 1 ? 'العهد القديم' : 'العهد الجديد'}">${booksByTestament(t).map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('')}</optgroup>`).join('')}
-          </select>
+          <button type="button" class="bk-sel" id="bk-book"><span id="bk-book-n">${esc((bookInfo(state.rangeBook) || {}).name || 'اختار السفر')}</span>${icon('chevronLeft')}</button>
           <div class="bk-range">
             <div>
               <label class="bk-lab" for="bk-from">من إصحاح</label>
@@ -141,8 +140,9 @@ export function openBulk(opts = {}) {
     // المدى
     const rb = bookInfo(state.rangeBook);
     const maxCh = rb ? rb.chapters : 1;
-    const sel = q('#bk-book');
-    if (sel && sel.value !== state.rangeBook) sel.value = state.rangeBook;
+    const lbl = q('#bk-book-n');
+    const bi = bookInfo(state.rangeBook);
+    if (lbl && bi) lbl.textContent = bi.name;
     const f = q('#bk-from');
     const t = q('#bk-to');
     if (f && document.activeElement !== f) f.value = ar(state.from);
@@ -230,8 +230,15 @@ export function openBulk(opts = {}) {
       sync();
     };
   });
-  q('#bk-book').onchange = (e) => {
-    state.rangeBook = e.target.value;
+  /* اختيار السفر: قايمة من التطبيق — مش select بيفتح قايمة النظام */
+  q('#bk-book').onclick = async () => {
+    const groups = [1, 2].map(t => ({
+      label: t === 1 ? 'العهد القديم' : 'العهد الجديد',
+      items: booksByTestament(t).map(b => ({ v: b.id, label: b.name })),
+    }));
+    const v = await listSheet({ title: 'اختار السفر', groups, value: state.rangeBook });
+    if (!v) return;
+    state.rangeBook = v;
     const b = bookInfo(state.rangeBook);
     const max = b ? b.chapters : 1;
     state.from = 1;

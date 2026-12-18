@@ -973,6 +973,64 @@ html[data-theme="light"] .ask-no{background:#fff;color:#3A2711;border-color:rgba
 @media (prefers-reduced-motion:reduce){.ask-sheet,.ask-scrim{animation:none}}
 
 /* ══════════════════════════════════════════════════════════════
+   أوراق الاختيار: عجلات وقوايم من التطبيق نفسه.
+   مفيش أي ويدجت من نظام التشغيل جوه التطبيق: لا تاريخ ولا وقت ولا select.
+   ══════════════════════════════════════════════════════════════ */
+.ask-row.one{grid-template-columns:1fr}
+.pk-body{margin-top:12px}
+.pk-cols{position:relative;display:grid;grid-template-columns:repeat(var(--pk-cols,3),1fr);gap:6px;height:200px}
+.pk-col{height:200px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 74%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 74%,transparent 100%)}
+.pk-col::-webkit-scrollbar{display:none}
+.pk-pad{height:80px}
+.pk-it{display:block;width:100%;height:40px;line-height:40px;border:0;background:none;font-family:inherit;font-size:15px;
+  color:rgba(244,232,214,.42);scroll-snap-align:center;cursor:pointer;padding:0;border-radius:10px;transition:color .15s}
+.pk-it.sel{color:#F6E7CE;font-weight:700}
+.pk-band{position:absolute;inset-inline:0;top:80px;height:40px;border-radius:12px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(237,187,104,.13),rgba(237,187,104,.04));
+  border:1px solid rgba(237,187,104,.2)}
+.pk-legend{display:flex;gap:6px;margin-top:8px;text-align:center}
+.pk-legend span{flex:1;font-size:11px;color:rgba(241,211,179,.5)}
+.pk-list{display:flex;flex-direction:column;gap:6px;max-height:262px;overflow-y:auto;scrollbar-width:thin}
+.pk-li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;
+  border:1px solid rgba(213,182,135,.16);background:rgba(255,255,255,.03);color:#F0E4D2;font-family:inherit;font-size:14px;
+  cursor:pointer;text-align:right;width:100%}
+.pk-li svg{width:16px;height:16px;flex:none}
+.pk-li.on{border-color:rgba(237,187,104,.5);color:#F3D093;background:rgba(237,187,104,.1)}
+.pk-lg{font-size:11.5px;color:rgba(241,211,179,.5);margin:10px 0 6px;text-align:right}
+.pk-lab{display:block;font-size:12px;color:rgba(241,211,179,.66);margin:12px 0 6px;text-align:right}
+.pk-in{width:100%;min-height:46px;border-radius:13px;border:1px solid rgba(213,182,135,.22);background:rgba(255,255,255,.04);
+  color:#F6E7CE;font-family:inherit;font-size:15px;padding:0 14px;text-align:right;box-sizing:border-box}
+.pk-in.ltr{direction:ltr;text-align:left;letter-spacing:.08em}
+.pk-in:focus{outline:none;border-color:rgba(237,187,104,.55);background:rgba(237,187,104,.07)}
+.pk-in::placeholder{color:rgba(241,211,179,.3)}
+.pk-hint{min-height:18px;margin:10px 0 0;font-size:11.5px;color:rgba(241,211,179,.5);text-align:right}
+.pk-hint.bad{color:#FFB4A2}
+.pk-note{margin:8px 0 0;font-size:11.5px;line-height:1.85;color:rgba(241,211,179,.62);text-align:right}
+.pk-clear{width:100%;margin-top:12px;min-height:42px;border-radius:12px;border:1px dashed rgba(213,182,135,.3);
+  background:none;color:rgba(241,211,179,.75);font-family:inherit;font-size:13px;cursor:pointer}
+.pk-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;font-size:19px;letter-spacing:.16em;
+  text-align:center;padding:14px 10px;border-radius:14px;border:1px solid rgba(237,187,104,.36);
+  background:rgba(237,187,104,.09);color:#F6E7CE;word-break:break-all;margin-top:10px}
+.pk-copy{width:100%;margin-top:10px;min-height:44px;border-radius:13px;border:1px solid rgba(213,182,135,.26);
+  background:rgba(255,255,255,.04);color:rgba(244,232,214,.9);font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+html[data-theme="light"] .pk-it{color:rgba(58,39,17,.42)}
+html[data-theme="light"] .pk-it.sel{color:#3A2711}
+html[data-theme="light"] .pk-band{background:linear-gradient(180deg,rgba(226,183,109,.22),rgba(226,183,109,.08));border-color:rgba(138,90,24,.2)}
+html[data-theme="light"] .pk-legend span{color:rgba(58,39,17,.5)}
+html[data-theme="light"] .pk-li{background:#fff;border-color:rgba(138,90,24,.16);color:#3A2711}
+html[data-theme="light"] .pk-li.on{border-color:rgba(138,90,24,.45);color:#8A5510;background:rgba(226,183,109,.16)}
+html[data-theme="light"] .pk-lab{color:rgba(58,39,17,.66)}
+html[data-theme="light"] .pk-in{background:#fff;border-color:rgba(138,90,24,.2);color:#3A2711}
+html[data-theme="light"] .pk-in:focus{border-color:rgba(138,90,24,.5);background:#FFFDF6}
+html[data-theme="light"] .pk-hint{color:rgba(58,39,17,.55)}
+html[data-theme="light"] .pk-note{color:rgba(58,39,17,.62)}
+html[data-theme="light"] .pk-clear{color:#7A4A10;border-color:rgba(138,90,24,.3)}
+html[data-theme="light"] .pk-code{background:rgba(226,183,109,.16);border-color:rgba(138,90,24,.3);color:#3A2711}
+html[data-theme="light"] .pk-copy{background:#fff;border-color:rgba(138,90,24,.24);color:#3A2711}
+
+/* ══════════════════════════════════════════════════════════════
    تقدّمي — الصفحة على مرجع المستخدم: هيد بالفن، صف بروفايل على الفن،
    كرتان جنب بعض، معلوماتك الشخصية، حسابك، والدعوة
    ══════════════════════════════════════════════════════════════ */
@@ -1172,3 +1230,23 @@ html[data-theme="light"] .nav a{color:rgba(58,39,17,.55)}
 .nav a.on{color:#FFDFA4}
 html[data-theme="light"] .nav a.on{color:#8A5510}
 .nav a.on svg{filter:drop-shadow(0 0 7px rgba(237,184,99,.55))}
+.pk-links{display:flex;gap:8px;margin-top:14px}
+.pk-link{flex:1;min-height:40px;border-radius:12px;border:1px solid rgba(213,182,135,.2);background:rgba(255,255,255,.03);
+  color:rgba(244,232,214,.85);font-family:inherit;font-size:12.5px;cursor:pointer}
+.pk-rows{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:rgba(241,211,179,.7)}
+.pk-row b{color:#F6E7CE;font-size:13px}
+html[data-theme="light"] .pk-link{background:#fff;border-color:rgba(138,90,24,.2);color:#3A2711}
+html[data-theme="light"] .pk-row{color:rgba(58,39,17,.7)}
+html[data-theme="light"] .pk-row b{color:#3A2711}
+/* وقت التذكير: زرار بيفتح عجلة التطبيق، مش select */
+.tpick{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 13px;border-radius:13px;
+  border:1px solid rgba(213,182,135,.2);background:rgba(255,255,255,.04);color:#F6E7CE;font-family:inherit;
+  font-size:14px;cursor:pointer}
+.tpick .tp-v{font-weight:700}
+.tpick .tp-c{font-size:11.5px;color:rgba(241,211,179,.6)}
+html[data-theme="light"] .tpick{background:#fff;border-color:rgba(138,90,24,.2);color:#3A2711}
+html[data-theme="light"] .tpick .tp-c{color:rgba(58,39,17,.6)}
+/* اختيار السفر بقى زرار بيفتح قايمة التطبيق */
+.bk-sel{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:right}
+.bk-sel svg{width:18px;height:18px;flex:none;opacity:.6}

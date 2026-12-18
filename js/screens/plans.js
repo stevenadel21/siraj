@@ -1,10 +1,11 @@
-import { icon } from '../lib/ui.js?v=418';
-import { esc, ar, num, dateLine } from '../lib/format.js?v=418';
+import { dateSheet } from '../lib/pick.js?v=419';
+import { icon } from '../lib/ui.js?v=419';
+import { esc, ar, num, dateLine } from '../lib/format.js?v=419';
 
 /* المرجع بيتعرض بأرقام عربية وبفاصلة عربية */
 const refAr = r => num(r).replace(/,/g, '،');
-import { bookInfo } from '../lib/bible.js?v=418';
-import { dateKey, shift, inRange, loadDay, loadMeta, loadSynaxarium, daysBetween, RANGE } from '../lib/church.js?v=418';
+import { bookInfo } from '../lib/bible.js?v=419';
+import { dateKey, shift, inRange, loadDay, loadMeta, loadSynaxarium, daysBetween, RANGE } from '../lib/church.js?v=419';
 
 function longDate(key) {
   const d = new Date(key + 'T12:00:00');
@@ -114,7 +115,6 @@ async function renderDay(view, key) {
     <div class="dnav">
       <a class="iconbtn" href="#/plans/${shift(date, -1)}" aria-label="اليوم السابق">${icon('chevronRight')}</a>
       <button class="dbtn" id="jumpbtn">${icon('calendar')} ${esc(longDate(date))}</button>
-      <input type="date" id="jump" class="vh" value="${date}" min="${RANGE.from}" max="${RANGE.to}" aria-label="اختار تاريخ">
       <a class="iconbtn" href="#/plans/${shift(date, 1)}" aria-label="اليوم اللي بعده">${icon('chevronLeft')}</a>
     </div>
     ${date !== today ? `<a class="btn btn-ghost btn-sm" href="#/plans">رجوع للنهاردة</a>` : ''}
@@ -131,14 +131,14 @@ async function renderDay(view, key) {
     <p class="tiny center" style="color:var(--dim);margin-top:20px">المصدر: قطمارس القراءات اليومية — ترقيم المزامير عبري زي التطبيق</p>
   `;
 
-  const jump = view.querySelector('#jump');
-  jump.onchange = () => {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(jump.value)) location.hash = `#/plans/${jump.value}`;
-  };
+  /* اختيار التاريخ: عجلة من التطبيق — مفيش منتقي تاريخ من نظام التشغيل */
   const jb = view.querySelector('#jumpbtn');
-  if (jb) jb.onclick = () => {
-    if (typeof jump.showPicker === 'function') { try { jump.showPicker(); return; } catch (e) {} }
-    jump.click();
+  if (jb) jb.onclick = async () => {
+    const from = Number(String(RANGE.from).slice(0, 4)) || 2020;
+    const to = Number(String(RANGE.to).slice(0, 4)) || new Date().getFullYear();
+    const v = await dateSheet({ title: 'اختار تاريخ', value: date, from, to });
+    if (!v || v === 'clear') return;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) location.hash = `#/plans/${v}`;
   };
 }
 

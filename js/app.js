@@ -1,31 +1,32 @@
-import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=418';
-import { icon } from './lib/ui.js?v=418';
-import { esc } from './lib/format.js?v=418';
-import { renderHome } from './screens/home.js?v=418';
-import { renderBible, renderChapters } from './screens/bible.js?v=418';
-import { renderReading } from './screens/reading.js?v=418';
-import { renderLiturgy, renderRite } from './screens/liturgy.js?v=418';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=418';
-import { renderRecorder } from './screens/recorder.js?v=418';
-import { renderNotebook } from './screens/notebook.js?v=418';
-import { renderProgress } from './screens/progress.js?v=418';
-import { renderSettings } from './screens/settings.js?v=418';
-import { renderPlan } from './screens/plan.js?v=418';
-import { renderBackfill } from './screens/backfill.js?v=418';
-import { renderNotify } from './screens/notify.js?v=418';
-import { renderBackup } from './screens/backup.js?v=418';
-import { renderPlans } from './screens/plans.js?v=418';
-import { renderShared } from './screens/shared.js?v=418';
-import { renderExplain } from './screens/explain.js?v=418';
-import { renderSearch, renderFather } from './screens/search.js?v=418';
-import { bootNotify } from './lib/notify.js?v=418';
-import { bootPush } from './lib/push.js?v=418';
-import { syncNative } from './lib/native.js?v=418';
-import { maybeAskNotify } from './lib/notify-ask.js?v=418';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=418';
-import { cfg as notifyCfg } from './lib/notify.js?v=418';
-import { maybeStartTour } from './lib/tour.js?v=418';
-import './lib/stats.js?v=418';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=419';
+import { icon } from './lib/ui.js?v=419';
+import { esc } from './lib/format.js?v=419';
+import { handleRedirect } from './lib/auth.js?v=419';
+import { renderHome } from './screens/home.js?v=419';
+import { renderBible, renderChapters } from './screens/bible.js?v=419';
+import { renderReading } from './screens/reading.js?v=419';
+import { renderLiturgy, renderRite } from './screens/liturgy.js?v=419';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=419';
+import { renderRecorder } from './screens/recorder.js?v=419';
+import { renderNotebook } from './screens/notebook.js?v=419';
+import { renderProgress } from './screens/progress.js?v=419';
+import { renderSettings } from './screens/settings.js?v=419';
+import { renderPlan } from './screens/plan.js?v=419';
+import { renderBackfill } from './screens/backfill.js?v=419';
+import { renderNotify } from './screens/notify.js?v=419';
+import { renderBackup } from './screens/backup.js?v=419';
+import { renderPlans } from './screens/plans.js?v=419';
+import { renderShared } from './screens/shared.js?v=419';
+import { renderExplain } from './screens/explain.js?v=419';
+import { renderSearch, renderFather } from './screens/search.js?v=419';
+import { bootNotify } from './lib/notify.js?v=419';
+import { bootPush } from './lib/push.js?v=419';
+import { syncNative } from './lib/native.js?v=419';
+import { maybeAskNotify } from './lib/notify-ask.js?v=419';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=419';
+import { cfg as notifyCfg } from './lib/notify.js?v=419';
+import { maybeStartTour } from './lib/tour.js?v=419';
+import './lib/stats.js?v=419';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -272,6 +273,8 @@ async function boot() {
   }
   window.__boot.step = 'store';
   applyPrefs();
+  // راجع من جوجل: التوكنات في آخر اللينك — بناخدها وننضّف العنوان قبل أي توجيه
+  try { await handleRedirect(); } catch (e) { console.warn('auth', e); }
   if (!location.hash) location.replace('#/');
   // الشاشة الافتتاحية: الصليب بيرسم نفسه على الأرضية الداكنة، وبيقفل أول ما أول
   // شاشة تبقى جاهزة — من غير ما يستنى الـSW ولا التحديثات اللي بتشتغل في الخلفية

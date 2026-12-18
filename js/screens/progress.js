@@ -1,8 +1,11 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=418';
-import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=418';
-import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=418';
-import { openBulk } from '../lib/bulk.js?v=418';
-import { covenantSection } from '../lib/covenant.js?v=418';
+import { icon, toast, haptic } from '../lib/ui.js?v=419';
+import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=419';
+import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=419';
+import { openBulk } from '../lib/bulk.js?v=419';
+import { covenantSection } from '../lib/covenant.js?v=419';
+import { dateSheet, listSheet, formSheet } from '../lib/pick.js?v=419';
+import * as auth from '../lib/auth.js?v=419';
+import { openUsernameDoor, openGoogle, openAccountPanel, GOOGLE_READY } from '../lib/account-ui.js?v=419';
 
 /* ── كتل بروفايل تقدمي: الهوية، القداس والاعتراف، البيانات، الحساب، الدعوة ──
    كلها اختيارية، وكلها على الجهاز — مفيش حساب ولا سيرفر في أي واحدة منهم. */
@@ -130,7 +133,22 @@ function personalBlock() {
   </section>`;
 }
 
-function accountBlock() {
+function accountBlock(acc) {
+  if (acc && acc.signedIn) {
+    const who = acc.username ? '@' + acc.username : (acc.provider === 'google' ? 'حساب جوجل' : 'حسابك');
+    return `<section class="pgx-acct">
+    <div class="pgx-g">
+      <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">${acc.provider === 'google'
+        ? '<path fill="#4285F4" d="M45 24c0-1.6-.1-2.7-.4-4H24v8h12c-.2 2-1.6 5-4.5 7l7 5.4C42.7 36.6 45 31 45 24z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7-5.4C29.6 36.6 27 37.5 24 37.5c-5.7 0-10.6-3.8-12.3-9l-7.3 5.6C8 41.6 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.3-5.6C2.9 17 2 20.4 2 24s.9 7 2.4 10.1l7.3-5.6z"/><path fill="#EA4335" d="M24 10.5c3.2 0 6 1.1 8.2 3.2l6.1-6.1C34.9 4.2 30 2 24 2 15.4 2 8 6.4 4.7 13.9l7.3 5.6c1.7-5.2 6.6-9 12-9z"/>'
+        : '<circle cx="24" cy="17" r="8" fill="#E1A24F"/><path d="M8 44c0-8.8 7.2-15 16-15s16 6.2 16 15z" fill="#E1A24F"/>'}</svg>
+      <div class="pgx-gt"><b>حسابك</b><span>${esc(who)} · مسجل ومربوط</span></div>
+    </div>
+    <div class="pgx-grow">
+      <button class="pgx-gb" id="pg-acct" type="button">الحساب</button>
+      <button class="pgx-gb quiet" id="pg-out" type="button">خروج</button>
+    </div>
+  </section>`;
+  }
   return `<section class="pgx-acct">
     <div class="pgx-g">
       <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#4285F4" d="M45 24c0-1.6-.1-2.7-.4-4H24v8h12c-.2 2-1.6 5-4.5 7l7 5.4C42.7 36.6 45 31 45 24z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7-5.4C29.6 36.6 27 37.5 24 37.5c-5.7 0-10.6-3.8-12.3-9l-7.3 5.6C8 41.6 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.3-5.6C2.9 17 2 20.4 2 24s.9 7 2.4 10.1l7.3-5.6z"/><path fill="#EA4335" d="M24 10.5c3.2 0 6 1.1 8.2 3.2l6.1-6.1C34.9 4.2 30 2 24 2 15.4 2 8 6.4 4.7 13.9l7.3 5.6c1.7-5.2 6.6-9 12-9z"/></svg>
@@ -143,15 +161,21 @@ function accountBlock() {
   </section>`;
 }
 
-function inviteBlock() {
+function inviteBlock(acc) {
+  const code = acc && acc.inviteCode ? acc.inviteCode : '';
+  const link = code ? `stevenadel21.github.io/siraj/?inv=${code}` : 'stevenadel21.github.io/siraj';
+  const n = acc && typeof acc.invitees === 'number' ? acc.invitees : null;
+  const sub = !acc || !acc.signedIn
+    ? 'هيبان لما تسجل حساب'
+    : (n === null ? 'بيتحسب لما حد يدخل من لينكك' : (n === 0 ? 'لسه محدش دخل من لينكك' : `${ar(n)} دخلوا من لينكك`));
   return `<section class="pgx-inv">
     <div class="pgx-invt">
       <b>رابط دعوتك للأصحاب</b>
-      <span>هيبان لما الحساب يشتغل</span>
+      <span>${esc(sub)}</span>
     </div>
     <div class="pgx-invf">
-      <code dir="ltr">stevenadel21.github.io/siraj</code>
-      <button class="pgx-copy" type="button" aria-label="انسخ الرابط">${icon('share')}</button>
+      <code dir="ltr">${esc(link)}</code>
+      <button class="pgx-copy" id="pg-invcopy" type="button" aria-label="انسخ الرابط">${icon('share')}</button>
     </div>
     <span class="pgx-ic pgx-invic">${icon('share')}</span>
   </section>`;
@@ -188,6 +212,11 @@ export async function renderProgress(view) {
 
   const nm = String(d.name || '').trim();
 
+  /* حالة الحساب: بتتقري من السيرفر، ولو مفيش حساب الصفحة بتفضل زي ما هي */
+  let acc = { signedIn: false };
+  try { acc = await auth.state(); } catch (e) { acc = { signedIn: false }; }
+  view.dataset.acc = acc.signedIn ? '1' : '';
+
   view.innerHTML = `
     <div class="pg-bg" aria-hidden="true"><i class="pg-grain"></i></div>
 
@@ -217,9 +246,9 @@ export async function renderProgress(view) {
 
     ${personalBlock()}
 
-    ${accountBlock()}
+    ${accountBlock(acc)}
 
-    ${inviteBlock()}
+    ${inviteBlock(acc)}
 
     <div class="pgx-more">
     <section class="bulk-card" style="margin-bottom:16px">
@@ -260,7 +289,7 @@ export async function renderProgress(view) {
   `;
 
   /* التاريخ القبطي من ملفات الكنيسة — بيتحمّل بعد الرسم عشان مايعطّلش الشاشة */
-  import('../lib/church.js?v=418').then(m => m.loadDay(m.dateKey()))
+  import('../lib/church.js?v=419').then(m => m.loadDay(m.dateKey()))
     .then(day => { const el = view.querySelector('#pg-cop'); if (el && day && day.c) el.textContent = day.c; })
     .catch(() => {});
 
@@ -301,82 +330,69 @@ export async function renderProgress(view) {
     inp.click();
   };
 
-  /* عيد الميلاد: ورقة تاريخ بسيطة، وبيتحفظ على الجهاز */
+  /* عيد الميلاد: عجلة من التطبيق — مفيش منتقي تاريخ من نظام التشغيل */
   const bd = view.querySelector('#pg-bd');
-  if (bd) bd.onclick = () => {
-    document.querySelectorAll('.pg-sheet-wrap').forEach(x => x.remove());
-    const wrap = document.createElement('div');
-    wrap.className = 'pg-sheet-wrap';
-    wrap.innerHTML = `<div class="pg-scrim"></div><div class="pg-sheet">
-      <b>عيد الميلاد</b>
-      <input class="pg-date" id="pg-date" type="date" value="${esc(store.data.birthday || '')}">
-      <button class="pg-pick" id="pg-date-save">احفظ</button>
-      ${store.data.birthday ? '<button class="pg-pick none" id="pg-date-clear">شيل التاريخ</button>' : ''}
-    </div>`;
-    document.body.appendChild(wrap);
-    const close = () => wrap.remove();
-    wrap.querySelector('.pg-scrim').onclick = close;
-    wrap.querySelector('#pg-date-save').onclick = () => {
-      const v = wrap.querySelector('#pg-date').value;
-      store.data.birthday = v || '';
-      persist(); close(); renderProgress(view);
-    };
-    const cl = wrap.querySelector('#pg-date-clear');
-    if (cl) cl.onclick = () => { store.data.birthday = ''; persist(); close(); renderProgress(view); };
-  };
-
-  const soon = () => { try { toast('الحساب لسه مش شغال — قريب'); } catch (e) {} };
-  ['#pg-google', '#pg-user'].forEach(sel => {
-    const el = view.querySelector(sel);
-    if (el) el.onclick = soon;
-  });
-
-  /* يوم القداس: اختيار بسيط من أيام الأسبوع، بيتحفظ على الجهاز */
-  const mass = view.querySelector('#pg-mass');
-  if (mass) mass.onclick = () => {
-    document.querySelectorAll('.pg-sheet-wrap').forEach(x => x.remove());
-    const wrap = document.createElement('div');
-    wrap.className = 'pg-sheet-wrap';
-    wrap.innerHTML = `<div class="pg-scrim"></div><div class="pg-sheet">
-      <b>يوم القداس</b>
-      ${WEEKDAYS.map((w, i) => `<button class="pg-pick${store.data.massDay === i ? ' on' : ''}" data-d="${i}">${w}</button>`).join('')}
-      ${store.data.massDay !== null ? '<button class="pg-pick none" data-d="-1">شيل الاختيار</button>' : ''}
-    </div>`;
-    document.body.appendChild(wrap);
-    const close = () => wrap.remove();
-    wrap.querySelector('.pg-scrim').onclick = close;
-    wrap.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
-      const v = Number(b.dataset.d);
-      store.data.massDay = v < 0 ? null : v;
-      persist();
-      close();
-      renderProgress(view);
+  if (bd) bd.onclick = async () => {
+    const v = await dateSheet({
+      title: 'عيد ميلادك',
+      value: store.data.birthday || '',
+      from: 1920,
+      clear: store.data.birthday ? 'شيل التاريخ' : '',
     });
+    if (v === null) return;
+    store.data.birthday = v === 'clear' ? '' : v;
+    persist();
+    renderProgress(view);
   };
 
-  /* الشفيع: سطر واحد بيفتح ورقة كتابة صغيرة */
+  /* زراير الحساب: كل واحد بيفتح بابه الحقيقي */
+  const afterAcc = (r) => { if (r) renderProgress(view); };
+  const g = view.querySelector('#pg-google');
+  if (g) g.onclick = async () => { afterAcc(await openGoogle()); };
+  const ub = view.querySelector('#pg-user');
+  if (ub) ub.onclick = async () => { afterAcc(await openUsernameDoor()); };
+  const ab = view.querySelector('#pg-acct');
+  if (ab) ab.onclick = async () => { afterAcc(await openAccountPanel(acc)); };
+  const ob = view.querySelector('#pg-out');
+  if (ob) ob.onclick = async () => {
+    await auth.signOut();
+    try { toast('خرجت'); } catch (e) {}
+    renderProgress(view);
+  };
+  const ic = view.querySelector('#pg-invcopy');
+  if (ic) ic.onclick = async () => {
+    const code = acc.inviteCode || '';
+    const link = code ? `https://stevenadel21.github.io/siraj/?inv=${code}` : 'https://stevenadel21.github.io/siraj/';
+    try { await navigator.clipboard.writeText(link); toast('اتنسخ'); }
+    catch (e) { toast(link); }
+  };
+
+  /* يوم القداس: قايمة من التطبيق — مفيش select ولا منتقي من نظام التشغيل */
+  const mass = view.querySelector('#pg-mass');
+  if (mass) mass.onclick = async () => {
+    const opts = WEEKDAYS.map((w, i) => ({ v: i, label: w }));
+    if (store.data.massDay !== null && store.data.massDay !== undefined) opts.push({ v: -1, label: 'شيل الاختيار' });
+    const v = await listSheet({ title: 'يوم القداس', body: 'بنفكّرك قبل اليوم بيوم.', options: opts, value: store.data.massDay });
+    if (v === null) return;
+    const n = Number(v);
+    store.data.massDay = n < 0 ? null : n;
+    persist();
+    renderProgress(view);
+  };
+
+  /* الشفيع: خانة كتابة في ورقة التطبيق */
   const saintBtn = view.querySelector('#pg-saint');
-  if (saintBtn) saintBtn.onclick = () => {
-    document.querySelectorAll('.pg-sheet-wrap').forEach(x => x.remove());
-    const wrap = document.createElement('div');
-    wrap.className = 'pg-sheet-wrap';
-    wrap.innerHTML = `<div class="pg-scrim"></div><div class="pg-sheet">
-      <b>اسم الشفيع</b>
-      <input class="pg-date" id="pg-saint-in" type="text" maxlength="40" placeholder="مثلاً: مار جرجس" value="${esc(store.data.saint || '')}">
-      <button class="pg-pick" id="pg-saint-save">احفظ</button>
-      ${store.data.saint ? '<button class="pg-pick none" id="pg-saint-clear">شيل الاسم</button>' : ''}
-    </div>`;
-    document.body.appendChild(wrap);
-    const close = () => wrap.remove();
-    wrap.querySelector('.pg-scrim').onclick = close;
-    const inp = wrap.querySelector('#pg-saint-in');
-    setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
-    wrap.querySelector('#pg-saint-save').onclick = () => {
-      store.data.saint = inp.value.trim();
-      persist(); close(); renderProgress(view);
-    };
-    const cl = wrap.querySelector('#pg-saint-clear');
-    if (cl) cl.onclick = () => { store.data.saint = ''; persist(); close(); renderProgress(view); };
+  if (saintBtn) saintBtn.onclick = async () => {
+    const v = await formSheet({
+      title: 'اسم الشفيع',
+      body: 'اختياري — بيظهر لك في صلاتك.',
+      fields: [{ key: 's', label: 'اسم الشفيع', value: store.data.saint || '', placeholder: 'مثلاً: مار جرجس', maxlength: 40 }],
+      ok: 'احفظ',
+    });
+    if (!v) return;
+    store.data.saint = String(v.s || '').trim();
+    persist();
+    renderProgress(view);
   };
 
   /* الاعتراف: بيسجّل تاريخ النهاردة بتدبيسة واحدة */

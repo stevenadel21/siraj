@@ -1,10 +1,11 @@
-import { icon, toast } from '../lib/ui.js?v=418';
-import { store } from '../lib/state.js?v=418';
-import { ar, esc } from '../lib/format.js?v=418';
-import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=418';
-import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=418';
-import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings, scheduleTest } from '../lib/native.js?v=418';
-import { askNow } from '../lib/notify-ask.js?v=418';
+import { icon, toast } from '../lib/ui.js?v=419';
+import { timeSheet } from '../lib/pick.js?v=419';
+import { store } from '../lib/state.js?v=419';
+import { ar, esc } from '../lib/format.js?v=419';
+import { cfg, setCfg, permission, ask, testNotify, fmtHM, readClock, supported } from '../lib/notify.js?v=419';
+import { enablePush, syncPush, disablePush, pushConfigured, pushSupported } from '../lib/push.js?v=419';
+import { inShell, nativePermission, askNative, testNative, syncNative, openNativeSettings, scheduleTest } from '../lib/native.js?v=419';
+import { askNow } from '../lib/notify-ask.js?v=419';
 
 /* التذكير في المتصفح مش مضمون: بيرتاح على periodicSync اللي مش موجود في كل
    المتصفحات (ومافيش خالص على iOS)، والنافذة بتخلي الإشعار يتأخر.
@@ -34,16 +35,12 @@ function compose(h12, mi, ap) {
 
 function timeField(kind, label, value, disabled) {
   const t = parts(value);
-  const hours = Array.from({ length: 12 }, (_, i) => i + 1);
-  const mins = Array.from({ length: 12 }, (_, i) => i * 5);
   return `<div class="tfield ${disabled ? 'off' : ''}">
     <span class="tlab">${label}</span>
-    <div class="tpick" data-k="${kind}" ${disabled ? 'data-off="1"' : ''}>
-      <select data-part="h">${hours.map(h => `<option value="${h}" ${h === t.h12 ? 'selected' : ''}>${ar(h)}</option>`).join('')}</select>
-      <span class="tcolon">:</span>
-      <select data-part="m">${mins.map(m => `<option value="${m}" ${m === t.mi ? 'selected' : ''}>${ar(String(m).padStart(2, '0'))}</option>`).join('')}</select>
-      <select data-part="ap"><option value="ص" ${t.ap === 'ص' ? 'selected' : ''}>ص</option><option value="م" ${t.ap === 'م' ? 'selected' : ''}>م</option></select>
-    </div>
+    <button type="button" class="tpick" data-k="${kind}" ${disabled ? 'data-off="1"' : ''}>
+      <span class="tp-v">${ar(t.h12)}:${ar(String(t.mi).padStart(2, '0'))} ${t.ap}</span>
+      <span class="tp-c">غيّر</span>
+    </button>
   </div>`;
 }
 
@@ -198,25 +195,21 @@ export async function renderNotify(view) {
         else draw();
       };
     });
-    view.querySelectorAll('.tpick').forEach(box => {
-      if (box.dataset.off) return;
-      const k = box.dataset.k;
-      const read = () => compose(
-        Number(box.querySelector('[data-part="h"]').value),
-        Number(box.querySelector('[data-part="m"]').value),
-        box.querySelector('[data-part="ap"]').value
-      );
-      box.querySelectorAll('select').forEach(sel => {
-        sel.onchange = () => {
-          const v = read();
-          const next = cfg();
-          next[k].at = v;
-          setCfg(next);
-          if (inApp) syncNative().catch(() => {});
-          else if (k === 'verse' && pushConfigured() && next.verse.on) syncPush(v, true).catch(() => {});
-          toast(`هيوصل ${fmtHM(v)}`);
-        };
-      });
+    /* الوقت: عجلة من التطبيق — مفيش select بيفتح قايمة النظام */
+    view.querySelectorAll('.tpick').forEach(btn => {
+      if (btn.dataset.off) return;
+      const k = btn.dataset.k;
+      btn.onclick = async () => {
+        const v = await timeSheet({ title: 'وقت التذكير', value: cfg()[k].at });
+        if (!v) return;
+        const next = cfg();
+        next[k].at = v;
+        setCfg(next);
+        if (inApp) syncNative().catch(() => {});
+        else if (k === 'verse' && pushConfigured() && next.verse.on) syncPush(v, true).catch(() => {});
+        toast(`هيوصل ${fmtHM(v)}`);
+        draw();
+      };
     });
   };
 
