@@ -19,8 +19,11 @@
 /* الأرضية الداكنة بترسم قبل ملف الستايل نفسه — مفيش وميض أبيض بين الأيقونة والتطبيق */
 html,body{margin:0;background:#0B0908;color:#F8F0E2}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0B0908;
-  transition:opacity .34s ease}
-#splash.gone{opacity:0;pointer-events:none}
+  transition:opacity .42s cubic-bezier(.4,0,.2,1),transform .42s cubic-bezier(.4,0,.2,1);
+  will-change:opacity,transform}
+/* الستارة بتدوب وترتفع سنة: الشاشة اللي وراها مرسومة خلاص، فمفيش قطع */
+#splash.gone{opacity:0;transform:scale(1.02) translateY(-6px);pointer-events:none}
+@media (prefers-reduced-motion: reduce){#splash{transition:none}#splash.gone{transform:none}}
 /* رشم الصليب: العمود الأول من فوق لتحت، وبعده العرضي من اليمين للشمال
    (زي ما بنقرا)، وبعدها الأطراف بتتفتح بهدوء. الصليب قبطي: عمود طويل،
    والعرضي في التلت العلوي، والأربع أطراف متفتحة شوية مش قدّام. */
@@ -71,8 +74,9 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
   #splash .sp-word .sp-breath{animation:none;opacity:0}
 }
 </style>
+<link rel="preload" href="assets/scenes/home-bg-clean.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/cinzel-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/all.css?v=435">
+<link rel="stylesheet" href="css/all.css?v=437">
 <script>
   // بنمسك دعوة التثبيت بدري قبل ما أي حاجة تتنفّذ
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installPrompt = e; });
@@ -167,6 +171,6 @@ html,body{margin:0;background:#0B0908;color:#F8F0E2}
   }, 1000);
 })();
 </script>
-<script type="module" src="js/bundle.js?v=436"></script>
+<script type="module" src="js/bundle.js?v=437"></script>
 </body>
 </html>
