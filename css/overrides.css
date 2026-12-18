@@ -156,7 +156,9 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
   background:linear-gradient(180deg,rgba(34,25,17,.62),rgba(22,16,10,.72))}
 #view .lp-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 #view .lp-title{font-size:14px;font-weight:700;color:#F3D093}
-#view .lp-sp{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(14,9,5,.55)}
+#view .lp-sp{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(14,9,5,.55);
+  flex:none;max-width:46%}
+#view .lp-head{gap:8px}
 #view .lp-rubric{font-size:13px;color:#D8C4A6;margin:0 0 10px;line-height:1.9}
 #view .lp-ar{font-family:var(--read-font);font-size:19px;line-height:2.02;color:#F6EBD8;margin:0;text-align:right}
 #view .lp-cop{font-family:var(--read-font);font-size:16.5px;line-height:1.95;color:#C9B896;margin:12px 0 0;

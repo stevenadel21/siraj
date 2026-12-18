@@ -2031,6 +2031,7 @@ body.no-nav .nav{display:none}
 .lt-legend{display:flex;gap:10px;margin-top:14px;font-size:12px;font-weight:700}
 .lt-legend span{padding:5px 11px;border-radius:999px;background:rgba(24,15,10,.55)}
 /* ألوان المتكلمين: تلات ألوان واضحة على الأرضية الغامقة، وثابتة في كل طقس */
-.sp-priest{color:#F3D9B0;border-left:3px solid #E0B36A}
-.sp-deacon{color:#A9C6D8;border-left:3px solid #7FA6BE}
-.sp-people{color:#D9B0C4;border-left:3px solid #B98AA4}
+/* الشريط على الحرف البراني (يمين في العربي) مش على الناحية اللي جنب العنوان */
+.sp-priest{color:#F3D9B0;border-inline-start:3px solid #E0B36A}
+.sp-deacon{color:#A9C6D8;border-inline-start:3px solid #7FA6BE}
+.sp-people{color:#D9B0C4;border-inline-start:3px solid #B98AA4}

@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=362';
-import { esc, ar } from '../lib/format.js?v=362';
-import { tocButton, openToc } from '../lib/toc.js?v=362';
-import { mountReadingsBar } from '../lib/readings.js?v=362';
-import { versePool, dayOfYear } from '../lib/verse.js?v=362';
-import { mountPartsNav } from '../lib/partsnav.js?v=362';
+import { icon, toast } from '../lib/ui.js?v=363';
+import { esc, ar } from '../lib/format.js?v=363';
+import { tocButton, openToc } from '../lib/toc.js?v=363';
+import { mountReadingsBar } from '../lib/readings.js?v=363';
+import { versePool, dayOfYear } from '../lib/verse.js?v=363';
+import { mountPartsNav } from '../lib/partsnav.js?v=363';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -177,7 +177,10 @@ export async function renderRite(view, id) {
     </div>`;
 
   const html = parts.map(pt => {
-    const sp = pt.speaker_key ? `<span class="lp-sp sp-${pt.speaker_key}">${esc(pt.speaker || '')}</span>` : '';
+    // اسم كلاس المتكلم هو اللي الستايل بيعرفه. مفتاح الشعب في البيانات «congregation»
+    // والستايل عنده «people»، فبنترجم بينهم هنا بدل ما نعيد تسمية الستايل.
+    const spKey = pt.speaker_key === 'congregation' ? 'people' : pt.speaker_key;
+    const sp = pt.speaker_key ? `<span class="lp-sp sp-${spKey}">${esc(pt.speaker || '')}</span>` : '';
     // لو عنوان الجزء هو نفسه إشارة المتكلم، مش بنكررها مرتين في نفس الكارت
     const rub = (pt.rubric_ar && pt.rubric_ar.trim() !== (pt.title_ar || '').trim())
       ? `<p class="lp-rubric">${fmtText(pt.rubric_ar)}</p>` : '';
