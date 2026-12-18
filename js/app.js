@@ -1,32 +1,32 @@
-import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=422';
-import { icon } from './lib/ui.js?v=422';
-import { esc } from './lib/format.js?v=422';
-import { handleRedirect } from './lib/auth.js?v=422';
-import { renderHome } from './screens/home.js?v=422';
-import { renderBible, renderChapters } from './screens/bible.js?v=422';
-import { renderReading } from './screens/reading.js?v=422';
-import { renderLiturgy, renderRite } from './screens/liturgy.js?v=422';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=422';
-import { renderRecorder } from './screens/recorder.js?v=422';
-import { renderNotebook } from './screens/notebook.js?v=422';
-import { renderProgress } from './screens/progress.js?v=422';
-import { renderSettings } from './screens/settings.js?v=422';
-import { renderPlan } from './screens/plan.js?v=422';
-import { renderBackfill } from './screens/backfill.js?v=422';
-import { renderNotify } from './screens/notify.js?v=422';
-import { renderBackup } from './screens/backup.js?v=422';
-import { renderPlans } from './screens/plans.js?v=422';
-import { renderShared } from './screens/shared.js?v=422';
-import { renderExplain } from './screens/explain.js?v=422';
-import { renderSearch, renderFather } from './screens/search.js?v=422';
-import { bootNotify } from './lib/notify.js?v=422';
-import { bootPush } from './lib/push.js?v=422';
-import { syncNative } from './lib/native.js?v=422';
-import { maybeAskNotify } from './lib/notify-ask.js?v=422';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=422';
-import { cfg as notifyCfg } from './lib/notify.js?v=422';
-import { maybeStartTour } from './lib/tour.js?v=422';
-import './lib/stats.js?v=422';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=423';
+import { icon } from './lib/ui.js?v=423';
+import { esc } from './lib/format.js?v=423';
+import { handleRedirect } from './lib/auth.js?v=423';
+import { renderHome } from './screens/home.js?v=423';
+import { renderBible, renderChapters } from './screens/bible.js?v=423';
+import { renderReading } from './screens/reading.js?v=423';
+import { renderLiturgy, renderRite } from './screens/liturgy.js?v=423';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=423';
+import { renderRecorder } from './screens/recorder.js?v=423';
+import { renderNotebook } from './screens/notebook.js?v=423';
+import { renderProgress } from './screens/progress.js?v=423';
+import { renderSettings } from './screens/settings.js?v=423';
+import { renderPlan } from './screens/plan.js?v=423';
+import { renderBackfill } from './screens/backfill.js?v=423';
+import { renderNotify } from './screens/notify.js?v=423';
+import { renderBackup } from './screens/backup.js?v=423';
+import { renderPlans } from './screens/plans.js?v=423';
+import { renderShared } from './screens/shared.js?v=423';
+import { renderExplain } from './screens/explain.js?v=423';
+import { renderSearch, renderFather } from './screens/search.js?v=423';
+import { bootNotify } from './lib/notify.js?v=423';
+import { bootPush } from './lib/push.js?v=423';
+import { syncNative } from './lib/native.js?v=423';
+import { maybeAskNotify } from './lib/notify-ask.js?v=423';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=423';
+import { cfg as notifyCfg } from './lib/notify.js?v=423';
+import { maybeStartTour } from './lib/tour.js?v=423';
+import './lib/stats.js?v=423';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -280,7 +280,7 @@ async function boot() {
   // شاشة تبقى جاهزة — من غير ما يستنى الـSW ولا التحديثات اللي بتشتغل في الخلفية
   // الرشم كامل ١٫٣٤ ثانية (نازل ثم عرضي) + وقفة قصيرة قبل ما الشاشة تدوب
   const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const drew = new Promise(r => setTimeout(r, calm ? 0 : 1400));
+  const drew = new Promise(r => setTimeout(r, calm ? 0 : 1750));
   await route();
   window.__boot.step = 'routed';
   await drew;
