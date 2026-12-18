@@ -154,6 +154,13 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .lt-rhead span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 #view .lp{margin:0 0 16px;padding:16px 16px 18px;border-radius:20px;border:1px solid rgba(var(--s-gold-rgb),.24);
   background:linear-gradient(180deg,rgba(34,25,17,.62),rgba(22,16,10,.72))}
+/* العربي والقبطي المعرّب في عمودين: العربي يمين (أول عمود في RTL) والقبطي شماله،
+   وبينهم خط رفيع بلون حدود الكارت. نفس مقاسات الخط وارتفاع السطر اللي الصفحة بتستخدمهم. */
+#view .lp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:start}
+#view .lp-cols > .lp-ar{grid-column:1;margin:0;padding-inline-end:14px}
+#view .lp-cols > .lp-cop{grid-column:2;margin:0;padding-inline-start:14px;padding-top:0;
+  border-top:0;border-inline-start:1px solid rgba(var(--s-gold-rgb),.24)}
+
 /* لون المتكلم على الكارت: غسلة خفيفة فوق نفس الخلفية — الحواف والحدود والظل زي ما هما.
    الشفافية محسوبة عشان النص يفضل مقروء: أقل تباين في الكارت ٦.٩:١ (السطر القبطي) */
 #view .lp.lp-priest{background:linear-gradient(180deg,rgba(224,179,106,.16),rgba(224,179,106,.07)),
@@ -164,7 +171,7 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
   linear-gradient(180deg,rgba(34,25,17,.62),rgba(22,16,10,.72))}
 #view .lp-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 #view .lp-title{font-size:14px;font-weight:700;color:#F3D093}
-#view .lp-sp{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(14,9,5,.55);
+#view .lp-sp{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:transparent;
   flex:none;max-width:46%}
 #view .lp-head{gap:8px}
 #view .lp-rubric{font-size:13px;color:#D8C4A6;margin:0 0 10px;line-height:1.9}

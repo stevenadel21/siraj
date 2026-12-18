@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=365';
-import { esc, ar } from '../lib/format.js?v=365';
-import { tocButton, openToc } from '../lib/toc.js?v=365';
-import { mountReadingsBar } from '../lib/readings.js?v=365';
-import { versePool, dayOfYear } from '../lib/verse.js?v=365';
-import { mountPartsNav } from '../lib/partsnav.js?v=365';
+import { icon, toast } from '../lib/ui.js?v=366';
+import { esc, ar } from '../lib/format.js?v=366';
+import { tocButton, openToc } from '../lib/toc.js?v=366';
+import { mountReadingsBar } from '../lib/readings.js?v=366';
+import { versePool, dayOfYear } from '../lib/verse.js?v=366';
+import { mountPartsNav } from '../lib/partsnav.js?v=366';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -189,8 +189,9 @@ export async function renderRite(view, id) {
     return `<article class="lp${spKey ? ' lp-' + spKey : ''}" id="${esc(pt.id)}">
       <div class="lp-head">${sp}<b class="lp-title">${esc(pt.title_ar || '')}</b></div>
       ${rub}
-      <p class="lp-ar">${fmtText(pt.text_ar)}</p>
-      ${cop}
+      ${pt.text_coptic_arabic && pt.text_ar
+        ? `<div class="lp-cols"><p class="lp-ar">${fmtText(pt.text_ar)}</p>${cop}</div>`
+        : `<p class="lp-ar">${fmtText(pt.text_ar)}</p>${cop}`}
     </article>`;
   }).join('');
 
