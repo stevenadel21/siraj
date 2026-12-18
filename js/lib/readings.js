@@ -1,7 +1,7 @@
-import { esc, ar } from './format.js?v=382';
-import { icon } from './ui.js?v=382';
-import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=382';
-import { bookInfo, loadMeta, getChapter } from './bible.js?v=382';
+import { esc, ar } from './format.js?v=383';
+import { icon } from './ui.js?v=383';
+import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=383';
+import { bookInfo, loadMeta, getChapter } from './bible.js?v=383';
 
 /* يوم القداس: من ٥ العصر بيبقى بكرة — عشية اليوم اللي جاي بتتصلّى المسا،
    والقطمارس بيحط العشية مع باكر والقداس تحت نفس اليوم القبطي. */
@@ -68,7 +68,7 @@ function chip(item) {
   return `<button class="rd-chip" data-rd="${esc(item.key)}">${lab}${dis}</button>`;
 }
 
-function openAllSheet(items, title) {
+export function openAllSheet(items, title) {
   document.querySelectorAll('.rd-wrap').forEach(e => e.remove());
   const groups = {};
   items.forEach(it => {

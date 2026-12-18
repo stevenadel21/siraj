@@ -1,10 +1,10 @@
-import { icon, toast } from '../lib/ui.js?v=382';
-import { esc, ar } from '../lib/format.js?v=382';
-import { tocButton, openToc } from '../lib/toc.js?v=382';
-import { mountReadingsBar, todayGospel, liturgicalNow } from '../lib/readings.js?v=382';
-import { goToVerse } from '../lib/search.js?v=382';
-import { versePool, dayOfYear } from '../lib/verse.js?v=382';
-import { mountPartsNav } from '../lib/partsnav.js?v=382';
+import { icon, toast } from '../lib/ui.js?v=383';
+import { esc, ar } from '../lib/format.js?v=383';
+import { tocButton, openToc } from '../lib/toc.js?v=383';
+import { todayReadings, todayGospel, liturgicalNow, openReading, openAllSheet } from '../lib/readings.js?v=383';
+import { goToVerse } from '../lib/search.js?v=383';
+import { versePool, dayOfYear } from '../lib/verse.js?v=383';
+import { mountPartsNav } from '../lib/partsnav.js?v=383';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -105,13 +105,16 @@ export function renderLiturgy(view) {
       </div>
     </figure>
 
-    <div class="rd-block rd-lt" id="rd-block" hidden>
-      <div class="rd-lab" id="rd-lab"></div>
-      <div class="rd-bar" id="rd-bar"></div>
-    </div>
-
-    <!-- إنجيل النهاردة: نص مقروء جوه الشاشة، ودوسة تفتح الإصحاح كامل -->
-    <section class="lt-gospel" id="lt-gospel" hidden></section>
+    <!-- قراءات النهاردة وإنجيله في بلوك واحد: التاريخ، الشرائح، وسطر الإنجيل اللي بيفتح المقطع -->
+    <section class="lt-reads" id="lt-reads" hidden>
+      <div class="lr-head"><b>قراءات النهاردة</b><span id="lr-date"></span></div>
+      <div class="rd-bar" id="lr-chips"></div>
+      <button class="lr-gospel" id="lr-gospel" hidden><span id="lr-gref"></span><i aria-hidden="true">⌄</i></button>
+      <div class="lr-passage" id="lr-passage" hidden>
+        <p class="lg-v" id="lr-v"></p>
+        <button class="lg-open" id="lr-open">افتح في الإنجيل</button>
+      </div>
+    </section>
 
     <div class="lt-list">
       ${PARTS.map(p => `
@@ -130,9 +133,8 @@ export function renderLiturgy(view) {
     <p class="tiny center" style="color:var(--dim);margin-top:16px">النصوص من كتب الطقس القبطي الأرثوذكسي المتداولة</p>
   `;
 
-  // قراءات النهاردة: فوق الليستة على طول، وبتترسم بعد الرسم عشان اليوم ميتأخرش
-  mountReadingsBar(view);
-  mountGospelCard(view);
+  // قراءات النهاردة وإنجيلها: بلوك واحد فوق الليستة، وبيترسم بعد الرسم عشان اليوم ميتأخرش
+  mountReadsBlock(view);
 
   // آية اليوم: من نفس مصدر آية الرئيسية، بس باختيار تاني عشان متتكررش بنفس الكلمات
   versePool().then((list) => {
@@ -152,37 +154,78 @@ export function renderLiturgy(view) {
 }
 
 
-/* إنجيل النهاردة: المقطع اللي الطقس عيّنه بنصه كامل — مش الإصحاح كله.
-   الكارت بيبدأ مطوي على أول أربع آيات عشان ليستة القداسات تفضل على الشاشة،
-   والباقي متولّد في الصفحة زي ما هو ومستخبي — مش محذوف. */
+/* قراءات النهاردة وإنجيل النهاردة في بلوك واحد: التاريخ، شرائح القراءات،
+   وسطر ذهبي هادي بيقول الإنجيل ومرجعه ويفتح المقطع في مكانه.
+   الكارت ده بياخد مكان الاتنين القديمين عشان أول صف قداس يفضل ظاهر فوق شريط التبويبات. */
 const GOSPEL_FOLDED = 4;
-async function mountGospelCard(view) {
-  const box = view.querySelector('#lt-gospel');
+async function mountReadsBlock(view) {
+  const box = view.querySelector('#lt-reads');
   if (!box) return;
-  let g;
-  try { g = await todayGospel(liturgicalNow()); } catch (e) { g = null; }
-  if (!box.isConnected || !g) return;
-  const all = g.verses || [];
-  const head = all.slice(0, GOSPEL_FOLDED);
-  const rest = all.slice(GOSPEL_FOLDED);
-  const vs = v => `<b>${ar(v[0])}</b> ${esc(v[1])}`;
-  box.innerHTML = `
-    <div class="lg-head">
-      <span class="lg-lab">إنجيل النهاردة</span>
-      <span class="lg-ref">${esc(ar(g.display || ''))}</span>
-    </div>
-    ${all.length ? `<p class="lg-v">${head.map(vs).join(' ')}${rest.length ? ` <span id="lg-rest" hidden>${rest.map(vs).join(' ')}</span>` : ''}</p>` : ''}
-    ${rest.length ? `<button class="lg-more-line" id="lg-more">اقرأ المقطع كامل <span aria-hidden="true">⌄</span></button>` : ''}
-    <button class="lg-open" id="lg-open">افتح في الإنجيل</button>`;
+  let data = null, g = null;
+  try { data = await todayReadings(liturgicalNow()); } catch (e) {}
+  try { g = await todayGospel(liturgicalNow()); } catch (e) {}
+  if (!box.isConnected || (!data && !g)) return;
+
+  const dateEl = box.querySelector('#lr-date');
+  if (dateEl) dateEl.textContent = (data && data.day && data.day.c) || (g && g.coptic) || '';
+
+  // شرائح القراءات: القداس الأول، وبعدها «كل القراءات»
+  const chipsEl = box.querySelector('#lr-chips');
+  const items = (data && data.items) || [];
+  if (chipsEl && items.length) {
+    const mass = items.filter(it => (it.meta && it.meta.svc) === 'قداس' || it.label === 'النبوات');
+    const shown = mass.length ? mass : items;
+    chipsEl.innerHTML = shown.map(it => {
+      const ps = it.passages || [];
+      const ref = ps.length ? ps.map(p => ar(String(p[2] || '').replace(/^(\d+)\s*:\s*/, '$1: '))).join(' + ') : '';
+      return `<button class="rd-chip" data-rd="${esc(it.key)}">${esc(it.label)}${ref ? ` · <bdi dir="ltr">${esc(ref)}</bdi>` : ''}</button>`;
+    }).join('') + `<button class="rd-chip rd-all" id="lr-all">كل القراءات · ${ar(items.length)}</button>`;
+    chipsEl.querySelectorAll('[data-rd]').forEach(b => {
+      b.onclick = () => { const it = items.find(x => x.key === b.getAttribute('data-rd')); if (it) openReading(it); };
+    });
+    const all = chipsEl.querySelector('#lr-all');
+    if (all) all.onclick = () => openAllSheet(items, `قراءات ${(data.day && data.day.w) || ''} ${(data.day && data.day.c) || ''}`.trim());
+  } else if (chipsEl) {
+    chipsEl.remove();
+  }
+
+  // سطر الإنجيل: المرجع دايماً ظاهر، والدوسة بتفتح المقطع في مكانه
+  const gline = box.querySelector('#lr-gospel');
+  const gref = box.querySelector('#lr-gref');
+  const passage = box.querySelector('#lr-passage');
+  const all = (g && g.verses) || [];
+  if (gline && g && g.display) {
+    gref.textContent = `إنجيل النهاردة · ${ar(g.display)}`;
+    gline.hidden = false;
+    gline.onclick = () => {
+      const open = passage.hidden;
+      passage.hidden = !open;
+      gline.classList.toggle('is-open', open);
+    };
+    const head = all.slice(0, GOSPEL_FOLDED);
+    const rest = all.slice(GOSPEL_FOLDED);
+    const vs = v => `<b>${ar(v[0])}</b> ${esc(v[1])}`;
+    const vEl = box.querySelector('#lr-v');
+    if (vEl) {
+      vEl.innerHTML = all.length
+        ? `${head.map(vs).join(' ')}${rest.length ? ` <span id="lr-rest" hidden>${rest.map(vs).join(' ')}</span>` : ''}`
+        : '';
+      if (rest.length) {
+        const more = document.createElement('button');
+        more.className = 'lg-more-line';
+        more.id = 'lr-more';
+        more.innerHTML = 'اقرأ المقطع كامل <span aria-hidden="true">⌄</span>';
+        more.onclick = () => { const r = box.querySelector('#lr-rest'); if (r) r.hidden = false; more.remove(); };
+        vEl.insertAdjacentElement('afterend', more);
+      }
+    }
+    const openBtn = box.querySelector('#lr-open');
+    if (openBtn) openBtn.onclick = () => goToVerse(g.book, g.ch, g.from || 1);
+  } else if (gline) {
+    gline.remove();
+  }
+
   box.hidden = false;
-  const moreBtn = box.querySelector('#lg-more');
-  if (moreBtn) moreBtn.onclick = () => {
-    const r = box.querySelector('#lg-rest');
-    if (r) r.hidden = false;
-    moreBtn.remove();
-  };
-  const b = box.querySelector('#lg-open');
-  if (b) b.onclick = () => { goToVerse(g.book, g.ch, g.from || 1); };
 }
 
 /* معلومات عن القداس: بس اللي إحنا شايلينه فعلاً — الأربع صلوات ووصف كل واحدة بترتيبها.
