@@ -1,9 +1,9 @@
 /* الجسر مع تطبيق أندرويد. التطبيق المثبّت بيحقن SirajNative، والتذكيرات
    بتتجدول على التليفون نفسه — مش على المتصفح ومش على سيرفر.
    في المتصفح العادي مفيش SirajNative، فكل الدوال بترجع من غير ما تعمل حاجة. */
-import { cfg, buildReminder, readClock, hm } from './notify.js?v=368';
-import { todayDone } from './state.js?v=368';
-import { dayKey } from './format.js?v=368';
+import { cfg, buildReminder, readClock, hm } from './notify.js?v=369';
+import { todayDone } from './state.js?v=369';
+import { dayKey } from './format.js?v=369';
 
 export function shell() {
   try {
