@@ -1,4 +1,4 @@
-import { esc, ar } from './format.js?v=366';
+import { esc, ar } from './format.js?v=367';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {

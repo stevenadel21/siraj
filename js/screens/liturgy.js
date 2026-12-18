@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=366';
-import { esc, ar } from '../lib/format.js?v=366';
-import { tocButton, openToc } from '../lib/toc.js?v=366';
-import { mountReadingsBar } from '../lib/readings.js?v=366';
-import { versePool, dayOfYear } from '../lib/verse.js?v=366';
-import { mountPartsNav } from '../lib/partsnav.js?v=366';
+import { icon, toast } from '../lib/ui.js?v=367';
+import { esc, ar } from '../lib/format.js?v=367';
+import { tocButton, openToc } from '../lib/toc.js?v=367';
+import { mountReadingsBar } from '../lib/readings.js?v=367';
+import { versePool, dayOfYear } from '../lib/verse.js?v=367';
+import { mountPartsNav } from '../lib/partsnav.js?v=367';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -23,6 +23,15 @@ function fmtText(t) {
     .replace(/&quot;/g, '\u00AB')
     .replace(/\((\d+)\)/g, '<bdi>($1)</bdi>');
 }
+
+/* صور المتكلمين: بتتحط في assets/liturgy/ بالأسماء دي، وأول ما الملفات تبقى موجودة
+   نغيّر SPEAKER_ART_READY لـ true — مفيش صورة بديلة ولا أيقونة فاضية تتنشر. */
+const SPEAKER_ART_READY = false;
+const SPEAKER_ART = {
+  priest: 'assets/liturgy/sp-priest.webp',
+  deacon: 'assets/liturgy/sp-deacon.webp',
+  people: 'assets/liturgy/sp-people.webp',
+};
 
 const cache = {};
 async function partData(file) {
@@ -185,9 +194,11 @@ export async function renderRite(view, id) {
     const rub = (pt.rubric_ar && pt.rubric_ar.trim() !== (pt.title_ar || '').trim())
       ? `<p class="lp-rubric">${fmtText(pt.rubric_ar)}</p>` : '';
     const cop = pt.text_coptic_arabic ? `<p class="lp-cop">${fmtText(pt.text_coptic_arabic)}</p>` : '';
+    const artSrc = SPEAKER_ART_READY && spKey ? SPEAKER_ART[spKey] : null;
+    const art = artSrc ? `<img class="lp-art" src="${artSrc}" alt="" width="72" height="72" loading="lazy">` : '';
     // لون المتكلم على الكارت كله، مش على الشريحة بس
     return `<article class="lp${spKey ? ' lp-' + spKey : ''}" id="${esc(pt.id)}">
-      <div class="lp-head">${sp}<b class="lp-title">${esc(pt.title_ar || '')}</b></div>
+      <div class="lp-head">${sp}<b class="lp-title">${esc(pt.title_ar || '')}</b>${art}</div>
       ${rub}
       ${pt.text_coptic_arabic && pt.text_ar
         ? `<div class="lp-cols"><p class="lp-ar">${fmtText(pt.text_ar)}</p>${cop}</div>`
