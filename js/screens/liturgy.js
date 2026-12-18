@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=370';
-import { esc, ar } from '../lib/format.js?v=370';
-import { tocButton, openToc } from '../lib/toc.js?v=370';
-import { mountReadingsBar } from '../lib/readings.js?v=370';
-import { versePool, dayOfYear } from '../lib/verse.js?v=370';
-import { mountPartsNav } from '../lib/partsnav.js?v=370';
+import { icon, toast } from '../lib/ui.js?v=371';
+import { esc, ar } from '../lib/format.js?v=371';
+import { tocButton, openToc } from '../lib/toc.js?v=371';
+import { mountReadingsBar } from '../lib/readings.js?v=371';
+import { versePool, dayOfYear } from '../lib/verse.js?v=371';
+import { mountPartsNav } from '../lib/partsnav.js?v=371';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -193,16 +193,27 @@ export async function renderRite(view, id) {
     // لو عنوان الجزء هو نفسه إشارة المتكلم، مش بنكررها مرتين في نفس الكارت
     const rub = (pt.rubric_ar && pt.rubric_ar.trim() !== (pt.title_ar || '').trim())
       ? `<p class="lp-rubric">${fmtText(pt.rubric_ar)}</p>` : '';
+    /* الموسم: نسختين من نفس الأوشية (بابه/طوبه وطوبه/بؤونه) بيتفرّقوا بالسطر ده،
+       وبيغني عن سطر الإرشاد لأنه هو هو نفس المعلومة */
+    const sub = pt.season_ar
+      ? `<p class="lp-rubric lp-season">${fmtText(pt.season_ar)}</p>`
+      : rub;
     const cop = pt.text_coptic_arabic ? `<p class="lp-cop">${fmtText(pt.text_coptic_arabic)}</p>` : '';
+    /* عنوان اتحطّ في خانة النص في المصدر: بيتعرض كعنوان مش كنص صلاة،
+       ولو هو نفسه عنوان الكارت مش بنكرره */
+    const isHead = pt.kind === 'heading';
+    const sameAsTitle = String(pt.text_ar || '').trim() === String(pt.title_ar || '').trim();
     const artSrc = SPEAKER_ART_READY && spKey ? SPEAKER_ART[spKey] : null;
     const art = artSrc ? `<img class="lp-art" src="${artSrc}" alt="" width="72" height="72" loading="lazy">` : '';
     // لون المتكلم على الكارت كله، مش على الشريحة بس
     return `<article class="lp${spKey ? ' lp-' + spKey : ''}" id="${esc(pt.id)}">
       <div class="lp-head"><div class="lp-hd">${sp}<b class="lp-title">${esc(pt.title_ar || '')}</b></div>${art}</div>
-      ${rub}
-      ${pt.text_coptic_arabic && pt.text_ar
-        ? `<div class="lp-cols"><p class="lp-ar">${fmtText(pt.text_ar)}</p>${cop}</div>`
-        : `<p class="lp-ar">${fmtText(pt.text_ar)}</p>${cop}`}
+      ${sub}
+      ${isHead
+        ? (sameAsTitle ? '' : `<p class="lp-heading">${fmtText(pt.text_ar)}</p>`) + cop
+        : (pt.text_coptic_arabic && pt.text_ar
+          ? `<div class="lp-cols"><p class="lp-ar">${fmtText(pt.text_ar)}</p>${cop}</div>`
+          : `<p class="lp-ar">${fmtText(pt.text_ar)}</p>${cop}`)}
     </article>`;
   }).join('');
 

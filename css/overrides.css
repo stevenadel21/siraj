@@ -184,6 +184,12 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
   flex:none;max-width:46%}
 #view .lp-head{gap:8px}
 #view .lp-rubric{font-size:13px;color:#D8C4A6;margin:0 0 10px;line-height:1.9}
+/* سطر الموسم: نفس مقاس وهدوء سطر الإرشاد، وعليه علامة صغيرة زي علامات الصفحة */
+#view .lp-season{color:#E4C89C}
+#view .lp-season::before{content:'✦';font-size:10px;margin-inline-end:6px;color:var(--s-gold)}
+/* عنوان من المصدر (مش نص صلاة): ذهبي وأثقل من النص، بلا تباعد الأسطر الطويل */
+#view .lp-heading{font-family:Cairo,Plex,sans-serif;font-size:calc(var(--read-size) * var(--fs,1) * .95);
+  line-height:1.7;font-weight:700;color:var(--s-gold);margin:2px 0 0;text-align:right}
 #view .lp-ar{font-family:var(--read-font);font-size:19px;line-height:2.02;color:#F6EBD8;margin:0;text-align:right}
 #view .lp-cop{font-family:var(--read-font);font-size:16.5px;line-height:1.95;color:#C9B896;margin:12px 0 0;
   padding-top:10px;border-top:1px solid rgba(var(--s-gold-rgb),.18);text-align:right}

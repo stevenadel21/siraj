@@ -11,15 +11,15 @@
   "congregation": "الشعب"
  },
  "coverage": {
-  "parts": 126,
+  "parts": 125,
   "with_coptic_arabic": 111,
-  "arabic_only": 15,
+  "arabic_only": 14,
   "speaker_explicit": 92,
-  "speaker_inferred": 34,
+  "speaker_inferred": 33,
   "by_speaker": {
    "أبونا": 49,
    "الشماس": 20,
-   "الشعب": 57
+   "الشعب": 56
   }
  },
  "outline": [
@@ -100,7 +100,7 @@
   },
   {
    "name_ar": "ذكصولوجيه الشهيد مار مرقس",
-   "first_part_id": "bakour-060",
+   "first_part_id": "bakour-061",
    "condition_ar": null
   },
   {
@@ -858,7 +858,8 @@
    "speaker_confidence": "inferred",
    "condition_ar": "تُقال في رفع بخور باكر بدلًا من أوشية المسافرين في الآحاد والأعياد السيدية بعد أوشية المرضى، وفي أيام الأسبوع إذا كان الحمل حاضرًا ويُقام القداس بعد رفع البخور مباشرة",
    "condition_source_url": "https://files.kopten.de/kroeffelbach/DKB/01%20Liturgie/01c.Euchologion_Jugend_mit_Umschrift_Basilius.pdf",
-   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف",
+   "kind": "heading"
   },
   {
    "id": "bakour-048",
@@ -898,7 +899,8 @@
    "text_coptic_arabic": null,
    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/1-Slat-3asheya-Vespers-Prayer/Arab-Copts-Mass-Book-009-The-Doxologies.html",
    "speaker_confidence": "inferred",
-   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
+   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف",
+   "kind": "heading"
   },
   {
    "id": "bakour-051",
@@ -1006,20 +1008,6 @@
    "text_coptic_arabic": "كيريوس إيسوس بخرستوس أف سوتب إن نيف آبوسطولوس: إيتى بيتروس نيم أنذرياس: يؤانس نيم ياكو بوس. ليبون فيليبوس نيم ماتثيؤس: بارثولوميؤس نيم توماس: ياكوبوس إنتى ألفيؤس: نيم سيمون بى كانانيؤس. تاديؤس نيم ماتثياس: بافلوس نيم ماركوس نيم لوكاس: نيم إبسيبى إنتى نى ماثيتيس: نى إيطاف موشى إنسابين سوتير. ماتثياس في إيطاف شوبى: إن إتشيفيو إن يوداس: نيم إيجوك إيفول نيم إبسيبى نى إيطاف موشى إنساذيس بوطا. آبو إخروؤ شيناف إيفول: هيجين إبهو إم إبكاهى تيرف: أووه نوساجى أف فوه: شا أفريجس إنتى إيكومينى. طوفه.. أوناشويس إنيوتى عن آبوسطولوس: نيم بى إشقى إسناف إمماثيتيس: إنتيف.. *كيريوس أيسوس بخرستوس: أف سوتب إن نيف أبوسطولوس: إي تي بيتروس نيم أندرياس: يؤانس نيم يلكوبوس. *ليبون فيلبييوس نيم ماتثيؤس: بارثولوميئوس نيم توماس:ياكوبوس إنتى ألفي أوس: نيم سيمون بي كانا ني أوس. *تاديؤس نيم ماثياس: بافلوس نيم ماركوس نيم لوكاس: نيم إبسيبي إنتى ني ماثيتيس: ني إيطاف موشي إنسابين سوتير. *ماتثياس في إيطاف شوبي: إن إتشي فيو إن يوداس: نيم إيجوك إيفول نيم إبسيبي: ني إيطاف موشي إنصا ذيس بوتا. *آبو إخروؤ شيناف إيفول: هيجين إيهو إم بكاهي تيرف: أووه نو ساجي أف فوه: شا آف ريجيس إنتى إكوميني. *طوبه..أوناشويس إنيوتي إن أبوسطولوس: نيم بي إشفي إسناف إمماثيتيس: إنتيف..",
    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-157-Doxology-Rusul-1_Kireious-Esos.html",
    "speaker_confidence": "inferred"
-  },
-  {
-   "id": "bakour-060",
-   "order": 59,
-   "title_ar": "ذكصولوجيه الشهيد مار مرقس",
-   "speaker": "الشعب",
-   "speaker_key": "congregation",
-   "speaker_source": "inherited",
-   "rubric_ar": null,
-   "text_ar": "* ماركوس بى آبوسطولوس: أووه بى غيف أنجيليستيس: بى ميثرى خا نى إمكافه: إنتى بى مونوجينيس إن نوتى. * أكئى أكئير أوؤينى إيرون: هيتين بيك إيف أنجيليون: أك إتسافون إم إفيوت نيم إبشيرى: نيم بى إبنفما إثؤاب. * أك إينتين إيفول خين إبكاكى إيخون إيبى أوؤينى إممى: أكتيمون إمبى أويك إنتى إبؤنخ: إيطافئى إيبيسيت إيفول خين إتفى. * إفتشى إسمو إن إخرى إنخيتك: إنجى نى فيلى تيرو إنتى إبكاهى: أووه نيك ساجى أف فوه شا أفريجس إنتى إيكومينى. * شيرى ناك أوبي مارتيروس: شيرى بى إيف أنجليستيس: شيرى بى آبوسطولوس: ماركوس بى ثيؤريموس. * طوفه..: أوبى ثيؤريموس إن إيف أنجيليستيس: ماركوس بى آبوسطولوس : إنتيف كانين.",
-   "text_coptic_arabic": null,
-   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-04-Epsalmodia-Tasbeha/Tasbe7a-Coptic-Transliteration-Annual-Psalmody/Praise-Epsalmodya-Tasbeha-159-Doxology-Mari-Morkos_Markos-Pi.html",
-   "speaker_confidence": "inferred",
-   "rubric_note": "نص الإرشاد في المصدر إنجليزي، فحُذف"
   },
   {
    "id": "bakour-061",
@@ -1567,7 +1555,8 @@
    "text_ar": "تفضل يا رب أهوية السماء وثمرات الأرض في هذه السنة باركها",
    "text_coptic_arabic": "آري كاطاسكين إبشويس ني آإيرإنتي إتفي نيم ني كاربوس إنتي إبكاهي خين تاي رومبي ثاي إزمو إيروؤو.",
    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
-   "speaker_confidence": "explicit"
+   "speaker_confidence": "explicit",
+   "season_ar": "من ١١ بابه إلى ١١ طوبه"
   },
   {
    "id": "bakour-103",
@@ -1632,7 +1621,8 @@
    "text_ar": "تفضل يا رب أهوية السماء وثمرات الأرض في هذه السنة باركها",
    "text_coptic_arabic": "أرى كاطاكسين إبشويس ني آإير إنتى إتفى نيم كربوس إنتى إبكاهى خين تاى رومبى ثاى زمو إيروؤو.",
    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
-   "speaker_confidence": "explicit"
+   "speaker_confidence": "explicit",
+   "season_ar": "من ١١ طوبه إلى ١١ بؤونه"
   },
   {
    "id": "bakour-108",

@@ -11,13 +11,13 @@
   "congregation": "الشعب"
  },
  "coverage": {
-  "parts": 201,
-  "with_coptic_arabic": 195,
+  "parts": 202,
+  "with_coptic_arabic": 196,
   "arabic_only": 6,
-  "speaker_explicit": 168,
+  "speaker_explicit": 169,
   "speaker_inferred": 33,
   "by_speaker": {
-   "أبونا": 92,
+   "أبونا": 93,
    "الشماس": 35,
    "الشعب": 74
   }
@@ -83,8 +83,21 @@
    "speaker_key": "priest",
    "speaker_source": "trilingual_label",
    "rubric_ar": "يقول الشماس (آمين) ويرشم الكاهن ثالثًا ويقول",
-   "text_ar": "مبارك الروح القدس المعزي آمين مجدًا وإكرامًا.. إلخ. الكاهن: باسم الآب والابن والروح القدس إله واحد. آمين. مبارك الله الآب الضابط الكل. آمين. مبارك ابنه الوحيد يسوع المسيح ربنا. آمين. مبارك الروح القدس المعزي. آمين. مجدًا وإكرامًا، إكرامًا ومجدًا للثالوث القدوس الآب والابن والروح القدس. الآن وكل أوان إلى دهر الدهور كلها. آمين.",
-   "text_coptic_arabic": "إف إزماروؤت إنجى بي إبنيفما إثؤواب إمباراكليتون. آمين. أوأو او نيم أوطايو.. إلخ.",
+   "text_ar": "مبارك الروح القدس المعزي آمين",
+   "text_coptic_arabic": "إف إزماروؤت إنجى بي إبنيفما إثؤواب إمباراكليتون. آمين.",
+   "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-004-Reshomat-Al-Hamal.html",
+   "speaker_confidence": "explicit"
+  },
+  {
+   "id": "basili-005b",
+   "order": 5.5,
+   "title_ar": "رشومات الحمل",
+   "speaker": "أبونا",
+   "speaker_key": "priest",
+   "speaker_source": "trilingual_label",
+   "rubric_ar": null,
+   "text_ar": "مجدًا وإكرامًا.. إلخ. الكاهن: باسم الآب والابن والروح القدس إله واحد. آمين. مبارك الله الآب الضابط الكل. آمين. مبارك ابنه الوحيد يسوع المسيح ربنا. آمين. مبارك الروح القدس المعزي. آمين. مجدًا وإكرامًا، إكرامًا ومجدًا للثالوث القدوس الآب والابن والروح القدس. الآن وكل أوان إلى دهر الدهور كلها. آمين.",
+   "text_coptic_arabic": "أوأو او نيم أوطايو.. إلخ.",
    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-004-Reshomat-Al-Hamal.html",
    "speaker_confidence": "explicit"
   },
@@ -1115,7 +1128,8 @@
    "text_ar": "مستحق وعادل",
    "text_coptic_arabic": "أكسيون كي ذي كيئون",
    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-027-Akseio-Ke-Thike2on.html",
-   "speaker_confidence": "explicit"
+   "speaker_confidence": "explicit",
+   "kind": "heading"
   },
   {
    "id": "basili-085",
@@ -1934,7 +1948,8 @@
    "text_ar": "تفضل يا رب أهوية السماء وثمرات الأرض في هذه السنة باركها",
    "text_coptic_arabic": "آري كاطاسكين إبشويس ني آإيرإنتي إتفي نيم ني كاربوس إنتي إبكاهي خين تاي رومبي ثاي إزمو إيروؤو.",
    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
-   "speaker_confidence": "explicit"
+   "speaker_confidence": "explicit",
+   "season_ar": "من ١١ بابه إلى ١١ طوبه"
   },
   {
    "id": "basili-148",
@@ -1999,7 +2014,8 @@
    "text_ar": "تفضل يا رب أهوية السماء وثمرات الأرض في هذه السنة باركها",
    "text_coptic_arabic": "أرى كاطاكسين إبشويس ني آإير إنتى إتفى نيم كربوس إنتى إبكاهى خين تاى رومبى ثاى زمو إيروؤو.",
    "source_url": "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-044-Ochyat-Al-Ahwea-Thimar.html",
-   "speaker_confidence": "explicit"
+   "speaker_confidence": "explicit",
+   "season_ar": "من ١١ طوبه إلى ١١ بؤونه"
   },
   {
    "id": "basili-153",
