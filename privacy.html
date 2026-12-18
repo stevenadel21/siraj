@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سراج — سياسة الخصوصية</title>
+<meta name="description" content="سياسة الخصوصية في تطبيق سراج: إيه اللي بنحفظه، وفين، ومين يقدر يشوفه، وإزاي تمسح حسابك وكل حاجة فيه.">
+<meta name="theme-color" content="#100B07">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  /* صفحة الخصوصية: قائمة بذاتها، بنفس لغة التطبيق — أرضية داكنة وذهبي هادي */
+  :root{
+    --ink:#F6E7CE; --ink-2:rgba(246,231,206,.74); --ink-3:rgba(246,231,206,.52);
+    --gold:#EDB863; --gold-2:#F8D493;
+    --line:rgba(213,182,135,.20);
+    --bg:#100B07;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:radial-gradient(120% 60% at 50% 0%,rgba(120,86,40,.28),transparent 60%),var(--bg);
+    color:var(--ink);
+    font-family:Cairo,"Segoe UI",system-ui,sans-serif;
+    line-height:1.95; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:28px 22px 64px}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .top img{width:44px;height:44px;border-radius:12px;border:1px solid var(--line)}
+  .top b{font-size:19px;letter-spacing:.2px}
+  .top span{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+  h1{font-size:26px;line-height:1.5;margin:0 0 8px;font-weight:700}
+  .lead{color:var(--ink-2);font-size:15px;margin:0 0 6px}
+  .stamp{font-size:12.5px;color:var(--ink-3);margin:14px 0 26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  section{padding:18px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h2{font-size:17px;margin:0 0 10px;color:var(--gold-2);font-weight:700}
+  p{margin:0 0 10px;color:var(--ink-2);font-size:14.5px}
+  p:last-child{margin-bottom:0}
+  ul{margin:0 0 10px;padding-inline-start:20px;color:var(--ink-2);font-size:14.5px}
+  li{margin-bottom:6px}
+  b{color:var(--ink);font-weight:700}
+  .card{
+    margin-top:22px;padding:16px 18px;border-radius:18px;
+    border:1px solid rgba(213,182,135,.26);
+    background:linear-gradient(180deg,rgba(48,36,23,.66),rgba(24,17,11,.86));
+  }
+  .card h2{color:var(--gold);font-size:15.5px}
+  a{color:var(--gold-2);text-decoration:none;border-bottom:1px solid rgba(237,184,99,.35)}
+  a:hover{border-bottom-color:var(--gold)}
+  .back{display:inline-block;margin-top:26px;font-size:14px}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <img src="icons/icon-192.png" alt="">
+    <div><b>سراج</b><span>معك في كل طريق .. نور كلمة الله</span></div>
+  </div>
+
+  <h1>سياسة الخصوصية</h1>
+  <p class="lead">مكتوبة بالبلدي، وبتقول بالظبط إيه اللي بيحصل في التطبيق — مفيش حاجة مخبّية ومفيش حاجة بتتباع.</p>
+  <div class="stamp">آخر تحديث: ١٨ ديسمبر ٢٠٢٦</div>
+
+  <section>
+    <h2>إيه اللي بنحفظه عنك</h2>
+    <p>لو دخلت بحساب جوجل، جوجل بتبعتلنا تلات حاجات وبس: <b>اسمك، صورتك، وإيميلك</b>. مابنطلبش منك أي إذن تاني، ومابنشوفش رسايلك ولا ملفاتك ولا كالندرك.</p>
+    <p>ولو ماعندكش جوجل، بتعمل حساب باسم وكلمة سر — من غير إيميل. ساعتها بنحفظ الاسم اللي اختارته وكلمة السر (متشفّرة، إحنا نفسنا مانقدرش نقراها) وكود استرجاع بيتعرض لك مرة واحدة وقت التسجيل.</p>
+    <p>وجوّه التطبيق بنحفظ حاجتك انت: <b>قراءاتك</b> وإنت واقف على إصحاح إيه، <b>تأملاتك</b> اللي بتكتبها، <b>ملاحظاتك</b>، و<b>محفوظاتك</b> (الآيات اللي بتعلّم عليها).</p>
+  </section>
+
+  <section>
+    <h2>فين بتتحفظ</h2>
+    <p>القراءات والملاحظات والمحفوظات بتتخزن على جهازك الأول، والتطبيق شغال من غير نت. ولما تكون داخل بحساب، بنرفع نسخة على قاعدة بيانات <b>Supabase</b> — عشان تلاقي حاجتك لو غيّرت الموبايل أو دخلت من جهاز تاني.</p>
+    <p>قاعدة البيانات دي بتاعت التطبيق نفسه، ومحطوطة على استضافة Supabase، ومفيش حد تالت بيوصل لها.</p>
+  </section>
+
+  <section>
+    <h2>تأملاتك: انت اللي بتختار</h2>
+    <p>التأمل اللي بتكتبه بيبقى <b>خاص</b> بشكل افتراضي — لوحده لك. وانت اللي بتقرر تخليه:</p>
+    <ul>
+      <li><b>عام</b>: أي حد يستخدم سراج يقدر يقراه.</li>
+      <li><b>لمجموعة</b>: الناس اللي في المجموعة بس.</li>
+      <li><b>خاص</b>: يفضل معاك انت بس.</li>
+    </ul>
+    <p>ولو غيّرت رأيك، تقدر ترجّعه خاص في أي وقت، أو تمسحه خالص — وبيختفي من عند الناس على طول.</p>
+  </section>
+
+  <section>
+    <h2>مابنبيعش ومابنشاركش</h2>
+    <p>مفيش إعلانات، ومفيش تتبّع ليك على مواقع تانية، ومابنبيعش بياناتك ولا بنشاركها مع أي شركة. الحاجة الوحيدة اللي بتخرج برّه هي اللي انت بنفسك بتنشرها (تأمل عام أو لمجموعة).</p>
+  </section>
+
+  <section>
+    <h2>حسابك ومسحه</h2>
+    <p>تقدر تمسح حسابك في أي وقت. ابعتلنا من الإيميل اللي تحت، وبنمسح الحساب وكل اللي متعلق بيه — قراءاتك وتأملاتك وملاحظاتك ومحفوظاتك — من قاعدة البيانات. الحذف نهائي ومش بيرجع.</p>
+    <p>ولو عايز تحتفظ بحاجة قبل الحذف، انسخها الأول: بعد المسح مافيش نسخة عندنا.</p>
+  </section>
+
+  <div class="card">
+    <h2>لو عندك سؤال أو طلب</h2>
+    <p>اكتبلنا على <a href="mailto:stevvvenadel21@gmail.com">stevvvenadel21@gmail.com</a> — بنرد على أي سؤال عن بياناتك، وأي طلب مسح بننفّذه.</p>
+  </div>
+
+  <a class="back" href="./">← رجوع للتطبيق</a>
+
+  <footer>سراج · تطبيق مجاني للكنيسة القبطية الأرثوذكسية</footer>
+</div>
+</body>
+</html>
