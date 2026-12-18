@@ -1254,3 +1254,27 @@ html[data-theme="light"] .tpick .tp-c{color:rgba(58,39,17,.6)}
 .pk-copy svg{width:18px;height:18px;flex:none}
 .pk-center{text-align:center;margin-top:12px}
 .pk-copy.inline{display:inline-flex;align-items:center;gap:8px;width:auto;margin:0;padding:0 20px;min-height:44px}
+
+/* ---- لايت مود: تباين النص الحقيقي ---- */
+/* كارت «قراءتك النهاردة» كان بيكتب كريم الغامق على كارت كريمي في اللايت */
+html[data-theme="light"] #view .ph-today .ph-txt b{color:#2E2113}
+/* زرار «اقرأ» كان ذهبي فاتح على كريمي — بيبان مقفول وهو شغال */
+html[data-theme="light"] .ph-ghost{color:#7A4E12;border-color:rgba(138,90,24,.45);background:rgba(255,255,255,.5)}
+html[data-theme="light"] .ph-plan .ph-go{color:#7A4E12}
+/* أسماء التابات تحت كانت 3.45 تباين */
+html[data-theme="light"] .nav a{color:rgba(58,39,17,.78)}
+/* سطر الهيرو: كان كريمي على جزء فاتح من الصورة */
+
+
+/* ---- رابط الدعوة في تقدمي: سطر كامل تحت، بيلف، بحجم يتقري ---- */
+.pgx-inv{flex-wrap:wrap;align-items:flex-start}
+.pgx-invt{flex:1 1 100%;min-width:0}
+.pgx-invf{flex:1 1 100%;max-width:100%;margin-top:8px;justify-content:space-between}
+.pgx-invf code{font-size:12.5px;line-height:1.55;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal;letter-spacing:0}
+html[data-theme="light"] .pgx-invf code{color:rgba(46,33,19,.82)}
+html[data-theme="light"] .pgx-invt span{color:rgba(46,33,19,.62)}
+@media (max-width:360px){.pgx-invf{max-width:100%}.pgx-invf code{font-size:12px}}
+
+/* سطر الهيرو في اللايت: كان كريمي على جزء فاتح من الصورة.
+   لازم #view في السيلكتور عشان يغلب قاعدة #view .hero-txt p */
+html[data-theme="light"] #view .ph-hero .hero-txt p{color:#5C3B12;text-shadow:0 1px 0 rgba(255,255,255,.55)}
