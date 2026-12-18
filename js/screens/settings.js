@@ -1,11 +1,11 @@
-import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=400';
-import { esc, ar } from '../lib/format.js?v=400';
-import { cacheStatus, precacheAll } from '../lib/offline.js?v=400';
-import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=400';
-import { install, canPrompt, isStandalone } from '../lib/install.js?v=400';
-import { isMemoryOnly, writeHealth } from '../lib/db.js?v=400';
-import { startTour } from '../lib/tour.js?v=400';
-import { pushName } from '../lib/stats.js?v=400';
+import { icon, toast, themeWipe, haptic } from '../lib/ui.js?v=401';
+import { esc, ar } from '../lib/format.js?v=401';
+import { cacheStatus, precacheAll } from '../lib/offline.js?v=401';
+import { store, persist, applyPrefs, resetAll, FONTS } from '../lib/state.js?v=401';
+import { install, canPrompt, isStandalone } from '../lib/install.js?v=401';
+import { isMemoryOnly, writeHealth } from '../lib/db.js?v=401';
+import { startTour } from '../lib/tour.js?v=401';
+import { pushName } from '../lib/stats.js?v=401';
 
 /* رقم البناء من نفس الرقم اللي في وسوم السكربت — عشان يبان على الشاشة أي نسخة شغالة */
 const BUILD = (() => {

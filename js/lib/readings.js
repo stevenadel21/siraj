@@ -1,7 +1,7 @@
-import { esc, ar } from './format.js?v=400';
-import { icon } from './ui.js?v=400';
-import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=400';
-import { bookInfo, loadMeta, getChapter } from './bible.js?v=400';
+import { esc, ar } from './format.js?v=401';
+import { icon } from './ui.js?v=401';
+import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=401';
+import { bookInfo, loadMeta, getChapter } from './bible.js?v=401';
 
 /* يوم القداس: من ٥ العصر بيبقى بكرة — عشية اليوم اللي جاي بتتصلّى المسا،
    والقطمارس بيحط العشية مع باكر والقداس تحت نفس اليوم القبطي. */
@@ -175,6 +175,24 @@ export async function openReading(item) {
 }
 
 /* إنجيل اليوم بنصه: بنجيب أول verses من الإصحاح من ملفات الكتاب نفسها */
+/* المرجع ممكن يكون: مدى «٣: ٣٢-٤٤»، أو قائمة «١٣٢: ٩،١٠،١،٢»، أو خليط «١٩: ١،٤-٦».
+   القائمة بتتقرا بالترتيب اللي اتكتبت بيه — مش بتترتب ومش بتتشال منها التكرارات،
+   لأن ده ترتيب الكنيسة مش مجموعة أرقام. والمدى شامل الطرفين. */
+export function verseList(ref) {
+  const s = String(ref || '');
+  const m = s.match(/^\d+\s*:\s*(.+)$/);
+  if (!m) return null;
+  const out = [];
+  for (const part of m[1].split(/[،,]/)) {
+    const t = part.trim();
+    if (!t) continue;
+    const r = t.match(/^(\d+)\s*-\s*(\d+)$/);
+    if (r) { for (let v = Number(r[1]); v <= Number(r[2]); v++) out.push(v); }
+    else if (/^\d+$/.test(t)) out.push(Number(t));
+  }
+  return out.length ? out : null;
+}
+
 export async function todayGospel(date = liturgicalNow()) {
   const key = dateKey(date);
   if (!inRange(key)) return null;
@@ -189,11 +207,15 @@ export async function todayGospel(date = liturgicalNow()) {
   const m = String(ref || '').match(/^\d+\s*:\s*(\d+)(?:\s*-\s*(\d+))?/);
   const from = m ? Number(m[1]) : 1;
   const to = m && m[2] ? Number(m[2]) : from;
+  const list = verseList(ref);
   let verses = [];
   if (inBible === 1) {
     try {
       const all = await getChapter(book, ch);
-      verses = all.slice(from - 1, to).map((t, i) => [from + i, t]);
+      // القائمة بتتقدّم على المدى: «١٣٢: ٩،١٠،١،٢» كانت بتطلع آية واحدة بس
+      verses = list
+        ? list.filter(v => v >= 1 && v <= all.length).map(v => [v, all[v - 1]])
+        : all.slice(from - 1, to).map((t, i) => [from + i, t]);
     } catch (e) { verses = []; }
   }
   return { book, ch, from, to, display: g[2] || '', verses, coptic: d.c || '', weekday: d.w || '' };
