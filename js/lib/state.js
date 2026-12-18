@@ -1,7 +1,7 @@
-import { kvGet, kvGetStrict, kvSet, put, del, all, clearAll, writeHealth } from './db.js?v=424';
-import { dayKey, daysAgoKey } from './format.js?v=424';
-import { toast } from './ui.js?v=424';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=424';
+import { kvGet, kvGetStrict, kvSet, put, del, all, clearAll, writeHealth } from './db.js?v=425';
+import { dayKey, daysAgoKey } from './format.js?v=425';
+import { toast } from './ui.js?v=425';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=425';
 
 export const FS = [0.86, 0.94, 1, 1.18, 1.4];
 
@@ -63,6 +63,8 @@ const DEFAULTS = {
   },
   notifyLog: {},
   hiddenRefs: [],
+  // مجموعات التأمل: الكود هو المفتاح، وبيتحفظ على الجهاز بس
+  groups: [],
   // الإحصاءات: عدّ الفتحات مجهول (افتراضيًا شغال)، وبعت الاسم (افتراضيًا مقفول)
   statsOpen: true,
   statsName: false,

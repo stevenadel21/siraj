@@ -2,9 +2,9 @@
   واجهة الحساب: كلها أوراق من التطبيق نفسه بنفس لغة ورقة التأكيد.
   الحساب عايش جوه تقدّمي — مش بوابة على التطبيق.
 */
-import { icon, toast } from './ui.js?v=424';
-import { sheet, formSheet } from './pick.js?v=424';
-import * as auth from './auth.js?v=424';
+import { icon, toast } from './ui.js?v=425';
+import { sheet, formSheet } from './pick.js?v=425';
+import * as auth from './auth.js?v=425';
 
 const USER_RULE = /^[a-z0-9._-]{3,20}$/;
 

@@ -1,4 +1,4 @@
-import { esc, ar } from './format.js?v=424';
+import { esc, ar } from './format.js?v=425';
 
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const icons = {
@@ -221,5 +221,59 @@ export function askSheet({ title, body = '', ok = 'تمام', cancel = 'خلاص
     noBtn.onclick = () => close(false);
     okBtn.onclick = () => { if (!okBtn.disabled) close(true); };
     setTimeout(() => { try { noBtn.focus(); } catch (e) {} }, 40);
+  });
+}
+
+/* نفس شيت السؤال، بس بأكتر من اختيار — عشان كل التأكيدات في التطبيق تفضل شكل واحد */
+export function pickSheet({ title, body = '', options = [] } = {}) {
+  return new Promise((resolve) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'ask-wrap';
+    const scrim = document.createElement('div');
+    scrim.className = 'ask-scrim';
+    const sheet = document.createElement('div');
+    sheet.className = 'ask-sheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+
+    const t = document.createElement('b');
+    t.className = 'ask-t';
+    t.textContent = title || '';
+    sheet.appendChild(t);
+    if (body) {
+      const p = document.createElement('p');
+      p.className = 'ask-b';
+      p.textContent = body;
+      sheet.appendChild(p);
+    }
+    const row = document.createElement('div');
+    row.className = 'ask-row';
+    row.style.flexWrap = 'wrap';
+    sheet.appendChild(row);
+    wrap.appendChild(scrim);
+    wrap.appendChild(sheet);
+    document.body.appendChild(wrap);
+
+    let done = false;
+    const close = (v) => {
+      if (done) return;
+      done = true;
+      document.removeEventListener('keydown', onKey);
+      wrap.remove();
+      resolve(v);
+    };
+    const onKey = (e) => { if (e.key === 'Escape') close(null); };
+    document.addEventListener('keydown', onKey);
+    scrim.onclick = () => close(null);
+
+    options.forEach((o) => {
+      const b = document.createElement('button');
+      b.className = o.cancel ? 'ask-no' : ('ask-ok' + (o.danger ? ' danger' : ''));
+      b.textContent = o.label;
+      if (o.sub) b.title = o.sub;
+      b.onclick = () => close(o.value === undefined ? o.label : o.value);
+      row.appendChild(b);
+    });
+    setTimeout(() => { const f = row.querySelector('button'); if (f) { try { f.focus(); } catch (e) {} } }, 40);
   });
 }
