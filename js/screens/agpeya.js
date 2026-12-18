@@ -1,10 +1,10 @@
-import { mountPartsNav } from '../lib/partsnav.js?v=399';
-import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=399';
-import { ar, esc, greeting, ya } from '../lib/format.js?v=399';
-import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=399';
-import { watchHour } from '../lib/clock.js?v=399';
-import { tocButton, openToc } from '../lib/toc.js?v=399';
-import { isKept, keep, audioUrl, nextHour as nextAudioHour, audioStatus, clearAudio, prefetchAudio, audioMetered, AUDIO_TOTAL_BYTES } from '../lib/audio-cache.js?v=399';
+import { mountPartsNav } from '../lib/partsnav.js?v=400';
+import { icon, ringSvg, toast, haptic } from '../lib/ui.js?v=400';
+import { ar, esc, greeting, ya } from '../lib/format.js?v=400';
+import { store, HOURS, prayedToday, markPrayed, nextHour, currentHour } from '../lib/state.js?v=400';
+import { watchHour } from '../lib/clock.js?v=400';
+import { tocButton, openToc } from '../lib/toc.js?v=400';
+import { isKept, keep, audioUrl, nextHour as nextAudioHour, audioStatus, clearAudio, prefetchAudio, audioMetered, AUDIO_TOTAL_BYTES } from '../lib/audio-cache.js?v=400';
 
 /* التسجيلات: شباب الأنبا رويس، من tasbeha.org — ملفات على Release في نفس المستودع */
 const AUDIO_BASE = 'https://github.com/stevenadel21/siraj/releases/download/agpeya-audio-v1/';
@@ -238,8 +238,9 @@ export async function renderHour(view, hourId) {
   };
   /* تقسيم المحتوى لأقسام حقيقية: القسم بيفضل قسم، ولو جوّه نصوص معروفة
      (أبانا الذي) بنطلّعها قسم مستقل باسمها — من غير أي تغيير في النص نفسه. */
+  /* «أبانا الذي» مابقاش قسم لوحده: كان بيفصل المقدمة عن الصلاة فبيطلع كارت
+     اسمه «الصلاة الربانية» ومش فيه الصلاة. القسم واحد باسم الفهرس. */
   const SPLITS = [
-    { re: /^\s*أبانا الذي/, label: 'أبانا الذي' },
     { re: /^\s*التحليل/, label: 'التحليل' },
     { re: /^\s*الختام/, label: 'الختام' },
   ];
