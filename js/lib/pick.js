@@ -3,8 +3,8 @@
   ولا بلور + زجاج + حبيبات)، لكن بعجلات وقوائم من التطبيق نفسه.
   مفيش أي ويدجت من نظام التشغيل: لا date picker ولا select.
 */
-import { icon } from './ui.js?v=422';
-import { ar } from './format.js?v=422';
+import { icon } from './ui.js?v=423';
+import { ar } from './format.js?v=423';
 
 /* ---------- الهيكل: كل الأوراق بتتبني عليه ---------- */
 export function sheet({ title = '', body = '', html = '', ok = 'تمام', cancel = 'إلغاء', danger = false, mount = null, okDisabled = false, dismissable = true } = {}) {
