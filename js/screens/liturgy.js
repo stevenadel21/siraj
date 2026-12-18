@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=373';
-import { esc, ar } from '../lib/format.js?v=373';
-import { tocButton, openToc } from '../lib/toc.js?v=373';
-import { mountReadingsBar } from '../lib/readings.js?v=373';
-import { versePool, dayOfYear } from '../lib/verse.js?v=373';
-import { mountPartsNav } from '../lib/partsnav.js?v=373';
+import { icon, toast } from '../lib/ui.js?v=374';
+import { esc, ar } from '../lib/format.js?v=374';
+import { tocButton, openToc } from '../lib/toc.js?v=374';
+import { mountReadingsBar } from '../lib/readings.js?v=374';
+import { versePool, dayOfYear } from '../lib/verse.js?v=374';
+import { mountPartsNav } from '../lib/partsnav.js?v=374';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -16,8 +16,12 @@ export const PARTS = [
 
 /* الأرقام بين قوسين لازم تفضل في مكانها وسط العربي: نعزلها بـbdi،
    والنجمة اللي في المصدر بتتشال لأنها علامة تحرير مش نص. */
-function fmtText(t, nameLabel) {
-  return esc(String(t || ''))
+function fmtText(t, nameLabel, blankEllipsis) {
+  let s = esc(String(t || ''));
+  /* القبطي بيحمل نفس الاسم كـ«(...)»: بنحوّله لنفس الفراغ، بس للأجزاء اللي
+     عربيها فيه {{NAME}} — مش بمطابقة الشكل، عشان محوّلش نقط تحريرية لفراغ اسم */
+  if (blankEllipsis) s = s.replace(/\(\s*(?:\.\.\.|…)\s*\)/, `<span class="nm" role="text" aria-label="${esc(nameLabel || 'اسم البطريرك')}"></span>`);
+  return s
     .replace(/\{\{NAME\}\}/g, `<span class="nm" role="text" aria-label="${esc(nameLabel || 'اسم البطريرك')}"></span>`)
     .replace(/\*/g, '')
     .replace(/&quot;([^&]*?)&quot;/g, '<bdi>«$1»</bdi>')
@@ -201,7 +205,7 @@ export async function renderRite(view, id) {
     const sub = pt.season_ar
       ? `<p class="lp-rubric lp-season">${fmtText(pt.season_ar, nameLabel)}</p>`
       : rub;
-    const cop = pt.text_coptic_arabic ? `<p class="lp-cop">${fmtText(pt.text_coptic_arabic, nameLabel)}</p>` : '';
+    const cop = pt.text_coptic_arabic ? `<p class="lp-cop">${fmtText(pt.text_coptic_arabic, nameLabel, /\{\{NAME\}\}/.test(pt.text_ar || ''))}</p>` : '';
     /* عنوان اتحطّ في خانة النص في المصدر: بيتعرض كعنوان مش كنص صلاة،
        ولو هو نفسه عنوان الكارت مش بنكرره */
     const isHead = pt.kind === 'heading';

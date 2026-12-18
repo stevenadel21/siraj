@@ -2,9 +2,9 @@
    كل حاجة بتتنفّذ على الجهاز: النص كله موجود في data/bible، والاقتباسات في data/explain.
    العربي بيتطبّع في الاتنين (اللي بيدوّر واللي بيتدوّر فيه) عشان البحث من غير تشكيل يلاقي
    النص المشكّل: بنشيل الحركات والتطويل، ونوحّد الألف والياء والهاء. */
-import { allBooks, getBook, bookInfo } from './bible.js?v=373';
+import { allBooks, getBook, bookInfo } from './bible.js?v=374';
 
-import { kvGet, kvSet } from './db.js?v=373';
+import { kvGet, kvSet } from './db.js?v=374';
 
 const CORPUS_VERSION = 2;
 
