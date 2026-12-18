@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=377';
-import { esc, ar } from '../lib/format.js?v=377';
-import { tocButton, openToc } from '../lib/toc.js?v=377';
-import { mountReadingsBar, todayGospel, liturgicalNow } from '../lib/readings.js?v=377';
-import { versePool, dayOfYear } from '../lib/verse.js?v=377';
-import { mountPartsNav } from '../lib/partsnav.js?v=377';
+import { icon, toast } from '../lib/ui.js?v=378';
+import { esc, ar } from '../lib/format.js?v=378';
+import { tocButton, openToc } from '../lib/toc.js?v=378';
+import { mountReadingsBar, todayGospel, liturgicalNow } from '../lib/readings.js?v=378';
+import { versePool, dayOfYear } from '../lib/verse.js?v=378';
+import { mountPartsNav } from '../lib/partsnav.js?v=378';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [
@@ -153,7 +153,7 @@ export function renderLiturgy(view) {
 
 /* إنجيل النهاردة: المرجع + أول تلات آيات بنصها، والدوسة بتفتح الإصحاح في القارئ.
    مش بنطول: الكارت بيقعد فوق ليستة القداسات ومش عايزين نزقها لتحت. */
-const GOSPEL_PREVIEW = 3;
+const GOSPEL_PREVIEW = 2;
 async function mountGospelCard(view) {
   const box = view.querySelector('#lt-gospel');
   if (!box) return;
