@@ -351,6 +351,8 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .ph-hero{margin:-10px 0 0}
 /* الشاشتين اللي ليهم هيرو فاضي: زرار البيت بقى جوه الهيرو */
 .homebar:has(+ .agp-hero),.homebar:has(+ .pg-hero){display:none}
+/* كتلة الخلفية بقت أول عنصر في تقدمي، فالقاعدة اللي فوق مابقتش تلقط — بنخفي الشريط بالشاشة */
+#view:has(.pg-hero) .homebar{display:none}
 
 
 /* ── توحيد الهيرو: زر بيت واحد، عنوان واحد، شريط بحث حقيقي، ومن غير صورة خلف الصفحة ── */
@@ -799,3 +801,128 @@ html[data-theme="light"] #view .pg-link em{color:#8A5A18}
 html[data-theme="light"] .cg-tt{color:#8A5A18}
 html[data-theme="light"] .cg-heart{color:rgba(46,33,19,.66)}
 html[data-theme="light"] .cg-heart-ic{color:#B98A3E}
+
+/* ══════════════════════════════════════════════════════════════
+   تقدمي — طبقة التشطيب: خلفية بتتحرّك جوّاها، زجاج، دهب كضوء، حركة، تايبوغرافي
+   كلها محصورة في شاشة تقدمي (:has(.pg-hero)) فمفيش شاشة تانية بتتأثر
+   ══════════════════════════════════════════════════════════════ */
+
+/* الخلفية: تدرّجات دافية + هالة تحت الهيرو + فينييت + حبيبات ناعمة */
+#view:has(.pg-hero){isolation:isolate}
+.pg-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(115% 46% at 50% -6%, rgba(226,183,109,.20) 0%, rgba(226,183,109,0) 64%),
+    radial-gradient(80% 44% at 8% 18%, rgba(158,88,26,.16) 0%, rgba(158,88,26,0) 62%),
+    radial-gradient(70% 40% at 96% 42%, rgba(120,74,28,.13) 0%, rgba(120,74,28,0) 60%),
+    radial-gradient(150% 80% at 50% 104%, rgba(0,0,0,.62) 0%, rgba(0,0,0,0) 62%),
+    linear-gradient(178deg,#1D1610 0%,#17110C 46%,#100C09 100%)}
+html[data-theme="light"] .pg-bg{
+  background:
+    radial-gradient(115% 46% at 50% -6%, rgba(226,183,109,.34) 0%, rgba(226,183,109,0) 66%),
+    radial-gradient(80% 44% at 8% 18%, rgba(214,160,96,.20) 0%, rgba(214,160,96,0) 62%),
+    radial-gradient(70% 40% at 96% 42%, rgba(198,146,84,.16) 0%, rgba(198,146,84,0) 60%),
+    radial-gradient(150% 80% at 50% 104%, rgba(120,80,34,.16) 0%, rgba(120,80,34,0) 62%),
+    linear-gradient(178deg,#FFFDF8 0%,#FFF8EC 48%,#FCEFD9 100%)}
+.pg-grain{position:absolute;inset:-20%;display:block;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+html[data-theme="light"] .pg-grain{opacity:.035;mix-blend-mode:multiply}
+
+/* الهيرو بيسيح في الصفحة بدل ما يخلص بحرف مستطيل */
+#view:has(.pg-hero) .pg-hero{-webkit-mask-image:linear-gradient(to bottom,#000 52%,rgba(0,0,0,.35) 82%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 52%,rgba(0,0,0,.35) 82%,transparent 100%)}
+
+/* الزجاج: سُمك من غير ظل ماتيريال — بلور خفيف، خط نور فوق، وظل بعيد تحت */
+#view:has(.pg-hero) .pg-row,
+#view:has(.pg-hero) .pg-card,
+#view:has(.pg-hero) .bulk-card,
+#view:has(.pg-hero) .pray-days,
+#view:has(.pg-hero) .card:has(.cal),
+#view:has(.pg-hero) .cg-total{
+  background:linear-gradient(180deg,rgba(58,43,27,.52) 0%,rgba(26,19,12,.46) 100%);
+  border:1px solid rgba(213,182,135,.17);
+  box-shadow:inset 0 1px 0 rgba(255,242,216,.11), inset 0 -1px 0 rgba(0,0,0,.28), 0 20px 44px -28px rgba(0,0,0,.95);
+  -webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%)}
+html[data-theme="light"] #view:has(.pg-hero) .pg-row,
+html[data-theme="light"] #view:has(.pg-hero) .pg-card,
+html[data-theme="light"] #view:has(.pg-hero) .bulk-card,
+html[data-theme="light"] #view:has(.pg-hero) .pray-days,
+html[data-theme="light"] #view:has(.pg-hero) .card:has(.cal),
+html[data-theme="light"] #view:has(.pg-hero) .cg-total{
+  background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,250,241,.66) 100%);
+  border-color:rgba(138,90,24,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 18px 40px -30px rgba(96,60,18,.55)}
+/* الأرقام الصغيرة (KPIs) والصفوف الصغيرة: لون بس، من غير بلور — البلور محسوب على الكروت الكبيرة */
+#view:has(.pg-hero) .kpi{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid rgba(213,182,135,.14);box-shadow:inset 0 1px 0 rgba(255,242,216,.09)}
+html[data-theme="light"] #view:has(.pg-hero) .kpi{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,247,235,.7));
+  border-color:rgba(138,90,24,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
+/* جهاز ضعيف: نشيل البلور ونسيب اللون — نفس الشكل تقريبًا، من غير كلفة */
+#view.pg-lite:has(.pg-hero) .pg-row,
+#view.pg-lite:has(.pg-hero) .pg-card,
+#view.pg-lite:has(.pg-hero) .bulk-card,
+#view.pg-lite:has(.pg-hero) .pray-days,
+#view.pg-lite:has(.pg-hero) .card:has(.cal),
+#view.pg-lite:has(.pg-hero) .cg-total{-webkit-backdrop-filter:none;backdrop-filter:none;
+  background:linear-gradient(180deg,rgba(44,33,22,.92) 0%,rgba(24,18,12,.94) 100%)}
+html[data-theme="light"] #view.pg-lite:has(.pg-hero) .pg-row,
+html[data-theme="light"] #view.pg-lite:has(.pg-hero) .pg-card,
+html[data-theme="light"] #view.pg-lite:has(.pg-hero) .bulk-card,
+html[data-theme="light"] #view.pg-lite:has(.pg-hero) .pray-days,
+html[data-theme="light"] #view.pg-lite:has(.pg-hero) .card:has(.cal),
+html[data-theme="light"] #view.pg-lite:has(.pg-hero) .cg-total{
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,249,240,.94))}
+
+/* الخاتم: دهب كضوء — هالة ورا الخاتم، ونقطة نور في آخر القوس، ورقم له وزن */
+#view:has(.pg-hero) .cg-total{margin:6px 16px 0;padding:16px 12px 14px;border-radius:26px}
+#view:has(.pg-hero) .cg-tring{isolation:isolate}
+#view:has(.pg-hero) .cg-bloom{position:absolute;inset:8%;border-radius:50%;z-index:-1;display:block;
+  background:radial-gradient(circle,rgba(255,206,130,.22) 0%,rgba(255,196,110,.09) 46%,rgba(255,190,100,0) 72%)}
+#view:has(.pg-hero) .cg-tn b{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 20px rgba(255,214,150,.42),0 2px 12px rgba(0,0,0,.55)}
+#view:has(.pg-hero) .cg-tn i{font-size:9.5px;letter-spacing:.2px;color:#CDB28A;margin-top:5px;display:block}
+html[data-theme="light"] #view:has(.pg-hero) .cg-tn b{color:#4A3212;text-shadow:0 0 18px rgba(226,183,109,.55),0 1px 2px rgba(255,255,255,.8)}
+html[data-theme="light"] #view:has(.pg-hero) .cg-tn i{color:rgba(74,50,18,.62)}
+#view:has(.pg-hero) .cg-head{filter:drop-shadow(0 0 4px rgba(255,226,170,.95))}
+#view:has(.pg-hero) .cg-tt{font-size:11px;letter-spacing:1.6px;color:rgba(243,215,158,.72);margin-bottom:10px}
+html[data-theme="light"] #view:has(.pg-hero) .cg-tt{color:rgba(74,50,18,.7)}
+#view:has(.pg-hero) .cg-heart{font-size:12.5px;line-height:1.8;color:rgba(232,211,172,.82)}
+html[data-theme="light"] #view:has(.pg-hero) .cg-heart{color:rgba(46,33,19,.66)}
+
+/* الهوية: الاسم، وتحته عيد الميلاد والتاريخ القبطي في سطر واحد — نفس ارتفاع الكتلة */
+#view:has(.pg-hero) .pg-id{margin:2px 22px 16px}
+#view:has(.pg-hero) .pg-ava{box-shadow:inset 0 1px 0 rgba(255,242,216,.16),0 10px 26px -16px rgba(0,0,0,.9)}
+#view:has(.pg-hero) .pg-idtx b{font-size:18px;letter-spacing:-.1px}
+#view .pg-idbd{display:flex;align-items:center;gap:7px;margin-top:3px;font-size:11.5px;color:rgba(243,215,158,.82)}
+#view .pg-idbd i{font-style:normal;opacity:.5}
+#view .pg-idbd em{font-style:normal;color:rgba(243,215,158,.66)}
+html[data-theme="light"] #view .pg-idbd{color:#8A5A18}
+html[data-theme="light"] #view .pg-idbd em{color:rgba(74,50,18,.6)}
+#view .pg-bd{padding:0;border:0;background:none;font-family:inherit;font-size:11.5px;color:inherit;
+  border-bottom:1px dashed rgba(243,215,158,.4);cursor:pointer;line-height:1.5}
+html[data-theme="light"] #view .pg-bd{border-bottom-color:rgba(138,90,24,.4)}
+
+/* تايبوغرافي: عناوين الأقسام مسافة حروف، والنصوص العربية سطر مريح */
+#view:has(.pg-hero) .pg-sec{font-size:11px;letter-spacing:1.5px;color:rgba(243,215,158,.5);margin:26px 22px 10px}
+html[data-theme="light"] #view:has(.pg-hero) .pg-sec{color:rgba(74,50,18,.58)}
+#view:has(.pg-hero) .bulk-card p,
+#view:has(.pg-hero) .pg-acct p,
+#view:has(.pg-hero) .card .tiny{line-height:1.85}
+#view:has(.pg-hero) .bulk-card h3{letter-spacing:-.1px}
+
+/* الحركة: الكتل بتطلع ٨ بكسل، والخاتم بيرسم نفسه، والرقم بيعدّ — تحت ٤٠٠ مللي */
+@keyframes pg-rise{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+#view:has(.pg-hero) .pg-rise{animation:pg-rise .34s cubic-bezier(.2,.7,.25,1) both;
+  animation-delay:calc(var(--i,0) * 42ms);will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){
+  #view:has(.pg-hero) .pg-rise{animation:none}
+}
+
+/* ورقة التاريخ */
+#view .pg-date{width:100%;padding:12px;border-radius:13px;font-family:inherit;font-size:14px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(213,182,135,.25);color:#F4E8D6}
+html[data-theme="light"] #view .pg-date{background:#fff;color:#2E2113;border-color:rgba(138,90,24,.25)}
+
+/* شريط أيام الصلاة: الشارة كانت بتنزل على أول عمود */
+#view:has(.pg-hero) .pray-days .card-head{margin-bottom:20px}
+#view:has(.pg-hero) .pray-days .badge{flex:none}

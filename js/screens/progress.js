@@ -1,30 +1,46 @@
-import { icon, toast, haptic } from '../lib/ui.js?v=406';
-import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=406';
-import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=406';
-import { openBulk } from '../lib/bulk.js?v=406';
-import { covenantSection } from '../lib/covenant.js?v=406';
+import { icon, toast, haptic } from '../lib/ui.js?v=408';
+import { ar, esc, daysAgoKey, dateLine, dayKey } from '../lib/format.js?v=408';
+import { store, streak, chaptersRead, prayedToday, persist } from '../lib/state.js?v=408';
+import { openBulk } from '../lib/bulk.js?v=408';
+import { covenantSection } from '../lib/covenant.js?v=408';
 
 /* ── كتل بروفايل تقدمي: الهوية، القداس والاعتراف، البيانات، الحساب، الدعوة ──
    كلها اختيارية، وكلها على الجهاز — مفيش حساب ولا سيرفر في أي واحدة منهم. */
 
 const WEEKDAYS = ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+/* عيد الميلاد بيتكتب بالعربي: ٢ سبتمبر ٢٠٠٥ */
+function bdLine(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '').trim());
+  if (!m) return '';
+  const mo = Number(m[2]) - 1;
+  if (mo < 0 || mo > 11) return '';
+  return `${ar(Number(m[3]))} ${MONTHS[mo]} ${ar(Number(m[1]))}`;
+}
+
 function identityBlock() {
   const d = store.data;
   const nm = String(d.name || '').trim();
   const ph = String(d.photo || '').trim();
+  const bd = bdLine(d.birthday);
   return `<section class="pg-id">
     <div class="pg-ava${ph ? '' : ' empty'}">${ph
       ? `<img src="${esc(ph)}" alt="">`
       : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3.4" y="6.6" width="17.2" height="13" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8.6 6.6 10 4.4h4l1.4 2.2"/></svg>`}</div>
     <div class="pg-idtx">
       <b>${nm ? esc(nm) : 'أهلاً بيك'}</b>
-      <span id="pg-cop">…</span>
+      <span class="pg-idbd">
+        <button class="pg-bd" id="pg-bd" type="button">${bd ? esc(bd) : 'ضيف عيد ميلادك'}</button>
+        <i>·</i><em id="pg-cop">…</em>
+      </span>
     </div>
   </section>`;
 }
 
-function massConfessionBlock() {
+function rowsBlock() {
   const d = store.data;
   const md = d.massDay;
   const massTitle = (md === null || md === undefined) ? 'اختار يوم للقداس' : `القداس · ${WEEKDAYS[md]}`;
@@ -40,6 +56,7 @@ function massConfessionBlock() {
     confSub = left > 0 ? `آخر مرة ${ar(days)} يوم — هفكّرك بعد ${ar(left)} يوم` : `بقالك ${ar(days)} يوم — وقتها تقدر تروح`;
     confAct = 'سجّل';
   }
+  const saint = String(d.saint || '').trim();
   return `<div class="pg-rows">
     <div class="pg-row">
       <span class="pg-ic">${icon('cross')}</span>
@@ -51,27 +68,12 @@ function massConfessionBlock() {
       <span class="pg-tx"><b>أب اعتراف</b><span>${esc(confSub)}</span></span>
       <button class="pg-act" id="pg-conf">${confAct}</button>
     </div>
+    <div class="pg-row">
+      <span class="pg-ic">${icon('lamp')}</span>
+      <span class="pg-tx"><b>${saint ? esc(saint) : 'اسم الشفيع'}</b><span>${saint ? 'شفيعك — بيظهر لك في صلاتك' : 'اكتب اسم شفيعك، اختياري'}</span></span>
+      <button class="pg-act" id="pg-saint">${saint ? 'غيّر' : 'ضيف'}</button>
+    </div>
   </div>`;
-}
-
-function detailsBlock() {
-  const d = store.data;
-  const nm = String(d.name || '').trim();
-  const bd = String(d.birthday || '').trim();
-  const filled = nm || bd || d.photo;
-  if (!filled) {
-    return `<div class="pg-sec">حاجات لو حبيت</div>
-      <div class="pg-card pg-one">
-        <span>اسمك وصورتك وعيد ميلادك — كلهم اختياري، وزيهم زي بعض</span>
-        <button class="pg-act" id="pg-details">ضيف</button>
-      </div>`;
-  }
-  return `<div class="pg-sec">حاجات لو حبيت</div>
-    <div class="pg-card pg-details">
-      ${nm ? `<div class="pg-d"><span>الاسم</span><b>${esc(nm)}</b></div>` : ''}
-      ${bd ? `<div class="pg-d"><span>عيد الميلاد</span><b>${esc(bd)}</b></div>` : ''}
-      <div class="pg-d"><span>الصورة</span><button class="pg-act" id="pg-details">${d.photo ? 'غيّر' : 'ضيف'}</button></div>
-    </div>`;
 }
 
 function accountBlock() {
@@ -121,6 +123,8 @@ export async function renderProgress(view) {
   }
 
   view.innerHTML = `
+    <div class="pg-bg" aria-hidden="true"><i class="pg-grain"></i></div>
+
     <div class="pg-hero hero">
       <a class="hero-btn hero-home" href="#/" aria-label="الرئيسية">${icon('home')}</a>
       <div class="hero-txt">
@@ -133,7 +137,7 @@ export async function renderProgress(view) {
 
     ${covenantSection()}
 
-    ${massConfessionBlock()}
+    ${rowsBlock()}
 
     <section class="bulk-card" style="margin-bottom:16px">
       <h3>علّم على اللي قريته قبل كده</h3>
@@ -169,23 +173,47 @@ export async function renderProgress(view) {
       <p class="tiny muted" style="margin:12px 0 0">كل مربع يوم. اليوم اللي قريت فيه إصحاح واحد على الأقل بيتلوّن دهبي. مفيش عقاب لو غبت — الشجرة مبتذبلش.</p>
     </section>
 
-    ${detailsBlock()}
     ${accountBlock()}
     ${inviteBlock()}
   `;
 
   /* التاريخ القبطي من ملفات الكنيسة — بيتحمّل بعد الرسم عشان مايعطّلش الشاشة */
-  import('../lib/church.js?v=406').then(m => m.loadDay(m.dateKey()))
+  import('../lib/church.js?v=408').then(m => m.loadDay(m.dateKey()))
     .then(day => { const el = view.querySelector('#pg-cop'); if (el && day && day.c) el.textContent = day.c; })
     .catch(() => {});
+
+  /* الحركة: الخاتم بيرسم نفسه، والرقم بيعدّ، والكتل بتطلع مكانها — مرة واحدة عند الفتح */
+  initMotion(view);
+
+  /* عيد الميلاد: ورقة تاريخ بسيطة، وبيتحفظ على الجهاز */
+  const bd = view.querySelector('#pg-bd');
+  if (bd) bd.onclick = () => {
+    document.querySelectorAll('.pg-sheet-wrap').forEach(x => x.remove());
+    const wrap = document.createElement('div');
+    wrap.className = 'pg-sheet-wrap';
+    wrap.innerHTML = `<div class="pg-scrim"></div><div class="pg-sheet">
+      <b>عيد الميلاد</b>
+      <input class="pg-date" id="pg-date" type="date" value="${esc(store.data.birthday || '')}">
+      <button class="pg-pick" id="pg-date-save">احفظ</button>
+      ${store.data.birthday ? '<button class="pg-pick none" id="pg-date-clear">شيل التاريخ</button>' : ''}
+    </div>`;
+    document.body.appendChild(wrap);
+    const close = () => wrap.remove();
+    wrap.querySelector('.pg-scrim').onclick = close;
+    wrap.querySelector('#pg-date-save').onclick = () => {
+      const v = wrap.querySelector('#pg-date').value;
+      store.data.birthday = v || '';
+      persist(); close(); renderProgress(view);
+    };
+    const cl = wrap.querySelector('#pg-date-clear');
+    if (cl) cl.onclick = () => { store.data.birthday = ''; persist(); close(); renderProgress(view); };
+  };
 
   const soon = () => { try { toast('الحساب لسه مش شغال — قريب'); } catch (e) {} };
   ['#pg-google', '#pg-user'].forEach(sel => {
     const el = view.querySelector(sel);
     if (el) el.onclick = soon;
   });
-  const det = view.querySelector('#pg-details');
-  if (det) det.onclick = () => { location.hash = '#/settings'; };
 
   /* يوم القداس: اختيار بسيط من أيام الأسبوع، بيتحفظ على الجهاز */
   const mass = view.querySelector('#pg-mass');
@@ -210,6 +238,31 @@ export async function renderProgress(view) {
     });
   };
 
+  /* الشفيع: سطر واحد بيفتح ورقة كتابة صغيرة */
+  const saintBtn = view.querySelector('#pg-saint');
+  if (saintBtn) saintBtn.onclick = () => {
+    document.querySelectorAll('.pg-sheet-wrap').forEach(x => x.remove());
+    const wrap = document.createElement('div');
+    wrap.className = 'pg-sheet-wrap';
+    wrap.innerHTML = `<div class="pg-scrim"></div><div class="pg-sheet">
+      <b>اسم الشفيع</b>
+      <input class="pg-date" id="pg-saint-in" type="text" maxlength="40" placeholder="مثلاً: مار جرجس" value="${esc(store.data.saint || '')}">
+      <button class="pg-pick" id="pg-saint-save">احفظ</button>
+      ${store.data.saint ? '<button class="pg-pick none" id="pg-saint-clear">شيل الاسم</button>' : ''}
+    </div>`;
+    document.body.appendChild(wrap);
+    const close = () => wrap.remove();
+    wrap.querySelector('.pg-scrim').onclick = close;
+    const inp = wrap.querySelector('#pg-saint-in');
+    setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
+    wrap.querySelector('#pg-saint-save').onclick = () => {
+      store.data.saint = inp.value.trim();
+      persist(); close(); renderProgress(view);
+    };
+    const cl = wrap.querySelector('#pg-saint-clear');
+    if (cl) cl.onclick = () => { store.data.saint = ''; persist(); close(); renderProgress(view); };
+  };
+
   /* الاعتراف: بيسجّل تاريخ النهاردة بتدبيسة واحدة */
   const conf = view.querySelector('#pg-conf');
   if (conf) conf.onclick = () => {
@@ -224,4 +277,48 @@ export async function renderProgress(view) {
   if (bb) bb.onclick = () => openBulk({ mode: 'books', onDone: () => renderProgress(view) });
   const br = view.querySelector('#bulk-range');
   if (br) br.onclick = () => openBulk({ mode: 'range', onDone: () => renderProgress(view) });
+}
+
+/* ── الحركة: كلها تحت ٤٠٠ مللي، مفيش تكرار، ومبتشتغلش تاني لو رجع للشاشة ── */
+function initMotion(view) {
+  /* جهاز ضعيف: بلور الزجاج بيتشال، واللون بيفضل — أسرع من غير ما الشكل يقع */
+  try {
+    const mem = navigator.deviceMemory || 0, cores = navigator.hardwareConcurrency || 8;
+    if ((mem && mem <= 3) || cores <= 4) view.classList.add('pg-lite');
+  } catch (e) {}
+
+  const kids = [...view.children].filter(el => !el.classList.contains('pg-hero') && !el.classList.contains('pg-bg'));
+  kids.forEach((el, i) => { el.style.setProperty('--i', i); el.classList.add('pg-rise'); });
+
+  const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+  const rings = [...view.querySelectorAll('.cg-ring')].map(svg => ({
+    arc: svg.querySelector('.cg-arc'),
+    halo: svg.querySelector('.cg-halo'),
+    head: svg.querySelector('.cg-headg'),
+    c: Number(svg.dataset.c) || 0,
+    dash: Number(svg.dataset.dash) || 0,
+    cx: Number(svg.dataset.size) / 2,
+  }));
+  const num = view.querySelector('#cg-total-num');
+  const target = num ? Number(num.dataset.pct) || 0 : 0;
+
+  const paint = (e) => {
+    rings.forEach(r => {
+      const d = r.dash * e, rest = r.c - d;
+      if (r.arc) r.arc.setAttribute('stroke-dasharray', `${d.toFixed(2)} ${rest.toFixed(2)}`);
+      if (r.halo) r.halo.setAttribute('stroke-dasharray', `${d.toFixed(2)} ${rest.toFixed(2)}`);
+      if (r.head) r.head.setAttribute('transform', `rotate(${(360 * e * (r.c ? r.dash / r.c : 0)).toFixed(2)} ${r.cx} ${r.cx})`);
+    });
+    if (num) num.textContent = `${Math.round(target * e)}%`;
+  };
+
+  if (reduce || !rings.length) { paint(1); return; }
+
+  const D = 380, t0 = performance.now();
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / D);
+    paint(1 - Math.pow(1 - k, 3));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }

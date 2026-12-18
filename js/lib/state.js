@@ -1,7 +1,7 @@
-import { kvGet, kvGetStrict, kvSet, put, del, all, clearAll, writeHealth } from './db.js?v=406';
-import { dayKey, daysAgoKey } from './format.js?v=406';
-import { toast } from './ui.js?v=406';
-import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=406';
+import { kvGet, kvGetStrict, kvSet, put, del, all, clearAll, writeHealth } from './db.js?v=408';
+import { dayKey, daysAgoKey } from './format.js?v=408';
+import { toast } from './ui.js?v=408';
+import { loadMeta, bookInfo, booksByTestament, nextBookId } from './bible.js?v=408';
 
 export const FS = [0.86, 0.94, 1, 1.18, 1.4];
 
@@ -52,6 +52,10 @@ const DEFAULTS = {
   massDay: null,
   lastConfession: null,
   photo: '',
+  // عيد الميلاد بصيغة YYYY-MM-DD — اختياري، وبيتكتب جنب الاسم في تقدمي
+  birthday: '',
+  // اسم الشفيع — اختياري، سطر مع القداس والاعتراف
+  saint: '',
   notify: {
     verse: { on: true, at: '07:00' },
     prayer: { on: true, at: '09:00' },

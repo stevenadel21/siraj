@@ -1,7 +1,7 @@
 /* كروت العهدين والخاتم الكبير — الشكل اللي في تصميمه، بيتستعمل في تقدمي */
-import { store, chaptersRead, isRead } from './state.js?v=406';
-import { booksByTestament } from './bible.js?v=406';
-import { icon } from './ui.js?v=406';
+import { store, chaptersRead, isRead } from './state.js?v=408';
+import { booksByTestament } from './bible.js?v=408';
+import { icon } from './ui.js?v=408';
 
 /* الأرقام جوه الخواتم لاتينية زي تصميمه، مش هندية */
 const lat = (n) => String(n);
@@ -12,17 +12,37 @@ const goldDefs = `<svg width="0" height="0" aria-hidden="true" style="position:a
     <stop offset="100%" stop-color="#C08A34"/>
   </linearGradient></defs></svg>`;
 
-function ring(pct, size, w) {
-  const r = (size - w) / 2, c = 2 * Math.PI * r;
+/* علامات دقيقة حوالين الخاتم: بيدّي إحساس المقياس، مش زينة */
+function ticks(size, inner, outer) {
+  let out = '';
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    const x1 = size / 2 + inner * Math.cos(a), y1 = size / 2 + inner * Math.sin(a);
+    const x2 = size / 2 + outer * Math.cos(a), y2 = size / 2 + outer * Math.sin(a);
+    out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+  }
+  return out;
+}
+
+/* الخاتم: مسار دهبي بيتدرّج، هالة ضوء تحته، ونقطة نور في آخر القوس —
+   الضوء ده هو اللي بيقول «وصلت هنا»، مش اللون لوحده */
+function ring(pct, size, w, big) {
+  const r = (size - w) / 2 - (big ? 7 : 5);
+  const c = 2 * Math.PI * r;
   const dash = (Math.max(0, Math.min(100, pct)) / 100) * c;
-  return `<svg class="cg-ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">
-    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(243,215,158,.14)" stroke-width="${w}"/>
-    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="url(#cgold)" stroke-width="${w}"
-      stroke-linecap="round" stroke-dasharray="${dash} ${c - dash}"
-      transform="rotate(-90 ${size / 2} ${size / 2})" filter="url(#cglow)"/>
-    <defs><filter id="cglow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter></defs>
+  const topY = size / 2 - r;
+  const tickOut = size / 2 - 1.5, tickIn = tickOut - (big ? 4 : 3);
+  return `<svg class="cg-ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"
+      data-c="${c.toFixed(2)}" data-dash="${dash.toFixed(2)}" data-r="${r.toFixed(2)}" data-size="${size}">
+    <g class="cg-ticks" stroke="rgba(243,215,158,.22)" stroke-width="1" stroke-linecap="round">${ticks(size, tickIn, tickOut)}</g>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(243,215,158,.10)" stroke-width="${w}"/>
+    <circle class="cg-halo" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,226,172,.17)" stroke-width="${w + 8}"
+      stroke-linecap="round" stroke-dasharray="${dash} ${c - dash}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+    <circle class="cg-arc" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="url(#cgold)" stroke-width="${w}"
+      stroke-linecap="round" stroke-dasharray="${dash} ${c - dash}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+    <g class="cg-headg" transform="rotate(0 ${size / 2} ${size / 2})">
+      <circle class="cg-head" cx="${size / 2}" cy="${topY}" r="${big ? 3.6 : 2.9}" fill="#FFF3D6"/>
+    </g>
   </svg>`;
 }
 
@@ -82,8 +102,12 @@ export function covenantSection() {
         <i class="cg-rule" aria-hidden="true"></i>
         ${laurel('start')}
         <span class="cg-tring">
-          ${ring(pct, 128, 12)}
-          <span class="cg-tn"><b>${lat(pct)}%</b></span>
+          <i class="cg-bloom" aria-hidden="true"></i>
+          ${ring(pct, 128, 11, true)}
+          <span class="cg-tn">
+            <b id="cg-total-num" data-pct="${pct}">${lat(pct)}%</b>
+            <i>${lat(allRead)} من ${lat(allTotal)} إصحاح</i>
+          </span>
         </span>
         ${laurel('end')}
         <i class="cg-rule" aria-hidden="true"></i>
