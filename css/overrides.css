@@ -451,7 +451,11 @@ body:has(.ph-hero)::after{display:none}
 #view .lr-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
 #view .lr-head b{font-size:12px;font-weight:700;color:var(--s-gold)}
 #view .lr-head span{font-size:11.5px;color:#D8C4A6}
-#view .lt-reads .rd-bar{padding:0;margin:0 0 6px;-webkit-mask-image:none;mask-image:none}
+/* الشرائح جوه كارت بحدود: الحواف بتدوب ٤٦px زي الشريط القديم بالظبط،
+   عشان مايبانش صف مقطوع جوه إطار */
+#view .lt-reads .rd-bar{padding:0;margin:0 0 6px;
+  -webkit-mask-image:linear-gradient(to left,transparent 0,#000 46px,#000 calc(100% - 46px),transparent 100%);
+  mask-image:linear-gradient(to left,transparent 0,#000 46px,#000 calc(100% - 46px),transparent 100%)}
 #view .lt-reads .rd-chip{padding:6px 10px;font-size:11.5px}
 #view .lr-gospel{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
   padding:4px 0 0;background:none;border:0;font:inherit;font-size:12px;font-weight:700;
@@ -461,6 +465,16 @@ body:has(.ph-hero)::after{display:none}
 #view .lr-gospel[hidden]{display:none}
 #view .lr-passage{padding-top:8px}
 #view .lr-passage[hidden]{display:none}
+/* حالة صوت الأجبية في شاشة الأجبية: سطر هادي وزرار مسح */
+#view .agp-audio{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:16px 0 0;padding:12px 14px;border-radius:16px;
+  border:1px solid rgba(var(--s-gold-rgb),.2);background:rgba(34,25,17,.5)}
+#view .agp-audio[hidden]{display:none}
+#view .agp-audio b{display:block;font-size:12.5px;color:var(--s-gold);font-weight:700}
+#view .agp-audio span{display:block;font-size:11.5px;color:#D8C4A6;margin-top:3px}
+#view .aa-btn{flex:none;height:32px;padding:0 12px;border-radius:11px;font:inherit;font-size:11.5px;font-weight:700;
+  color:var(--s-gold);background:rgba(var(--s-gold-rgb),.08);border:1px solid rgba(var(--s-gold-rgb),.28)}
+#view .aa-btn:active{background:rgba(var(--s-gold-rgb),.18)}
 #view .lg-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
 #view .lg-lab{font-size:12px;font-weight:700;color:var(--s-gold)}
 #view .lg-ref{font-size:12.5px;color:#D8C4A6}

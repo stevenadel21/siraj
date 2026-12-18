@@ -1,31 +1,32 @@
-import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=383';
-import { icon } from './lib/ui.js?v=383';
-import { esc } from './lib/format.js?v=383';
-import { renderHome } from './screens/home.js?v=383';
-import { renderBible, renderChapters } from './screens/bible.js?v=383';
-import { renderReading } from './screens/reading.js?v=383';
-import { renderLiturgy, renderRite } from './screens/liturgy.js?v=383';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=383';
-import { renderRecorder } from './screens/recorder.js?v=383';
-import { renderNotebook } from './screens/notebook.js?v=383';
-import { renderProgress } from './screens/progress.js?v=383';
-import { renderSettings } from './screens/settings.js?v=383';
-import { renderPlan } from './screens/plan.js?v=383';
-import { renderBackfill } from './screens/backfill.js?v=383';
-import { renderNotify } from './screens/notify.js?v=383';
-import { renderBackup } from './screens/backup.js?v=383';
-import { renderPlans } from './screens/plans.js?v=383';
-import { renderShared } from './screens/shared.js?v=383';
-import { renderExplain } from './screens/explain.js?v=383';
-import { renderSearch, renderFather } from './screens/search.js?v=383';
-import { bootNotify } from './lib/notify.js?v=383';
-import { bootPush } from './lib/push.js?v=383';
-import { syncNative } from './lib/native.js?v=383';
-import { maybeAskNotify } from './lib/notify-ask.js?v=383';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=383';
-import { cfg as notifyCfg } from './lib/notify.js?v=383';
-import { maybeStartTour } from './lib/tour.js?v=383';
-import './lib/stats.js?v=383';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=385';
+import { icon } from './lib/ui.js?v=385';
+import { esc } from './lib/format.js?v=385';
+import { renderHome } from './screens/home.js?v=385';
+import { renderBible, renderChapters } from './screens/bible.js?v=385';
+import { renderReading } from './screens/reading.js?v=385';
+import { renderLiturgy, renderRite } from './screens/liturgy.js?v=385';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=385';
+import { renderRecorder } from './screens/recorder.js?v=385';
+import { renderNotebook } from './screens/notebook.js?v=385';
+import { renderProgress } from './screens/progress.js?v=385';
+import { renderSettings } from './screens/settings.js?v=385';
+import { renderPlan } from './screens/plan.js?v=385';
+import { renderBackfill } from './screens/backfill.js?v=385';
+import { renderNotify } from './screens/notify.js?v=385';
+import { renderBackup } from './screens/backup.js?v=385';
+import { renderPlans } from './screens/plans.js?v=385';
+import { renderShared } from './screens/shared.js?v=385';
+import { renderExplain } from './screens/explain.js?v=385';
+import { renderSearch, renderFather } from './screens/search.js?v=385';
+import { bootNotify } from './lib/notify.js?v=385';
+import { bootPush } from './lib/push.js?v=385';
+import { syncNative } from './lib/native.js?v=385';
+import { maybeAskNotify } from './lib/notify-ask.js?v=385';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=385';
+import { kickAudioPrefetch } from './lib/audio-cache.js?v=385';
+import { cfg as notifyCfg } from './lib/notify.js?v=385';
+import { maybeStartTour } from './lib/tour.js?v=385';
+import './lib/stats.js?v=385';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -280,6 +281,7 @@ async function boot() {
   const drew = new Promise(r => setTimeout(r, calm ? 0 : 1400));
   await route();
   window.__boot.step = 'routed';
+  try { setTimeout(maybeAudioPrefetch, 1200); } catch (e) {}
   await drew;
   window.__boot.step = 'dismissing';
   document.body.classList.add('ready');
@@ -392,6 +394,15 @@ function precachePlanBooks() {
     setTimeout(send, 2500);
     setTimeout(send, 6000);
   } catch (e) {}
+}
+
+/* صوت الأجبية: بينزل السبعة في الخلفية من أول فتحة، ساعة ورا ساعة،
+   وبيكمّل في الجلسات اللي بعدها. لو الاتصال محدود بيسكت (audioMetered جوه). */
+let audioPrefetchKicked = false;
+function maybeAudioPrefetch() {
+  if (audioPrefetchKicked) return;
+  audioPrefetchKicked = true;
+  kickAudioPrefetch();
 }
 
 /* تنزيل الكتاب كله تلقائيًا: بس لو الاتصال مش محدود AND فتح إصحاح قبل كده */
