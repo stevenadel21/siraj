@@ -1,9 +1,9 @@
-import { icon, toast } from '../lib/ui.js?v=363';
-import { esc, ar } from '../lib/format.js?v=363';
-import { tocButton, openToc } from '../lib/toc.js?v=363';
-import { mountReadingsBar } from '../lib/readings.js?v=363';
-import { versePool, dayOfYear } from '../lib/verse.js?v=363';
-import { mountPartsNav } from '../lib/partsnav.js?v=363';
+import { icon, toast } from '../lib/ui.js?v=364';
+import { esc, ar } from '../lib/format.js?v=364';
+import { tocButton, openToc } from '../lib/toc.js?v=364';
+import { mountReadingsBar } from '../lib/readings.js?v=364';
+import { versePool, dayOfYear } from '../lib/verse.js?v=364';
+import { mountPartsNav } from '../lib/partsnav.js?v=364';
 
 /* القداس: ليستة الصفوف زي شاشته — هيرو + خمس صفوف، مش تابات */
 export const PARTS = [

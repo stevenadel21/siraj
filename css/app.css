@@ -2031,7 +2031,8 @@ body.no-nav .nav{display:none}
 .lt-legend{display:flex;gap:10px;margin-top:14px;font-size:12px;font-weight:700}
 .lt-legend span{padding:5px 11px;border-radius:999px;background:rgba(24,15,10,.55)}
 /* ألوان المتكلمين: تلات ألوان واضحة على الأرضية الغامقة، وثابتة في كل طقس */
-/* الشريط على الحرف البراني (يمين في العربي) مش على الناحية اللي جنب العنوان */
-.sp-priest{color:#F3D9B0;border-inline-start:3px solid #E0B36A}
-.sp-deacon{color:#A9C6D8;border-inline-start:3px solid #7FA6BE}
-.sp-people{color:#D9B0C4;border-inline-start:3px solid #B98AA4}
+/* المتكلم بلونه في النص، وحواف الشريحة خط ١px بنفس اللون بيلف مع الشكل —
+   الشريط الجانبي كان بيطلع قوس غريب على الحرف، فاتشال */
+.sp-priest{color:#F3D9B0;box-shadow:inset 0 0 0 1px #E0B36A}
+.sp-deacon{color:#A9C6D8;box-shadow:inset 0 0 0 1px #7FA6BE}
+.sp-people{color:#D9B0C4;box-shadow:inset 0 0 0 1px #B98AA4}
