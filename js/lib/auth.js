@@ -180,6 +180,9 @@ export async function signUpUsername(username, password) {
     await signOut();
     return { ok: false, error: p.error === 'taken' ? 'taken' : 'failed' };
   }
+  // الحساب الجديد اللي جاي من لينك دعوة لازم يتسجل على صاحب اللينك،
+  // وإلا الرابط بيشتغل والدعوة بتضيع وعداد الداعي يفضل صفر
+  await claimInvite();
   return { ok: true, code };
 }
 
