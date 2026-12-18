@@ -1,7 +1,7 @@
-import { esc, ar } from './format.js?v=394';
-import { icon } from './ui.js?v=394';
-import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=394';
-import { bookInfo, loadMeta, getChapter } from './bible.js?v=394';
+import { esc, ar } from './format.js?v=396';
+import { icon } from './ui.js?v=396';
+import { loadDay, loadExtra, dateKey, inRange } from './church.js?v=396';
+import { bookInfo, loadMeta, getChapter } from './bible.js?v=396';
 
 /* يوم القداس: من ٥ العصر بيبقى بكرة — عشية اليوم اللي جاي بتتصلّى المسا،
    والقطمارس بيحط العشية مع باكر والقداس تحت نفس اليوم القبطي. */
