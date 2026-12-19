@@ -790,7 +790,8 @@
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
    "p": "يغلق ستار الهيكل وتطفئ الأنوار وتقرأ النبوات، ثم يفتح الستار وتوقد الأنوار.",
-   "order": 46
+   "order": 46,
+   "hide": true
   },
   {
    "id": "bakour-telba-01",
@@ -1920,7 +1921,8 @@
    "text_ar": "",
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
-   "order": 144
+   "order": 144,
+   "hide": true
   },
   {
    "id": "bakour-marad-2",
@@ -1943,7 +1945,8 @@
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
    "p": "يقف متجهًا إلى الشرق ويعطي البخور أمام الهيكل ثلاث أياد، ثم يلتفت إلى الكهنة والشعب.",
-   "order": 146
+   "order": 146,
+   "hide": true
   },
   {
    "id": "bakour-marad-4",
@@ -1988,7 +1991,8 @@
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
    "p": "يعطي البخور للإنجيل ثلاث أياد.",
-   "order": 150
+   "order": 150,
+   "hide": true
   },
   {
    "id": "bakour-081",

@@ -32,7 +32,8 @@
    "text_ar": "",
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
-   "order": 1
+   "order": 1,
+   "hide": true
   },
   {
    "id": "haml-est-2",
@@ -66,7 +67,8 @@
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
    "p": "يصعد إلى الهيكل ويمتحن نفسه روحيًا، ويرشم التونية وملابس الشمامسة ثلاثة رشوم.",
-   "order": 4
+   "order": 4,
+   "hide": true
   },
   {
    "id": "haml-est-5",
@@ -78,7 +80,8 @@
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
    "p": "يلبس الملابس الكهنوتية، ويصافح أخوته الكهنة، ويصعد إلى الهيكل ويقبل المذبح، ويحل الآنية من رباطها، ويبدأ في فرش المذبح، ثم يسجد أمام الهيكل ويقف على يمين بابه.",
-   "order": 5
+   "order": 5,
+   "hide": true
   },
   {
    "id": "haml-est-6",
@@ -89,7 +92,8 @@
    "text_ar": "",
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
-   "order": 6
+   "order": 6,
+   "hide": true
   },
   {
    "id": "haml-est-7",
@@ -100,7 +104,8 @@
    "text_ar": "",
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
-   "order": 7
+   "order": 7,
+   "hide": true
   },
   {
    "id": "haml-est-8",
@@ -112,7 +117,8 @@
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
    "p": "يغسل يديه ثلاث دفعات وهو يقول الآيات الثلاث.",
-   "order": 8
+   "order": 8,
+   "hide": true
   },
   {
    "id": "haml-est-9",

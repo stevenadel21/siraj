@@ -380,7 +380,8 @@
    "text_ar": "",
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
-   "order": 30
+   "order": 30,
+   "hide": true
   },
   {
    "id": "basili-magmara-1",
@@ -832,7 +833,8 @@
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
    "p": "يعطي البخور أمام باب الهيكل وللكهنة وللشعب في الخورس الداخلي، ثم يعود إلى باب الهيكل ويقول سر اعتراف الشعب، ثم يقرأ السنكسار.",
-   "order": 70
+   "order": 70,
+   "hide": true
   },
   {
    "id": "basili-seneksar-text",
@@ -2996,7 +2998,8 @@
    "text_ar": "",
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
-   "order": 252
+   "order": 252,
+   "hide": true
   },
   {
    "id": "basili-tawzee3-2",
@@ -3085,7 +3088,8 @@
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
    "p": "يغطي الأسرار قبل عرضها، ثم يعرضها مرتين.",
-   "order": 260
+   "order": 260,
+   "hide": true
   },
   {
    "id": "basili-asraar-2",
@@ -3142,7 +3146,8 @@
    "text_ar": "",
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
-   "order": 265
+   "order": 265,
+   "hide": true
   },
   {
    "id": "basili-ps150-2",
@@ -3287,7 +3292,8 @@
    "text_coptic_arabic": "",
    "coptic_status": "empty_no_source",
    "p": "يعطي الجميع الإيفلوجيا، ثم يطوف حول المذبح ويقبل أركانه الأربعة وهو يصفق بيديه ويتلو المزمور (٤٦).",
-   "order": 278
+   "order": 278,
+   "hide": true
   }
  ],
  "missing_parts": [
