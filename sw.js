@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v475';
+const VERSION = 'siraj-v477';
 const SHELL = [
   './',
   'index.html',
@@ -22,11 +22,20 @@ const VER_KEY = 'data/__precache-version';
 try { importScripts('sw-precache.js'); } catch (e) {}
 const FILL = (self.SIRAJ_PRECACHE || []).slice();
 
+/* التركيب بيحط الحد الأدنى بس (١٣ ملف: الصفحة والكود والستايل والخطوط وخلفية الرئيسية).
+   الـ١٥٧٥ ملف الباقيين بيتنزّلوا في الخلفية بعد ما الصفحة تبقى شغالة — قبل كده كان
+   التنزيل بيدخل في نفس وقت فتح التطبيق، فأول فتح على شبكة موبايل كان بيطلع من غير صور
+   وتاني فتح كان بيعلّق عند الستارة. */
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
-    const cache = await caches.open(VERSION);
-    await Promise.allSettled(SHELL.map(url => cache.add(new Request(url, { cache: 'reload' }))));
-    self.skipWaiting();
+    try {
+      const cache = await caches.open(VERSION);
+      await Promise.allSettled(SHELL.map(url => cache.add(new Request(url, { cache: 'reload' }))));
+    } catch (err) {
+      /* الكاش فشل؟ الموقع لازم يشتغل عادي من الشبكة — الـSW يتنحى بدل ما يعلّق */
+      try { await self.registration.unregister(); } catch (e2) {}
+    }
+    try { await self.skipWaiting(); } catch (e3) {}
   })());
 });
 
@@ -37,11 +46,17 @@ const AUDIO_RE = /^https:\/\/github\.com\/stevenadel21\/siraj\/releases\/downloa
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k !== VERSION && k !== AUDIO_CACHE && k !== STATIC)
-      .map(k => caches.delete(k)));
-    await self.clients.claim();
-    await syncStatic();
+    /* بنسيب كاش الإصدار اللي قبله: لو الصفحة اتخدمت من كاش قديم والملفات الجديدة
+       لسه بتتنزّل، الصفحة القديمة تلاقي ملفاتها بدل ما تعلّق. الباقي بيتمسح. */
+    try {
+      const keys = await caches.keys();
+      const vers = keys.filter(k => /^siraj-v\d+$/.test(k)).sort((a, b) => Number(b.slice(7)) - Number(a.slice(7)));
+      const keep = new Set([VERSION, vers[0], vers[1], AUDIO_CACHE, STATIC]);
+      await Promise.all(keys.filter(k => !keep.has(k)).map(k => caches.delete(k)));
+    } catch (err) {}
+    try { await self.clients.claim(); } catch (e2) {}
+    /* مفيش تنزيل هنا خالص: التفعيل بيخلص فورًا، والتنزيل بيبدأ لما الصفحة تقول
+       إنها جاهزة (رسالة siraj-fill-all) */
   })());
 });
 
@@ -70,8 +85,12 @@ async function syncStatic() {
     } catch (e) { /* شبكة وحشة: نحاول تاني في المرة الجاية */ }
   };
 
-  const worker = async () => { while (i < FILL.length) await one(FILL[i++]); };
-  await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+  /* ٣ طلبات بس في نفس الوقت، وفاصل بسيط بينهم — عشان التنزيل ما يزاحمش
+     الصفحة وهي بتفتح (ده اللي كان بيخلي الصور تجي متأخرة أو ما تجيش) */
+  const worker = async () => {
+    while (i < FILL.length) { await one(FILL[i++]); await new Promise(r => setTimeout(r, 40)); }
+  };
+  await Promise.all([worker(), worker(), worker()]);
   if (recheck) {
     try { await cache.put(VER_KEY, new Response(VERSION)); } catch (e) {}
   }
@@ -311,7 +330,11 @@ self.addEventListener('message', e => {
     return;
   }
   if (d.type === 'siraj-fill-all') {
-    const job = syncStatic();
+    /* لو المستخدم مشغّل توفير البيانات، مننزّلش ٣١ ميجا من وراه */
+    let saveData = false;
+    try { saveData = Boolean(navigator.connection && navigator.connection.saveData); } catch (err) {}
+    if (saveData) return;
+    const job = syncStatic().catch(() => {});
     if (e.waitUntil) e.waitUntil(job);
     return;
   }
