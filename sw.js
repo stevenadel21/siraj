@@ -1,10 +1,11 @@
-const VERSION = 'siraj-v457';
+const VERSION = 'siraj-v461';
 const SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
   'css/all.css',
   'js/bundle.js',
+  'sw-precache.js',
   'fonts/notonaskh-700.woff2',
   'fonts/cairo-400.woff2',
   'fonts/cinzel-500.woff2',
@@ -13,6 +14,13 @@ const SHELL = [
   'assets/scenes/home-bg-clean.webp',
   'assets/scenes/verse-art.webp'
 ];
+
+/* كاش الأصول الثابت (صور، أيقونات، خطوط، بيانات) — بيفضل بين الإصدارات.
+   لو اتفتح لكل نسخة كود، كل تحديث كان هينزّل ٣١ ميجا من أول وجديد. */
+const STATIC = 'siraj-static-v1';
+const VER_KEY = 'data/__precache-version';
+try { importScripts('sw-precache.js'); } catch (e) {}
+const FILL = (self.SIRAJ_PRECACHE || []).slice();
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -30,10 +38,46 @@ const AUDIO_RE = /^https:\/\/github\.com\/stevenadel21\/siraj\/releases\/downloa
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k !== VERSION && k !== AUDIO_CACHE).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k !== VERSION && k !== AUDIO_CACHE && k !== STATIC)
+      .map(k => caches.delete(k)));
     await self.clients.claim();
+    await syncStatic();
   })());
 });
+
+/* ---------- تخزين كل التطبيق على الجهاز ----------
+   المرة الأولى: بينزّل كل الأصول اللي ناقصة (بهدوء، من غير ما يعطّل حاجة).
+   وبعد كده، مع كل إصدار جديد: بيتأكد من البيانات بتاعة المحتوى (data/…)
+   بطلب شرطي (304 يعني مفيش تغيير) عشان الأجبية والقراءات توصل من غير
+   ما نعيد تنزيل ٣١ ميجا كل مرة. */
+async function syncStatic() {
+  const cache = await caches.open(STATIC);
+  const verRes = await cache.match(VER_KEY);
+  const seen = verRes ? (await verRes.text()) : '';
+  const recheck = seen !== VERSION;
+  let i = 0, added = 0, changed = 0;
+
+  const one = async (url) => {
+    try {
+      const hit = await cache.match(url, { ignoreSearch: true });
+      if (hit && !(recheck && url.startsWith('data/'))) return;
+      const headers = {};
+      const etag = hit && hit.headers.get('etag');
+      if (hit && etag) headers['If-None-Match'] = etag;
+      const res = await fetch(new Request(url, { cache: 'reload', headers }));
+      if (res && res.status === 304) return;
+      if (res && res.ok) { await cache.put(url, res.clone()); hit ? changed++ : added++; }
+    } catch (e) { /* شبكة وحشة: نحاول تاني في المرة الجاية */ }
+  };
+
+  const worker = async () => { while (i < FILL.length) await one(FILL[i++]); };
+  await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+  if (recheck) {
+    try { await cache.put(VER_KEY, new Response(VERSION)); } catch (e) {}
+  }
+  broadcast({ type: 'siraj-fill-done', added, changed, total: FILL.length });
+  return { added, changed, total: FILL.length };
+}
 
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -64,7 +108,7 @@ self.addEventListener('fetch', e => {
 
   if (isStatic) {
     e.respondWith((async () => {
-      const cache = await caches.open(VERSION);
+      const cache = await caches.open(STATIC);
       const hit = await cache.match(req, { ignoreSearch: true });
       if (hit) return hit;
       try {
@@ -80,7 +124,7 @@ self.addEventListener('fetch', e => {
     // التحديث في الخلفية: النسخة اللي في الكاش بتتخدم فورًا، والجديدة بتتحفظ بعدها
     e.waitUntil((async () => {
       try {
-        const cache = await caches.open(VERSION);
+        const cache = await caches.open(STATIC);
         if (!(await cache.match(req, { ignoreSearch: true }))) return;
         const res = await fetch(new Request(req, { cache: 'reload' }));
         if (res && res.ok) await cache.put(req, res.clone());
@@ -263,6 +307,11 @@ self.addEventListener('message', e => {
       const ids = d.books.slice(0, 6).map(String).filter(b => /^[1-3]?[A-Z]{2,3}$/.test(b));
       await cacheBooks(cache, ids, null);
     })();
+    if (e.waitUntil) e.waitUntil(job);
+    return;
+  }
+  if (d.type === 'siraj-fill-all') {
+    const job = syncStatic();
     if (e.waitUntil) e.waitUntil(job);
     return;
   }
