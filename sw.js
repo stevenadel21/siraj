@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v482';
+const VERSION = 'siraj-v483';
 const SHELL = [
   './',
   'index.html',
@@ -152,22 +152,37 @@ self.addEventListener('fetch', e => {
     return;
   }
 
+  /* الصفحة والكود: الكاش الأول والتحديث في الخلفية (stale-while-revalidate).
+     قبل كده كانوا «الشبكة الأول»، وindex.html بقى ٢٣٤ كيلو، فكل فتحة على نت ضعيف
+     كانت بتستنى تنزيل الصفحة كلها قبل أول رسم. دلوقتي أول رسم بيبان من الكاش فورًا،
+     والنسخة الجديدة بتتحفظ في الخلفية وتشتغل في الفتحة اللي بعدها.
+     الصفحة القديمة بتلاقي ملفاتها لأن كاش الإصدار اللي قبله بيتسيب (شوف activate). */
+  if (isDoc || isCode) {
+    const key = isDoc ? 'index.html' : req;
+    // cache:'reload' بيتخطى كاش المتصفح نفسه، مش بس كاش الـSW —
+    // Pages بيحط الملفات ١٠ دقايق في كاش المتصفح، فالتحديث كان بيتأخر
+    const netP = fetch(new Request(req, { cache: 'reload' })).catch(() => null);
+    e.waitUntil(netP.then(async (res) => {
+      if (!res || !res.ok) return;
+      try { const c = await caches.open(VERSION); await c.put(key, res.clone()); } catch (err) {}
+    }).catch(() => {}));
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      const hit = isDoc
+        ? ((await cache.match('index.html')) || (await caches.match('index.html')))
+        : await caches.match(req);
+      if (hit) return hit;
+      const res = await netP;
+      if (res) return res;
+      const fallback = await cache.match('index.html');
+      if (fallback) return fallback;
+      throw new Error('offline');
+    })());
+    return;
+  }
+
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
-    // الصفحة: الشبكة الأول (علشان التحديثات توصل)، والكاش لو مفيش نت
-    if (isDoc || isCode) {
-      try {
-        // cache:'reload' بيتخطى كاش المتصفح نفسه، مش بس كاش الـSW —
-        // Pages بيحط الملفات ١٠ دقايق في كاش المتصفح، فالتحديث كان بيتأخر
-        const res = await fetch(new Request(req, { cache: 'reload' }));
-        if (res && res.ok) cache.put(isDoc ? 'index.html' : req, res.clone());
-        return res;
-      } catch (err) {
-        const hit = await cache.match(isDoc ? 'index.html' : req, { ignoreSearch: true });
-        if (hit) return hit;
-        throw err;
-      }
-    }
     // أي حاجة تانية (زي ملفات مش معروفة): الشبكة الأول برضه، والكاش لما مفيش نت
     try {
       const res = await fetch(new Request(req, { cache: 'reload' }));
