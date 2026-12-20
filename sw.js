@@ -1,4 +1,4 @@
-const VERSION = 'siraj-v483';
+const VERSION = 'siraj-v484';
 const SHELL = [
   './',
   'index.html',
@@ -168,9 +168,11 @@ self.addEventListener('fetch', e => {
     }).catch(() => {}));
     e.respondWith((async () => {
       const cache = await caches.open(VERSION);
+      /* ملفات الكود بتتخزن في التركيب من غير ?v= — فبنطابق من غير الـquery
+         جوه كاش الإصدار الحالي بس، عشان أول فتحة متحكَّم فيها ماتستناش الشبكة. */
       const hit = isDoc
         ? ((await cache.match('index.html')) || (await caches.match('index.html')))
-        : await caches.match(req);
+        : ((await cache.match(req)) || (await cache.match(req, { ignoreSearch: true })));
       if (hit) return hit;
       const res = await netP;
       if (res) return res;
