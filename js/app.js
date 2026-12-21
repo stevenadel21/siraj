@@ -1,32 +1,33 @@
-import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=428';
-import { icon } from './lib/ui.js?v=428';
-import { esc } from './lib/format.js?v=428';
-import { handleRedirect } from './lib/auth.js?v=428';
-import { renderHome } from './screens/home.js?v=428';
-import { renderBible, renderChapters } from './screens/bible.js?v=428';
-import { renderReading } from './screens/reading.js?v=428';
-import { renderLiturgy, renderRite } from './screens/liturgy.js?v=428';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=428';
-import { renderRecorder } from './screens/recorder.js?v=428';
-import { renderNotebook } from './screens/notebook.js?v=428';
-import { renderProgress } from './screens/progress.js?v=428';
-import { renderSettings } from './screens/settings.js?v=428';
-import { renderPlan } from './screens/plan.js?v=428';
-import { renderBackfill } from './screens/backfill.js?v=428';
-import { renderNotify } from './screens/notify.js?v=428';
-import { renderBackup } from './screens/backup.js?v=428';
-import { renderPlans } from './screens/plans.js?v=428';
-import { renderShared } from './screens/shared.js?v=428';
-import { renderExplain } from './screens/explain.js?v=428';
-import { renderSearch, renderFather } from './screens/search.js?v=428';
-import { bootNotify } from './lib/notify.js?v=428';
-import { bootPush } from './lib/push.js?v=428';
-import { syncNative } from './lib/native.js?v=428';
-import { maybeAskNotify } from './lib/notify-ask.js?v=428';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=428';
-import { cfg as notifyCfg } from './lib/notify.js?v=428';
-import { maybeStartTour } from './lib/tour.js?v=428';
-import './lib/stats.js?v=428';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=489';
+import { icon } from './lib/ui.js?v=489';
+import { esc } from './lib/format.js?v=489';
+import { handleRedirect } from './lib/auth.js?v=489';
+import { renderHome } from './screens/home.js?v=489';
+import { renderBible, renderChapters } from './screens/bible.js?v=489';
+import { renderReading, renderReadingSet } from './screens/reading.js?v=489';
+import { renderLiturgy, renderRite } from './screens/liturgy.js?v=489';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=489';
+import { renderRecorder } from './screens/recorder.js?v=489';
+import { renderNotebook } from './screens/notebook.js?v=489';
+import { renderProgress } from './screens/progress.js?v=489';
+import { renderSettings } from './screens/settings.js?v=489';
+import { renderPlan } from './screens/plan.js?v=489';
+import { renderBackfill } from './screens/backfill.js?v=489';
+import { renderNotify } from './screens/notify.js?v=489';
+import { renderBackup } from './screens/backup.js?v=489';
+import { renderPlans } from './screens/plans.js?v=489';
+import { renderShared } from './screens/shared.js?v=489';
+import { renderExplain } from './screens/explain.js?v=489';
+import { renderSearch, renderFather } from './screens/search.js?v=489';
+import { verseOfDay } from './lib/verse.js?v=489';
+import { bootNotify } from './lib/notify.js?v=489';
+import { bootPush } from './lib/push.js?v=489';
+import { syncNative } from './lib/native.js?v=489';
+import { maybeAskNotify } from './lib/notify-ask.js?v=489';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=489';
+import { cfg as notifyCfg } from './lib/notify.js?v=489';
+import { maybeStartTour } from './lib/tour.js?v=489';
+import './lib/stats.js?v=489';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -127,6 +128,7 @@ async function route() {
     else if (p[0] === 'bible' && p.length === 1) { active = 'bible'; await renderBible(view); }
     else if (p[0] === 'bible') { active = 'bible'; await renderChapters(view, p[1]); }
     else if (p[0] === 'read') { active = 'bible'; bare = true; await renderReading(view, p[1], Number(p[2]), p[3] || null); }
+    else if (p[0] === 'readset') { active = 'bible'; bare = true; await renderReadingSet(view, p.slice(1)); }
     else if (p[0] === 'agpeya' && p.length === 1) { active = 'agpeya'; await renderAgpeya(view); }
     else if (p[0] === 'agpeya') { active = 'agpeya'; await renderHour(view, p[1]); }
     else if (p[0] === 'liturgy' && p.length === 1 && LITURGY_LIVE) { active = 'agpeya'; await renderLiturgy(view); }
@@ -151,6 +153,13 @@ async function route() {
     view.innerHTML = `<div class="pagehead"><h1>حصلت مشكلة</h1><p class="small muted">حاجة ما حملتش. جرّب تفتح الصفحة تاني، ولو فضلت، ارجع للرئيسية.</p></div>
       <a class="btn btn-ghost" href="#/">رجوع للرئيسية</a>`;
   }
+  /* انتقال خفيف بين الشاشات: ١٨٠ مللي دويبة ونزلة ٦ بكسل — مش أكتر.
+     اللي بيقول «قلّل الحركة» في نظامه مابيشوفش أي حركة (في الـCSS). */
+  try {
+    view.classList.remove('vin');
+    void view.offsetWidth;
+    view.classList.add('vin');
+  } catch (e) {}
   // خلفية الشاشة: كل شاشة بصورتها، والطبقة الثابتة تحت المحتوى بتغطي طول السكرول
   try {
     const sk = p[0] === 'liturgy' ? 'liturgy' : (p[0] === 'hymns' ? 'agpeya' : active);
@@ -162,7 +171,7 @@ async function route() {
   ensureHomeBtn(p);
   syncNavUnderOverlay();
   // بعد ما يفتح إصحاح فعليًا (مش أول فتحة) بننزّل الكتاب كله لو الاتصال مش محدود
-  if (p[0] === 'read' || p[0] === 'agpeya') maybeAutoPrecache();
+  maybeAutoPrecache();
   const restore = window.__navTap ? 0 : (Number(map[hashNow]) || 0);
   delete window.__navTap;
   // شاشة عايزة تنزل على حاجة معيّنة (زي صلاة الوقت في الأجبية) — بس لو مفيش مكان محفوظ
@@ -243,6 +252,51 @@ document.addEventListener('click', (e) => {
 }, true);
 
 
+/* أي صورة بتوصل بعد الرسم بتظهر بتدويب على مكانها المحجوز، مش بتقفز */
+try {
+  document.addEventListener('load', (e) => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG') t.classList.add('in');
+  }, true);
+} catch (e) {}
+
+/* بعد ما الشاشة بانت: صور أول شاشة وخطوطها وآية اليوم بتوصل في الخلفية.
+   مفيش await هنا — أي حاجة بتوصل بتظهر في مكانها ومبتعطّلش الرسم. */
+async function warmVisible() {
+    const vh = window.innerHeight || 800;
+    const urls = new Set();
+    document.querySelectorAll('.ph-hero,.ix-hero,.lt-hero,.rd-hero,.pgx-art,.pgx-tcard').forEach(el => {
+      const raw = getComputedStyle(el).backgroundImage || '';
+      const m = /url\(["']?([^"')]+)["']?\)/.exec(raw);
+      // الـvar بيرجّع النص زي ما هو مكتوب (../assets/...) — لازم يتحوّل لرابط كامل
+      if (m && m[1] && !m[1].startsWith('data:')) urls.add(new URL(m[1], document.baseURI).href);
+    });
+    document.querySelectorAll('img').forEach(img => {
+      const r = img.getBoundingClientRect();
+      const src = img.currentSrc || img.src || '';
+      if (r.top < vh && src && !src.startsWith('data:')) urls.add(new URL(src, document.baseURI).href);
+    });
+    const waitOne = (u) => new Promise(res => {
+      const im = new Image();
+      const done = () => { if (im.decode) im.decode().then(() => res(), () => res()); else res(); };
+      im.onload = done;
+      im.onerror = () => res();
+      im.src = u;
+    });
+    // آية اليوم نص ظاهر في أول شاشة — لو مفيش محفوظ بنستناها هي كمان
+    const verseEl = document.querySelector('#ph-strip');
+    const verseWait = (verseEl && verseEl.dataset.pending === '1')
+      ? verseOfDay(new Date(), true).catch(() => {})
+      : Promise.resolve();
+    await Promise.race([
+      Promise.all([...urls].map(waitOne), verseWait),
+      new Promise(r => setTimeout(r, 4200)),
+    ]);
+    if (document.fonts && document.fonts.ready) {
+      await Promise.race([document.fonts.ready.catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
+    }
+}
+
 async function boot() {
   window.__boot = { step: 'start', t: Date.now() };
   // شبكة أمان: لو أي خطوة علّقت (تخزين مقفول مثلًا) الشاشة الافتتاحية بتقفل على أي حال
@@ -252,7 +306,7 @@ async function boot() {
     document.body.classList.add('ready');
     const s2 = document.getElementById('splash');
     if (s2) { s2.classList.add('gone'); setTimeout(() => s2.remove(), 300); }
-  }, 3600);
+  }, 12000);
   try { await initStore(); }
   catch (e) {
     console.error('store init', e);
@@ -279,18 +333,29 @@ async function boot() {
   // الشاشة الافتتاحية: الصليب بيرسم نفسه على الأرضية الداكنة، وبيقفل أول ما أول
   // شاشة تبقى جاهزة — من غير ما يستنى الـSW ولا التحديثات اللي بتشتغل في الخلفية
   // الرشم كامل ١٫٣٤ ثانية (نازل ثم عرضي) + وقفة قصيرة قبل ما الشاشة تدوب
-  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const drew = new Promise(r => setTimeout(r, calm ? 0 : 1750));
+  /* الإقلاع مايستناش أي أصل: الشاشة الرئيسية بترسم فورًا بالهيكل والنصوص،
+     والصور والخطوط وآية اليوم بيكمّلوا بعدين من غير ما يعطّلوا الرسم.
+     قبل كده كان بيستنى صور الشاشة الأولى والخطوط والآية والستايل، وعلى نت ضعيف
+     السقوف دي كانت بتضرب في الآخر فالستارة تفضل ١٢ ثانية. */
   await route();
   window.__boot.step = 'routed';
-  await drew;
-  window.__boot.step = 'dismissing';
+  /* ستيفن عايز أول ما يفتح يلاقي كل حاجة متحمّلة: بنستنى صور أول شاشة وخطوطها
+     وآية اليوم قبل ما الستارة تدوب. السقوف زي ما هي (٤٫٢ث للصور، ١٫٥ث للخطوط)
+     فأي أصل بيفشل بيعدّي والشاشة بتفتح على أي حال. */
+  try { await warmVisible(); } catch (e) {}
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   document.body.classList.add('ready');
   try { sessionStorage.removeItem('siraj-boot-retry'); } catch (e) {}
   const sp = document.getElementById('splash');
   if (sp) {
-    sp.classList.add('gone');
-    setTimeout(() => sp.remove(), 300);
+    const calmNow = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calmNow) { sp.remove(); }
+    else {
+      sp.classList.add('gone');
+      const kill = () => { try { sp.remove(); } catch (e) {} };
+      sp.addEventListener('transitionend', kill, { once: true });
+      setTimeout(kill, 600);
+    }
   }
   bootNotify().catch(e => console.warn('notify', e));
   // أول فتحة في التطبيق: سطر واحد بيقول التذكيرات بتاعت إيه، وبعدها طلب النظام.
@@ -340,7 +405,16 @@ async function boot() {
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tryPending(); });
     // التسجيل مش بنستناه: التطبيق ظاهر خلاص، والـSW بيكمّل في الخلفية.
     // وكل ما يرجع للتطبيق من الخلفية بنسأل: فيه نسخة جديدة؟
-    navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' })
+    /* اسم الملف بيتغيّر مع كل إصلاح كبير: المتصفح بيعتبره سكربت جديد ويسيب القديم،
+       فاللي عنده نسخة بايظة بيطلع منها لوحده من غير ما يمسح حاجة بنفسه. */
+    const SW_NAME = 'sw-489.js';
+    navigator.serviceWorker.getRegistrations()
+      .then(regs => Promise.all(regs.map(r => {
+        const u = (r.active || r.waiting || r.installing || {}).scriptURL || '';
+        return u && !u.endsWith(SW_NAME) ? r.unregister() : null;
+      })))
+      .catch(() => {})
+      .then(() => navigator.serviceWorker.register(SW_NAME, { scope: './', updateViaCache: 'none' }))
       .then(reg => {
         reg.update().catch(() => {});
         document.addEventListener('visibilitychange', () => {
@@ -399,15 +473,29 @@ function precachePlanBooks() {
 
 /* تنزيل الكتاب كله تلقائيًا: بس لو الاتصال مش محدود AND فتح إصحاح قبل كده */
 let autoPrecacheSent = false;
+/* كل حاجة التطبيق محتاجها بتتخزن على الجهاز من أول فتحة: الأيقونات والصور
+   والخطوط وكل ملفات البيانات (الأسفار، الأجبية، القداس، التفاسير، الأسئلة).
+   الـSW هو اللي بينزّل الباقي في الخلفية بهدوء — من غير أي مؤشر تحميل،
+   ومن غير ما نستنى المستخدم يفتح سفر الأول. مرة كل ٦ ساعات كفاية. */
+const FILL_KEY = 'siraj.fill.at';
 async function maybeAutoPrecache() {
   try {
-    if (autoPrecacheSent || !unmetered()) return;
-    const d = store.data || {};
-    const opened = Boolean(d.last && d.last.ch) || Object.keys(d.read || {}).length > 0;
-    if (!opened) return;
-    const st = await cacheStatus();
-    if (st.cached >= st.total) return;
+    if (autoPrecacheSent) return;
+    const last = Number(localStorage.getItem(FILL_KEY) || 0);
+    if (last && Date.now() - last < 6 * 3600 * 1000) return;
     autoPrecacheSent = true;
-    precacheAll();
+    try { localStorage.setItem(FILL_KEY, String(Date.now())); } catch (e) {}
+    /* التنزيل بيبدأ بعد ما الصفحة تخلص تحميل وبعد ٤ ثواني هدوء — مش في نفس وقت
+       الفتح. قبل كده كان بيزاحم الصور والكود على الشبكة فأول فتح كان بيطلع مكسور. */
+    const kick = () => setTimeout(() => {
+      try {
+        if (!navigator.onLine) return;
+        if (!precacheAll()) {
+          navigator.serviceWorker.ready.then(() => { try { precacheAll(); } catch (e) {} }).catch(() => {});
+        }
+      } catch (e) {}
+    }, 4000);
+    if (document.readyState === 'complete') kick();
+    else window.addEventListener('load', kick, { once: true });
   } catch (e) {}
 }
