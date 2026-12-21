@@ -297,6 +297,9 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 .toc-row{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:none;border:0;
   color:var(--s-cream);font:inherit;font-size:15px;padding:11px 10px;border-radius:12px}
 .toc-row:active{background:rgba(var(--s-gold-rgb),.15)}
+.toc-row.on{background:rgba(var(--s-gold-rgb),.14);border-inline-start:3px solid var(--s-gold);
+  padding-inline-start:13px}
+.toc-row.on>span:first-child{color:var(--s-gold-bright);font-weight:700}
 .toc-row>span:first-child{flex:1;line-height:1.5}
 .toc-n{color:var(--s-gold);font-size:12px;background:rgba(var(--s-gold-rgb),.14);border-radius:999px;padding:2px 8px;flex:none}
 .toc-grp-h b{color:var(--s-gold-bright);font-size:15px;flex:1;text-align:start;line-height:1.45}
@@ -321,8 +324,11 @@ html[data-theme="light"] .rtop{background:linear-gradient(180deg,rgba(255,250,24
 #view .hero,#view .ix-hero,#view .ph-hero,#view .lt-hero,#view .nb-top,#view .hour-top,#view .agp-hero,#view .pg-hero{
   position:relative;margin:-10px -20px 0;height:212px;border-radius:0 0 28px 28px;overflow:hidden;
   /* الصورة بتنتهي بالتدريج في لون الصفحة — مفيش خط فاصل تحت الهيرو */
-  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
+  /* الماسك كان بيغطي الهيرو كله — الصورة والنص — فكان بيخفّي العنوان الفرعي
+     لحد ما يبقى مش مقروء في الفاتح. بقى في آخر ٦ بكسل بس: الصورة بتدوب في
+     لون الصفحة، والنص كامل */
+  -webkit-mask-image:linear-gradient(to bottom,#000 96%,rgba(0,0,0,.5) 100%);
+  mask-image:linear-gradient(to bottom,#000 96%,rgba(0,0,0,.5) 100%);
   background-image:
     linear-gradient(180deg,rgba(10,7,4,.10) 0%,rgba(12,8,5,.34) 46%,rgba(18,12,8,.80) 78%,rgba(20,14,9,.97) 100%),
     var(--hero-img,none),
@@ -506,8 +512,7 @@ body:has(.ph-hero)::after{display:none}
   background:rgba(var(--s-gold-rgb),.08);color:var(--s-gold);font:inherit;font-size:12.5px;font-weight:700}
 #view .lg-open:active{background:rgba(var(--s-gold-rgb),.18)}
 /* زرار السماع وهو بينزّل التسجيل: باين إنه مش جاهز بعد، من غير ما يبان معطّل */
-#view .hl-main.is-loading{opacity:.55;animation:hlpulse 1.4s ease-in-out infinite}
-@keyframes hlpulse{0%,100%{opacity:.45}50%{opacity:.85}}
+/* مفيش نبضة تحميل: الزرار بيفضل ثابت لحد ما يبقى جاهز */
 #view .rd-block[hidden]{display:none}
 #view .rd-lab{display:flex;align-items:baseline;gap:8px;padding:0 20px 6px}
 #view .rd-lab b{color:var(--s-gold);font-size:11.5px;font-weight:700;letter-spacing:.4px}
@@ -599,6 +604,30 @@ html[data-theme="light"] .stars{display:none}
   font-family:inherit;transition:color .18s,background .18s,border-color .18s}
 #view .pnav-chip.on{color:#1A1206;background:linear-gradient(180deg,#EFCB8C,#C79A4E);border-color:transparent}
 #view .pnav-chip:active{transform:scale(.97)}
+
+/* ── بديل الشريط الأفقي: زرار «الأقسام» + القايمة الرأسية ──
+   زرار واحد بيعرض الجزء اللي انت فيه، وثابت فوق مع التمرير. */
+#view .pnav-btn{position:relative;z-index:36;display:flex;align-items:center;gap:11px;width:100%;
+  margin:14px 0 12px;padding:10px 14px;border-radius:20px;font-family:inherit;text-align:start;
+  color:var(--s-gold-bright);background:linear-gradient(180deg,#241A11,#19120C);
+  border:1px solid rgba(213,182,135,.24);box-shadow:0 8px 20px rgba(0,0,0,.34)}
+#view .pnav-btn:active{transform:scale(.992)}
+#view .pnav-b-ico{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(var(--s-gold-rgb),.12);color:var(--s-gold)}
+#view .pnav-b-ico svg{width:18px;height:18px}
+#view .pnav-b-txt{flex:1;min-width:0;display:block}
+#view .pnav-b-txt b{display:block;font-size:14px;font-weight:700;color:var(--s-gold-bright);line-height:1.3}
+#view .pnav-b-txt span{display:block;font-size:12.5px;color:rgba(241,211,179,.72);line-height:1.4;
+  margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view .pnav-b-chev{flex:none;display:grid;place-items:center;color:rgba(213,182,135,.72)}
+#view .pnav-b-chev svg{width:18px;height:18px}
+html[data-theme="light"] #view .pnav-btn{background:linear-gradient(180deg,#FFF9EF,#F4EADA);
+  border-color:rgba(150,110,50,.32);box-shadow:0 8px 20px rgba(120,90,40,.16)}
+html[data-theme="light"] #view .pnav-b-txt b{color:#6B4A1C}
+html[data-theme="light"] #view .pnav-b-txt span{color:rgba(90,62,24,.72)}
+html[data-theme="light"] #view .pnav-b-ico{background:rgba(150,110,50,.12);color:#8A6420}
+/* الأجبية: مسافة تحت شريط الساعة، والزرار في التخطيط مش طاير فوق النص */
+#view .hourstrip ~ .pnav-btn{margin-top:12px}
 #view .hcard{scroll-margin-top:96px}
 #view .lp{scroll-margin-top:96px}
 
@@ -677,6 +706,10 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
 .bookitem,.ix-row,.lt-row,.ph-row,.agp-row{min-height:56px}
 .switch,.field label{min-height:44px}
 .tgl{min-width:44px;min-height:44px}
+/* السويتش: الحد ده كان بيرفع ارتفاعه ل٤٤ فبقى دايرة كبيرة والنقطة في الركن.
+   رجّعناه ٢٨ ووسّعنا مساحة الدوس بطبقة شفافة حواليه بدل ما يتشوّه */
+.tgl{min-height:28px}
+.tgl::before{content:"";position:absolute;inset:-8px -0px;border-radius:99px}
 
 /* احترام «قلّل الحركة»: كل الانتقالات والأنيميشن بتتقصر، والنتيجة النهائية بتفضل زي ما هي */
 @media (prefers-reduced-motion: reduce){
@@ -815,14 +848,16 @@ html[data-theme="light"] .cg-heart-ic{color:#B98A3E}
     radial-gradient(80% 44% at 8% 18%, rgba(158,88,26,.16) 0%, rgba(158,88,26,0) 62%),
     radial-gradient(70% 40% at 96% 42%, rgba(120,74,28,.13) 0%, rgba(120,74,28,0) 60%),
     radial-gradient(150% 80% at 50% 104%, rgba(0,0,0,.62) 0%, rgba(0,0,0,0) 62%),
-    linear-gradient(178deg,#1D1610 0%,#17110C 46%,#100C09 100%)}
+    linear-gradient(178deg,rgba(29,22,16,.52) 0%,rgba(23,17,12,.64) 46%,rgba(16,12,9,.86) 100%),
+    url("../assets/scenes/liturgy/hero.webp") center top/100% 900px repeat-y}
 html[data-theme="light"] .pg-bg{
   background:
     radial-gradient(115% 46% at 50% -6%, rgba(226,183,109,.34) 0%, rgba(226,183,109,0) 66%),
     radial-gradient(80% 44% at 8% 18%, rgba(214,160,96,.20) 0%, rgba(214,160,96,0) 62%),
     radial-gradient(70% 40% at 96% 42%, rgba(198,146,84,.16) 0%, rgba(198,146,84,0) 60%),
     radial-gradient(150% 80% at 50% 104%, rgba(120,80,34,.16) 0%, rgba(120,80,34,0) 62%),
-    linear-gradient(178deg,#FFFDF8 0%,#FFF8EC 48%,#FCEFD9 100%)}
+    linear-gradient(178deg,rgba(255,253,248,.78) 0%,rgba(255,248,236,.83) 48%,rgba(252,239,217,.90) 100%),
+    url("../assets/scenes/liturgy/hero.webp") center top/100% 900px repeat-y}
 .pg-grain{position:absolute;inset:-20%;display:block;opacity:.05;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 html[data-theme="light"] .pg-grain{opacity:.035;mix-blend-mode:multiply}
@@ -838,7 +873,7 @@ html[data-theme="light"] .pg-grain{opacity:.035;mix-blend-mode:multiply}
 #view:has(.pg-hero) .pray-days,
 #view:has(.pg-hero) .card:has(.cal),
 #view:has(.pg-hero) .cg-total{
-  background:linear-gradient(180deg,rgba(58,43,27,.52) 0%,rgba(26,19,12,.46) 100%);
+  background:linear-gradient(180deg,rgba(46,34,22,.93) 0%,rgba(20,15,10,.95) 100%);
   border:1px solid rgba(213,182,135,.17);
   box-shadow:inset 0 1px 0 rgba(255,242,216,.11), inset 0 -1px 0 rgba(0,0,0,.28), 0 20px 44px -28px rgba(0,0,0,.95);
   -webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%)}
@@ -848,13 +883,13 @@ html[data-theme="light"] #view:has(.pg-hero) .bulk-card,
 html[data-theme="light"] #view:has(.pg-hero) .pray-days,
 html[data-theme="light"] #view:has(.pg-hero) .card:has(.cal),
 html[data-theme="light"] #view:has(.pg-hero) .cg-total{
-  background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,250,241,.66) 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,250,241,.94) 100%);
   border-color:rgba(138,90,24,.16);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 18px 40px -30px rgba(96,60,18,.55)}
 /* الأرقام الصغيرة (KPIs) والصفوف الصغيرة: لون بس، من غير بلور — البلور محسوب على الكروت الكبيرة */
-#view:has(.pg-hero) .kpi{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+#view:has(.pg-hero) .kpi{background:linear-gradient(180deg,rgba(44,32,21,.92),rgba(24,18,12,.93));
   border:1px solid rgba(213,182,135,.14);box-shadow:inset 0 1px 0 rgba(255,242,216,.09)}
-html[data-theme="light"] #view:has(.pg-hero) .kpi{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,247,235,.7));
+html[data-theme="light"] #view:has(.pg-hero) .kpi{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,247,235,.95));
   border-color:rgba(138,90,24,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
 /* جهاز ضعيف: نشيل البلور ونسيب اللون — نفس الشكل تقريبًا، من غير كلفة */
 #view.pg-lite:has(.pg-hero) .pg-row,
@@ -957,7 +992,7 @@ html[data-theme="light"] .ask-sheet{background:
   border-color:rgba(138,90,24,.2);box-shadow:inset 0 1px 0 #fff, 0 30px 60px -34px rgba(96,60,18,.6)}
 .ask-t{display:block;font-size:16px;line-height:1.5;color:#F6E7CE;font-weight:700;text-align:right}
 html[data-theme="light"] .ask-t{color:#3A2711}
-.ask-b{margin:8px 0 0;font-size:12.5px;line-height:1.85;color:rgba(241,211,179,.78);text-align:right;word-break:break-all}
+.ask-b{margin:8px 0 0;font-size:12.5px;line-height:1.85;color:rgba(241,211,179,.78);text-align:right;overflow-wrap:anywhere}
 html[data-theme="light"] .ask-b{color:rgba(58,39,17,.72)}
 .ask-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .ask-row button{min-height:46px;border-radius:14px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
@@ -1070,11 +1105,11 @@ html[data-theme="light"] .pk-copy{background:#fff;border-color:rgba(138,90,24,.2
 /* الكرتان جنب بعض */
 .pgx-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0}
 .pgx-card{position:relative;display:grid;justify-items:center;gap:4px;padding:14px 12px 12px;border-radius:20px;
-  border:1px solid rgba(213,182,135,.20);background:linear-gradient(180deg,rgba(52,38,24,.62),rgba(24,17,11,.58));
+  border:1px solid rgba(213,182,135,.20);background:linear-gradient(180deg,rgba(46,34,22,.94),rgba(22,16,10,.95));
   box-shadow:inset 0 1px 0 rgba(255,242,216,.10),0 18px 40px -28px rgba(0,0,0,.9);
   -webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%);
   font-family:inherit;color:inherit;text-align:center}
-html[data-theme="light"] .pgx-card{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,248,236,.72));border-color:rgba(138,90,24,.16)}
+html[data-theme="light"] .pgx-card{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,248,236,.94));border-color:rgba(138,90,24,.16)}
 .pgx-ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:#E4B667;
   background:rgba(226,183,109,.10);border:1px solid rgba(226,183,109,.22);margin-bottom:2px}
 .pgx-ic svg{width:17px;height:17px}
@@ -1083,6 +1118,8 @@ html[data-theme="light"] .pgx-card b{color:#3A2711}
 .pgx-v{font-size:16px;font-weight:700;color:#F3D093}
 html[data-theme="light"] .pgx-v{color:#8A5510}
 .pgx-s{font-size:10.5px;line-height:1.5;color:rgba(241,211,179,.62)}
+html[data-theme="light"] .pgx-s{color:rgba(96,66,30,.72)}
+html[data-theme="light"] .pgx-pt span{color:rgba(96,66,30,.7)}
 .pgx-btn{margin-top:6px;width:100%;height:34px;border-radius:12px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
   border:1px solid rgba(226,183,109,.5);background:linear-gradient(180deg,rgba(226,183,109,.26),rgba(226,183,109,.12));color:#F6DFB4}
 html[data-theme="light"] .pgx-btn{color:#8A5510}
@@ -1278,3 +1315,231 @@ html[data-theme="light"] .pgx-invt span{color:rgba(46,33,19,.62)}
 /* سطر الهيرو في اللايت: كان كريمي على جزء فاتح من الصورة.
    لازم #view في السيلكتور عشان يغلب قاعدة #view .hero-txt p */
 html[data-theme="light"] #view .ph-hero .hero-txt p{color:#5C3B12;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+
+/* أيقونات المشاهد: خلفية على العنصر نفسه، جوّه الـCSS — بترسم مع أول إطار،
+   مش محتاجة تنتظر الـbundle ولا تروح الشبكة */
+.ph-ic.ph-ot,.ph-route.ph-ot,.ph-chip.ph-ot{background-image:url("data:image/webp;base64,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");background-position:center;background-size:contain;background-repeat:no-repeat}
+.ph-ic.ph-nt,.ph-route.ph-nt,.ph-chip.ph-nt{background-image:url("data:image/webp;base64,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");background-position:center;background-size:contain;background-repeat:no-repeat}
+.ph-ic.ph-moon,.ph-route.ph-moon,.ph-chip.ph-moon{background-image:url("data:image/webp;base64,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");background-position:center;background-size:contain;background-repeat:no-repeat}
+.ph-route{background-image:url("data:image/webp;base64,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");background-position:center;background-size:contain;background-repeat:no-repeat}
+.ph-ic.ph-bars,.ph-route.ph-bars,.ph-chip.ph-bars{background-image:url("data:image/webp;base64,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");background-position:center;background-size:contain;background-repeat:no-repeat}
+
+
+
+/* مكان الصورة محجوز بلون الأرضية قبل ما توصل: مفيش خانة فاضية في أي شاشة */
+.ph-hero,.ix-hero,.lt-hero,.rd-hero{background-color:var(--bg,#100B07)}
+.lp-art{background-color:rgba(0,0,0,.18);border-radius:12px}
+.pgx-art,.pgx-tcard{background-color:var(--bg,#100B07)}
+
+/* الصور اللي بتوصل متأخرة: بتدوب على مكانها المحجوز بدل ما تقفز */
+.lp-art,.pgx-photo img,.ph-strip-art img{opacity:1}
+.lp-art.in,.pgx-photo img.in,.ph-strip-art img.in{opacity:1}
+
+/* ============ علامة الشاشة: عنوان كل شاشة بنفس الشكل والحلاوة ============
+   زي الموكاب: عنوان ذهبي لمّاع بخط النسخ التقيل، وتحته زخرفة (خط رفيع
+   بمعيّن في النص). واحد لكل الشاشات — الشاشات اللي ليها هيرو والشاشات اللي
+   ليها رأس صفحة عادي، عشان مفيش شاشة تطلع بشكل مختلف عن التانية. */
+#view .hero-txt h1,
+#view .pagehead h1{
+  font-family:'Noto Naskh Arabic',serif;
+  font-weight:700;
+  font-size:29px;
+  line-height:1.25;
+  letter-spacing:0;
+  background:linear-gradient(180deg,#FFF6DC 0%,#F4D293 40%,#CB9C48 78%,#E7C489 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(243,205,131,.28));
+  padding-bottom:1px;
+}
+#view .hero-txt h1::after,
+#view .pagehead h1::after{
+  content:"";
+  display:block;
+  width:156px;height:11px;
+  margin:9px 0 0 auto;
+  background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='11' viewBox='0 0 156 11'%3E%3Cline x1='0' y1='5.5' x2='63' y2='5.5' stroke='%23E3C48E' stroke-opacity='.5'/%3E%3Cline x1='93' y1='5.5' x2='156' y2='5.5' stroke='%23E3C48E' stroke-opacity='.5'/%3E%3Cpath d='M78 0.5 83 5.5 78 10.5 73 5.5Z' fill='%23F0D9A8'/%3E%3C/svg%3E") right center/contain no-repeat;
+  opacity:.95;
+}
+#view .hero-txt p,
+#view .pagehead p{
+  color:rgba(226,199,153,.95);
+  font-size:12.5px;
+  letter-spacing:.2px;
+  margin-top:6px;
+}
+/* الفاتح: نفس العلامة بذهب أغمق يقرا على الورق الفاتح */
+html[data-theme="light"] #view .hero-txt h1,
+html[data-theme="light"] #view .pagehead h1{
+  background:linear-gradient(180deg,#B07C24 0%,#8A5510 55%,#6B3F08 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 2px 10px rgba(120,80,20,.22));
+}
+html[data-theme="light"] #view .hero-txt h1::after,
+html[data-theme="light"] #view .pagehead h1::after{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='11' viewBox='0 0 156 11'%3E%3Cline x1='0' y1='5.5' x2='63' y2='5.5' stroke='%238A5510' stroke-opacity='.45'/%3E%3Cline x1='93' y1='5.5' x2='156' y2='5.5' stroke='%238A5510' stroke-opacity='.45'/%3E%3Cpath d='M78 0.5 83 5.5 78 10.5 73 5.5Z' fill='%238A5510'/%3E%3C/svg%3E");
+}
+html[data-theme="light"] #view .hero-txt p,
+html[data-theme="light"] #view .pagehead p{color:#7A5417}
+/* مذكراتي: الصورة ورا العنوان فاتحة في النص، فالسكاف بيتقّل شوية عشان العنوان
+   الذهبي يبان — كان العنوان أبيض على أبيض قبل كده */
+#view .nb-head::before{background:linear-gradient(180deg,rgba(14,10,6,.28) 0%,rgba(14,10,6,.80) 44%,rgba(14,10,6,.95) 100%)}
+/* القداس عنده زخرفة الصليب بالعطفة بتاعته في الماركب — بنشيل معيّن العلامة
+   عشان ما يبقوش اتنين تحت بعض */
+#view .lt-hero .hero-txt h1::after{content:none;display:none}
+#view .lt-hero .hero-txt .lt-orn{margin:10px 0 4px}
+/* العلامة في الشريط العلوي: الشاشات اللي ليها شريط بدل هيرو (الإعدادات،
+   الإشعارات، خطط، خطتي، اللي قريته قبل كده، النسخة الاحتياطية). نفس الذهب
+   والزخرفة، بس بمقاس الشريط — العنوان ١٨ والزخرفة ٩٦×٨ عشان ما تزحمش. */
+#view .rtop .ttl{display:flex;flex-direction:column;align-items:center;gap:2px}
+#view .rtop .ttl b{
+  font-family:'Noto Naskh Arabic',serif;
+  font-weight:700;
+  font-size:18px;
+  line-height:1.35;
+  letter-spacing:0;
+  background:linear-gradient(180deg,#FFF6DC 0%,#F4D293 42%,#CB9C48 80%,#E7C489 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 1px 6px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(243,205,131,.22));
+}
+#view .rtop .ttl::after{
+  content:"";
+  width:96px;height:8px;margin-top:1px;
+  background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='8' viewBox='0 0 96 8'%3E%3Cline x1='0' y1='4' x2='38' y2='4' stroke='%23E3C48E' stroke-opacity='.5'/%3E%3Cline x1='58' y1='4' x2='96' y2='4' stroke='%23E3C48E' stroke-opacity='.5'/%3E%3Cpath d='M48 0.2 51.8 4 48 7.8 44.2 4Z' fill='%23F0D9A8'/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity:.9;
+}
+html[data-theme="light"] #view .rtop .ttl b{
+  background:linear-gradient(180deg,#B07C24 0%,#8A5510 55%,#6B3F08 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.7));
+}
+html[data-theme="light"] #view .rtop .ttl::after{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='8' viewBox='0 0 96 8'%3E%3Cline x1='0' y1='4' x2='38' y2='4' stroke='%238A5510' stroke-opacity='.45'/%3E%3Cline x1='58' y1='4' x2='96' y2='4' stroke='%238A5510' stroke-opacity='.45'/%3E%3Cpath d='M48 0.2 51.8 4 48 7.8 44.2 4Z' fill='%238A5510'/%3E%3C/svg%3E");
+}
+/* رقم إجمالي التقدم في الفاتح: كان أبيض على كريمي — بقى بني غامق */
+html[data-theme="light"] #cg-total-num,
+html[data-theme="light"] #view:has(.pg-hero) .cg-tn b#cg-total-num{
+  color:#4A3212;
+  text-shadow:0 0 16px rgba(226,183,109,.5),0 1px 2px rgba(255,255,255,.85)}
+
+/* ── العرض المتراكب للقراءات المركّبة (أكتر من مقطع في شاشة واحدة) ── */
+#view .rset-title{font-weight:700;font-size:15px;color:var(--ink);padding-inline-start:2px}
+#view .rset-blk + .rset-blk{margin-top:22px;padding-top:16px;border-top:1px solid var(--paper-rule)}
+#view .rset-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 9px}
+#view .rset-h b{font-size:16px;font-weight:700;color:var(--ink)}
+#view .rset-r{font-size:12.5px;color:var(--dim);white-space:nowrap}
+html[data-theme="light"] #view .rset-h b{color:#4A3212}
+#view .rset-blk:first-child{padding-top:16px}
+
+/* ── السطر الكوبتي المعرَّب في الأجبية: فوق العربي، بيتجاهله خالص لما ميكونش موجود.
+   خط النص نفسه (عربي) واتجاهه RTL — النص عربي مش قبطي.
+   اللون ذهبي باهت: بيبان كسطر تاني من غير ما ينطح ذهبي العناوين،
+   ونفس الدرجة في الفاتح كمان: كروت الصلوات غامقة في الثيمين، فالغامق على الغامق
+   بيبقى مش مقروء. */
+
+/* ===== العدادات الأربعة (شاشة تقدّمي) ===== */
+.cnt-card{margin:0 15px 16px;padding:16px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-line)}
+.cnt-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+/* العدادات بقت جدول أيام: كل عداد سطر بعنوانه وزرار تراجع، وتحته جدول الشهر */
+.cnt-item{margin-top:14px}
+.cnt-item + .cnt-item{border-top:1px solid rgba(var(--s-gold-rgb),.12);padding-top:14px}
+.cnt-h{display:flex;align-items:center;gap:9px;margin-bottom:10px;min-width:0}
+.cnt-h .cnt-ic{margin:0;width:26px;height:26px;flex:none}
+.cnt-h b{font-size:14px;font-weight:700;color:var(--text);flex:none}
+.cnt-n{flex:1;min-width:0;font-size:11.5px;color:var(--muted);text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnt-undo{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;
+  border:1px solid rgba(213,182,135,.28);background:rgba(213,182,135,.08);color:var(--gold-2);font:inherit;font-size:11.5px;font-weight:600}
+.cnt-undo:disabled{opacity:.38}
+.cnt-undo svg{width:13px;height:13px}
+/* شريط العدادات: بيفضل ملزوق فوق وانت بتنزل، فتقدر تدوس منه من أي مكان */
+.cnt-bar{position:sticky;top:8px;z-index:30;display:flex;gap:8px;margin:0 15px 12px;
+  padding:8px 10px;border-radius:999px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:rgba(22,16,11,.86);border:1px solid rgba(213,182,135,.20);
+  box-shadow:0 14px 30px -20px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,242,216,.08);
+  -webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%)}
+.cnt-s{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+  font-family:inherit;cursor:pointer;color:inherit;
+  background:rgba(213,182,135,.07);border:1px solid rgba(213,182,135,.18)}
+.cnt-s i{display:grid;place-items:center;width:14px;height:14px;color:var(--gold);flex:none}
+.cnt-s i svg{width:14px;height:14px}
+.cnt-s b{font-size:11.5px;font-weight:700;color:var(--text)}
+.cnt-nav{display:flex;align-items:center;gap:6px;margin:0 0 10px}
+.cnt-nv{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:0;width:30px;height:30px;
+  padding:0;border-radius:10px;border:1px solid rgba(213,182,135,.2);background:rgba(213,182,135,.06);
+  color:var(--gold-2);cursor:pointer}
+.cnt-nv svg{width:13px;height:13px;margin:0 -2px}
+.cnt-nv:active{transform:scale(.94)}
+.cnt-mo{flex:1;text-align:center;font-size:12.5px;font-weight:700;color:var(--gold-2)}
+html[data-theme="light"] .cnt-nv{border-color:rgba(150,110,50,.24);background:rgba(150,110,50,.06);color:#7A5417}
+.cnt-wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 6px}
+.cnt-w{display:block;text-align:center;font-style:normal;font-size:11px;font-weight:600;
+  line-height:16px;color:var(--muted)}
+.cnt-w.we{color:rgba(213,182,135,.85)}
+.cnt-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cnt-d{min-width:0;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;border-radius:10px;border:1px solid rgba(213,182,135,.16);
+  background:rgba(213,182,135,.04);color:var(--muted);font:inherit;padding:0;cursor:pointer}
+.cnt-dn{font-size:12.5px;font-weight:600;line-height:1}
+.cnt-dm{display:flex;align-items:center;justify-content:center;gap:2px;height:9px}
+.cnt-m{display:block;color:var(--gold);opacity:.92}
+.cnt-m svg{display:block;width:9px;height:9px}
+.cnt-d.pad{border:0;background:none}
+.cnt-d.on{background:linear-gradient(180deg,#EFCB8C,#C79A4E);color:#1A1206;border-color:transparent;font-weight:700}
+.cnt-d.on .cnt-m{color:#3A2606;opacity:.85}
+.cnt-d.today{outline:1.5px solid rgba(213,182,135,.75);outline-offset:1px}
+.cnt-d:disabled{opacity:.3}
+html[data-theme="light"] .cnt-d{border-color:rgba(150,110,50,.22);background:rgba(150,110,50,.05);color:rgba(58,39,17,.72)}
+html[data-theme="light"] .cnt-d.on{background:linear-gradient(180deg,#E9C481,#C08C3A);color:#231708}
+html[data-theme="light"] .cnt-d.on .cnt-m{color:#2A1B05}
+html[data-theme="light"] .cnt-bar{background:rgba(255,251,244,.92);border-color:rgba(150,110,50,.22);
+  box-shadow:0 14px 30px -22px rgba(90,60,20,.55), inset 0 1px 0 rgba(255,255,255,.7)}
+html[data-theme="light"] .cnt-s{background:rgba(150,110,50,.07);border-color:rgba(150,110,50,.2)}
+html[data-theme="light"] .cnt-s b{color:rgba(58,39,17,.92)}
+/* شيت اليوم: صف لكل عداد */
+.ds-list{display:grid;gap:8px;margin:4px 0 2px}
+.ds-row{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border-radius:14px;
+  text-align:start;font-family:inherit;cursor:pointer;color:var(--text);
+  background:rgba(255,255,255,.03);border:1px solid rgba(213,182,135,.16)}
+.ds-row .ds-ic{display:grid;place-items:center;width:20px;height:20px;color:var(--gold);flex:none}
+.ds-row .ds-ic svg{width:20px;height:20px}
+.ds-row b{font-size:13.5px;font-weight:700}
+.ds-row .ds-x{font-style:normal;font-size:11px;color:var(--dim)}
+.ds-row .ds-t{margin-inline-start:auto;font-size:11.5px;color:var(--muted)}
+.ds-row .ds-chk{display:grid;place-items:center;width:18px;height:18px;flex:none;color:var(--gold)}
+.ds-row .ds-chk svg{width:16px;height:16px}
+.ds-row.on{background:rgba(213,182,135,.14);border-color:rgba(213,182,135,.5)}
+.ds-row.on .ds-t{color:var(--gold-2);font-weight:700}
+html[data-theme="light"] .ds-row{background:rgba(150,110,50,.05);border-color:rgba(150,110,50,.2);color:rgba(58,39,17,.9)}
+html[data-theme="light"] .ds-row.on{background:rgba(150,110,50,.14);border-color:rgba(150,110,50,.45)}
+/* شاشة تقدّمي: مساحة تحت عشان آخر حاجة ما تيجيش ورا شريط التنقل */
+#view:has(.pgx-head){padding-bottom:calc(var(--nav-h) + 26px + var(--sab))}
+.cnt-head b{font-size:14.5px;font-weight:700}
+.cnt-head span{font-size:11.5px;color:var(--muted)}
+.cnt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cnt-t{position:relative;border-radius:16px;padding:13px 11px 12px;text-align:center;
+  background:linear-gradient(160deg,rgba(245,190,110,.10),rgba(245,190,110,.03));
+  border:1px solid rgba(245,190,110,.18)}
+.cnt-ic{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 7px;color:var(--gold)}
+.cnt-ic svg{width:18px;height:18px}
+.cnt-t b{display:block;font-size:26px;font-weight:700;line-height:1;color:var(--gold-2);
+  font-variant-numeric:tabular-nums;transform-origin:center}
+.cnt-t b.pop{animation:cntPop .3s var(--ease)}
+@keyframes cntPop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+.cnt-t span{display:block;font-size:11.5px;color:var(--muted);margin-top:5px}
+.cnt-b{margin-top:10px;width:100%;border:1px solid rgba(245,190,110,.3);background:rgba(245,190,110,.09);
+  color:var(--gold-2);border-radius:11px;padding:7px 6px;font:inherit;font-size:11.5px;font-weight:600;
+  transition:transform .12s var(--ease),background .16s}
+.cnt-b:active{transform:scale(.97);background:rgba(245,190,110,.16)}
+.cnt-auto{display:block;margin-top:10px;font-size:11px;color:var(--dim);font-style:normal;height:28px;line-height:28px}
+.cnt-note{margin:11px 0 0;font-size:11px;color:var(--dim);text-align:center}
+@media (prefers-reduced-motion:reduce){.cnt-t b.pop{animation:none}}
+
+/* لوحة إجمالي التقدم: سطح صريح ليها هي، مش معتمد على مجموعة الزجاج —
+   الصورة اللي ورا الصفحة كانت بتبان من جواها فبقت طايرة على الصورة */
+#view .cg-total{background:linear-gradient(180deg,rgba(46,34,22,.94) 0%,rgba(20,15,10,.95) 100%);
+  border:1px solid rgba(213,182,135,.18);border-radius:26px;
+  box-shadow:inset 0 1px 0 rgba(255,242,216,.11),0 20px 44px -28px rgba(0,0,0,.95)}
+html[data-theme="light"] #view .cg-total{background:linear-gradient(180deg,rgba(255,247,232,.97) 0%,rgba(252,238,214,.95) 100%);
+  border-color:rgba(138,90,24,.22);
+  box-shadow:inset 0 1px 0 #fff,0 18px 40px -30px rgba(96,60,18,.55)}
