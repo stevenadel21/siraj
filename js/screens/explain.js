@@ -1,8 +1,8 @@
-import { explainFor, liveExplain, cachedLive, chapterExplainFor, BUSY, sendExplainFeedback } from '../lib/explain.js?v=428';
-import { icon, toast } from '../lib/ui.js?v=428';
-import { esc, ar } from '../lib/format.js?v=428';
-import { bookInfo, getChapter } from '../lib/bible.js?v=428';
-import { fathersFor } from '../lib/reflections.js?v=428';
+import { explainFor, liveExplain, cachedLive, chapterExplainFor, BUSY, sendExplainFeedback } from '../lib/explain.js?v=490';
+import { icon, toast } from '../lib/ui.js?v=490';
+import { esc, ar } from '../lib/format.js?v=490';
+import { bookInfo, getChapter } from '../lib/bible.js?v=490';
+import { fathersFor } from '../lib/reflections.js?v=490';
 
 export async function renderExplain(view, bookId, ch, verseNo) {
   const b = bookInfo(bookId);
@@ -14,7 +14,7 @@ export async function renderExplain(view, bookId, ch, verseNo) {
   const ref = `${b ? b.name : bookId} ${ar(chNum)}:${ar(vNum)}`;
 
   const refl = (ex && Array.isArray(ex.reflections)) ? ex.reflections : [];
-  // الفكرة الرئيسية: بتتقرا من بيانات الشرح نفسها. مفيش تأليف — لو مش موجودة بنقول إنها جاية
+  // الفكرة الرئيسية: بتتقرا من بيانات الشرح نفسها. مفيش تأليف — ولو مش موجودة البلوك نفسه مابيتعرضش خالص
   const mainIdea = ex && (ex.mainIdea || ex.idea) ? String(ex.mainIdea || ex.idea) : '';
   const summary = ex && ex.summary ? String(ex.summary) : '';
 
@@ -38,12 +38,12 @@ export async function renderExplain(view, bookId, ch, verseNo) {
       <span class="ex-ref">${esc(b ? b.name : bookId)} ${ar(chNum)}:${ar(vNum)}</span>
     </section>
 
-    <section class="ex-block" id="ex-main">
+    ${mainIdea
+      ? `<section class="ex-block" id="ex-main">
       <h2 class="ex-h">الفكرة الرئيسية</h2>
-      ${mainIdea
-        ? `<p class="ex-sum">${esc(mainIdea)}</p>`
-        : `<p class="ex-sum muted">الفكرة الرئيسية للإصحاح ده لسه بتتجهّز. بنكتبها من نفس المصدر اللي بنشرح منه، ومش بنألّفها، وهتلاقيها هنا أول ما تيجي.</p>`}
-    </section>
+      <p class="ex-sum">${esc(mainIdea)}</p>
+    </section>`
+      : ''}
 
     <section class="ex-block" id="ex-ch">
       <h2 class="ex-h">شرح الأصحاح</h2>
@@ -113,16 +113,8 @@ export async function renderExplain(view, bookId, ch, verseNo) {
 
   const known = cachedLive(bookId, chNum, vNum);
   paintLive(known);
-  if (!known) {
-    // مش في الكاش: بنقول له إن الشرح بييجي، الشاشة مش بتتجمّد
-    const box = view.querySelector('#ex-live');
-    const txt = view.querySelector('#ex-live-body');
-    if (box && txt) {
-      txt.textContent = 'بنجهز الشرح دلوقتي… ثانية واحدة.';
-      txt.classList.add('muted');
-      box.hidden = false;
-    }
-  }
+  /* مش في الكاش: الشاشة بتفضل ثابتة ونضيفة — مفيش أي سطر تحميل ولا صندوق فاضي.
+     الشرح بيظهر في مكانه أول ما يوصل. */
   liveExplain(bookId, chNum, vNum, verse, ref).then(paintLive).catch(() => {});
 
   view.querySelectorAll('.ex-wrong').forEach(btn => {
