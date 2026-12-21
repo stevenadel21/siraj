@@ -6,12 +6,12 @@
    - التطبيق مقفول: بنسيب للمتصفح موعد جاهز، وPeriodic Background Sync
      بيصحّي الـSW أقرب فرصة يسمح بيها (مرة أو مرتين في اليوم)، فبيوصل
      لو لسه في وقته. لو فات وقته، مابنبعتهوش متأخر. */
-import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=428';
-import { verseOfDay, storedVerse } from './verse.js?v=428';
-import { dailyLine } from './voice.js?v=428';
-import { ar, dayKey, ya, withYa } from './format.js?v=428';
-import { bookInfo } from './bible.js?v=428';
-import { kvGet, kvSet } from './db.js?v=428';
+import { store, persist, planTime, isPlanDay, todayDone, planFor, enabledTestaments, nextHour } from './state.js?v=488';
+import { verseOfDay, storedVerse } from './verse.js?v=488';
+import { dailyLine } from './voice.js?v=488';
+import { ar, dayKey, ya, withYa } from './format.js?v=488';
+import { bookInfo } from './bible.js?v=488';
+import { kvGet, kvSet } from './db.js?v=488';
 
 export const DEFAULTS = {
   verse: { on: true, at: '07:00' },
@@ -38,10 +38,12 @@ function schedKey() {
     ['verse', c.verse.on, c.verse.at],
     ['prayer', c.prayer.on, c.prayer.at],
     ['read', c.read.on, readClock().time],
+    ['mass', store.data.massDay === undefined ? null : store.data.massDay],
+    ['conf', store.data.lastConfession || null],
   ]);
 }
 
-const WIN = { verse: 300, prayer: 240, read: 1440 };
+const WIN = { verse: 300, prayer: 240, read: 1440, mass: 720, confess: 4320 };
 
 export function cfg() {
   const raw = store.data.notify && typeof store.data.notify === 'object' ? store.data.notify : {};
@@ -54,6 +56,12 @@ export function setCfg(next) {
   store.data.notify = next;
   persist();
   // المواعيد اتغيرت: الجدول القديم بيتشال والجديد بيتكتب في نفس اللحظة
+  try { kvSet('reminder', null).catch(() => {}); } catch (e) {}
+  if (!inShellNow()) { try { primeBackground().catch(() => {}); } catch (e) {} }
+}
+
+/* المواعيد اللي بتتغير مع الداتا (يوم القداس/الاعتراف): بنلغي الجدول ونعيده */
+export function reschedule() {
   try { kvSet('reminder', null).catch(() => {}); } catch (e) {}
   if (!inShellNow()) { try { primeBackground().catch(() => {}); } catch (e) {} }
 }
@@ -85,6 +93,44 @@ function quoted(t) {
   return /[\u00ab\u00bb]/.test(s) ? s : `\u00ab${s}\u00bb`;
 }
 
+/* ── تذكيرات بتواريخ: يوم القداس (قبله بالليل) والاعتراف (بعد شهر) ── */
+export const DATED = ['mass', 'confess'];
+const MASS_AT = { h: 20, mi: 0 };
+const CONF_AT = { h: 10, mi: 0 };
+const CONF_DAYS = 28;
+const WEEK_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+/* ليلة القداس الجاية: النهاردة الساعة ٨ لو لسه مجتش، وإلا الأسبوع الجاي */
+function massEveDate(now) {
+  const md = store.data.massDay;
+  if (md === null || md === undefined) return null;
+  const eve = (Number(md) + 6) % 7;
+  const d = new Date(now);
+  d.setHours(MASS_AT.h, MASS_AT.mi, 0, 0);
+  let add = (eve - d.getDay() + 7) % 7;
+  if (add === 0 && d.getTime() <= now.getTime()) add = 7;
+  d.setDate(d.getDate() + add);
+  return d;
+}
+
+/* النهاردة ليلة القداس؟ */
+function massEveToday(now) {
+  const md = store.data.massDay;
+  if (md === null || md === undefined) return false;
+  return now.getDay() === ((Number(md) + 6) % 7);
+}
+
+/* يوم ما يكمل الشهر على آخر اعتراف */
+function confDueDate() {
+  const lc = store.data.lastConfession;
+  if (!lc) return null;
+  const d = new Date(lc + 'T12:00:00');
+  if (isNaN(d.getTime())) return null;
+  d.setDate(d.getDate() + CONF_DAYS);
+  d.setHours(CONF_AT.h, CONF_AT.mi, 0, 0);
+  return d;
+}
+
 export async function buildReminder(kind, when = new Date()) {
   if (kind === 'verse') {
     const v = storedVerse(when) || await verseOfDay(when);
@@ -95,6 +141,25 @@ export async function buildReminder(kind, when = new Date()) {
       body: `${quoted(v.t)} — ${b ? b.name : v.b} ${ar(v.c)}:${ar(v.v)}`,
       url: `./#/read/${v.b}/${v.c}`,
       tag: 'siraj-verse',
+    };
+  }
+  if (kind === 'mass') {
+    const md = Number(store.data.massDay);
+    return {
+      kind,
+      title: 'القداس بكرة',
+      body: `${WEEK_NAMES[md] || ''} القداس — جهّز نفسك وروح.`,
+      url: './#/progress',
+      tag: 'siraj-mass',
+    };
+  }
+  if (kind === 'confess') {
+    return {
+      kind,
+      title: 'شهر على الاعتراف',
+      body: 'الشهر قرب يخلص — جهّز نفسك للاعتراف.',
+      url: './#/progress',
+      tag: 'siraj-confess',
     };
   }
   const who = (store.data.name || '').trim();
@@ -133,6 +198,10 @@ export function due(now = new Date()) {
     const t = hm(c.prayer.at);
     if (t && !log.prayer && mins >= t.h * 60 + t.mi) out.push('prayer');
   }
+  if (massEveToday(now) && mins >= MASS_AT.h * 60 + MASS_AT.mi && !log.mass) out.push('mass');
+  const cd = confDueDate();
+  if (cd && cd.getTime() <= now.getTime() && !log.confess
+      && store.data.confessReminded !== store.data.lastConfession) out.push('confess');
   if (c.read.on && isPlanDay(now) && !todayDone().both) {
     const t = readClock();
     if (!log.read && mins >= t.h * 60 + t.mi) out.push('read');
@@ -150,6 +219,7 @@ function markSent(kind, now = new Date()) {
   store.data.notifyLog = store.data.notifyLog || {};
   const day = store.data.notifyLog[key] || (store.data.notifyLog[key] = {});
   day[kind] = new Date().toISOString();
+  if (kind === 'confess') store.data.confessReminded = store.data.lastConfession || '';
   // نمسح الأيام القديمة علشان التخزين مايكبرش
   const keys = Object.keys(store.data.notifyLog).sort();
   for (const k of keys.slice(0, Math.max(0, keys.length - 14))) delete store.data.notifyLog[k];
@@ -232,6 +302,12 @@ export async function primeBackground(now = new Date()) {
   if (c.verse.on) { const t = hm(c.verse.at); if (t) push('verse', t.h, t.mi); }
   if (c.prayer.on) { const t = hm(c.prayer.at); if (t) push('prayer', t.h, t.mi); }
   if (c.read.on) { const t = readClock(); push('read', t.h, t.mi); }
+  const me = massEveDate(now);
+  if (me) cands.push({ kind: 'mass', when: me });
+  const cd = confDueDate();
+  if (cd && store.data.confessReminded !== store.data.lastConfession) {
+    cands.push({ kind: 'confess', when: cd.getTime() > now.getTime() ? cd : new Date(now.getTime() + 60000) });
+  }
   if (!cands.length) return null;
   cands.sort((a, b) => a.when - b.when);
   const first = cands[0];
@@ -250,7 +326,7 @@ async function mergeSwSends(now = new Date()) {
   const done = await kvGet('reminderDone');
   if (!done || typeof done !== 'object') return;
   let changed = false;
-  for (const kind of KINDS) {
+  for (const kind of KINDS.concat(DATED)) {
     const at = done[kind];
     if (!at) continue;
     const when = new Date(at);
