@@ -1,33 +1,33 @@
-import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=490';
-import { icon } from './lib/ui.js?v=490';
-import { esc } from './lib/format.js?v=490';
-import { handleRedirect } from './lib/auth.js?v=490';
-import { renderHome } from './screens/home.js?v=490';
-import { renderBible, renderChapters } from './screens/bible.js?v=490';
-import { renderReading, renderReadingSet } from './screens/reading.js?v=490';
-import { renderLiturgy, renderRite } from './screens/liturgy.js?v=490';
-import { renderAgpeya, renderHour } from './screens/agpeya.js?v=490';
-import { renderRecorder } from './screens/recorder.js?v=490';
-import { renderNotebook } from './screens/notebook.js?v=490';
-import { renderProgress } from './screens/progress.js?v=490';
-import { renderSettings } from './screens/settings.js?v=490';
-import { renderPlan } from './screens/plan.js?v=490';
-import { renderBackfill } from './screens/backfill.js?v=490';
-import { renderNotify } from './screens/notify.js?v=490';
-import { renderBackup } from './screens/backup.js?v=490';
-import { renderPlans } from './screens/plans.js?v=490';
-import { renderShared } from './screens/shared.js?v=490';
-import { renderExplain } from './screens/explain.js?v=490';
-import { renderSearch, renderFather } from './screens/search.js?v=490';
-import { verseOfDay } from './lib/verse.js?v=490';
-import { bootNotify } from './lib/notify.js?v=490';
-import { bootPush } from './lib/push.js?v=490';
-import { syncNative } from './lib/native.js?v=490';
-import { maybeAskNotify } from './lib/notify-ask.js?v=490';
-import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=490';
-import { cfg as notifyCfg } from './lib/notify.js?v=490';
-import { maybeStartTour } from './lib/tour.js?v=490';
-import './lib/stats.js?v=490';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
+import { initStore, store, applyPrefs, persist, flushNow } from './lib/state.js?v=491';
+import { icon } from './lib/ui.js?v=491';
+import { esc } from './lib/format.js?v=491';
+import { handleRedirect } from './lib/auth.js?v=491';
+import { renderHome } from './screens/home.js?v=491';
+import { renderBible, renderChapters } from './screens/bible.js?v=491';
+import { renderReading, renderReadingSet } from './screens/reading.js?v=491';
+import { renderLiturgy, renderRite } from './screens/liturgy.js?v=491';
+import { renderAgpeya, renderHour } from './screens/agpeya.js?v=491';
+import { renderRecorder } from './screens/recorder.js?v=491';
+import { renderNotebook } from './screens/notebook.js?v=491';
+import { renderProgress } from './screens/progress.js?v=491';
+import { renderSettings } from './screens/settings.js?v=491';
+import { renderPlan } from './screens/plan.js?v=491';
+import { renderBackfill } from './screens/backfill.js?v=491';
+import { renderNotify } from './screens/notify.js?v=491';
+import { renderBackup } from './screens/backup.js?v=491';
+import { renderPlans } from './screens/plans.js?v=491';
+import { renderShared } from './screens/shared.js?v=491';
+import { renderExplain } from './screens/explain.js?v=491';
+import { renderSearch, renderFather } from './screens/search.js?v=491';
+import { verseOfDay } from './lib/verse.js?v=491';
+import { bootNotify } from './lib/notify.js?v=491';
+import { bootPush } from './lib/push.js?v=491';
+import { syncNative } from './lib/native.js?v=491';
+import { maybeAskNotify } from './lib/notify-ask.js?v=491';
+import { unmetered, precacheAll, cacheStatus } from './lib/offline.js?v=491';
+import { cfg as notifyCfg } from './lib/notify.js?v=491';
+import { maybeStartTour } from './lib/tour.js?v=491';
+import './lib/stats.js?v=491';   /* عدّاد فتح مجهول، بيتبعت في الخلفية */
 const cfgVerseAt = () => (notifyCfg().verse || {}).at || '07:00';
 const cfgVerseOn = () => Boolean((notifyCfg().verse || {}).on);
 
@@ -407,7 +407,7 @@ async function boot() {
     // وكل ما يرجع للتطبيق من الخلفية بنسأل: فيه نسخة جديدة؟
     /* اسم الملف بيتغيّر مع كل إصلاح كبير: المتصفح بيعتبره سكربت جديد ويسيب القديم،
        فاللي عنده نسخة بايظة بيطلع منها لوحده من غير ما يمسح حاجة بنفسه. */
-    const SW_NAME = 'sw-490.js';
+    const SW_NAME = 'sw-491.js';
     navigator.serviceWorker.getRegistrations()
       .then(regs => Promise.all(regs.map(r => {
         const u = (r.active || r.waiting || r.installing || {}).scriptURL || '';
