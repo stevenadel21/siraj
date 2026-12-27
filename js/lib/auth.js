@@ -273,6 +273,13 @@ export async function claimInvite() {
   return false;
 }
 
+/* قايمة الحسابات: دالة في الداتابيز بترجّع صفوف بس لصاحب التطبيق.
+   أي حساب تاني بيرجع فاضي — مفيش عمود صلاحيات ولا حاجة تتفتح لغيره. */
+export async function accountsList() {
+  const r = await rpc('siraj_all_accounts', {});
+  return r.ok && Array.isArray(r.body) ? r.body : null;
+}
+
 export async function inviteCount() {
   const r = await rpc('siraj_invite_count', {});
   return r.ok && typeof r.body === 'number' ? r.body : null;

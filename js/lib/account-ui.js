@@ -2,9 +2,10 @@
   واجهة الحساب: كلها أوراق من التطبيق نفسه بنفس لغة ورقة التأكيد.
   الحساب عايش جوه تقدّمي — مش بوابة على التطبيق.
 */
-import { icon, toast } from './ui.js?v=428';
-import { sheet, formSheet } from './pick.js?v=428';
-import * as auth from './auth.js?v=428';
+import { icon, toast } from './ui.js?v=491';
+import { sheet, formSheet } from './pick.js?v=491';
+import * as auth from './auth.js?v=491';
+import { esc, dateLine, ar } from './format.js?v=491';
 
 const USER_RULE = /^[a-z0-9._-]{3,20}$/;
 
@@ -172,6 +173,24 @@ export function openGoogle() {
   return Promise.resolve(null);
 }
 
+/* قايمة اللي عملوا حساب في التطبيق — بتظهر لصاحب التطبيق بس.
+   الدالة في الداتابيز بترجّع فاضي لأي حد تاني، فلو مش هو الشيت بيفضل زي ما هو. */
+async function fillPeople(box) {
+  const slot = box.querySelector('#acc-people');
+  if (!slot) return;
+  let rows = null;
+  try { rows = await auth.accountsList(); } catch (e) { rows = null; }
+  if (!rows || !rows.length) { slot.remove(); return; }
+  slot.innerHTML = `<div class="pk-rows">
+      <div class="pk-row"><span>اللي عملوا حساب في التطبيق</span><b>${ar(rows.length)}</b></div>
+      ${rows.map(r => {
+        const d = r && r.created_at ? new Date(r.created_at) : null;
+        const nm = (r && r.display_name ? String(r.display_name).trim() : '') || 'من غير اسم';
+        return `<div class="pk-row"><span>${esc(nm)}${r && r.via ? ` · ${esc(String(r.via))}` : ''}</span><b>${d ? esc(dateLine(d)) : ''}</b></div>`;
+      }).join('')}
+    </div>`;
+}
+
 /* لوحة الحساب للي مسجل */
 export async function openAccountPanel(acc) {
   const inv = acc.inviteCode ? `stevenadel21.github.io/siraj/?inv=${acc.inviteCode}` : '';
@@ -184,6 +203,7 @@ export async function openAccountPanel(acc) {
         <div class="pk-row"><span>الطريقة</span><b>${acc.provider === 'google' ? 'جوجل' : 'اسم وكلمة سر'}</b></div>
         <div class="pk-row"><span>اللي دخلوا من لينكك</span><b>${count === null ? '—' : (count === 0 ? 'لسه محدش' : count)}</b></div>
       </div>
+      <div id="acc-people"></div>
       ${inv ? `<div class="pk-code" style="font-size:12.5px;letter-spacing:0">${inv}</div>
       <button type="button" class="pk-copy" id="acc-copy">${icon('share')} انسخ لينك الدعوة</button>` : ''}
       ${acc.provider === 'google' && !acc.username ? `<button type="button" class="pk-copy" id="acc-user">اختار اسم مستخدم</button>` : ''}
@@ -191,6 +211,7 @@ export async function openAccountPanel(acc) {
     ok: 'تمام',
     cancel: null,
     mount(box, close) {
+      fillPeople(box);
       const c = box.querySelector('#acc-copy');
       if (c) c.onclick = () => copy('https://' + inv);
       const u = box.querySelector('#acc-user');
